@@ -4459,24 +4459,29 @@ html[data-cards] .ds-primes-panel {
 }
 @media (max-width: 767px) { .ds-primes-plain .ds-tc { margin-top: 16px; } }
 
-/* Phone menu closing (owner, 2026-11-29): one move. The sheet keeps its full-screen layout and the
-   page it was on, and dissolves with a slight lift over the page beneath (NavPanel's 'leaving',
-   300ms), so a link out of the menu fades straight into the new page. The card goes clear at once
-   and the menu part carries the sheet's black, so the first frame looks the same; the logo bar stays
-   put. Compositor only (opacity and transform), so a phone rendering the new page can't stall it. */
+/* Phone menu, opening and closing (owner, 2026-11-29): one solid sheet. It rolls down from behind the
+   logo bar at its full height (so the strip with the phone and Request a Quote is at the foot from
+   the first frame; the panel used to grow, carrying the strip down the screen), and rolls back up
+   behind the bar to close, uncovering the page from its foot; after a link, the new page. Only the
+   sheet moves: nothing fades through it (a fade put the menu's text over the page's mid-way) and
+   nothing re-lays out (it used to collapse into the bar, jumping as it lost its full-screen size).
+   The card goes clear on phones and the sheet carries the black; the logo bar stays solid above it.
+   Transform only, so a phone busy drawing the new page can't stall it. NavPanel holds 'leaving'
+   while it rolls up. */
 @media (max-width: 1023px) {
-  html .ds-np[data-layout='full'][data-leaving] .ds-np-card {
+  .ds-np-mobile { transition: none; }
+  html .ds-np[data-layout='full'][data-open='true'] .ds-np-card {
     background: transparent;
-    border-bottom-color: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    transition: none;
   }
-  .ds-np[data-leaving] .ds-np-mobile {
-    background: rgb(8 9 11 / 0.97);
-    animation: ds-np-leave 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  }
+  html .ds-np[data-layout='full'][data-leaving] .ds-np-card { border-bottom-color: transparent; }
+  .ds-np[data-open='true'] .ds-np-mobile { background: #08090b; }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mobile { animation: ds-np-roll-down 420ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+  .ds-np[data-leaving] .ds-np-mobile { animation: ds-np-roll-up 320ms cubic-bezier(0.32, 0.72, 0, 1) both; }
 }
-/* The dissolve already hid it, so the menu part folds away at once afterwards (opening still grows). */
-.ds-np-mobile:not([data-open]) { transition: none; }
-@keyframes ds-np-leave { to { opacity: 0; transform: translateY(-12px); } }
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .ds-np-mobile { animation: none !important; }
+}
+@keyframes ds-np-roll-down { from { transform: translateY(-100%); } }
+@keyframes ds-np-roll-up { to { transform: translateY(-100%); } }

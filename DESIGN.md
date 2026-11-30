@@ -1828,11 +1828,13 @@ Few, fast, and crisp. Four to six moments per page.
   vanished). **Desktop** (owner's preference), browsers without View Transitions, and back and
   forward get a one-shot soft CSS fade
   (opacity 0.35 to 1, 260ms). **From the phone menu** the page changes behind the solid
-  sheet, and the sheet, still on the menu page that was tapped, dissolves over the new page with
-  a slight 12px lift (300ms, opacity and transform only; owner, 2026-11-29: it used to throw the
-  menu back to its main list and collapse into the bar, so a tap showed the list, a jump, then the
-  page). The dissolve is the transition, with no other. The X and Escape close the sheet the same
-  way, and it reopens on the main list. Between the policy pages (/privacy,
+  sheet, and the sheet, still on the menu page that was tapped, rolls up behind the logo bar
+  (320ms, the drawer curve, transform only), lifting off the new page (owner, 2026-11-29: it used
+  to throw the menu back to its main list and collapse into the bar, so a tap showed the list, a
+  jump, then the page; a dissolve was tried the same day and dropped, the menu's text showed over
+  the page's mid-way). The roll is the transition, with no other. The X and Escape close it the
+  same way; it opens by rolling down from behind the bar at full height (420ms), so the strip with
+  the phone and Request a Quote sits at its foot from the first frame, and it reopens on the main list. Between the policy pages (/privacy,
   /terms, /accessibility) on phones and tablets, no transition at all (owner, 2026-10-09). A link to the page already open closes
   the menu and scrolls to the top. Not on the first load; nothing under reduced motion.
   `src/components/SmoothAnchors.tsx`.

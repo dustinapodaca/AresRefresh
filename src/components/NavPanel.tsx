@@ -512,10 +512,10 @@ export default function NavPanel() {
     };
   }, [openMenu, mobileOpen]);
   // Phones (owner, 2026-11-29): the sheet closes in one move, whatever closed it (a link, the X,
-  // Escape). It keeps its full-screen layout and the page it was on, and dissolves with a slight lift
-  // over the page beneath ('leaving', dossier.css), so a link out of the menu reads as one navigation:
-  // the menu fades straight into the new page. (It collapsed back into the bar before, and a link
-  // first threw it back to the main list, so a tap showed the list, a jump, then the page.)
+  // Escape). It keeps its full-screen layout and the page it was on, and rolls up behind the logo bar
+  // ('leaving', dossier.css), so a link out of the menu reads as one navigation: the sheet lifts off
+  // the new page. (It collapsed back into the bar before, and a link first threw it back to the main
+  // list, so a tap showed the list, a jump, then the page.)
   // Closing also resets it, so it always opens on the main list; the reset waits until it is gone.
   const [leaving, setLeaving] = useState(false);
   const wasOpen = useRef(false);
@@ -532,7 +532,7 @@ export default function NavPanel() {
     const t = window.setTimeout(() => {
       setLeaving(false);
       setMobileMenu(null);
-    }, quick ? 0 : 300);
+    }, quick ? 0 : 320);
     return () => window.clearTimeout(t);
   }, [mobileOpen]);
   // Once loading, decode them too, so a page that slides in paints its photos in its first frame.

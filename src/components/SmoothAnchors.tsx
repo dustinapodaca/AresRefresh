@@ -7,7 +7,7 @@ import { scrollToSection } from '../lib/scrollToSection';
 // - Same-page "#" links glide to their section (src/lib/scrollToSection.ts).
 // - A link to the page already open scrolls back to the top instead of doing nothing.
 // - With the phone menu open, the page changes behind the solid sheet and the sheet then
-//   dissolves over it (NavPanel's 'leaving'); the dissolve is the transition.
+//   rolls up off it (NavPanel's 'leaving'); the roll is the transition.
 // - Otherwise, on phones and tablets, the page changes inside a View Transition
 //   (dossier.css, ::view-transition):
 //   the browser crossfades a snapshot of the old page into the new one on the compositor,
