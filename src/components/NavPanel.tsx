@@ -518,7 +518,8 @@ export default function NavPanel() {
   // the new page. (It collapsed back into the bar before, and a link first threw it back to the main
   // list, so a tap showed the list, a jump, then the page.)
   // Closing also resets it, so it always opens on the main list; the reset waits until it is gone.
-  // 'leaving' lasts 500ms: the menu folds into the line (340ms), then the bar eases back to glass.
+  // 'leaving' lasts 780ms: the menu folds into the line (340ms) while the bar holds black, then the
+  // bar eases back to glass (520ms from 240ms).
   // A layout effect, so 'leaving' is set before the browser paints: with a plain effect a frame (up
   // to ~60ms after a link) painted the menu fully closed, then it came back and rolled up, a flash.
   const [leaving, setLeaving] = useState(false);
@@ -536,7 +537,7 @@ export default function NavPanel() {
     const t = window.setTimeout(() => {
       setLeaving(false);
       setMobileMenu(null);
-    }, quick ? 0 : 500);
+    }, quick ? 0 : 780);
     return () => window.clearTimeout(t);
   }, [mobileOpen]);
   // Once loading, decode them too, so a page that slides in paints its photos in its first frame.

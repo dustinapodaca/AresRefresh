@@ -4495,8 +4495,11 @@ html[data-cards] .ds-primes-panel {
     backdrop-filter: var(--np-bar-blur);
   }
   .ds-np[data-open='true']:not([data-leaving]) .ds-np-row { animation: ds-np-bar-dark 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
-  .ds-np[data-leaving] .ds-np-row { background: var(--np-bar-glass); animation: ds-np-bar-clear 240ms cubic-bezier(0.23, 1, 0.32, 1) 260ms both; }
-  .ds-np[data-leaving] .ds-np-mobile { pointer-events: none; }
+  /* Slow and even back to the glass (owner, 2026-11-29: 240ms on an ease-out was too snappy). */
+  .ds-np[data-leaving] .ds-np-row { background: var(--np-bar-glass); animation: ds-np-bar-clear 520ms cubic-bezier(0.4, 0, 0.2, 1) 240ms both; }
+  /* While it settles, taps reach the page; the bar stays live. */
+  .ds-np[data-leaving] .ds-np-card { pointer-events: none; }
+  .ds-np[data-leaving] .ds-np-row { pointer-events: auto; }
   html .ds-np[data-open='true'] .ds-np-card > .ds-np-mobile {
     flex: 1 1 auto;
     min-height: 0;
