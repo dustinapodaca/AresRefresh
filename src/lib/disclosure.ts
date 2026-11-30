@@ -12,9 +12,10 @@
 //   soften as the height folds over them. Turned around mid-way, they go back from where they are.
 // - With a line element (class `ds-fold-line`), a 1px line of rust light runs along the fold's
 //   rule: left to right as it opens, right to left as it shuts (data-sweep, CSS in dossier.css).
-// - With `nudge`, the tapped row holds its place while the fold opens, even as another fold above
-//   it shuts, and if it was low on the screen (its foot below 70% of the window) it glides up to
-//   a third of the way down, in step with the opening. A wheel, touch, or key stops it.
+// - With `nudge`, the tapped row rides up with any fold shutting above it (no scrolling against
+//   it), and if it would still land low on the screen (its foot below 70% of the window) one glide
+//   brings it up to a third of the way down, in step with the opening; the page only moves one way.
+//   A wheel, touch, or key stops it.
 // - Without JS a native <details> opens and closes on its own; under reduced motion all snap.
 //
 // Two ways in: setDetailsOpen() for a native <details> (its summary's click calls it), and
@@ -56,6 +57,7 @@ function setFeather(box: HTMLElement, on: boolean) {
 
 /** Stop a fold where it is and hand it back to its CSS (no callbacks run). */
 export function stopFold(box: HTMLElement) {
+  closing.delete(box);
   const s = springs.get(box);
   if (s) cancelAnimationFrame(s.raf);
   springs.delete(box);
@@ -159,24 +161,43 @@ function drawer(t: number) {
   return by(u);
 }
 
-// The tapped row holds its place on screen while the fold opens: if something above it shuts
-// at the same time (the questions, the Service Areas regions: one open at a time), the page
-// scrolls with it so the row doesn't ride up. Opened low on the screen (its foot below 70% of
-// the window), it also glides up to a third of the way down. Each frame it reads where the row
-// really is and corrects to where it should be, so the two never add up (owner, 2026-11-27: a
-// question opened low under an open one shot to the top of the screen). A wheel, touch, or key
-// hands the page back at once.
+// The tapped row while its fold opens (owner, 2026-11-29: tapping a region low on the screen under
+// an open one bounced the page). The row rides up with any fold shutting above it, as anything
+// would, with no scrolling against it; if it would still land low (its foot below 70% of the
+// window), one glide scrolls it up to a third of the way down, in step with the opening. The page
+// only ever moves one way, so nothing jiggles. (Before, the row was held in place against the fold
+// shutting above while it was also nudged, and the per-frame corrections scrolled the page back and
+// forth.) If the shutting fold above would carry the row up under the nav (it is mostly off screen),
+// the row holds its place instead and the fold shuts out of sight. The browser's scroll anchoring is off while it runs, so the ride is predictable. A wheel,
+// touch, or key hands the page back at once.
+const closing = new Set<HTMLElement>();
+const TOP_ROOM = 96; // a row that would land higher than this (under the nav) holds its place
+
 function guideRow(row: Element | null, still: boolean) {
   if (!row) return;
   const vh = window.innerHeight;
-  const startTop = row.getBoundingClientRect().top;
-  const low = row.getBoundingClientRect().bottom > vh * 0.7;
-  const endTop = low ? vh / 3 : startTop;
+  const r = row.getBoundingClientRect();
+  // How far it rises on its own as the folds above it shut.
+  let rise = 0;
+  closing.forEach((box) => {
+    const b = box.getBoundingClientRect();
+    if (b.bottom <= r.top + 1) rise += b.height;
+  });
+  const landTop = r.top - rise;
+  // Carried off the top: hold the row instead (the fold shuts above, mostly off screen), gliding it
+  // to a third of the way down if it was low.
+  const hold = landTop < TOP_ROOM;
+  const glide = !hold && r.bottom - rise > vh * 0.7 ? landTop - vh / 3 : 0;
+  const holdEnd = r.bottom > vh * 0.7 ? vh / 3 : r.top;
   if (still) {
-    if (low) window.scrollBy({ top: startTop - endTop, behavior: 'instant' });
+    if (glide > 0) window.scrollBy({ top: glide, behavior: 'instant' });
     return;
   }
+  const root = document.documentElement;
+  const anchor = root.style.overflowAnchor;
+  root.style.overflowAnchor = 'none';
   const t0 = performance.now();
+  let applied = 0;
   let stop = false;
   const halt = () => { stop = true; };
   const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
@@ -184,13 +205,24 @@ function guideRow(row: Element | null, still: boolean) {
   const step = (now: number) => {
     const t = Math.min(1, (now - t0) / GUIDE_MS);
     if (!stop) {
-      const want = startTop + (endTop - startTop) * drawer(Math.min(1, (now - t0) / NUDGE_MS));
-      const off = row.getBoundingClientRect().top - want;
       // Instant steps: the page's smooth scrolling would restart a glide of its own each frame.
-      if (Math.abs(off) >= 0.5) window.scrollBy({ top: off, behavior: 'instant' });
+      if (glide > 0) {
+        const want = glide * drawer(Math.min(1, (now - t0) / NUDGE_MS));
+        if (Math.abs(want - applied) >= 0.5) {
+          window.scrollBy({ top: want - applied, behavior: 'instant' });
+          applied = want;
+        }
+      } else if (hold) {
+        const want = r.top + (holdEnd - r.top) * drawer(Math.min(1, (now - t0) / NUDGE_MS));
+        const off = row.getBoundingClientRect().top - want;
+        if (Math.abs(off) >= 0.5) window.scrollBy({ top: off, behavior: 'instant' });
+      }
     }
     if (t < 1 && !stop) requestAnimationFrame(step);
-    else events.forEach((e) => window.removeEventListener(e, halt));
+    else {
+      events.forEach((e) => window.removeEventListener(e, halt));
+      root.style.overflowAnchor = anchor;
+    }
   };
   requestAnimationFrame(step);
 }
@@ -210,12 +242,15 @@ export function moveFold(box: HTMLElement, open: boolean, { items, line, nudge }
   const groups = items ? Array.from(box.querySelectorAll<HTMLElement>(items)) : [];
   if (open) {
     const fromShut = !springs.has(box);
+    closing.delete(box);
     drive(box, box.scrollHeight, OPEN_OMEGA, 0, () => {});
     groupsIn(box, groups, fromShut);
     sweep(line ?? null, 'in');
     if (fromShut && nudge) guideRow(nudge, false);
   } else {
+    closing.add(box);
     drive(box, 0, CLOSE_OMEGA, box.getBoundingClientRect().height, () => {
+      closing.delete(box);
       clearGroups(box);
       onClosed();
     });
@@ -249,6 +284,7 @@ export function setDetailsOpen(
     const fromShut = !details.open;
     details.removeAttribute('data-closing');
     details.open = true;
+    closing.delete(box);
     drive(box, box.scrollHeight, OPEN_OMEGA, 0, () => {});
     groupsIn(box, groups, fromShut);
     sweep(line, 'in');
@@ -256,7 +292,9 @@ export function setDetailsOpen(
   } else {
     if (!details.open) return;
     details.setAttribute('data-closing', '');
+    closing.add(box);
     drive(box, 0, CLOSE_OMEGA, box.getBoundingClientRect().height, () => {
+      closing.delete(box);
       details.open = false;
       details.removeAttribute('data-closing');
       clearGroups(box);
