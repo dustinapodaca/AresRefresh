@@ -1618,3 +1618,4 @@ Colorado-wide sweep (the three-city or Front Range-only lines left after 2026-11
   was not applied.
 - /teaming Licensed row shortened (owner: too long): "Armed and unarmed, city by city across Colorado",
   linked to the Service Areas licensing table (`/locations#licensing`, new id), as Home's proof row says.
+- Search descriptions trimmed to 155 characters or fewer (owner): the primes article ("What primes check ... wages, and staffing.", llms.txt to match), Colorado Springs ("based here since 2021"), Grand Junction ("qualifies its officers").
