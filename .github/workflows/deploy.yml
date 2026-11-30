@@ -1,24 +1,24 @@
-# Deploy to DreamHost whenever main changes (owner, 2026-10-19). Builds the site, runs the SEO
-# check, backs up the server folder, then mirrors dist/ onto it with rsync --delete, so the server
-# matches the build exactly: changed files are replaced and files the build no longer has are
-# removed. deploy/dreamhost.sh does the work; this only gives it SSH access. Only the web directory
-# changes: DNS, email (Microsoft 365), and the domain are never touched.
+# Deploy to Hostinger (owner, 2026-10-19 on DreamHost; moved to Hostinger 2026-11-30). Builds the
+# site, runs the SEO check, backs up the server folder, then mirrors dist/ onto it with rsync
+# --delete, so the server matches the build exactly: changed files are replaced and files the build
+# no longer has are removed. deploy/dreamhost.sh does the work; this only gives it SSH access. Only
+# the web directory changes: DNS, email (Microsoft 365), and the domain are never touched.
 #
-# Repository secrets (Settings > Secrets and variables > Actions):
-#   DH_SSH          the SFTP/SSH user @ its server, e.g. username@iad1-shared-b7-01.dreamhost.com
-#   DH_DIR          the web directory, relative to that user's home, as the panel shows it under
-#                   Websites > Manage > Settings > Web directory: aressecurity.co/public
-#   DH_SSH_KEY      the private half of a key made for this deploy (its .pub is on DreamHost)
-#   DH_KNOWN_HOSTS  the server's host key: the output of  ssh-keyscan <server>
+# Repository secrets (Settings > Secrets and variables > Actions). The DH_ names are kept from the
+# first setup; they hold the Hostinger values:
+#   DH_SSH          the SSH user @ the server, as hPanel shows it under Advanced > SSH Access:
+#                   u<account number>@82.180.138.197 (port 65002, set in the SSH step below)
+#   DH_DIR          the web directory, relative to that user's home: domains/aressecurity.co/public_html
+#   DH_SSH_KEY      the private half of a key made for this deploy (its .pub is in hPanel's SSH keys)
+#   DH_KNOWN_HOSTS  the server's host key: the output of  ssh-keyscan -p 65002 82.180.138.197
 #   VITE_WEB3FORMS_KEY  the quote form's Web3Forms key (the value in .env.local), so the build's form
 #                   sends; without it the form says it is not set up, and the deploy refuses to upload
 #
 # Run it by hand from the Actions tab too (Run workflow); tick "dry run" to see what would change.
 #
-# Pushes to main deploy only once the repository variable DREAMHOST_AUTODEPLOY is "on"
-# (Settings > Secrets and variables > Actions > Variables). Until then only a manual run deploys,
-# so the first runs can be a dry run and a watched real run.
-name: Deploy to DreamHost
+# Pushes to main deploy only once the repository variable AUTODEPLOY is "on"
+# (Settings > Secrets and variables > Actions > Variables). Until then only a manual run deploys.
+name: Deploy to Hostinger
 
 on:
   push:
@@ -32,12 +32,12 @@ on:
 
 # One deploy at a time; a second merge waits for the first to finish.
 concurrency:
-  group: deploy-dreamhost
+  group: deploy
   cancel-in-progress: false
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || vars.DREAMHOST_AUTODEPLOY == 'on'
+    if: github.event_name == 'workflow_dispatch' || vars.AUTODEPLOY == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -50,7 +50,7 @@ jobs:
 
       - run: npm ci
 
-      - name: SSH access to DreamHost
+      - name: SSH access to Hostinger
         env:
           DH_SSH_KEY: ${{ secrets.DH_SSH_KEY }}
           DH_KNOWN_HOSTS: ${{ secrets.DH_KNOWN_HOSTS }}

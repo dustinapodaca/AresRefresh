@@ -17,7 +17,7 @@
 #   --first-upload  allow a web directory that is missing or has no index.html yet
 #   Google Analytics: .env.production gives every build the GA4 ID (docs/analytics.md).
 #
-# GitHub runs this on every push to main (.github/workflows/deploy-dreamhost.yml).
+# GitHub runs this on every push to main (.github/workflows/deploy.yml).
 #
 # Each real upload first copies the web directory to <DH_DIR>-backup-<date-time> beside it (the five
 # newest are kept; beside public/, so not on the web). To roll back: ssh in, then
