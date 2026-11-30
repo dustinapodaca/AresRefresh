@@ -4491,7 +4491,28 @@ html[data-cards] .ds-primes-panel {
 @keyframes ds-np-strip-in { from { transform: translateY(100%); } }
 @keyframes ds-np-strip-out { to { opacity: 0; transform: translateY(40%); } }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
-  .ds-np-mobile, .ds-np-mbtns { animation: none !important; }
+  .ds-np-mobile, .ds-np-mbtns, .ds-np-row { animation: none !important; }
 }
+/* The logo bar hands back to the resting bar without a blink (owner, 2026-11-29). While the sheet
+   rolls up, the bar's solid black eases into the resting glass (the same tint and blur), and when
+   the menu is gone the card takes the glass at once (no fade on phones). The bar used to drop to
+   clear the moment the roll ended and fade its glass back in. */
+@media (max-width: 1023px) {
+  .ds-np-card { transition: none; }
+  .ds-np[data-leaving] .ds-np-row {
+    background: rgb(8 9 11 / 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(1.3);
+    backdrop-filter: blur(24px) saturate(1.3);
+    animation: ds-np-bar-settle 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  html[data-liquid='true'] .ds-np[data-leaving] .ds-np-row {
+    background: rgb(8 9 11 / 0.42);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+}
+/* From the open bar's black to whatever the rule above sets (a keyframe, not a transition, so it
+   always starts from black). */
+@keyframes ds-np-bar-settle { from { background-color: #08090b; } }
 @keyframes ds-np-roll-down { from { transform: translateY(-100%); } }
 @keyframes ds-np-roll-up { to { transform: translateY(-100%); } }
