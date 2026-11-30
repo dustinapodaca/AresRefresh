@@ -4459,50 +4459,61 @@ html[data-cards] .ds-primes-panel {
 }
 @media (max-width: 767px) { .ds-primes-plain .ds-tc { margin-top: 16px; } }
 
-/* Phone menu, opening and closing (owner, 2026-11-29): one solid sheet passing behind the logo bar.
-   - The bar never changes: it is the resting bar's glass (the same tint and blur) open or closed.
-     The sheet is what goes dark behind it. It rolls down from above the screen, through the bar's
-     strip and into place, and rolls back up the same way, so the bar darkens and clears as the
-     sheet's edge passes behind it, a wipe rather than a snap. (The bar was solid black while open
-     and had to change to the glass when it closed, which read as a snap from black to see-through.)
-     The sheet reaches up behind the bar (::before), so the open bar is black glass over black.
-   - Full height from the first frame, so the strip with the phone and Request a Quote never rides
-     down the screen (the panel used to grow); nothing fades through it (a fade put the menu's text
-     over the page's mid-way); nothing re-lays out (it used to collapse into the bar, jumping).
+/* Phone menu, opening and closing (owner, 2026-11-29): into the line.
+   - The logo bar never changes: it is the resting bar's glass, open or closed, over the page.
+   - The menu lives only below the bar's hairline. It unfolds down out of the line and is drawn
+     back up into it, clipped at the line, so nothing ever passes behind the bar. (The bar was
+     solid black while open and snapped to see-through glass as the menu closed; then the sheet
+     rolled through the bar, which still showed the bar going from dark to see-through.)
+   - A line of rust light runs along the hairline as it opens and shuts, like the site's folds.
+   - The menu part is its own scroller under the bar, so a long menu page scrolls under the line,
+     not behind the glass. Full height from the first frame (the strip with the phone and Request a
+     Quote never rides down the screen); nothing fades through it; nothing re-lays out.
    - Transform only, so a phone busy drawing a new page can't stall it. NavPanel holds 'leaving'
-     while it rolls up. The card goes clear on phones; the sheet carries the black. */
+     while it closes. The card goes clear on phones; the menu part carries the black. */
 @media (max-width: 1023px) {
   .ds-np { --np-bar-glass: rgb(8 9 11 / 0.72); --np-bar-blur: blur(24px) saturate(1.3); }
   html[data-liquid='true'] .ds-np { --np-bar-glass: rgb(8 9 11 / 0.42); --np-bar-blur: blur(18px) saturate(1.4); }
   .ds-np-card, .ds-np-mobile { transition: none; }
   html .ds-np[data-layout='full'][data-open='true'] .ds-np-card {
+    overflow: hidden;
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   html .ds-np[data-layout='full'][data-leaving] .ds-np-card { border-bottom-color: transparent; }
   .ds-np[data-open='true'] .ds-np-row {
+    position: relative;
     background: var(--np-bar-glass);
     -webkit-backdrop-filter: var(--np-bar-blur);
     backdrop-filter: var(--np-bar-blur);
   }
-  .ds-np[data-open='true'] .ds-np-mobile { position: relative; background: #08090b; }
-  .ds-np[data-open='true'] .ds-np-mobile::before {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ds-header);
-    background: #08090b; pointer-events: none;
+  html .ds-np[data-open='true'] .ds-np-card > .ds-np-mobile {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
   }
-  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mobile { animation: ds-np-roll-down 440ms cubic-bezier(0.32, 0.72, 0, 1) both; }
-  .ds-np[data-leaving] .ds-np-mobile { animation: ds-np-roll-up 340ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+  /* At least the height under the bar (the strip at its foot), and as tall as a long page needs. */
+  .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { flex: 1 0 auto; }
+  /* The black moves with the menu, so the page shows below it as it folds into the line. */
+  .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { background: #08090b; }
+  .ds-np[data-open='true'] .ds-np-backbar { top: 0; }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mobile > .ds-np-drop-inner { animation: ds-np-unfold 440ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+  .ds-np[data-leaving] .ds-np-mobile > .ds-np-drop-inner { animation: ds-np-fold 340ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+  /* The line of light along the hairline (the site's fold line, ds-fold-line). */
+  .ds-np[data-open='true'] .ds-np-row::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, transparent, rgb(188 111 64 / 0.5) 30%, #e2925a 50%, rgb(188 111 64 / 0.5) 70%, transparent) no-repeat;
+    background-size: 36% 100%;
+  }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-row::after { animation: ds-fold-sweep-in 640ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+  .ds-np[data-leaving] .ds-np-row::after { animation: ds-fold-sweep-out 440ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 }
-/* Once the sheet is down the bar turns solid (it is over the sheet's black then, so nothing shows),
-   so a long menu page scrolls behind a solid bar (owner, 2026-10-15); it is glass again the moment
-   the sheet starts back up. */
-@media (max-width: 1023px) {
-  .ds-np[data-open='true']:not([data-leaving]) .ds-np-row { animation: ds-np-bar-solid 440ms step-end both; }
-}
-@keyframes ds-np-bar-solid { to { background-color: #08090b; } }
-@keyframes ds-np-roll-down { from { transform: translateY(calc(-100% - var(--ds-header))); } }
-@keyframes ds-np-roll-up { to { transform: translateY(calc(-100% - var(--ds-header))); } }
+@keyframes ds-np-unfold { from { transform: translateY(-100%); } }
+@keyframes ds-np-fold { to { transform: translateY(-100%); } }
 /* The strip pinned to the sheet's foot (the phone, the email, Request a Quote) waits until the sheet
    is down, then rises into place from the bottom edge of the screen (owner, 2026-11-29: the big
    white button showing from the first frame of the roll was too much). On close it fades as it drops
@@ -4514,6 +4525,5 @@ html[data-cards] .ds-primes-panel {
 @keyframes ds-np-strip-in { from { transform: translateY(100%); } }
 @keyframes ds-np-strip-out { to { opacity: 0; transform: translateY(40%); } }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
-  .ds-np-mobile, .ds-np-mbtns { animation: none !important; }
-  .ds-np[data-open='true']:not([data-leaving]) .ds-np-row { animation: none; background: #08090b; }
+  .ds-np-mobile > .ds-np-drop-inner, .ds-np-mbtns, .ds-np-row::after { animation: none !important; }
 }

@@ -1827,21 +1827,21 @@ Few, fast, and crisp. Four to six moments per page.
   The header gets no view-transition-name (that made it a backdrop root and its frosted glass
   vanished). **Desktop** (owner's preference), browsers without View Transitions, and back and
   forward get a one-shot soft CSS fade
-  (opacity 0.35 to 1, 260ms). **From the phone menu** the page changes behind the solid
-  sheet, and the sheet, still on the menu page that was tapped, rolls up behind the logo bar
-  (320ms, the drawer curve, transform only), lifting off the new page (owner, 2026-11-29: it used
-  to throw the menu back to its main list and collapse into the bar, so a tap showed the list, a
-  jump, then the page; a dissolve was tried the same day and dropped, the menu's text showed over
-  the page's mid-way). The roll is the transition, with no other. The X and Escape close it the
-  same way; it opens by rolling down from behind the bar at full height (420ms), and it reopens on the
-  main list. The strip pinned to its foot (the phone, the email, Request a Quote) waits until the
-  sheet is down, then rises from the bottom edge (380ms, from 280ms; owner, 2026-11-29: the big white
-  button showing from the first frame was too much), and fades as it drops toward the bottom when it closes (140ms). The logo bar never changes:
-  it is the resting bar's glass while the menu opens and closes, and the sheet rolls through the
-  bar's strip, from above the screen and back up past it, so the bar darkens and clears as the
-  sheet's edge passes behind it, a wipe rather than a snap (owner, 2026-11-29: the bar was solid
-  black while open and snapped to the see-through glass as the menu closed). Once the sheet is down
-  the bar turns solid over the black, so a long menu page scrolls behind a solid bar. Between the policy pages (/privacy,
+  (opacity 0.35 to 1, 260ms). **From the phone menu** the page changes behind the menu, and
+  the menu, still on the page that was tapped, is drawn back up into the hairline under the logo
+  bar (340ms, the drawer curve, transform only; owner, 2026-11-29, "into the line"). The logo bar
+  never changes: it is the resting bar's glass whether the menu is open or not, and the menu lives
+  only below its hairline, clipped there, so nothing passes behind the glass. A line of rust light
+  runs along the hairline as the menu opens and shuts, like the site's folds. Opening is the reverse:
+  the menu unfolds down out of the line (440ms) at full height; the strip pinned to its foot (the
+  phone, the email, Request a Quote) waits until it is down, then rises from the bottom edge (380ms,
+  from 300ms), and fades as it drops when it closes (140ms). The menu part scrolls on its own under
+  the line, the Back row held at its top. The X and Escape close it the same way, and it reopens on
+  the main list. (Tried and dropped the same day: a dissolve, which put the menu's text over the
+  page's; a sheet rolling up behind the bar, which showed the bar going from black to see-through;
+  the bar was solid black while open before that, and the menu threw itself back to its main list,
+  then collapsed into the bar with a jump. Fallback if this one doesn't sit right: the bar solid
+  while open, dissolving to glass once the menu has closed.) Between the policy pages (/privacy,
   /terms, /accessibility) on phones and tablets, no transition at all (owner, 2026-10-09). A link to the page already open closes
   the menu and scrolls to the top. Not on the first load; nothing under reduced motion.
   `src/components/SmoothAnchors.tsx`.

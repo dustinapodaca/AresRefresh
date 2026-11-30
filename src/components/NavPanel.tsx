@@ -392,8 +392,9 @@ function SlideMenu({
   const stageRef = useRef<HTMLDivElement>(null);
   // A page that slides in starts at its top, with the focus on its back button.
   useEffect(() => {
-    const card = stageRef.current?.closest('.ds-np-card');
-    if (card) card.scrollTop = 0;
+    // The menu part scrolls on its own under the bar (owner, 2026-11-29); the card did before.
+    const scroller = stageRef.current?.closest('.ds-np-mobile');
+    if (scroller) scroller.scrollTop = 0;
     if (panel) backRef.current?.focus({ preventScroll: true });
   }, [panel, backRef]);
   const pages: { m: string; body: JSX.Element }[] = [
