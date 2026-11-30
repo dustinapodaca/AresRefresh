@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "f7518ac3f50b550db7d4294a0e16118eec5f0316",
-    "date": "2026-11-23"
+    "hash": "5ca8dff78fc1787e784de8d3043566cdc4e31cd3",
+    "date": "2026-11-30"
   },
   "/about": {
     "hash": "5b97268ef6d29f2a71c31a7fbd6cb6149a81e81a",
@@ -132,52 +132,56 @@
     "date": "2026-11-23"
   },
   "/insights": {
-    "hash": "49ee0340cfeef2b18bbe7bf2ce669703aece277a",
-    "date": "2026-11-27"
+    "hash": "03366890cead482f36eb5d8f3654aa0858e8e7a6",
+    "date": "2026-11-30"
+  },
+  "/insights/switching-security-companies": {
+    "hash": "27137efac6f7e73a8bb57477c50a72dbff0d3f61",
+    "date": "2026-11-30"
   },
   "/insights/what-does-an-access-control-officer-do": {
-    "hash": "56fc7484197dec6947d64e3bbd785900b95d90a4",
-    "date": "2026-11-27"
+    "hash": "527c64ee391635386d4f5917d903b1f718494678",
+    "date": "2026-11-30"
   },
   "/insights/what-primes-look-for-security-subcontractor": {
-    "hash": "b0ebb4c309f529b63b262a30b910f7beeb91e429",
-    "date": "2026-11-27"
+    "hash": "8f32bf4c16e5034eeb5ea5810ea94e11aa096606",
+    "date": "2026-11-30"
   },
   "/insights/contractor-escorts-military-bases": {
-    "hash": "0c9fcaab684d6e02a4a337dfc61c62c1f71c30ee",
-    "date": "2026-11-27"
+    "hash": "f755fad3b0a5d33b53abed851382a91382cd28a4",
+    "date": "2026-11-30"
   },
   "/insights/how-to-choose-a-security-company-colorado": {
-    "hash": "4dd0f5c609d329f84825c089bc605164446622e9",
-    "date": "2026-11-27"
+    "hash": "b71fbe03be04c97931bf106373bc1a55abd239b6",
+    "date": "2026-11-30"
   },
   "/insights/security-guard-cost-colorado": {
-    "hash": "684a7ffc504ae014801d893553c9fbf5b3752f0c",
-    "date": "2026-11-27"
+    "hash": "d6ca6ae054044cd49b45db68b4772412d20f83f9",
+    "date": "2026-11-30"
   },
   "/insights/relief-surge-coverage": {
-    "hash": "dea1897285fe7d3229c3c4f3120e66ee4d79f030",
-    "date": "2026-11-27"
+    "hash": "615a058571ef7e07ec05d62ec1d7f19b5c5f0a3c",
+    "date": "2026-11-30"
   },
   "/insights/armed-or-unarmed-security": {
-    "hash": "dd8556166fa9a24a00b8196dd74b2cc8fee751ca",
-    "date": "2026-11-27"
+    "hash": "f7795156d8a5ea6184fa0cd17c8a00e87cce52ff",
+    "date": "2026-11-30"
   },
   "/insights/what-is-a-post-order": {
-    "hash": "d9b3587ef5092d81d80d30134963ade8e5d12fd7",
-    "date": "2026-11-27"
+    "hash": "583bb5f7eff79813631665505be80fe256b67832",
+    "date": "2026-11-30"
   },
   "/insights/construction-site-security": {
-    "hash": "0b3ad2ae296984f950d2df4eb2a56b03411b9d0f",
-    "date": "2026-11-27"
+    "hash": "b7acd3a1a43b3f0cc7c71cad1a42ff8c5ce40f0b",
+    "date": "2026-11-30"
   },
   "/insights/buying-security-through-gsa": {
-    "hash": "90486fffcb8f7e09dcbd10a89846ced45ca54c5c",
-    "date": "2026-11-27"
+    "hash": "7060460152d0fd5e45f3c8726d41e742d8133cfc",
+    "date": "2026-11-30"
   },
   "/insights/colorado-security-licensing": {
-    "hash": "93992ae23b0ae9b606bc581a3d84a0dbc412af16",
-    "date": "2026-11-27"
+    "hash": "9cf5fb358614ce027e65896671d4b6ad3f057243",
+    "date": "2026-11-30"
   },
   "/careers/colorado-springs": {
     "hash": "3e2442bff7a84714a757d0cbfd7f674ebc4f76fa",
