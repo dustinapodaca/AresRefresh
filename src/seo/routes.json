@@ -408,6 +408,16 @@
       "title": "Insights: Buying Security in Colorado | Ares Security",
       "description": "Plain answers for people buying security in Colorado: choosing coverage, contracting through GSA, city licensing, and what to expect on post."
     },
+    "/insights/switching-security-companies": {
+      "title": "Switching Security Companies: The First 30 Days | Ares",
+      "description": "How to switch security companies in Colorado: what to check in your contract, keeping the officers you like, and what the first 30 days should look like.",
+      "breadcrumbs": [
+        {
+          "name": "Insights",
+          "path": "/insights"
+        }
+      ]
+    },
     "/insights/what-does-an-access-control-officer-do": {
       "title": "What Does an Access Control Officer Do? | Ares Security",
       "description": "What an access control officer does, why badges and card readers are not enough, when a site needs a staffed post, and the REAL ID rules at federal sites.",
@@ -430,7 +440,7 @@
     },
     "/insights/contractor-escorts-military-bases": {
       "title": "Contractor Escorts on Military Bases: How They Work | Ares",
-      "description": "Who may escort contractors on a DoD installation, what an escort does on a shift, and what to line up before a crew mobilizes on a Colorado base.",
+      "description": "Can you escort someone on a military base? Who may escort contractors on a DoD installation, what an escort does, and what to line up before work starts.",
       "breadcrumbs": [
         {
           "name": "Insights",
@@ -440,7 +450,7 @@
     },
     "/insights/how-to-choose-a-security-company-colorado": {
       "title": "How to Choose a Security Company in Colorado | Ares",
-      "description": "What to check before hiring a security company in Colorado: the city license, insurance, who the officers work for, call-out coverage, and red flags.",
+      "description": "What to check before hiring a security company in Colorado: the city license, Denver and Colorado Springs insurance minimums, and the documents to get.",
       "breadcrumbs": [
         {
           "name": "Insights",
@@ -449,8 +459,8 @@
       ]
     },
     "/insights/security-guard-cost-colorado": {
-      "title": "How Much Do Security Guards Cost in Colorado in 2027? | Ares",
-      "description": "Security guard costs in Colorado for 2027: minimum wages ($15.71 state, $19.84 Denver), what a 24/7 post costs in pay alone, and what drives the price.",
+      "title": "Security Guard Cost in Colorado, 2027: Armed & 24/7 | Ares",
+      "description": "Security guard costs in Colorado for 2027: the $15.71 and $19.84 minimum wages, the hours a 24/7 post takes a month, armed or unarmed, and what drives it.",
       "breadcrumbs": [
         {
           "name": "Insights",
@@ -470,7 +480,7 @@
     },
     "/insights/armed-or-unarmed-security": {
       "title": "Armed or Unarmed Security: How to Decide | Ares Security",
-      "description": "Most sites need unarmed officers; some need armed ones. How to decide: what the officer may have to stop, and what the contract, insurer, and law require.",
+      "description": "The difference between armed and unarmed security officers, and how to decide: what the officer may have to stop, and what the contract and law require.",
       "breadcrumbs": [
         {
           "name": "Insights",
@@ -490,7 +500,7 @@
     },
     "/insights/construction-site-security": {
       "title": "Construction Site Security Checklist | Ares Security",
-      "description": "A construction site security checklist for Colorado builds: the gate, the perimeter, after hours, each phase, and escorts and access on federal sites.",
+      "description": "A construction site security checklist for Colorado builds: the gate, the perimeter, after hours, copper theft, each phase, and escorts on federal sites.",
       "breadcrumbs": [
         {
           "name": "Insights",
@@ -510,7 +520,7 @@
     },
     "/insights/colorado-security-licensing": {
       "title": "Colorado Security Guard License Requirements by City | Ares",
-      "description": "Colorado has no statewide security license. What Colorado Springs, Denver, Pueblo, and other cities require of security companies and officers.",
+      "description": "No statewide security license in Colorado: what Denver, Colorado Springs, Pueblo, and seven other cities require, and how to get or renew a Denver license.",
       "breadcrumbs": [
         {
           "name": "Insights",

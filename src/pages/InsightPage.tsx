@@ -7,6 +7,7 @@ import NotFound from './NotFound';
 import { HOST } from '../seo/routes';
 import { INSIGHTS, insightBySlug } from '../components/market/insights';
 import { AskStrip, FaqSection, JsonLd } from '../components/market/parts';
+import EscortPlanner from '../components/insights/EscortPlanner';
 import InsightArt, { artCaption } from '../components/insights/InsightArt';
 import { headingId, headings, readingMinutes, readNext } from '../components/insights/meta';
 import { useActiveSection } from '../lib/useActiveSection';
@@ -138,6 +139,8 @@ export default function InsightPage() {
                   <h2 key={i} id={headingId(b.h)}>{b.h}</h2>
                 ) : 'list' in b ? (
                   <ul key={i}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>
+                ) : 'tool' in b ? (
+                  <EscortPlanner key={i} from={a.slug} />
                 ) : 'doc' in b ? (
                   // A sample document (2026-11-19): its preview inside the column like a photo (4px
                   // corners, the hairline edge), a mono caption, and the download as a quiet link.
@@ -199,7 +202,9 @@ export default function InsightPage() {
       )}
 
       <div className="ds-container">
-        <AskStrip line="Have a post to cover in Colorado? Tell us about the site." quote="/contact" />
+        {/* The quote link carries the article (and its service, where it has one), so the request
+            says which Insight it came from (2026-11-29). */}
+        <AskStrip line="Have a post to cover in Colorado? Tell us about the site." quote={`/contact?from=${a.slug}${a.service ? `&service=${a.service}` : ''}`} />
         <nav className="ds-mk-sec ds-in-next" aria-labelledby="mk-more">
           <h2 id="mk-more" className="ds-display-md">More insights</h2>
           <ul className="ds-in-cards">

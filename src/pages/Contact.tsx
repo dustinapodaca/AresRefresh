@@ -77,6 +77,9 @@ export default function Contact() {
   // 2026-11-27). Controlled, so ?service= can pick the answer after hydration.
   const [need, setNeed] = useState('');
   const [where, setWhere] = useState('');
+  // The Insight the reader came from (?from=), kept in state: a hidden input's value is its
+  // default too, so React's re-render would clear one set straight on the element.
+  const [cameFrom, setCameFrom] = useState('');
 
   // Pick the service or site type the reader came from (after hydration, so the prerendered
   // HTML and the first client render match).
@@ -86,6 +89,13 @@ export default function Contact() {
     if (!form) return;
     const service = q.get('service');
     if (service && NEEDS.some((n) => n.slug === service)) setNeed(service);
+    // Which article the reader came from (2026-11-29), sent with the request so leads can be
+    // traced to their Insight; and a plan worked out in an article's tool, put in the message.
+    const from = q.get('from');
+    if (from && /^[a-z0-9-]{1,80}$/.test(from)) setCameFrom(`Insight: ${from}`);
+    const plan = q.get('plan');
+    const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (plan && message && !message.value) message.value = plan.slice(0, 600);
     const industry = q.get('industry');
     if (industry) {
       const select = form.querySelector<HTMLSelectElement>('select[name="site_type"]');
@@ -136,6 +146,7 @@ export default function Contact() {
       siteType: site ? SITE_TYPES.find((t) => t.slug === site)?.label || site : '',
       message: text('message'),
       heardAbout: text('heard_about'),
+      cameFrom: text('came_from'),
     };
 
     setToast(null);
@@ -297,6 +308,8 @@ export default function Contact() {
             </Field>
           </fieldset>
 
+          {/* The Insight the reader came from (?from=), sent with the request (2026-11-29). */}
+          <input type="hidden" name="came_from" value={cameFrom} readOnly />
           {/* Honeypot: hidden from sighted users and the tab order; bots that fill every
               input tick it and the submit handler bails. Web3Forms recommends the name. */}
           <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="ds-qt-trap" />

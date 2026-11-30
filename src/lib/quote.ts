@@ -15,6 +15,8 @@ export type Quote = {
   siteType: string;
   message: string;
   heardAbout: string;
+  /** The page the reader came from, e.g. "Insight: switching-security-companies" (2026-11-29). */
+  cameFrom: string;
 };
 
 /** US numbers as (719) 821-1389, a leading 1 dropped; anything else left as typed. */
@@ -49,6 +51,7 @@ export function rowsFor(q: Quote): [string, string][] {
     ['Site type', q.siteType],
     ['Message', q.message],
     ['Heard about us', q.heardAbout],
+    ['Came from', q.cameFrom],
   ];
   return rows.filter(([, v]) => v !== '');
 }

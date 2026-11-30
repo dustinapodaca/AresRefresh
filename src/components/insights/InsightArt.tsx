@@ -85,6 +85,41 @@ const ARTS: Record<string, Art> = {
       </>
     ),
   },
+  'switching-security-companies': {
+    // Switching companies (2026-11-29): the current company's line ends at one shift, the handover,
+    // where the new company's line begins, with its work before day one dashed (site walk, post orders,
+    // training) and a check at the 30-day review. The rust is the handover: no gap between the two.
+    caption: 'The old company’s last shift ends where the new company’s first begins.',
+    draw: (k) => (
+      <>
+        <Glow k={k} x={170} y={100} r={54} />
+        {/* the current company, ending at the handover */}
+        <path className="ia-l" d="M32 70H170" />
+        <circle className="ia-d ia-dim" cx="64" cy="70" r="3" />
+        <circle className="ia-d ia-dim" cx="100" cy="70" r="3" />
+        <circle className="ia-d ia-dim" cx="136" cy="70" r="3" />
+        {/* the new company: the work before day one, then the post */}
+        <path className="ia-f ia-dash" d="M104 130H160" />
+        <circle className="ia-d ia-dim" cx="116" cy="130" r="3" />
+        <circle className="ia-d ia-dim" cx="136" cy="130" r="3" />
+        <path className="ia-l" d="M180 130H286" />
+        <path className="ia-f" d="M230 124v12" />
+        {/* the handover */}
+        <path className="ia-r" d="M170 46V154" />
+        <circle className="ia-rf" cx="170" cy="130" r="4.5" />
+        <circle className="ia-r" cx="170" cy="130" r="10" />
+        {/* the 30-day review */}
+        <rect className="ia-l" x="288" y="123" width="14" height="14" rx="2" />
+        {tick(288, 130)}
+        {T(32, 60, 'Current company')}
+        {T(104, 120, 'New company')}
+        {T(170, 38, 'Handover, no gap', 'middle', 'ia-t ia-tr')}
+        {T(132, 150, 'Before day 1', 'middle', 'ia-t ia-tf')}
+        {T(170, 172, 'Day 1', 'middle', 'ia-t ia-tf')}
+        {T(302, 156, 'Day 30', 'end', 'ia-t ia-tf')}
+      </>
+    ),
+  },
   'how-to-choose-a-security-company-colorado': {
     caption: 'What to check before you sign.',
     draw: (k) => {

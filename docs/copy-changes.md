@@ -1457,3 +1457,81 @@ previous page's. New framing copy (N):
   Montrose, Delta, and Ouray; Durango, La Plata and Montezuma (Cortez); Alamosa, Alamosa, Rio Grande,
   Conejos, Costilla, and Saguache (Monte Vista); Trinidad, Las Animas and Huerfano (Walsenburg). Pueblo and
   Grand Junction unchanged.
+
+## 2026-11-29: twelfth Insights article, switching security companies (owner)
+
+- New article at /insights/switching-security-companies, "Switching security companies: what the first 30
+  days should look like." (Buying security). From the buyer-demand research: the reader already has a
+  security company and is ready to change (a warm lead), and the reasons buyers leave are the four
+  complaints on About. Sections: signs it is time to switch, read your current contract first (term,
+  notice, auto-renewal, early exit, no-hire clause, who owns keys and logs), line up the new company before
+  the old one leaves (one-shift handover, no gap), keeping the officers you like (Colorado Springs' transfer
+  application, from the City's license page), before the first shift, the first week, weeks two to four,
+  the 30-day review, and Switching to Ares (facts already on the site). Four FAQs, its own plate (the old
+  company's line ending at a rust handover where the new one begins, a check at day 30), routes.json title
+  and description, llms.txt. Its quote button names the article like every other (`?from=`).
+- A drafted escorted-access article (airports, utilities, data centers, federal sites) was cut the same day
+  (owner: too close to the military escorts article; two escort articles would confuse readers and
+  compete in search). Its escort staffing planner and its "Who keeps the list of people allowed in"
+  section moved into the military escorts article (below).
+- Lead tools (owner: Insights should be a lead machine too): the escort staffing planner (escorts per shift
+  and escort hours a week from crew size, the installation's ratio, work areas, and shifts; no prices),
+  whose button carries the plan into the quote form's message with the escort service picked. Every
+  article's quote link now names the article (`?from=`), and the request email carries "Came from:
+  Insight: <slug>". Articles with an obvious service pick it on the form: escorts, access control, relief,
+  primes (teaming).
+
+## 2026-11-29: Insights refresh from the buyer-demand research (owner)
+
+The research (Search Console, Bing queries and Copilot citations, Colorado buyer questions, AI citation
+studies, lead formats) found the biggest gains in articles that already rank. All refreshed articles show
+"Updated November 29, 2026" (U3 in insights.ts; set it to the deploy date). No rates published (the owner's
+decision).
+- Licensing (best-clicked article, 10 Copilot citations): the Colorado Springs insurance stays as it was
+  ($1,000,000/$2,000,000 general liability, $1,000,000 workers' compensation and employer's liability,
+  $1,000,000 auto; see the import check below), plus the 2027 to 2029 license fees. The Bing licensing questions became headings: "Are Colorado
+  security companies licensed by the state?", "How to get a Denver security guard license", "When can you
+  renew a Denver security guard license?" (apply 30 days before it expires), "Does an armed officer in
+  Denver need POST certification?". Denver's employer insurance and fees, the other seven Ares cities'
+  rules (from locations/data.ts), and "How to check a security company's license and insurance"; the
+  vendor questions folded into it. Eight FAQs trimmed to five (the ones that repeated the body went). Not claimed (no primary source yet): Pueblo County's
+  armed rules, and whether a subcontracted officer needs a local office in Pueblo.
+- Cost (~position 7, no clicks): one line of 24/7 math (168 hours a week, about 730 a month, 4.2
+  officers), also in the 24/7 FAQ. New search title "Security Guard Cost in Colorado, 2027: Armed & 24/7 |
+  Ares". A coverage hours planner and officer pay a month were tried and cut the same day (owner: too much;
+  pay figures anchor buyers below a real quote).
+- How to choose (no clicks): the Colorado Springs and Denver insurance minimums, "Documents to ask for
+  before the first shift", one new FAQ.
+- Military escorts: the opening answers "Can you escort someone onto a military base?" (~position 9). New
+  sections "How many escorts a crew takes" with the escort staffing planner, and "Who keeps the list of
+  people allowed in" (the installation does; passes requested through the contracting officer; NIST SP
+  800-53 PE-2), answering a question Ares ranks ~11 for. Two new FAQs, NIST added to Sources.
+- Construction: one line on what a gate officer does, "Copper and wire theft" (Lumen's 99 Colorado
+  incidents early in 2026 against 78 in 2025; CenturyLink's 40+ Colorado Springs cases and $440K+;
+  HB26-1101), one new FAQ, two news sources.
+- Armed or unarmed: "The difference between armed and unarmed security officers" up top, one new FAQ.
+- routes.json descriptions for the six and llms.txt to match.
+- **Import check (2026-11-29), against the sources; three fixes before commit:**
+  - Colorado Springs insurance: the patch "corrected" it to $1,000,000 general liability, $500,000 auto,
+    and $100,000 employer's liability. Those are the old code's limits (the same mistake as the
+    2026-10-26 patch, above). The City's license page lists $1,000,000/$2,000,000, $1,000,000, and
+    $1,000,000 under Ordinance 26-53 (effective October 5, 2026), so the live figures stay. The City Code
+    source (amlegal) was dropped: the new code is pending codification there.
+  - Colorado Springs fees: the patch had $110 a year and $55 late. The City's page now lists $135 (2027),
+    $160 (2028), and $190 (2029), with a late renewal adding 50% (Resolution 114-26, effective January 1,
+    2027). The article uses those.
+  - Escort rules: read in DoDM 5200.08 Vol. 3 itself this time (the January 2019 issuance, via the
+    Internet Archive; DoD's site blocks automated reads): escorts must be U.S. citizens with a DoD
+    affiliation (DoD military or civilian, or a DoD contractor or subcontractor, per its glossary) who
+    have unescorted access (¶4.1.e), provided by whoever sponsors the visit (¶4.1.b), within reasonable
+    visual contact; the escorted person needs an "acceptable purpose" (¶3.1.c). The patch's new
+    opening and FAQ, and the live list and FAQ from 2026-10-26, said "holds an acceptable credential",
+    "official purpose", and "from the organization being visited"; all now follow the manual, as does
+    the access control article's "official purpose".
+  - Denver's fitness certificate: from a clinician "licensed in Colorado" (Denver's FAQ).
+  - Confirmed as written: Denver's employer fees and insurance, letter of hire, documents, seven-day
+    aim, 30-day renewal, firearm endorsement; Colorado Springs' transfer application; the copper theft
+    figures (Police1/Gazette May 28, 2026; KRDO May 4, 2026) and HB26-1101; NIST PE-2; the 24/7 hours
+    math; the other seven cities against locations/data.ts.
+  - Also on import: the escort planner's number fields no longer snap to 1 when cleared (typing "8"
+    after clearing gave "18"); the hidden "came from" field moved out from under the honeypot comment.

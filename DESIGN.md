@@ -618,7 +618,7 @@ and `nx-*.css` (class prefix `nx-`).
   call, not a numbered section: no Statement headline, pin, or scene. From a Cowork handoff (owner,
   2026-11-20) and reworked the same day (`Reads.tsx`, `nx-reads.css`, id
   `insights`): a `beat` under the industries, a small head (the heading "Questions buyers ask." in Inter
-  Tight 600 at 24 to 32px over its line in ink muted on the left, "All 11 articles →" at the right, level
+  Tight 600 at 24 to 32px over its line in ink muted on the left, "All 12 articles →" at the right, level
   with the line's foot; the count follows the articles), then the list's own hairline-strong top rule,
   which draws left to right as the list comes up (scrubbed, from 92% down the screen to the middle on
   desktop, to 62% below 1024px; drawn in the resolved page; a list rule, not a
@@ -626,7 +626,7 @@ and `nx-*.css` (class prefix `nx-`).
   the card surface and hairline edge) beside the title with one quiet line under it in Inter 13px, ink
   faint ("Buying security · 4 min read"; owner, 2026-11-20: it sat above the title, the time in the data face), an arrow that nudges rust on
   hover (the plate's lines brighten). Tablets: the plate over the title as a 3:1 band. Phones: stacked
-  rows with a 104px plate, then "All 11 articles →" after them. Picks (`PICKS`): choosing a company, cost,
+  rows with a 104px plate, then "All 12 articles →" after them. Picks (`PICKS`): choosing a company, cost,
   escorts (the last hands off to the prime block). Nothing below it (the prime block opens on its own beat). After Linear's "More
   news" and the header rows of Squarespace and Rox. Four other forms
   compared at `/?reading=` (cards, list, feature, questions) were removed the same day (owner); git tag
@@ -1220,7 +1220,8 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   (cost), a week's shifts with Thursday night covered from on-call (relief), a presence ring beside
   a target (armed or unarmed), a post order with one duty marked (post orders), a frame, crane,
   and gate (construction), agency to schedule to order (GSA), Colorado with I-25 and the three
-  cities (licensing). Drawn at 320 by 200: 1.25px ink hairlines (non-scaling), fainter 1px lines,
+  cities (licensing), the old company's line ending at a rust handover where the new company's line
+  begins, its work before day one dashed and a check at day 30 (switching companies, 2026-11-29). Drawn at 320 by 200: 1.25px ink hairlines (non-scaling), fainter 1px lines,
   one rust accent with a soft rust light behind it (the light, not paint), labels in the data face
   at about 12px on screen (dropped on the small plates), on the dot grid faded at the edges, the
   card surface, 4px corners, the hairline photo edge. A new article without a drawing gets a plain
@@ -1236,7 +1237,7 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   in Inter Tight 600 at 24 to 36px, its count in the data face (rust when chosen, with a 12px rust tick
   before the name), and an arrow that nudges rust on hover; they filter the list, so the toggle row
   goes. Below 1024px the page keeps the earlier hero, `current` (below), with its toggle row.
-- **Index:** the headline and lead, then "11 articles · last updated <date>" in the data face. Each article on the index shows its original post date only; "Updated <date>" shows on the article page alone (owner, 2026-11-27), and the count line's date is the newest article's. The
+- **Index:** the headline and lead, then "12 articles · last updated <date>" in the data face. Each article on the index shows its original post date only; "Updated <date>" shows on the article page alone (owner, 2026-11-27), and the count line's date is the newest article's. The
   topics (All, Buying security, Operations, Federal & teaming, Licensing) as square-cornered
   toggles with their counts in the data face (the chosen one ink-edged, its count rust; one
   scrolling line on phones, 44px tall); they filter in place and keep the choice in `?topic=`,
@@ -1279,6 +1280,20 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   first, with "All N articles →". A sample document (the escort post order PDF, 2026-11-19) sits in
   the text as its preview image like a photo (4px corners, the hairline edge), a mono caption (what,
   pages, format), and the download as a quiet link with an arrow (`.ds-mk-doc`).
+- **Lead tools and attribution (owner, 2026-11-29: Insights should bring in leads, not just readers).**
+  An article can hold a tool (`{ tool: ... }` in its body). The first is the escort staffing planner
+  (`EscortPlanner.tsx`, class prefix `ds-ep-`) in the military escorts article (it was built for a separate
+  escorted-access article, cut 2026-11-29 as too close to that one): the card surface with the
+  glass edge, the quote form's fields (its edge tokens), six inputs (people escorted at once, the site's
+  ratio, places they work at once, shifts a day, hours a shift, days a week), then under a hairline-strong
+  rule two figures in the data face (escorts on post per shift in rust, escort hours a week in ink), a
+  faint note that it is a planning figure, not a quote, and "Request a quote for this plan →". No prices.
+  The button opens the quote form with the escort service picked, the plan in the message, and the
+  article named. Every article's ask strip now links `/contact?from=<slug>` (and `&service=` where the
+  article has one, `service` in `insights.ts`), and the form sends "Came from: Insight: <slug>" with the
+  request, so each lead can be traced to its article. A tool goes in only where it works out something a
+  reader can't easily do in their head (owner, 2026-11-29: a coverage hours planner for the cost article was
+  built and cut the same day as filler).
 
 ### Executive Protection division (removed 2026-11-13)
 

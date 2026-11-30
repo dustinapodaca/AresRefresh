@@ -8,7 +8,9 @@ export type Block =
   | { p: string }
   | { list: string[] }
   | { h: string }
-  | { doc: DocLink };
+  | { doc: DocLink }
+  /** An interactive tool inside the article (2026-11-29): the escort staffing planner. */
+  | { tool: 'escort-planner' };
 
 /** A downloadable document shown in the article as a preview image (2026-11-19): a sample the
  *  reader can open, such as the escort post order in public/files. */
@@ -59,12 +61,18 @@ export type Insight = {
   /** Primary sources the article relies on, listed under it (2026-10-26). */
   sources?: { label: string; url: string }[];
   related: { label: string; to: string }[];
+  /** The service the article's quote button picks on the form (2026-11-29). */
+  service?: string;
 };
 
 // The refresh that added questions, sources, and related articles to every insight.
 const U = { updated: '2026-10-26', updatedLabel: 'October 26, 2026' };
 // The refresh of the five shortest or least-clicked articles (owner, 2026-11-19).
 const U2 = { updated: '2026-11-19', updatedLabel: 'November 19, 2026' };
+// The refresh from the buyer-demand research (owner, 2026-11-29): Search Console and Bing queries,
+// Copilot citations, and the questions buyers ask. Set to the deploy date, with the switching
+// article's date, when it goes live.
+const U3 = { updated: '2026-11-29', updatedLabel: 'November 29, 2026' };
 
 // Primary sources, shared across articles.
 const SRC = {
@@ -86,11 +94,88 @@ const SRC = {
   denverSecurity: { label: 'Denver security services licenses (City and County of Denver)', url: 'https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Business-Licensing/Business-licenses/Security-services' },
   cosAgency: { label: 'Contract Security Agency License (City of Colorado Springs)', url: 'https://coloradosprings.gov/node/47636' },
   puebloGuard: { label: 'Security guard license application (Pueblo Police Department)', url: 'https://www.pueblo.us/DocumentCenter/View/29092/Security-Guard--Hack-License-Application' },
+  // Checked 2026-11-29: the employer's insurance minimums ($1,000,000 general liability per occurrence,
+  // $100,000 employer's liability, $100,000 workers' compensation) and fees ($100 for 1 to 24 guards in
+  // Denver, $200 for 25 or more; the same again as the license fee), annual.
+  denverEmployer: { label: 'New private security employer application (City and County of Denver)', url: 'https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Business-Licensing/Business-licenses/Security-services/Private-security-employer/New' },
 };
 
 const D = { date: '2026-10-08', dateLabel: 'October 8, 2026' };
 
 export const INSIGHTS: Insight[] = [
+  {
+    // Twelfth article (owner, 2026-11-29): switching security companies, picked from the buyer-demand
+    // research as the next lead piece. The reader already has a security company and is ready to
+    // change, so it is a warm lead, and the reasons buyers leave are the ones Ares answers (the four
+    // complaints on About, "What we do differently"). It replaces a drafted escorted-access article,
+    // cut the same day as too close to the military escorts article (its planner and access-list
+    // section moved there). General, checkable practice plus Ares facts already on the site: the site
+    // walk, post orders written with the client, training on the post by leadership, leadership on the
+    // first shift, on-call scheduling, a new post in about a week, fewer than 1% of shifts missed since
+    // 2021. Colorado Springs' transfer application for officers moving between agencies is from the
+    // City's Contract Security Agency License page (checked 2026-11-29). Set the date at deploy.
+    slug: 'switching-security-companies',
+    title: 'Switching security companies: what the first 30 days should look like.',
+    category: 'Buying security',
+    date: '2026-11-29',
+    dateLabel: 'November 29, 2026',
+    summary: 'When to change security companies, what to check in your current contract before you give notice, keeping the officers you like, and what the first 30 days with a new company should look like.',
+    body: [
+      { p: 'The clients who came to us from another security company told us the same few things: the officer didn’t show and no one called, it was a new face every week, they only heard from the company when the invoice came, and when something went wrong nobody picked up. Changing companies fixes that only if the handover is planned. Here is what to check before you give notice, and what the first 30 days with the new company should look like.' },
+      { h: 'Signs it is time to switch' },
+      { list: [
+        'Shifts go uncovered, and you find out after the fact.',
+        'A different officer most weeks, and none of them know the site.',
+        'Post orders nobody has updated since the contract started.',
+        'Nobody answers after hours, or someone answers but no one owns the problem.',
+        'You hear about incidents late, or from someone else.',
+        'The company cannot show a current license for your city or a certificate of insurance.',
+      ] },
+      { p: 'One of these is a conversation with your current company. Several, or the same one again and again, is a reason to start talking to others.' },
+      { h: 'Read your current contract first' },
+      { list: [
+        'When the term ends.',
+        'The notice period, and how notice has to be given.',
+        'Any automatic renewal, and the date notice is due to stop it.',
+        'Whether you can end it early, and what that costs.',
+        'Any clause that limits hiring the company’s officers, if there is one you want to keep.',
+        'Who owns what is on site: keys, access cards, radios, logs, and the post orders.',
+      ] },
+      { p: 'Put the notice date on a calendar. Missing it can renew the contract for another full term.' },
+      { h: 'Line up the new company before the old one leaves' },
+      { p: 'Start talking to new companies while the current contract still has time left, so nothing about the new post is rushed. The new company should walk your site before anything is signed, send a proposal scoped to it, and show you its license for your city and its certificate of insurance. Then set the handover for one shift: the old company’s last shift ends where the new company’s first begins, with no gap between them.' },
+      { h: 'Keeping the officers you like' },
+      { p: 'If an officer from your current company is the best part of the post, ask the new company whether it can hire them, and check your current contract for a clause that limits it. The officer still needs the city’s license under the new employer: in Colorado Springs, an officer moving from one licensed agency to another files a transfer application with the City.' },
+      { h: 'Before the first shift' },
+      { list: [
+        'The site walk, and the post orders written with you.',
+        'Access lists, badges, keys, and alarm codes handed over, and the old company’s access removed.',
+        'Every officer licensed for your city and trained on the post before their first shift.',
+        'One contact list: who the officers call, and who you call.',
+      ] },
+      { h: 'The first week' },
+      { p: 'The first shifts are where problems show. Someone from the new company’s leadership should be on site for the first one, and you should hear from them at the end of it, and every day that week, even when nothing happened.' },
+      { h: 'Weeks two to four' },
+      { p: 'The post orders get corrected for what the first shifts found. Relief officers learn the post before they are needed. Reports arrive in the form and on the schedule you asked for.' },
+      { h: 'The 30-day review' },
+      { p: 'Sit down with the new company at 30 days: any missed or late shifts (the answer should be none), what changed in the post orders, what the reports showed, and what comes next.' },
+      { h: 'Switching to Ares' },
+      { p: 'A member of our leadership walks every site before anything is signed, and we write the post orders with you. Our leadership trains each officer on the post before the first shift and is on site for the first shift. Every contract has on-call scheduling behind it, and we email you when staffing changes or something happens on a shift. A new post usually takes about a week to start, because every officer trains on the site first. Since 2021, we have missed fewer than 1% of shifts. Tell us when your current contract ends, and we will plan the handover around it.' },
+    ],
+    faq: [
+      { q: 'How much notice do you have to give a security company?', a: 'Whatever your contract says. Check the notice period, how notice has to be given, and any automatic renewal date. Missing that date can renew the contract for another term.' },
+      { q: 'How long does it take to switch security companies?', a: 'The current contract’s notice period, plus the time the new company needs to start. At Ares a new post usually takes about a week, because every officer trains on the site first.' },
+      { q: 'Can a new security company hire my current officers?', a: 'Sometimes. Check your current contract for a clause that limits it. The officer also needs the city’s license under the new company; in Colorado Springs, an officer moving between licensed agencies files a transfer application with the City.' },
+      { q: 'Should there be a gap between the old and new security company?', a: 'No. Set the handover for one shift, with the new company’s first shift starting as the old company’s last one ends, and the access lists, keys, and badges handed over before it.' },
+    ],
+    sources: [SRC.cosAgency],
+    related: [
+      { label: 'How to choose a security company in Colorado', to: '/insights/how-to-choose-a-security-company-colorado' },
+      { label: 'Who covers the post when an officer calls out?', to: '/insights/relief-surge-coverage' },
+      { label: 'What a security post order is, with an example', to: '/insights/what-is-a-post-order' },
+      { label: 'Security guard licensing in Colorado', to: '/insights/colorado-security-licensing' },
+    ],
+  },
   {
     // Access control (owner, 2026-11-19): picked from Search Console, where "onsite access control
     // officers" and "access control security guards" showed impressions on pages 4 to 6 next to the
@@ -101,6 +186,7 @@ export const INSIGHTS: Insight[] = [
     // restricted areas on military installations alongside base security forces, the base unnamed, no
     // clearance claims (DESIGN.md, Clearances).
     slug: 'what-does-an-access-control-officer-do',
+    service: 'access-control',
     title: 'What an access control officer does, and when a site needs one.',
     category: 'Operations',
     date: '2026-11-19',
@@ -139,7 +225,7 @@ export const INSIGHTS: Insight[] = [
       ] },
       { h: 'Federal buildings and military installations' },
       { p: 'Federal sites add rules of their own. Since May 7, 2025, a state driver’s license or ID card used to enter a federal facility that checks identification must be REAL ID compliant. A passport or another acceptable document works instead. Federal employees and contractors carry a PIV card, the credential the federal standard (FIPS 201) sets for physical access to federally controlled facilities.' },
-      { p: 'On military installations, unescorted access takes proof of identity, a determination of fitness from a review of the person’s records, and an official purpose, under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3). Installations turn visitors away at the gate when their ID is not REAL ID compliant and they have no other acceptable document. Restricted areas inside a base have entry rules of their own, and people who do not meet them may enter only as the installation allows, often under escort.' },
+      { p: 'On military installations, unescorted access takes proof of identity, a determination of fitness from a review of the person’s records, and an acceptable purpose, under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3). Installations turn visitors away at the gate when their ID is not REAL ID compliant and they have no other acceptable document. Restricted areas inside a base have entry rules of their own, and people who do not meet them may enter only as the installation allows, often under escort.' },
       { p: 'Nonmilitary federal facilities set their protection through the Interagency Security Committee’s Risk Management Process, the standard for deciding a facility’s security level and the countermeasures that go with it. The access rules an officer enforces there come from that process and the agency’s own policy.' },
       { h: 'What to put in the post orders' },
       { list: [
@@ -185,6 +271,7 @@ export const INSIGHTS: Insight[] = [
     // goal from SBA's WOSB page; Denver's goals from DSBO. Ares facts as on /teaming and the Capability
     // Statement; the base stays unnamed and there are no clearance claims (DESIGN.md, Clearances).
     slug: 'what-primes-look-for-security-subcontractor',
+    service: 'teaming',
     title: 'What prime contractors look for in a small-business security subcontractor.',
     category: 'Federal & teaming',
     date: '2026-11-09',
@@ -261,22 +348,33 @@ export const INSIGHTS: Insight[] = [
     // security, as a subcontractor on a federal construction program, since 2025. No clearance
     // levels and no "cleared officers" (DESIGN.md, Clearances).
     slug: 'contractor-escorts-military-bases',
+    service: 'restricted-area-escort',
     title: 'Escorts for contractors on military bases: how they work.',
     category: 'Federal & teaming',
     date: '2026-10-26',
     dateLabel: 'October 26, 2026',
-    ...U2,
+    // Refreshed 2026-11-29 (owner, buyer-demand research): it ranks ~9 for "can you escort someone on
+    // a military base" and ~7 for "military escorts", so the opening answers that question first, from
+    // the DoDM 5200.08 Vol. 3 rules already in the body. A separate escorted-access article was drafted
+    // and cut the same day (owner: too close to this one); its two best parts moved here: the escort
+    // staffing planner, and who keeps the access list (Ares ranks ~11 for "who is responsible for
+    // maintaining a list of people who are authorized to access secure areas"), from NIST SP 800-53
+    // PE-2 (checked on csf.tools) and AFFARS 5352.242-9000 (passes requested through the contracting
+    // officer), with nothing else attributed to them.
+    ...U3,
     summary: 'Contractors who cannot get unescorted access to a base, or to a restricted area inside it, can often still do the work with an escort. Who may escort, what an escort does on a shift, and what to line up before a crew mobilizes.',
     body: [
+      { p: 'Can you escort someone onto a military base? Yes, if you are a U.S. citizen with a DoD affiliation (DoD military or civilian, or a DoD contractor or subcontractor), you have unescorted access yourself, and you are provided by the organization or person sponsoring the visit; the person you escort needs an acceptable purpose for being there. The Defense Department’s installation access manual sets that baseline, and each installation adds rules of its own, such as how many people one escort may take.' },
       { p: 'Contractors working on a military installation need two things before the work starts: access to the installation, and permission to be where the work is. Workers who cannot get unescorted access, or who need to enter a restricted area they are not authorized for, can often still do the work with an escort. On a construction or maintenance job, that can mean escorted crews every day, and someone has to provide the escorts.' },
       { h: 'Why contractors need escorts' },
-      { p: 'Under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3), unescorted access to an installation takes three things: proof of identity, a determination of fitness (that the person is not likely a risk to the installation, from a review of their records), and an acceptable purpose. People who do not meet those requirements but are visiting for an official purpose may be escorted instead.' },
+      { p: 'Under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3), unescorted access to an installation takes three things: proof of identity, a determination of fitness (that the person is not likely a risk to the installation, from a review of their records), and an acceptable purpose. People who do not meet those requirements may be granted escorted access instead, if they have an acceptable purpose for being there.' },
       { p: 'Restricted areas inside a base have rules of their own. On Department of the Air Force installations, which include the Space Force’s, contract work that needs unescorted entry to controlled or restricted areas must follow the Air Force’s personnel security and integrated defense rules. Anyone who does not meet them enters only as the installation allows, often under escort.' },
       { h: 'Who can serve as an escort' },
       { p: 'The same manual sets the baseline. An escort:' },
       { list: [
-        'Holds an acceptable credential and meets the requirements for unescorted access to the installation.',
-        'Comes from the organization being visited. People with no DoD affiliation cannot escort others onto an installation.',
+        'Is a U.S. citizen with a DoD affiliation: DoD military or civilian, or a DoD contractor or subcontractor. People with no DoD affiliation cannot escort others onto an installation.',
+        'Has been granted unescorted access to the installation.',
+        'Is provided by the organization or person sponsoring the visit.',
         'Stays within reasonable visual contact of the people they escort at all times.',
       ] },
       { p: 'Installations add rules of their own, such as how many people one escort may take and what training escorts need, so the installation’s security office is the place to start.' },
@@ -290,6 +388,12 @@ export const INSIGHTS: Insight[] = [
       ] },
       { h: 'Why contractors hire escort officers' },
       { p: 'Escorting takes people off the work. A crew lead who is escorting cannot also run the crew, and a job with several crews, shifts, or restricted areas can need several escorts at once. Many prime contractors staff escorts as a security post instead, with post orders built around the installation’s rules, so the trades keep working and the escort ratio holds. On a federal contract, a small-business escort subcontractor can also count toward the prime’s small-business subcontracting goals.' },
+      { h: 'How many escorts a crew takes' },
+      { p: 'Each installation sets its own escort ratio, and some set different ratios for different areas, so get the number from the installation’s security office first. The ratio then decides staffing: a crew of eleven on a one-to-five ratio needs three escorts, not two, and the count has to hold through breaks, deliveries, and a crew that splits up to work in two places. Work out your own below.' },
+      { tool: 'escort-planner' },
+      { h: 'Who keeps the list of people allowed in' },
+      { p: 'The installation does, not the escort and not the security company. On Air Force and Space Force installations, the contractor requests passes in writing through the contracting officer, and the installation decides who gets one and who may enter its restricted areas. Federal agencies’ security controls, NIST SP 800-53 control PE-2, put the same duty in four steps: develop, approve, and maintain a list of individuals with authorized access to the facility; issue credentials; review the list on a set schedule; and remove people who no longer need access.' },
+      { p: 'The escort works from that list. They check each worker against it at entry, escort the ones who need an escort, and report anyone who is not on it. The site sends the escort company the list and every change to it, and the post orders say who approves a name.' },
       { h: 'What to line up before a crew mobilizes' },
       { list: [
         'The installation’s access process for every worker: base passes, the visitor control center, and who sponsors the request. On Air Force and Space Force installations, the contractor requests passes in writing through the contracting officer.',
@@ -308,15 +412,18 @@ export const INSIGHTS: Insight[] = [
       { p: 'Ares is an SBA-certified woman-owned small business (WOSB250470) and a WBENC-certified Women’s Business Enterprise (WBE2303571), and holds GSA MAS contract 47QSMS25D009Q.' },
     ],
     faq: [
-      { q: 'Do contractors need an escort on a military base?', a: 'Not always. Contractors with unescorted access to the installation can work without one, outside any restricted area they are not authorized for. Workers who do not meet the identity, fitness, and purpose requirements for unescorted access may be escorted if they are there for an official purpose, and restricted areas have entry rules of their own.' },
-      { q: 'Who can be an escort on a DoD installation?', a: 'Under DoDM 5200.08, Volume 3, someone who holds an acceptable credential and meets the requirements for installation access, from the organization being visited. People with no DoD affiliation cannot escort. The escort must stay within reasonable visual contact of the people they escort at all times.' },
+      { q: 'Can you escort someone on a military base?', a: 'Yes, within the installation’s rules. Under DoDM 5200.08, Volume 3, an escort must be a U.S. citizen with a DoD affiliation who has unescorted access, provided by the organization or person sponsoring the visit, and the person escorted must have an acceptable purpose for being there. Each installation adds its own rules, such as escort ratios and training.' },
+      { q: 'Do contractors need an escort on a military base?', a: 'Not always. Contractors with unescorted access to the installation can work without one, outside any restricted area they are not authorized for. Workers who do not meet the identity, fitness, and purpose requirements for unescorted access may be escorted if they have an acceptable purpose for being there, and restricted areas have entry rules of their own.' },
+      { q: 'Who can be an escort on a DoD installation?', a: 'Under DoDM 5200.08, Volume 3, a U.S. citizen with a DoD affiliation (DoD military or civilian, or a DoD contractor or subcontractor) who has been granted unescorted access, provided by the organization or person sponsoring the visit. People with no DoD affiliation cannot escort. The escort must stay within reasonable visual contact of the people they escort.' },
       { q: 'How many people can one escort take?', a: 'It depends on the installation. Ask its security office about escort ratios and any escort training before you plan crews and shifts.' },
+      { q: 'Who is responsible for maintaining a list of people who are authorized to access secure areas?', a: 'The organization responsible for the site, not the escort or the security company. On a military installation that is the installation. Under NIST SP 800-53 control PE-2, the organization develops, approves, and maintains the list of individuals with authorized access, issues their credentials, reviews the list on a set schedule, and removes people who no longer need access. Escort and access control officers check people against the list at entry.' },
       { q: 'Can a security company provide escorts for a construction contractor?', a: 'Yes. Escorts are often staffed by a security subcontractor as a post, under post orders built around the installation’s rules, so the trades keep working.' },
     ],
     sources: [
       { label: 'DoDM 5200.08, Volume 3: Physical Security Program: Access to DoD Installations', url: 'https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520008_vol3.pdf' },
       { label: 'AFFARS 5352.242-9000, Contractor Access to Department of the Air Force Installations (Acquisition.gov)', url: 'https://www.acquisition.gov/node/57328/printable/print' },
       { label: 'DoD Installation Access Guide (U.S. Army)', url: 'https://api.army.mil/e2/c/downloads/2025/08/19/a79c298c/dod-installation-access-guide.pdf' },
+      { label: 'NIST SP 800-53 Rev. 5, Security and Privacy Controls, control PE-2 (NIST)', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
     ],
     related: [
       { label: 'Restricted-Area Escort', to: '/services/restricted-area-escort' },
@@ -334,11 +441,15 @@ export const INSIGHTS: Insight[] = [
     // site (About, "What clients told us"), and the federal identifiers. Ares staffs posts with
     // both W-2 and 1099 officers (owner, 2026-10-26), so the employment section stays neutral.
     // The rest is general, checkable practice.
+    // Refreshed 2026-11-29 (owner, buyer-demand research): 132 impressions, no clicks. Added the
+    // Colorado Springs and Denver insurance minimums (each city's own page, checked 2026-11-29) and the
+    // documents to ask for, the checks buyers make before hiring.
     slug: 'how-to-choose-a-security-company-colorado',
     title: 'How to choose a security company in Colorado.',
     category: 'Buying security',
     date: '2026-10-26',
     dateLabel: 'October 26, 2026',
+    ...U3,
     summary: 'Most security companies look alike on paper. What to check before you sign: the city license, the insurance certificate, who the officers work for, and who covers the post when something goes wrong.',
     body: [
       { p: 'Most security companies look alike on paper: licensed, insured, trained, available around the clock. The differences show up after the contract starts, when an officer calls out, a post order changes, or something goes wrong on a shift. These questions find those differences before you sign.' },
@@ -346,6 +457,7 @@ export const INSIGHTS: Insight[] = [
       { p: 'Colorado has no statewide license for security companies or officers. Cities such as Denver, Colorado Springs, and Pueblo license them instead, so a company licensed in one city is not automatically licensed in another. Ask for the license number in the city where your site is, and look it up yourself. If the post is armed, confirm the license covers armed work.' },
       { h: 'Ask for the insurance certificate, not a promise' },
       { p: 'Ask for a certificate of insurance before the first shift, and ask to be named as an additional insured if your lease, lender, or contract requires it. Check general liability and workers’ compensation, and for an armed post, that the coverage includes armed work. Compare the limits to what your own contracts and insurer require.' },
+      { p: 'Two cities set a floor. Colorado Springs requires a contract security agency to carry commercial general liability of $1,000,000/$2,000,000, workers’ compensation and employer’s liability of $1,000,000, and automobile liability of $1,000,000, with the City as certificate holder. Denver requires a private security employer to carry at least $1,000,000 in general liability per occurrence, $100,000 in employer’s liability, and $100,000 in workers’ compensation. Those are the minimums to hold the license, not what your site needs.' },
       { h: 'Ask who the officers work for' },
       { p: 'Security companies staff posts with their own employees, independent contractors, or both. Either can work. What matters is that the answers are the same for every officer on your post: who trains them on your site, who supervises them, who covers for them when they call out, and whose insurance applies if one is hurt on your property. Ask the company to answer for every officer it would send, not only its employees.' },
       { h: 'Ask how a post starts' },
@@ -363,6 +475,15 @@ export const INSIGHTS: Insight[] = [
         'If you need small-business or diverse-supplier credit, get the certificate numbers and confirm them with the certifier: the SBA for WOSB, WBENC for WBE, the city for local certifications.',
         'Ask for past performance on similar posts, and references you can call.',
       ] },
+      { h: 'Documents to ask for before the first shift' },
+      { list: [
+        'The company’s license for the city where your site is, with its number.',
+        'Each officer’s individual license in that city, where the city licenses officers, and for an armed post their firearm endorsement or armed license.',
+        'A certificate of insurance with your company as certificate holder, and as additional insured if your contracts require it.',
+        'The post orders for your site, or a draft, before the first shift.',
+        'Who covers a call-out, by name and phone number.',
+        'For federal work, the company’s SAM.gov registration and the certificate numbers for any small-business status you are counting.',
+      ] },
       { h: 'Red flags' },
       { list: [
         'No license number for the city where your site is, or one you cannot verify.',
@@ -377,10 +498,11 @@ export const INSIGHTS: Insight[] = [
     ],
     faq: [
       { q: 'Does a security company need a state license in Colorado?', a: 'No. Colorado has no statewide license for security companies or officers. Cities such as Denver, Colorado Springs, and Pueblo license them instead, so check the license for the city where your site is.' },
-      { q: 'What insurance should a security company carry?', a: 'Ask for a certificate of insurance before the first shift showing general liability and workers’ compensation, with coverage for armed work on an armed post, and limits that meet what your own contracts and insurer require.' },
+      { q: 'What insurance should a security company carry?', a: 'Ask for a certificate of insurance before the first shift showing general liability and workers’ compensation, with coverage for armed work on an armed post, and limits that meet what your own contracts and insurer require. Colorado Springs requires a contract security agency to carry general liability of $1,000,000/$2,000,000, and $1,000,000 each in workers’ compensation and employer’s liability and in auto liability; Denver requires a private security employer to carry at least $1,000,000 in general liability, $100,000 in employer’s liability, and $100,000 in workers’ compensation.' },
+      { q: 'What documents should I get from a security company before it starts?', a: 'Its license for the city where your site is, each officer’s license and any firearm endorsement, a certificate of insurance naming you as certificate holder, the post orders for your site, and the name and number of whoever covers a call-out.' },
       { q: 'Should a security company see my site before quoting?', a: 'Yes. A quote sent without a site walk is a guess. A good company walks the site first, then sends a proposal scoped to its posts, hours, and duties.' },
     ],
-    sources: [SRC.sam, SRC.elibrary, SRC.denverSecurity, SRC.cosAgency],
+    sources: [SRC.sam, SRC.elibrary, SRC.denverSecurity, SRC.denverEmployer, SRC.cosAgency],
     related: [
       { label: 'Security guard licensing in Colorado', to: '/insights/colorado-security-licensing' },
       { label: 'Who covers the post when an officer calls out?', to: '/insights/relief-surge-coverage' },
@@ -393,18 +515,23 @@ export const INSIGHTS: Insight[] = [
     // anything is signed, the scoped proposal, training on the post, on-call relief, the GSA
     // schedule, and the city licenses. The rest is general, checkable practice.
     // Refreshed 2026-11-19 (owner): 2027 minimum wages (Colorado $15.71, Denver $19.84, from August 2026 reports; Denver Labor's page did not show 2027 yet), a short answer up top for the 'how much' searches it ranks for (position ~7, no clicks), the city firearm endorsements, and federal price transparency (eLibrary price lists; GSA's SCLS guidance for orders).
+    // Refreshed 2026-11-29 (owner, buyer-demand research): it ranks ~7 on page 1 with no clicks, and
+    // the searches ask "per month", "armed", and "24/7". Rates stay unpublished (the owner's decision),
+    // so it adds only the hours math (about 730 a month, 4.2 officers). A coverage planner and officer
+    // pay a month were tried and cut the same day (owner: too much; pay figures anchor buyers below a
+    // real quote).
     slug: 'security-guard-cost-colorado',
     title: 'How much do security guards cost in Colorado in 2027?',
     category: 'Buying security',
     date: '2026-10-19',
     dateLabel: 'October 19, 2026',
-    ...U2,
-    summary: 'Officer pay starts at the minimum wage where the post is: $15.71 an hour in Colorado and $19.84 in Denver from January 1, 2027. What a 24/7 post costs in pay alone, what else is in the rate, and what drives the price up or down.',
+    ...U3,
+    summary: 'Officer pay starts at the minimum wage where the post is: $15.71 an hour in Colorado and $19.84 in Denver from January 1, 2027. What a 24/7 post takes in hours a week and a month, what else is in the rate, and what drives the price up or down.',
     body: [
       { p: 'The price of security comes down to a handful of choices: how many hours the post is staffed, whether the officer is armed, whether the site needs a fixed post or a patrol, and what the site asks of the officer. Two posts with the same title can differ on most of them, which is why we quote each site rather than publish rates.' },
       { p: 'The short answer is that officer pay starts at the minimum wage for the city where the post is. From January 1, 2027, that is $15.71 an hour across Colorado and $19.84 in Denver. The rate a security company bills is higher, because it also covers payroll taxes, insurance, training, supervision, and the relief that keeps the post covered.' },
       { h: 'Hours are the biggest factor' },
-      { p: 'A post is billed by the hour it is staffed, so the schedule sets most of the cost. A post staffed around the clock is 168 hours a week, the work of more than four full-time officers. Holidays, overnight shifts, and overtime can raise the cost of the same hours.' },
+      { p: 'A post is billed by the hour it is staffed, so the schedule sets most of the cost. A post staffed around the clock is 168 hours a week and about 730 hours a month (24 hours a day for 365 days, over 12 months). That is the work of 4.2 full-time officers at 40 hours a week, before anyone covers their vacations, sick days, and training. Holidays, overnight shifts, and overtime can raise the cost of the same hours.' },
       { p: 'Before asking for a quote, decide which hours actually need an officer. Many sites need a full post only at night and on weekends.' },
       { h: 'Wage rules set a floor' },
       { p: 'Officer pay is most of the price, and the law sets its floor. In 2026 Colorado’s minimum wage is $15.16 an hour and Denver’s is $19.29. On January 1, 2027, they rise to $15.71 and $19.84, so the same post costs more inside Denver. At Denver’s 2027 minimum, the officer pay alone for a post staffed around the clock is more than $3,300 a week, before payroll taxes, insurance, overtime, training, and supervision.' },
@@ -439,7 +566,7 @@ export const INSIGHTS: Insight[] = [
       { q: 'What is the minimum wage for a security guard in Denver?', a: 'Denver’s citywide minimum wage applies to security officers working in Denver: $19.29 an hour in 2026, rising to $19.84 on January 1, 2027. The statewide minimum rises from $15.16 to $15.71.' },
       { q: 'How much more does armed security cost?', a: 'There is no set premium, but armed officers cost more than unarmed ones. They need firearms training, current qualifications, and in Denver and Colorado Springs a firearm endorsement on their city license, and they carry more liability. Ask vendors to quote the same post both ways.' },
       { q: 'How much do security guards make in Colorado?', a: 'The Bureau of Labor Statistics’ May 2025 estimates put the average Colorado security guard at $45,870 a year, about $22 an hour, against $20.42 an hour nationally.' },
-      { q: 'How many officers does a 24/7 security post take?', a: 'A post staffed around the clock is 168 hours a week, the work of more than four full-time officers, before relief for call-outs and vacations.' },
+      { q: 'How many officers does a 24/7 security post take?', a: 'A post staffed around the clock is 168 hours a week and about 730 hours a month, the work of 4.2 full-time officers at 40 hours a week, before relief for call-outs and vacations.' },
       { q: 'Do federal security contracts set officer wages?', a: 'Usually. Federal service contracts generally fall under the Service Contract Act, which sets wages and benefits for each area from the Department of Labor’s wage determination. On a GSA Schedule order, the agency names the wage determination for the place of performance.' },
     ],
     // Each source backs a claim in the article (2026-10-26): the state and Denver minimum wages, the
@@ -457,6 +584,7 @@ export const INSIGHTS: Insight[] = [
     // fact is already on the site: the relief schedule's fill times (owner, 2026-10-10), the
     // missed-shift record, training on the post, and the certification numbers.
     slug: 'relief-surge-coverage',
+    service: 'relief-surge-coverage',
     // Retitled as a question (web audit, 2026-10-18) so it stops competing with the service page.
     title: 'Who covers the post when an officer calls out?',
     category: 'Operations',
@@ -503,14 +631,19 @@ export const INSIGHTS: Insight[] = [
   },
   {
     // Refreshed 2026-11-19 (owner): each city's firearm rules spelled out, from the licensing article's sources (Denver's guard licensing FAQ, the Colorado Springs Contract Security Agency License page, the Pueblo PD application).
+    // Refreshed 2026-11-29 (owner, buyer-demand research): "difference between armed and unarmed
+    // security guard" and "armed or unarmed" sit on pages 2 to 6, so the difference is stated plainly
+    // up top, from the city rules already in the article.
     slug: 'armed-or-unarmed-security',
     title: 'Armed or unarmed security: how to decide.',
     category: 'Buying security',
     ...D,
-    ...U2,
+    ...U3,
     summary: 'Most sites need unarmed officers. Some need armed ones. The difference is what the officer may have to stop, and what the contract, the insurer, and the law require.',
     body: [
       { p: 'Most sites need unarmed officers. Some need armed ones. The difference is not how serious a site is. It is what the officer may have to stop, and what the contract, the insurer, and the law require.' },
+      { h: 'The difference between armed and unarmed security officers' },
+      { p: 'An armed officer carries a firearm on duty. In Denver, Colorado Springs, and Pueblo that takes the city’s firearm endorsement or armed license on top of the officer’s security license, with firearms training and a current qualification, and it costs more. An unarmed officer carries no firearm and works by being seen, controlling who comes in, watching, reporting, and calling police when something needs them. Both are trained on the post and work from its post orders.' },
       { h: 'Start with the risk on site' },
       { p: 'Look at what is there and what has happened before. Armed coverage is usually considered for:' },
       { list: [
@@ -536,6 +669,7 @@ export const INSIGHTS: Insight[] = [
       { p: 'Walk the site with the security company before anything is signed. A good vendor will tell you when unarmed coverage is enough.' },
     ],
     faq: [
+      { q: 'What is the difference between armed and unarmed security?', a: 'An armed officer carries a firearm on duty, which in Denver, Colorado Springs, and Pueblo takes the city’s firearm endorsement or armed license, with firearms training and a current qualification. An unarmed officer carries no firearm and works by presence, access control, observation, and reporting. Armed coverage costs more and carries more liability.' },
       { q: 'Do most sites need armed security?', a: 'No. Lobbies, offices, most retail, and construction sites are usually well served by trained, visible unarmed officers. Armed coverage is usually considered for cash handling, high-value or regulated goods, isolated night posts, or a history of violence.' },
       { q: 'Who decides whether a post must be armed?', a: 'Often the contract, the lease, or the insurer. Some federal posts specify armed officers, and some properties and insurers prohibit firearms on site. Either requirement settles the question.' },
       { q: 'What does an armed security officer need in Colorado?', a: 'It depends on the city. Denver requires a firearm endorsement on the officer’s license, with at least five hours of classroom instruction, three hours of live fire, and a range score of at least 80%, renewed every year. Colorado Springs requires a firearm endorsement backed by a firearm safety and familiarization course. Pueblo issues an armed license that adds a firearms training certificate to the basic training.' },
@@ -615,16 +749,25 @@ export const INSIGHTS: Insight[] = [
   },
   {
     // Refreshed 2026-11-19 (owner): its search title promised a checklist the page did not have. Added the checklist and building on a military installation or federal site (DoDM 5200.08 Vol. 3, as in the escort article), with Ares' facts as on the site.
+    // Refreshed 2026-11-29 (owner, buyer-demand research): "construction gate security" sits ~18 and
+    // copper theft is Colorado Springs' sharpest site-security story of 2026 (KRDO, May 4; The Gazette
+    // via Police1, May 28: Lumen's 99 incidents, about $680K, against 78 in 2025; CenturyLink's 40+
+    // Colorado Springs cases and $440K+; HB26-1101 signed, date not given). Added what a gate officer
+    // does and a copper section. Nothing claims Ares stopped a theft.
     slug: 'construction-site-security',
     title: 'Construction site security: a checklist for every phase of a build.',
     category: 'Operations',
     ...D,
-    ...U2,
-    summary: 'An active build is open in ways a finished building is not. A checklist for the gate, the perimeter, and after hours, how coverage should change as the site does, and what changes on a military installation or federal site.',
+    ...U3,
+    summary: 'An active build is open in ways a finished building is not. A checklist for the gate, the perimeter, and after hours, copper and wire theft, how coverage should change as the site does, and what changes on a military installation or federal site.',
     body: [
       { p: 'An active build is open in ways a finished building is not. Fences move, gates change, and equipment and materials sit on the ground overnight. Most theft and trespass happen in the hours nobody is there.' },
       { h: 'The gate' },
       { p: 'Every person, vehicle, and delivery that enters should be checked against a list and logged. A staffed gate is also the simplest deterrent a site has.' },
+      { p: 'On a busy build the gate officer checks workers against the day’s list, matches trucks to the delivery schedule, and calls the superintendent before letting in anyone who is not on the list. Name who sends the gate that list each morning.' },
+      { h: 'Copper and wire theft' },
+      { p: 'Copper wire theft spiked in Colorado in 2026, and Colorado Springs was hit hardest. Lumen counted 99 copper wire thefts across the state in the first months of the year, about $680,000 in damage, against 78 in all of 2025, and in Colorado Springs alone CenturyLink counted more than 40 cases and more than $440,000 in damage. The state answered with HB26-1101, which tightens how scrap dealers may buy and pay for the metal used in utility and telecom networks. The same metal sits on every build: wire, cable, and pipe waiting to go in.' },
+      { p: 'On site, wire and copper are safest delivered close to when they go in, locked in a container or cage out of sight, and on a perimeter round or under an officer’s eye after hours. Copper left on the ground overnight is the easiest target on a site.' },
       { h: 'The perimeter' },
       { p: 'Rounds on a set schedule catch cut fences, open gates, and damage before they become losses. Each checkpoint should be logged with a time.' },
       { h: 'After hours' },
@@ -654,9 +797,14 @@ export const INSIGHTS: Insight[] = [
       { q: 'When does construction site theft usually happen?', a: 'Most theft and trespass on a build happen after hours, when nobody is on site. That is when an officer on post or a scheduled patrol matters most.' },
       { q: 'Does a construction site need a guard or a patrol?', a: 'It depends on the phase and the value on site. A staffed gate controls who enters during work hours; after hours, a site needs an officer on post or a patrol that checks it on a schedule and responds to alarms. Many builds use both at different phases.' },
       { q: 'What should a construction gate officer log?', a: 'Every person, vehicle, and delivery that enters, checked against a list, with the time.' },
+      { q: 'How do you protect a construction site from copper theft?', a: 'Have wire and copper delivered close to when it goes in, lock it in a container or cage out of sight, and keep it on a perimeter round or under an officer’s eye after hours. Copper theft rose sharply in Colorado in 2026, with Colorado Springs among the hardest hit.' },
       { q: 'Do construction workers need an escort on a military base?', a: 'Workers without unescorted access to the installation, or to a restricted area inside it, may enter only as the installation allows, often under escort. Many contractors staff escorts as a security post.' },
     ],
-    sources: [{ label: 'DoDM 5200.08, Volume 3: Physical Security Program: Access to DoD Installations', url: 'https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520008_vol3.pdf' }],
+    sources: [
+      { label: 'DoDM 5200.08, Volume 3: Physical Security Program: Access to DoD Installations', url: 'https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520008_vol3.pdf' },
+      { label: 'Colorado law aims to crack down on copper wire crime (The Gazette, via Police1, May 28, 2026)', url: 'https://www.police1.com/911-and-dispatch/colo-law-aims-to-crack-down-on-copper-wire-crime-as-theft-spike-puts-911-services-at-risk' },
+      { label: 'Growing concern of copper theft in Colorado Springs (KRDO, May 4, 2026)', url: 'https://krdo.com/news/2026/05/04/growing-concern-of-copper-theft-in-colorado-springs-having-the-most-cases-in-the-state/' },
+    ],
     related: [
       { label: 'Construction, Industrial & Logistics', to: '/industries/construction-industrial' },
       { label: 'Mobile Patrol', to: '/services/mobile-patrol' },
@@ -716,27 +864,49 @@ export const INSIGHTS: Insight[] = [
     // companies and officers, from the cities' own pages, and settles the statewide question with
     // the state's 2023 sunrise review and HB25-1262 (postponed indefinitely, April 7, 2025). The
     // slug stays; the title now names the guard license, the way people search for it.
+    // Refreshed 2026-11-29 (owner, buyer-demand research): the best-clicked article and 10 Copilot
+    // citations. The licensing questions people typed into Bing are now headings (getting and
+    // renewing a Denver license, whether the state licenses companies, POST certification), from
+    // Denver's guard FAQ and its employer application page (checked 2026-11-29). Colorado Springs
+    // stays at the City license page's $1,000,000/$2,000,000 general liability and $1,000,000 for
+    // workers' comp/employer's liability and auto (Ordinance 26-53, effective Oct 5, 2026; the
+    // patch's $1M/$500K/$100K were the old code's limits, and the City's code site, still pending
+    // codification, shows them), and the 2027-2029 fees ($135, $160, $190, late +50%). Added the
+    // other seven Ares cities (CITIES in locations/data.ts) and how to check a company. Not answered
+    // yet, so not claimed: Pueblo County's armed rules, and whether a subcontracted officer needs a
+    // local office in Pueblo.
     slug: 'colorado-security-licensing',
     title: 'Security guard licensing in Colorado: what each city requires.',
     category: 'Licensing',
     ...D,
-    ...U,
-    summary: 'Colorado has no statewide security license. Denver, Colorado Springs, and Pueblo license security companies and individual officers themselves. What each city requires, including for armed officers, and how to check.',
+    ...U3,
+    summary: 'Colorado has no statewide security license. What Denver, Colorado Springs, Pueblo, and seven other cities require of security companies and officers, how to get and renew a Denver license, and how to check a company’s license and insurance.',
     body: [
-      { p: 'Colorado has no statewide license for security companies or security officers. Cities license them instead, so the rules that apply depend on where the post is. Denver, Colorado Springs, and Pueblo each license the individual officer, and each has its own training, background, and firearm rules.' },
-      { h: 'Is there a statewide security license?' },
-      { p: 'No. In 2023 the state’s Office of Policy, Research and Regulatory Reform studied a request to license security guards statewide. It did not recommend a state license; it recommended standard minimum training instead. A 2025 bill to create state licenses, HB25-1262, was postponed indefinitely in committee in April 2025 and did not become law. For now, the city is the licensing authority.' },
+      { p: 'Colorado has no statewide license for security companies or security officers. Cities license them instead, so the rules that apply depend on where the post is. Denver, Colorado Springs, and Pueblo each license the individual officer, and each has its own training, background, insurance, and firearm rules. Many other cities license no security at all.' },
+      { h: 'Are Colorado security companies licensed by the state?' },
+      { p: 'No. In 2023 the state’s Office of Policy, Research and Regulatory Reform studied a request to license security guards statewide. It did not recommend a state license; it recommended standard minimum training instead. A 2025 bill to create state licenses, HB25-1262, was postponed indefinitely in committee on April 7, 2025, and did not become law. For now, the city is the licensing authority.' },
       { h: 'Denver' },
       { list: [
-        'Security companies need a Private Security Employer license. A guard’s firearm, plainclothes, or explosive-detection canine endorsement needs a letter from the guard’s employer, signed by both.',
-        'Each officer needs an individual security guard license before starting work.',
-        'A new license takes a 16-hour course from an eligible training provider, and each renewal an 8-hour refresher. Both cover a guard’s duties, communication, working with law enforcement, and use of force.',
-        'Applicants need an FBI background check, five years of employment or education history, and a certificate of physical and mental fitness from a physician, physician assistant, or registered nurse.',
-        'An armed officer needs a firearm endorsement: at least five hours of classroom instruction and three hours of live fire, taught by a POST- or NRA-certified instructor, with a range score of at least 80% within the last six months. It renews every year.',
+        'Security companies need a Private Security Employer license, renewed every year: a $100 application fee and a $100 license fee with one to 24 guards in Denver, $200 each with 25 or more.',
+        'For the whole term, the employer must carry at least $1,000,000 in general liability per occurrence, $100,000 in employer’s liability, and $100,000 in workers’ compensation.',
+        'Each officer needs an individual security guard license before starting work. A guard’s firearm, plainclothes, or explosive-detection canine endorsement needs a letter from the guard’s employer, signed by both.',
       ] },
+      { h: 'How to get a Denver security guard license' },
+      { list: [
+        'Get hired by a company that holds a Denver Private Security Employer license. The employer completes a letter of hire, signed by the employer and by you, within 60 days of your application.',
+        'Complete the 16-hour course from an eligible training provider. It covers a guard’s duties, communication, working with law enforcement, and use of force. Some employers are eligible providers and train their own officers.',
+        'Gather the rest: an affidavit of your criminal and employment history (five years of employment or education), a certificate of physical and mental fitness from a physician, physician assistant, or registered nurse licensed in Colorado, an FBI background check, a headshot, and valid ID.',
+        'Apply to Denver Business Licensing before your first shift. The city aims to finish an application within seven days.',
+        'For an armed post, add a firearm endorsement: at least five hours of classroom instruction and three hours of live fire from a POST- or NRA-certified instructor, with a range score of at least 80% within the last six months. It renews every year.',
+      ] },
+      { h: 'When can you renew a Denver security guard license?' },
+      { p: 'Denver’s guidance is to apply for the new license 30 days before the current one expires. A renewal takes an 8-hour refresher course on the same topics as the first course, and a firearm endorsement needs a qualifying range score of at least 80% within the last six months.' },
+      { h: 'Does an armed officer in Denver need POST certification?' },
+      { p: 'No. In Colorado, POST certification is for peace officers. Denver requires an armed security officer’s firearms training to be taught by a POST- or NRA-certified instructor; the officer holds the city’s security guard license and its firearm endorsement.' },
       { h: 'Colorado Springs' },
       { list: [
-        'Companies that provide officers on contract need a Contract Security Agency license, renewed every year. The agency must carry commercial general liability of $1,000,000/$2,000,000, workers’ compensation and employer’s liability of $1,000,000, and automobile liability of $1,000,000, with the city as certificate holder.',
+        'Companies that provide officers on contract need a Contract Security Agency license, valid for one year from the date it is issued or renewed. The annual fee is $135 in 2027, $160 in 2028, and $190 in 2029, and a late renewal adds half the fee.',
+        'The agency must carry commercial general liability of $1,000,000/$2,000,000, workers’ compensation and employer’s liability of $1,000,000, and automobile liability of $1,000,000, with the City of Colorado Springs as certificate holder.',
         'Each officer needs a Private Security Officer license, renewed every year, with a background check, a certificate from a security officer training program, and a request for issuance from the agency.',
         'Carrying a firearm takes a firearm endorsement, backed by a firearm safety and familiarization course. Concealed carry and conducted energy weapons each take their own endorsement.',
         'Any firearm or conducted energy weapon discharge must be reported by the end of the next business day.',
@@ -748,30 +918,42 @@ export const INSIGHTS: Insight[] = [
         'An armed license adds a firearms training certificate.',
         'Licenses expire on December 31 of the year they are issued, so Pueblo guards renew every year.',
       ] },
-      { h: 'Other cities' },
-      { p: 'The state’s 2023 review also found Greeley licensing security guards. Other cities may license security too, or change their rules, so check with the city where your site is before you hire.' },
-      { h: 'What to ask a vendor' },
+      { h: 'The other cities we staff' },
+      { p: 'Most Colorado cities license no security, though many require a business license of any company working there. What the other seven cities where Ares works require, from each city’s code and its written answers to Ares:' },
       { list: [
-        'Its company license number in the city where your site is, and where you can verify it.',
-        'Whether every officer it would send holds an individual license in that city.',
-        'For an armed post, whether each officer holds a current firearm endorsement or armed license.',
-        'Whether it is bonded and insured for armed or unarmed work, as your post requires.',
-        'Who trains its officers, and whether it is an approved training provider in that city.',
+        'Fort Collins: the City’s sales and use tax license, which it calls its business license, for a company that sends employees to work in the city.',
+        'Grand Junction: no city license for security companies.',
+        'Glenwood Springs: a city business license, on a two-year term.',
+        'Montrose: no business license; a sales tax license applies to retail only.',
+        'Durango: a city business license, renewed each year.',
+        'Alamosa: a contract security license for the company and for every officer.',
+        'Trinidad: a city business license, renewed each year.',
+      ] },
+      { p: 'The state’s 2023 review also found Greeley licensing security guards. Rules change, so check with the city where your site is before you hire.' },
+      { h: 'How to check a security company’s license and insurance' },
+      { list: [
+        'Ask for its license number in the city where your site is, and look it up in the city’s own records.',
+        'Ask whether every officer it would send holds an individual license in that city, where the city licenses officers.',
+        'For an armed post, ask for each officer’s firearm endorsement or armed license, and confirm it is current.',
+        'Ask whether it is bonded, and for a certificate of insurance naming you as certificate holder. Compare its limits with the city’s minimums above and with what your own contracts require.',
+        'Ask who trains its officers, and whether it is an approved training provider in that city.',
       ] },
       { h: 'For officers: do you need a license to work security in Colorado?' },
       { p: 'In Denver, Colorado Springs, and Pueblo, yes. You need the city’s individual license before you stand a post there, and a firearm endorsement or armed license to carry on duty. The training comes first, from a provider the city approves; some security companies, Ares included, are approved providers.' },
       { h: 'Ares’ licenses' },
-      { p: 'Ares is licensed and bonded for armed and unarmed security in Colorado Springs (Contract Security Agency license 0850744L), Denver (Private Security Employer license 2021-BFN-0001984), and Pueblo (merchant patrol and security license 26422, through the Pueblo Police Department), and is an approved training provider for armed and unarmed officers in all three cities. Each license is listed on our city pages, with a way to verify it or request a copy. Beyond those three we hold what Fort Collins, Grand Junction, Glenwood Springs, Montrose, Durango, Alamosa, and Trinidad each require, which ranges from a contract security license in Alamosa to none at all in Grand Junction; our Service Areas page lists them city by city.' },
+      { p: 'Ares is licensed and bonded for armed and unarmed security in Colorado Springs (Contract Security Agency license 0850744L), Denver (Private Security Employer license 2021-BFN-0001984), and Pueblo (merchant patrol and security license 26422, through the Pueblo Police Department), and is an approved training provider for armed and unarmed officers in all three cities. Each license is listed on our city pages, with a way to verify it or request a copy. Beyond those three we hold what Fort Collins, Grand Junction, Glenwood Springs, Montrose, Durango, Alamosa, and Trinidad each require; our Service Areas page lists them city by city. Ask for copies of our licenses and our certificate of insurance when you request a quote.' },
     ],
     faq: [
       { q: 'Does Colorado have a statewide security guard license?', a: 'No. Colorado has no statewide license for security companies or officers. A 2025 bill to create one, HB25-1262, was postponed indefinitely in committee and did not become law. Cities such as Denver, Colorado Springs, and Pueblo license security themselves.' },
-      { q: 'How many training hours does a Denver security guard license take?', a: 'A 16-hour course from an eligible training provider for a new license, and an 8-hour refresher for each renewal. An armed officer’s firearm endorsement adds at least five hours of classroom instruction and three hours of live fire.' },
+      { q: 'How do you get a Denver security guard license?', a: 'Get hired by a company with a Denver Private Security Employer license, which signs a letter of hire with you. Complete the 16-hour course from an eligible training provider, then apply with an FBI background check, a fitness certificate, an affidavit of your criminal and employment history, a headshot, and valid ID. The city aims to finish an application within seven days.' },
+      { q: 'How early can you renew a Denver security guard license?', a: 'Denver’s guidance is to apply for the new license 30 days before the current one expires, with an 8-hour refresher course. A firearm endorsement also needs a range score of at least 80% within the last six months.' },
       { q: 'What insurance does Colorado Springs require of a security company?', a: 'A contract security agency must carry commercial general liability of $1,000,000/$2,000,000, workers’ compensation and employer’s liability of $1,000,000, and automobile liability of $1,000,000, with the City of Colorado Springs as certificate holder.' },
-      { q: 'Who issues security guard licenses in Pueblo?', a: 'The Pueblo Police Department, with separate unarmed and armed licenses. Licenses expire on December 31 of the year they are issued.' },
+      { q: 'What insurance does Denver require of a security company?', a: 'A private security employer must carry at least $1,000,000 in general liability per occurrence, $100,000 in employer’s liability, and $100,000 in workers’ compensation for the whole term of its license.' },
     ],
     sources: [
       SRC.denverGuards,
       SRC.denverSecurity,
+      SRC.denverEmployer,
       SRC.cosAgency,
       SRC.puebloGuard,
       { label: '2023 Sunrise Review: Private Security Guards (Colorado DORA, COPRRR)', url: 'https://coprrr.colorado.gov/sites/coprrr/files/documents/2023-Sunrise-Private-Security-Guards.pdf' },

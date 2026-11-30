@@ -334,3 +334,37 @@
 @media (max-width: 1023px) {
   .ds-in-h-topiclist { display: none; }
 }
+
+/* Escort staffing planner (owner, 2026-11-29; EscortPlanner.tsx): a tool inside the military escorts
+   article that works out escorts per shift and escort hours a week, and carries the plan into a
+   quote request. The card surface with the glass edge; the quote form's fields; the figures in the
+   data face. */
+.ds-ep {
+  margin: 32px 0 36px;
+  padding: 24px 20px 24px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: linear-gradient(var(--ds-card), var(--ds-card)) padding-box, var(--ds-card-edge) border-box;
+}
+.ds-mk-article-body .ds-ep-title { margin: 0; font-family: var(--ds-display); font-size: clamp(22px, 2vw, 26px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--ds-fg); }
+.ds-mk-article-body .ds-ep-line { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--ds-fg-muted); }
+.ds-ep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; margin-top: 22px; }
+.ds-ep-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ds-ep-field > span { font-size: 13px; line-height: 1.3; color: var(--ds-fg-muted); }
+.ds-ep .ds-qt-input { height: 44px; }
+.ds-ep .ds-qt-input:focus-visible { outline: none; }
+.ds-ep-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--ds-rule-strong); }
+.ds-ep-figure { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ds-ep-num { font-size: clamp(40px, 6vw, 56px); line-height: 1; color: var(--ds-fg); font-variant-numeric: tabular-nums slashed-zero; }
+.ds-ep-figure:first-child .ds-ep-num { color: #d08a5f; }
+.ds-ep-label { font-size: 14px; line-height: 1.35; color: var(--ds-fg-muted); }
+.ds-mk-article-body .ds-ep-note { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--ds-fg-faint); }
+.ds-ep-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+.ds-ep-act-line { font-size: 13px; color: var(--ds-fg-faint); }
+@media (min-width: 768px) {
+  .ds-ep { padding: 32px 32px 30px; }
+  .ds-ep-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .ds-ep-act .ds-btn { width: 100%; justify-content: center; }
+}
