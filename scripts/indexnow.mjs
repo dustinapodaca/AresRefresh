@@ -1,14 +1,15 @@
 /**
- * IndexNow for the DreamHost deploys (2026-11-20). Tells Bing (and through it Copilot), Yandex,
- * Seznam, and Naver which URLs changed, so nobody submits them by hand. The Netlify plugin in
+ * IndexNow for the production deploys to Hostinger (2026-11-20; on DreamHost until 2026-11-30).
+ * Tells Bing (and through it Copilot), Yandex, Seznam, and Naver which URLs changed, so nobody
+ * submits them by hand. The Netlify plugin in
  * netlify/plugins/indexnow only ever ran on Netlify production, which the site never used.
  *
  *   npm run indexnow -- --dry-run         what changed between dist/ and the live site; sends nothing
  *   npm run indexnow                      the same compare, then sends it (dist/ must already be live)
  *   npm run indexnow -- --all             every sitemap URL, for a first run or a full resubmit
  *   npm run indexnow -- --urls a,b        just these URLs
- *   node scripts/indexnow.mjs --prepare   deploy/dreamhost.sh, before the upload: compare, save the list
- *   node scripts/indexnow.mjs --send-pending   deploy/dreamhost.sh, after the upload: send that list
+ *   node scripts/indexnow.mjs --prepare   deploy/hostinger.sh, before the upload: compare, save the list
+ *   node scripts/indexnow.mjs --send-pending   deploy/hostinger.sh, after the upload: send that list
  *
  * What counts as changed, compared with the live site before the upload:
  *   pages  every sitemap <loc> that is new, or whose <lastmod> differs from the live sitemap's. The

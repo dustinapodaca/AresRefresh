@@ -1,5 +1,5 @@
-# On DreamHost (Apache) public/.htaccess does what this file and _redirects do; keep them in step
-# (deploy/dreamhost.sh checks the Content-Security-Policy matches before it uploads).
+# On Hostinger (LiteSpeed) public/.htaccess does what this file and _redirects do; keep them in step
+# (deploy/hostinger.sh checks the Content-Security-Policy matches before it uploads).
 #
 # Long-lived caching for files whose names change whenever their content does
 # (2026-10-09). Netlify's default is max-age=0, must-revalidate, which made browsers

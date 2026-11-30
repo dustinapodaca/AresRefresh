@@ -1,6 +1,7 @@
-# Apache settings for hosting the built site on DreamHost (owner, 2026-10-19). Netlify ignores
-# this file and uses _headers and _redirects instead; this file does the same job on Apache, so the
-# two must stay in step. deploy/dreamhost.sh refuses to upload if the Content-Security-Policy here
+# Apache settings for hosting the built site on Hostinger's LiteSpeed, which reads them (owner,
+# 2026-10-19 on DreamHost; Hostinger since 2026-11-30). Netlify ignores this file and uses _headers
+# and _redirects instead; this file does the same job here, so the two must stay in step.
+# deploy/hostinger.sh refuses to upload if the Content-Security-Policy here
 # differs from the one in _headers.
 #
 #   1. https and the bare domain (www and http redirect to https://aressecurity.co)

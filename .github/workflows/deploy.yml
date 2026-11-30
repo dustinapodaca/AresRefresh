@@ -1,7 +1,7 @@
 # Deploy to Hostinger (owner, 2026-10-19 on DreamHost; moved to Hostinger 2026-11-30). Builds the
 # site, runs the SEO check, backs up the server folder, then mirrors dist/ onto it with rsync
 # --delete, so the server matches the build exactly: changed files are replaced and files the build
-# no longer has are removed. deploy/dreamhost.sh does the work; this only gives it SSH access. Only
+# no longer has are removed. deploy/hostinger.sh does the work; this only gives it SSH access. Only
 # the web directory changes: DNS, email (Microsoft 365), and the domain are never touched.
 #
 # Repository secrets (Settings > Secrets and variables > Actions). The DH_ names are kept from the
@@ -68,7 +68,7 @@ jobs:
           VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
         run: |
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}" = "true" ]; then
-            ./deploy/dreamhost.sh --dry-run
+            ./deploy/hostinger.sh --dry-run
           else
-            ./deploy/dreamhost.sh
+            ./deploy/hostinger.sh
           fi

@@ -10,7 +10,7 @@ reports from aressecurity.co (never local dev, deploy previews, or the prerender
    website", time zone Mountain, currency USD. Add a **Web** data stream for
    `https://aressecurity.co`. Copy its Measurement ID (`G-...`).
 2. **Give the site the ID.** Done (2026-10-19): `.env.production` holds `VITE_GA_ID=G-V4GCEJYB3L`
-   (property "Ares Security website"), so every build carries it, on DreamHost or Netlify. Use
+   (property "Ares Security website"), so every build carries it, on Hostinger or Netlify. Use
    the snippet Google offers only for its ID: the site loads gtag.js itself, and an inline
    script would break the Content-Security-Policy.
 3. **Enhanced measurement** (Admin > Data streams > the stream > Enhanced measurement > gear):

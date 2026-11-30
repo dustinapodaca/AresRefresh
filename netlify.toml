@@ -9,12 +9,12 @@
   # Keep Chromium inside the repo so Netlify's build cache retains it
   # between deploys instead of re-downloading on every build.
   PUPPETEER_CACHE_DIR = "/opt/build/repo/.cache/puppeteer"
-  # Preview pages (src/lib/previewPages.ts): shown on Netlify, left out of the DreamHost release build.
+  # Preview pages (src/lib/previewPages.ts): shown on Netlify, left out of the release build (Hostinger).
   VITE_PREVIEW_PAGES = "true"
 
 # IndexNow ping on successful production deploys. Self-gates to a
 # no-op until aressecurity.co is the primary domain - see the plugin.
-# Production is DreamHost, where scripts/indexnow.mjs does this (run by deploy/dreamhost.sh,
+# Production is Hostinger, where scripts/indexnow.mjs does this (run by deploy/hostinger.sh,
 # 2026-11-20); Netlify only builds previews, so this plugin never sends anything.
 [[plugins]]
   package = "/netlify/plugins/indexnow"
