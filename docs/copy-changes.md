@@ -1616,3 +1616,5 @@ Colorado-wide sweep (the three-city or Front Range-only lines left after 2026-11
   (was "contract officers", easy to read as contracting officers). The escorts article stays as
   committed earlier today (30d1c1e, 48942c3); this patch's copy of it, with the base manual citation,
   was not applied.
+- /teaming Licensed row shortened (owner: too long): "Armed and unarmed, city by city across Colorado",
+  linked to the Service Areas licensing table (`/locations#licensing`, new id), as Home's proof row says.

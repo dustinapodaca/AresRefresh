@@ -1201,8 +1201,8 @@ Teaming is two companies, so the hero is two photos, not one card.
   the posts it needs as ruled links.
 - **What the prime gets.** The line on subcontracting goals as the lead, then the three certification
   numbers large in the data face (WOSB250470, WBE2303571, 21353671) with their labels, then a short
-  ledger (links in it take the row's type): licensed (each city a link to its own page; owner,
-  2026-10-26), reliability, past performance, the GSA MAS contract vehicle, and the identifiers as
+  ledger (links in it take the row's type): licensed ("Armed and unarmed, city by city across Colorado", the link to the Service Areas
+  licensing table, `/locations#licensing`; owner, 2026-11-30, was each of three cities a link, 2026-10-26), reliability, past performance, the GSA MAS contract vehicle, and the identifiers as
   a link to the Capability Statement (they live there, not here).
 - **From the contract to the first shift.** Five steps (send the contract; who we can staff and when;
   post orders written with you, with mutual non-solicitation; trained on your post; relief behind every

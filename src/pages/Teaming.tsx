@@ -81,20 +81,17 @@ const CREDIT = [
 ];
 
 type Row = { label: string; value: ReactNode; to?: string; href?: string };
-// Each city links to its own page (owner, 2026-10-26; the whole line went to Denver's).
-const CITY = (to: string, name: string) => (
-  <Link to={to} className="ds-link">
-    {name}
-  </Link>
-);
 const MORE: Row[] = [
   {
     label: 'Licensed',
+    // Short, like Home's proof row (owner, 2026-11-30; was the three cities, each a link, and "what each
+    // other city requires"): the link goes to the Service Areas licensing table, every city in one place.
     value: (
       <>
-        Armed and unarmed, in {CITY('/locations/colorado-springs', 'Colorado Springs')}, {CITY('/locations/denver', 'Denver')}, and{' '}
-        {CITY('/locations/pueblo', 'Pueblo')}, and what each other city requires{' '}
-        {CITY('/locations', 'across Colorado')}
+        Armed and unarmed,{' '}
+        <Link to="/locations#licensing" className="ds-link">
+          city by city across Colorado
+        </Link>
       </>
     ),
   },

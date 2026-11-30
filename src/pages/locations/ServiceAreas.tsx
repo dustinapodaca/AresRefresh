@@ -142,7 +142,7 @@ export default function ServiceAreas() {
           </div>
         </section>
 
-        <section className="ds-sa-rules" aria-labelledby="sa-rules-title">
+        <section id="licensing" className="ds-sa-rules" aria-labelledby="sa-rules-title">
           <div className="ds-sa-rules-head">
             <h2 id="sa-rules-title" className="ds-display-lg">Licensing, city by city</h2>
             <p className="ds-body">
