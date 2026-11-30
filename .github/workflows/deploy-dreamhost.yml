@@ -58,6 +58,8 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$DH_SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$DH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # Hostinger serves SSH on port 65002 (2026-11-29).
+          printf 'Host 82.180.138.197\n  Port 65002\n' > ~/.ssh/config && chmod 600 ~/.ssh/config
 
       - name: Build, check, and upload
         env:
