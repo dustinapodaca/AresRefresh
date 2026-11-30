@@ -4490,6 +4490,14 @@ html[data-cards] .ds-primes-panel {
      then eases back to the glass once the menu is gone (the card takes over the same glass). */
   .ds-np[data-open='true'] .ds-np-row {
     position: relative;
+    /* The hairline is drawn inside the bar, over its own background and blur, exactly as the resting
+       bar's bottom border is, so it doesn't change when the menu hands back (owner, 2026-11-29: drawn
+       below the bar over the bare page, it read brighter and dropped at the end of the ease). The bar
+       takes the border's 1px; its contents stay put. */
+    height: var(--ds-header);
+    padding-bottom: 1px;
+    box-sizing: border-box;
+    box-shadow: inset 0 -1px 0 var(--ds-glass-edge, rgb(255 255 255 / 0.1));
     background: #08090b;
     -webkit-backdrop-filter: var(--np-bar-blur);
     backdrop-filter: var(--np-bar-blur);
@@ -4513,11 +4521,12 @@ html[data-cards] .ds-primes-panel {
   /* The black moves with the menu, so the page shows below it as it folds into the line. */
   .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { background: #08090b; }
   .ds-np[data-open='true'] .ds-np-backbar { top: 0; }
+  html .ds-np[data-layout='full'] .ds-np-mobile[data-open] { border-top: 0; }
   .ds-np[data-open='true']:not([data-leaving]) .ds-np-mobile > .ds-np-drop-inner { animation: ds-np-unfold 440ms cubic-bezier(0.32, 0.72, 0, 1) both; }
   .ds-np[data-leaving] .ds-np-mobile > .ds-np-drop-inner { animation: ds-np-fold 340ms cubic-bezier(0.32, 0.72, 0, 1) both; }
   /* The line of light along the hairline (the site's fold line, ds-fold-line). */
   .ds-np[data-open='true'] .ds-np-row::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; opacity: 0;
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none; opacity: 0;
     background: linear-gradient(90deg, transparent, rgb(188 111 64 / 0.5) 30%, #e2925a 50%, rgb(188 111 64 / 0.5) 70%, transparent) no-repeat;
     background-size: 36% 100%;
   }

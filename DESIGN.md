@@ -1834,7 +1834,10 @@ Few, fast, and crisp. Four to six moments per page.
   solid black while the menu is open, so it matches the menu on any page (owner, 2026-11-29: glass
   over a light hero beside the black menu looked odd): it eases from the resting glass to black as
   the menu unfolds (260ms), holds black while the menu folds into the line, then eases back to the
-  glass slowly and evenly (520ms, from 240ms; owner, 2026-11-29: 240ms read as snappy) once the menu is gone; taps reach the page meanwhile. The open menu runs to the screen's last row of pixels (the
+  glass slowly and evenly (520ms, from 240ms; owner, 2026-11-29: 240ms read as snappy) once the menu is gone; taps reach the page meanwhile. While the menu is open
+  and closing, the bar's hairline is drawn inside the bar, over its own background, as the resting
+  bar's bottom border is, so the line doesn't change at the handoff (owner, 2026-11-29: drawn below
+  the bar over the bare page it read brighter and dropped at the end of the ease). The open menu runs to the screen's last row of pixels (the
   nav's bottom border is dropped while it is open; it let the page show through there). A line of rust light
   runs along the hairline as the menu opens and shuts, like the site's folds. Opening is the reverse:
   the menu unfolds down out of the line (440ms) at full height; the strip pinned to its foot (the
