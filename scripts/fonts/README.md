@@ -1,4 +1,4 @@
-# The site's fonts: Die Grotesk D Ares Display and Die Grotesk B Ares Text
+# The site's fonts: Die Grotesk D Ares Display and Die Grotesk D Ares Text
 
 The site is set in Klim Type Foundry's Die Grotesk (owner, 2026-11-22): style D for headlines, style B
 for text, with PP Fraktion Mono for data. The owner licensed Die Grotesk but the font files weren't at
@@ -13,7 +13,7 @@ turn up, then rebuild from those (below).
 | File | Family | Weights | What it is |
 |---|---|---|---|
 | `die-grotesk-d-ares-display-{500,600,700}.woff2` | Die Grotesk D Ares Display | 500, 600, 700 | D with +45 units (0.045em) of tracking built in, so the site's headline tracking (-0.05em, set for Inter Tight) sets at -0.005em, the owner's pick |
-| `die-grotesk-b-ares-text-{300..700}.woff2` | Die Grotesk B Ares Text | 300 to 700 | B cut to set like Inter, the text face before: scaled 5% to Inter's x-height, Inter's line metrics, per-weight tracking so running text is as wide as Inter's (within 0.4% on the site's copy), and Inter's digit widths so `ch` measures wrap where they did |
+| `die-grotesk-d-ares-text-{300..700}.woff2` | Die Grotesk D Ares Text | 300 to 700 | The text face since 2026-11-30 (owner; was B, built the same way with B's T values, tag `type-font-b-text-option`): D cut to set like Inter, the text face before: scaled 5% to Inter's x-height, Inter's line metrics, per-weight tracking so running text is as wide as Inter's (within 0.4% on the site's copy), and Inter's digit widths so `ch` measures wrap where they did |
 
 `src/fonts.css` declares them; `index.html` preloads the display 600 and the text 400 and 500. The URLs
 carry `?v=2`: bump it whenever a file changes, or browsers keep the old one.
@@ -30,9 +30,11 @@ carry `?v=2`: bump it whenever a file changes, or browsers keep the old one.
    `die/roman.woff2`. Outputs are in `built/` (D and B, 300 to 700).
 2. `track.py built/die-grotesk-d-ares-W.woff2 public/fonts/die-grotesk-d-ares-display-W.woff2 45 "Die Grotesk D Ares Display"`
    for W in 500, 600, 700.
-3. `match-inter.py built/die-grotesk-b-ares-W.woff2 public/fonts/die-grotesk-b-ares-text-W.woff2 T "Die Grotesk B Ares Text" ref/inter-latin-var.woff2 W`
-   with T = 32.1, 30.6, 21.3, 20.4, 20.1 for W = 300, 400, 500, 600, 700 (measured: the tracking that
-   makes the site's copy as wide as Inter's at each weight).
+3. `match-inter.py built/die-grotesk-d-ares-W.woff2 public/fonts/die-grotesk-d-ares-text-W.woff2 T "Die Grotesk D Ares Text" ref/inter-latin-var.woff2 W`
+   with T = about 84, 81, 71, 69, 69 for W = 300, 400, 500, 600, 700 (the tracking that makes the
+   site's copy as wide as Inter's at each weight; measured back from the files on 2026-11-30, to within
+   half a unit, since the 2026-11-22 values weren't written down). The B text face before used
+   `built/die-grotesk-b-ares-W.woff2` with T = 32.1, 30.6, 21.3, 20.4, 20.1.
 
 Both `track.py` and `match-inter.py` flatten composite glyphs first, since Die Grotesk builds i and j
 from a stem and a zero-width dot and moving only the stem left the dot behind.

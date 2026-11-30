@@ -1,7 +1,7 @@
 """Every character the built site shows, checked against the two Die Grotesk files that set it.
 
 Reads the visible text of every prerendered page in dist/ (run `npm run build` first) and reports any
-character the text face (Die Grotesk B Ares Text) or the headline face (Die Grotesk D Ares Display)
+character the text face (Die Grotesk D Ares Text) or the headline face (Die Grotesk D Ares Display)
 lacks; those would fall back to the system font. Characters the data face sets (PP Fraktion Mono) are
 included too, so a character listed may be one only the mono labels use.
 
@@ -22,7 +22,7 @@ for p in glob.glob('dist/**/*.html', recursive=True):
             text[ch] += 1
 
 bad = False
-for name in ('die-grotesk-b-ares-text-400', 'die-grotesk-d-ares-display-600'):
+for name in ('die-grotesk-d-ares-text-400', 'die-grotesk-d-ares-display-600'):
     cmap = TTFont(f'public/fonts/{name}.woff2').getBestCmap()
     missing = {c: n for c, n in text.items() if ord(c) not in cmap}
     print(f'{name}: {len(text)} characters on the site, missing {len(missing)}', ''.join(sorted(missing)) or '')

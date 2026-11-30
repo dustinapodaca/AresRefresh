@@ -1,19 +1,21 @@
 /* Self-hosted fonts (2026-10-09), so the first paint waits on no third party. */
-/* Die Grotesk (Klim), the site's type since 2026-11-22 (owner): D for headlines, B for text, as "Die
-   Grotesk D Ares Display" and "Die Grotesk B Ares Text". Built from Klim's test font and the specimen
-   PDF (scripts/fonts/README.md) and used until the licensed files turn up. Display: D with +0.045em
-   built in, so headlines tracked -0.05em (set for Inter Tight) land on -0.005em. Text: B scaled to
+/* Die Grotesk (Klim), the site's type since 2026-11-22 (owner): D for headlines and, since 2026-11-30
+   (owner), for text too (was B), as "Die Grotesk D Ares Display" and "Die Grotesk D Ares Text". Built
+   from Klim's test font and the specimen PDF (scripts/fonts/README.md) and used until the licensed
+   files turn up. Display: D with +0.045em
+   built in, so headlines tracked -0.05em (set for Inter Tight) land on -0.005em. Text: D scaled to
    Inter's x-height, with Inter's line metrics, spacing, and digit widths, so body copy sets where
-   Inter's did. The site was Inter Tight and Inter before; tag type-font-switch-option has them and the
-   switch that compared the two. */
+   Inter's did (the 2026-11-22 trial's D text cut). The site was Inter Tight and Inter before; tag
+   type-font-switch-option has them and the switch that compared them; B text is in tag
+   type-font-b-text-option. */
 @font-face { font-family: 'Die Grotesk D Ares Display'; font-style: normal; font-weight: 300 500; font-display: swap; src: url('/fonts/die-grotesk-d-ares-display-500.woff2?v=2') format('woff2'); }
 @font-face { font-family: 'Die Grotesk D Ares Display'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/die-grotesk-d-ares-display-600.woff2?v=2') format('woff2'); }
 @font-face { font-family: 'Die Grotesk D Ares Display'; font-style: normal; font-weight: 700 800; font-display: swap; src: url('/fonts/die-grotesk-d-ares-display-700.woff2?v=2') format('woff2'); }
-@font-face { font-family: 'Die Grotesk B Ares Text'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/die-grotesk-b-ares-text-300.woff2?v=2') format('woff2'); }
-@font-face { font-family: 'Die Grotesk B Ares Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/die-grotesk-b-ares-text-400.woff2?v=2') format('woff2'); }
-@font-face { font-family: 'Die Grotesk B Ares Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/die-grotesk-b-ares-text-500.woff2?v=2') format('woff2'); }
-@font-face { font-family: 'Die Grotesk B Ares Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/die-grotesk-b-ares-text-600.woff2?v=2') format('woff2'); }
-@font-face { font-family: 'Die Grotesk B Ares Text'; font-style: normal; font-weight: 700 800; font-display: swap; src: url('/fonts/die-grotesk-b-ares-text-700.woff2?v=2') format('woff2'); }
+@font-face { font-family: 'Die Grotesk D Ares Text'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/die-grotesk-d-ares-text-300.woff2?v=4') format('woff2'); }
+@font-face { font-family: 'Die Grotesk D Ares Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/die-grotesk-d-ares-text-400.woff2?v=4') format('woff2'); }
+@font-face { font-family: 'Die Grotesk D Ares Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/die-grotesk-d-ares-text-500.woff2?v=4') format('woff2'); }
+@font-face { font-family: 'Die Grotesk D Ares Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/die-grotesk-d-ares-text-600.woff2?v=4') format('woff2'); }
+@font-face { font-family: 'Die Grotesk D Ares Text'; font-style: normal; font-weight: 700 800; font-display: swap; src: url('/fonts/die-grotesk-d-ares-text-700.woff2?v=4') format('woff2'); }
 /* PP Fraktion Mono (Pangram Pangram, licensed by the owner), the data face since 2026-10-25 (was IBM
    Plex Mono). Regular and Bold only: text set at 500 shows as Regular, 600 as Bold. Latin subsets
    cut from the desktop files with fonttools, every OpenType feature kept. */

@@ -37,25 +37,25 @@ typography:
     lineHeight: 1
     letterSpacing: "-0.05em"
   title:
-    fontFamily: "'Die Grotesk B Ares Text', system-ui, sans-serif"
+    fontFamily: "'Die Grotesk D Ares Text', system-ui, sans-serif"
     fontSize: "22px (steps 24px, 28px desktop)"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   lead:
-    fontFamily: "'Die Grotesk B Ares Text', system-ui, sans-serif"
+    fontFamily: "'Die Grotesk D Ares Text', system-ui, sans-serif"
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "'Die Grotesk B Ares Text', system-ui, sans-serif"
+    fontFamily: "'Die Grotesk D Ares Text', system-ui, sans-serif"
     fontSize: "16px (steps 17px)"
     fontWeight: 400
     lineHeight: 1.55
     fontFeature: "'cv01', 'cv05', 'cv09', 'cv11', 'ss03'"
   small:
-    fontFamily: "'Die Grotesk B Ares Text', system-ui, sans-serif"
+    fontFamily: "'Die Grotesk D Ares Text', system-ui, sans-serif"
     fontSize: "14px (labels 13px)"
     fontWeight: 400
     lineHeight: 1.45
@@ -129,6 +129,12 @@ components:
 > unchanged: the font files carry the difference. Final (owner, 2026-11-22); Inter is in tag
 > `type-font-switch-option`.
 
+> **Text face now D (owner, 2026-11-30).** Die Grotesk B is replaced by Die Grotesk D Ares Text, D cut to
+> set like Inter as B was (the 2026-11-22 trial's `?font=ares-dtext`), so the site is all D. Where this
+> file names Die Grotesk B (or Inter) for text, read Die Grotesk D Ares Text; sizes, measures, and the
+> mono-to-text ratio hold (same x-height, line metrics, and 0.767em caps). B text is in tag
+> `type-font-b-text-option`.
+
 > **Home replaced (owner, 2026-10-20).** The Home is now "The Ground" (Components, "Home"). Other
 > entries that mention the Home Record cards, the Home hero strip or photo, the credential strip,
 > the Home rail, or the Home close describe the Dossier Home it replaced, kept in
@@ -167,7 +173,7 @@ PRODUCT.md, and the Mobbin board in `docs/inspiration.md`. It replaces nothing i
 
 **Key Characteristics:**
 - One true-black canvas from header to footer. No bands, no fills, no dividers.
-- Three faces with fixed jobs: Die Grotesk D states, Die Grotesk B explains, Fraktion Mono proves.
+- Three faces with fixed jobs: Die Grotesk D states (display cut), Die Grotesk D explains (text cut), Fraktion Mono proves.
 - Proof as a ledger: label column, mono values, a verification route on every row.
 - A running document rail on desktop and a running head on mobile (About, Careers; Home since
   2026-10-20 and Services since 2026-10-24 read as one scene without them; the Capability Statement
@@ -214,8 +220,8 @@ sizes are unchanged.
   - display-lg: section headlines (Record, Staffing, Careers).
   - display-md: the Coverage headline.
   - city: the three city rows (smaller on desktop, owner 2026-10-05).
-- **Text: Die Grotesk B** (was Inter with `cv01 cv05 cv09 cv11 ss03` until 2026-11-22; no feature tags
-  now, since in Die Grotesk they pick alternates). Cut to set like Inter: same x-height, line metrics,
+- **Text: Die Grotesk D Ares Text** (since 2026-11-30, owner; Die Grotesk B from 2026-11-22, Inter with
+  `cv01 cv05 cv09 cv11 ss03` before; no feature tags now, since in Die Grotesk they pick alternates). Cut to set like Inter: same x-height, line metrics,
   line length, and digit widths, so every size and measure below holds.
   - Sub-heads (ledger groups, staffing steps, divisions heading) are
     Inter 600 at 22 to 28px, -0.02em.
@@ -230,7 +236,7 @@ sizes are unchanged.
   (`font-variant-numeric: tabular-nums slashed-zero`; site-wide since 2026-10-25, owner). Labels in it are 13px or
   larger (12px only where a narrow phone needs it, like Home's Record names at 360px), and mono set
   beside the text face is 1.125 times its size (15.75px by 14px, 14.625px by 13px; inline, 1.125em) so
-  the capitals match: Fraktion's caps are 0.682em, Die Grotesk B's 0.767em (owner, 2026-11-22; it was
+  the capitals match: Fraktion's caps are 0.682em, the text face's 0.767em (owner, 2026-11-22; it was
   one step up, 14px by 13px, for Inter). Step numbers, map labels, captions, and drawing labels stay
   smaller on purpose. Inter labels are 13px or larger. Labels inside drawings show at
   about 12px on screen (owner, 2026-10-25). Exception: on phones the Services "What we staff" cards and four stages
@@ -251,7 +257,7 @@ sizes are unchanged.
   current page ending in an ellipsis; owner, 2026-10-16.)
 - Font loading (owner, 2026-11-22): self-hosted (`src/fonts.css`), `display=swap`, the first screen's
   three files preloaded in index.html so the first paint is already in them: Die Grotesk D Ares Display
-  (500, 600, 700) and Die Grotesk B Ares Text (300 to 700), Klim's Die Grotesk, licensed by the owner;
+  (500, 600, 700) and Die Grotesk D Ares Text (300 to 700; was Die Grotesk B Ares Text until 2026-11-30), Klim's Die Grotesk, licensed by the owner;
   PP Fraktion Mono (400 and 700 only, so text set at 500 shows as 400; Pangram Pangram, licensed by the
   owner). The Die Grotesk files are built from Klim's test font and the specimen PDF and named after Ares
   (`scripts/fonts/README.md`: how, the coverage check, known limits, and what to do when the licensed
