@@ -477,10 +477,11 @@ export default function NavPanel() {
         : { label: 'Request a Quote', to: '/contact' };
 
   // Everything closes on a page change, on Escape, and on a click outside the card.
+  // (The phone menu's section page is left alone here: it stays showing while the sheet dissolves
+  // over the new page, and resets once the sheet is gone, below.)
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(false);
-    setMobileMenu(null);
   }, [pathname]);
   useEffect(() => {
     const close = () => {
@@ -510,11 +511,28 @@ export default function NavPanel() {
       window.removeEventListener('pointerdown', onDown);
     };
   }, [openMenu, mobileOpen]);
-  // Phones (owner, 2026-10-13): closing the list resets it, so it always opens with every
-  // section folded. The reset waits for the close to finish so nothing jumps while it folds.
+  // Phones (owner, 2026-11-29): the sheet closes in one move, whatever closed it (a link, the X,
+  // Escape). It keeps its full-screen layout and the page it was on, and dissolves with a slight lift
+  // over the page beneath ('leaving', dossier.css), so a link out of the menu reads as one navigation:
+  // the menu fades straight into the new page. (It collapsed back into the bar before, and a link
+  // first threw it back to the main list, so a tap showed the list, a jump, then the page.)
+  // Closing also resets it, so it always opens on the main list; the reset waits until it is gone.
+  const [leaving, setLeaving] = useState(false);
+  const wasOpen = useRef(false);
   useEffect(() => {
-    if (mobileOpen) return;
-    const t = window.setTimeout(() => setMobileMenu(null), 320);
+    if (mobileOpen) {
+      wasOpen.current = true;
+      setLeaving(false);
+      return;
+    }
+    if (!wasOpen.current) return;
+    wasOpen.current = false;
+    const quick = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(min-width: 1024px)').matches;
+    if (!quick) setLeaving(true);
+    const t = window.setTimeout(() => {
+      setLeaving(false);
+      setMobileMenu(null);
+    }, quick ? 0 : 300);
     return () => window.clearTimeout(t);
   }, [mobileOpen]);
   // Once loading, decode them too, so a page that slides in paints its photos in its first frame.
@@ -625,7 +643,8 @@ export default function NavPanel() {
       <header
         className="ds ds-np"
         data-site-header
-        data-open={isOpen}
+        data-open={isOpen || leaving}
+        data-leaving={leaving || undefined}
         data-layout={layout}
         data-compact={(compact && !isOpen) || undefined}
         // Home on desktop (owner, 2026-10-23): the nav's quote button waits until the wordmark folds
@@ -726,7 +745,7 @@ export default function NavPanel() {
           </div>
 
           {/* Phones: the menu's pages, sliding over one another. */}
-          <div id="np-mobile" className="ds-np-mobile" data-open={mobileOpen || undefined} {...(mobileOpen ? {} : { inert: '' })}>
+          <div id="np-mobile" className="ds-np-mobile" data-open={mobileOpen || leaving || undefined} {...(mobileOpen ? {} : { inert: '' })}>
             <div className="ds-np-drop-inner">
               <SlideMenu panel={mobileMenu} setPanel={setMobileMenu} backRef={backRef} warm={phoneWarm} />
               {/* Phones (owner, 2026-10-13): pinned to the bottom of the open menu, so it stays on

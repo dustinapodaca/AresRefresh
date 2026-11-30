@@ -4458,3 +4458,25 @@ html[data-cards] .ds-primes-panel {
   .ds-mk-split.ds-primes-plain > .ds-tc { grid-column: 7 / span 6; }
 }
 @media (max-width: 767px) { .ds-primes-plain .ds-tc { margin-top: 16px; } }
+
+/* Phone menu closing (owner, 2026-11-29): one move. The sheet keeps its full-screen layout and the
+   page it was on, and dissolves with a slight lift over the page beneath (NavPanel's 'leaving',
+   300ms), so a link out of the menu fades straight into the new page. The card goes clear at once
+   and the menu part carries the sheet's black, so the first frame looks the same; the logo bar stays
+   put. Compositor only (opacity and transform), so a phone rendering the new page can't stall it. */
+@media (max-width: 1023px) {
+  html .ds-np[data-layout='full'][data-leaving] .ds-np-card {
+    background: transparent;
+    border-bottom-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: none;
+  }
+  .ds-np[data-leaving] .ds-np-mobile {
+    background: rgb(8 9 11 / 0.97);
+    animation: ds-np-leave 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+/* The dissolve already hid it, so the menu part folds away at once afterwards (opening still grows). */
+.ds-np-mobile:not([data-open]) { transition: none; }
+@keyframes ds-np-leave { to { opacity: 0; transform: translateY(-12px); } }
