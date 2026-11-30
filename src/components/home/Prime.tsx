@@ -390,7 +390,7 @@ export default function Prime() {
             {words('For prime contractors')}
           </h2>
           <p className="nx-prime-line">
-            <span>A woman-owned subcontractor for Front Range work.</span> Restricted-area escorts,
+            <span>A woman-owned subcontractor for work across Colorado.</span> Restricted-area escorts,
             access control officers, and relief, overflow, and surge coverage under your contract.
           </p>
           <Link to="/teaming" className="ds-btn ds-btn-primary nx-prime-cta">

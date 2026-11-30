@@ -93,7 +93,8 @@ const MORE: Row[] = [
     value: (
       <>
         Armed and unarmed, in {CITY('/locations/colorado-springs', 'Colorado Springs')}, {CITY('/locations/denver', 'Denver')}, and{' '}
-        {CITY('/locations/pueblo', 'Pueblo')}
+        {CITY('/locations/pueblo', 'Pueblo')}, and what each other city requires{' '}
+        {CITY('/locations', 'across Colorado')}
       </>
     ),
   },
@@ -175,8 +176,8 @@ function Hero() {
         </h1>
         <div className="tb-hero-side">
           <p className="tb-lead">
-            A minority woman-owned security subcontractor for primes, guard companies, and builders on
-            Colorado&rsquo;s Front Range: restricted-area escorts, access control officers, and relief,
+            A minority woman-owned security subcontractor for primes, guard companies, and builders
+            across Colorado, from the Front Range to the Western Slope: restricted-area escorts, access control officers, and relief,
             overflow, and surge coverage.
           </p>
           <div className="tb-actions">

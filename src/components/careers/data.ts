@@ -21,12 +21,12 @@ export const ROLES: Role[] = [
   {
     title: 'Armed Security Officer',
     line: 'Licensed armed posts at commercial and public-sector sites. Range training provided for licensing.',
-    where: 'Colorado Springs · Denver · Pueblo',
+    where: 'Across Colorado',
   },
   {
     title: 'Unarmed Security Officer',
-    line: 'Posted and patrol coverage for retail, industrial, and institutional sites. A customer-facing role.',
-    where: 'Colorado Springs · Denver · Pueblo',
+    line: 'Posted coverage at building entries, gates, and retail, industrial, and institutional sites. A customer-facing role.',
+    where: 'Across Colorado',
   },
   {
     // Renamed from "TS Cleared Security Escort" (copy audit, owner 2026-10-10); the

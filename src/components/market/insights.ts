@@ -73,6 +73,10 @@ const U2 = { updated: '2026-11-19', updatedLabel: 'November 19, 2026' };
 // Copilot citations, and the questions buyers ask. Set to the deploy date, with the switching
 // article's date, when it goes live.
 const U3 = { updated: '2026-11-29', updatedLabel: 'November 29, 2026' };
+// The restricted-areas pass (owner, 2026-11-30): the military escorts article reframed around restricted
+// areas, and the construction, access control, and primes articles brought in line with what Ares does.
+// Set to the deploy date when it goes live.
+const U4 = { updated: '2026-11-30', updatedLabel: 'November 30, 2026' };
 
 // Primary sources, shared across articles.
 const SRC = {
@@ -192,6 +196,7 @@ export const INSIGHTS: Insight[] = [
     category: 'Operations',
     date: '2026-11-19',
     dateLabel: 'November 19, 2026',
+    ...U4,
     summary: 'Badges and card readers set the rules for who gets in. An access control officer applies them at the door or gate, handles what the system cannot, and logs who came and went. What the post covers, and when a site needs one.',
     body: [
       { p: 'An access control officer decides who and what gets into a site. Badges, card readers, and visitor software set the rules; the officer is the person at the door or gate who applies them, handles everything the system cannot, and keeps a record of who came and went.' },
@@ -226,7 +231,7 @@ export const INSIGHTS: Insight[] = [
       ] },
       { h: 'Federal buildings and military installations' },
       { p: 'Federal sites add rules of their own. Since May 7, 2025, a state driver’s license or ID card used to enter a federal facility that checks identification must be REAL ID compliant. A passport or another acceptable document works instead. Federal employees and contractors carry a PIV card, the credential the federal standard (FIPS 201) sets for physical access to federally controlled facilities.' },
-      { p: 'On military installations, unescorted access takes proof of identity, a determination of fitness from a review of the person’s records, and an acceptable purpose, under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3). Installations turn visitors away at the gate when their ID is not REAL ID compliant and they have no other acceptable document. Restricted areas inside a base have entry rules of their own, and people who do not meet them may enter only as the installation allows, often under escort.' },
+      { p: 'On military installations, unescorted access takes proof of identity, a determination of fitness from a review of the person’s records, and an acceptable purpose, under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3). Installations turn visitors away at the gate when their ID is not REAL ID compliant and they have no other acceptable document. Restricted areas inside a base are a second check: only people authorized for unescorted entry to the area may go in alone, and Security Forces verify identities and authorizations at its entry control point. Everyone else goes in under escort. On a construction or maintenance job inside a restricted area, contract security officers often handle the crew’s side of that entry, checking who needs an escort, inspecting what comes in, and keeping the log, alongside Security Forces.' },
       { p: 'Nonmilitary federal facilities set their protection through the Interagency Security Committee’s Risk Management Process, the standard for deciding a facility’s security level and the countermeasures that go with it. The access rules an officer enforces there come from that process and the agency’s own policy.' },
       { h: 'What to put in the post orders' },
       { list: [
@@ -271,12 +276,15 @@ export const INSIGHTS: Insight[] = [
     // and 19.001 (limitations on subcontracting, similarly situated), 52.222-41 (SCA flow-down); the 5%
     // goal from SBA's WOSB page; Denver's goals from DSBO. Ares facts as on /teaming and the Capability
     // Statement; the base stays unnamed and there are no clearance claims (DESIGN.md, Clearances).
+    // 2026-11-30 (owner): which wage rules cover security posts on a construction contract, from DOL's
+    // Davis-Bacon Field Operations Handbook (15e11, 15a03); Ares now licensed Colorado-wide, not three cities.
     slug: 'what-primes-look-for-security-subcontractor',
     service: 'teaming',
     title: 'What prime contractors look for in a small-business security subcontractor.',
     category: 'Federal & teaming',
     date: '2026-11-09',
     dateLabel: 'November 9, 2026',
+    ...U4,
     summary: 'Primes bring in a security subcontractor to staff posts and to meet small-business goals. What they check before naming one in a proposal: whether the work counts, whether the status can be verified, and whether the posts will be covered.',
     body: [
       { p: 'Prime contractors bring in a security subcontractor for two reasons: to staff posts they cannot cover with their own people, and to meet the small-business goals in their contract. A good subcontractor does both, and a prime checks both before it names one in a proposal.' },
@@ -310,16 +318,20 @@ export const INSIGHTS: Insight[] = [
       ] },
       { h: 'Will it work under the prime’s contract?' },
       { p: 'A subcontractor works to the prime’s contract, not its own habits. On a federal service contract, the Service Contract Labor Standards clause goes into every subcontract the statute covers, so the subcontractor pays the wages and benefits in the contract’s wage determination. Primes also look for a subcontractor that writes the post orders with them, trains its officers on the post, keeps the logs the contract calls for, and will sign a mutual non-solicitation agreement for the people on the shared contract.' },
+      { h: 'On a construction contract, which wage rules cover the officers?' },
+      { p: 'Teaming a security subcontractor onto a federal construction program raises a labor question builders do not usually face. Under the Labor Department’s Davis-Bacon guidance, guards whose duties are only watching or guarding are not laborers or mechanics, so the project’s Davis-Bacon wage rates do not cover them. A guard who also does manual work on the project is paid as a laborer or mechanic for that time. The Contract Work Hours and Safety Standards Act does still cover guards on contracts over $100,000, so overtime past 40 hours in a week applies.' },
+      { p: 'Which wage standard does cover the posts is a question for the contracting officer, so settle it with the prime before pricing. The answer sets the officers’ wages, health and welfare, and paid leave, and a subcontractor that has priced posts under a federal construction program already knows to ask.' },
       { h: 'Can it answer before the proposal is due?' },
       { p: 'Teaming often happens on a proposal deadline. A subcontractor that can send its capability statement, identifiers, past performance, and pricing for the posts in time is easier to name in a bid.' },
       { h: 'How Ares answers these' },
       { p: 'Ares is a minority woman-owned small business: SBA-certified as a woman-owned small business (WOSB250470), WBENC-certified as a Women’s Business Enterprise (WBE2303571), and certified by Denver as an M/WBE and SBE (B2G vendor 21353671). We are active on SAM.gov (UEI XQXDN6E33SF4, CAGE 9KL18) and hold GSA MAS contract 47QSMS25D009Q under SIN 561612.' },
-      { p: 'Since 2025, Ares has provided restricted-area escort and access control on a Space Force base in Colorado, as a subcontractor on a federal construction program. We are licensed and bonded for armed and unarmed security in Colorado Springs, Denver, and Pueblo. We write the post orders with the prime, a member of our leadership trains each officer on the post before the first shift, and every contract has on-call coverage behind it. Since 2021 we have missed fewer than 1% of shifts, and we are open to a mutual non-solicitation agreement on a shared contract.' },
+      { p: 'Since 2025, Ares has provided restricted-area escort and access control on a Space Force base in Colorado, as a subcontractor on a federal construction program. We are licensed and bonded for armed and unarmed security in Colorado Springs, Denver, and Pueblo, hold what each other city we staff across Colorado requires, and get licensed in a new city before its posts start. We write the post orders with the prime, a member of our leadership trains each officer on the post before the first shift, and every contract has on-call coverage behind it. Since 2021 we have missed fewer than 1% of shifts, and we are open to a mutual non-solicitation agreement on a shared contract.' },
     ],
     faq: [
       { q: 'When does a prime contractor need a small-business subcontracting plan?', a: 'On a federal contract expected to exceed $900,000 ($2 million for construction), unless the prime is itself a small business. The plan sets goals for small businesses and for women-owned, small disadvantaged, HUBZone, veteran-owned, and service-disabled veteran-owned small businesses.' },
       { q: 'Does a woman-owned security subcontractor count toward a prime’s goals?', a: 'Yes. Work subcontracted to a women-owned small business counts toward both the small-business goal and the women-owned small business goal in the prime’s subcontracting plan.' },
       { q: 'How much of a set-aside services contract can a small prime subcontract?', a: 'A small prime on a set-aside services contract may not pay more than 50% of what the government pays it to subcontractors that are not similarly situated. A small-business subcontractor is similarly situated on a small-business set-aside, and a women-owned small business on a women-owned set-aside.' },
+      { q: 'Do Davis-Bacon wage rates apply to security guards on a construction project?', a: 'Not to guards whose duties are only watching or guarding. The Labor Department does not count them as laborers or mechanics under Davis-Bacon, though a guard who also does manual work on the project is paid the wage determination rate for that time, and on contracts over $100,000 the Contract Work Hours and Safety Standards Act still covers guards for overtime past 40 hours a week. Ask the contracting officer which wage standard covers the security posts before pricing them.' },
       { q: 'How does a prime check a subcontractor’s small-business status?', a: 'It may rely on the subcontractor’s current representations in writing or in SAM.gov. Most primes also look the company up on SAM.gov and SBA’s Small Business Search, and confirm other certifications, such as WBENC or Denver M/WBE, with the certifier.' },
     ],
     sources: [
@@ -328,6 +340,10 @@ export const INSIGHTS: Insight[] = [
       { label: 'FAR 52.219-14, Limitations on Subcontracting (Acquisition.gov)', url: 'https://www.acquisition.gov/far/52.219-14' },
       { label: 'FAR 19.001, Definitions: similarly situated entity (Acquisition.gov)', url: 'https://www.acquisition.gov/far/19.001' },
       { label: 'FAR 52.222-41, Service Contract Labor Standards (Acquisition.gov)', url: 'https://www.acquisition.gov/far/52.222-41' },
+      // FOH 15e11 (guards and watchmen whose duties are solely guarding are not laborers or mechanics under
+      // DBRA; manual work on the project is paid at the wage determination rate) and 15a03 (CWHSSA covers
+      // watchmen and guards), checked 2026-11-30.
+      { label: 'Field Operations Handbook, Chapter 15: Davis-Bacon and Contract Work Hours and Safety Standards Acts, 15e11 (Department of Labor)', url: 'https://www.dol.gov/agencies/whd/field-operations-handbook/Chapter-15' },
       { label: 'Women-Owned Small Business Federal Contract program (SBA)', url: 'https://www.sba.gov/federal-contracting/contracting-assistance-programs/women-owned-small-business-federal-contract-program' },
       { label: 'Prime and subcontracting (SBA)', url: 'https://www.sba.gov/federal-contracting/contracting-guide/prime-subcontracting' },
       { label: 'Small Business Search (SBA)', url: 'https://search.certifications.sba.gov/' },
@@ -629,7 +645,7 @@ export const INSIGHTS: Insight[] = [
       { p: 'Get an answer for your posts, not a general promise. Posts we already staff are covered the same shift from our relief schedule. A new post usually takes about a week, because every officer trains on the site first.' },
       { p: 'Since 2021, Ares has missed fewer than 1% of shifts, with on-call scheduling in every contract.' },
       { h: 'For prime contractors and other security companies' },
-      { p: 'Relief and surge work is often subcontracted. If you hold the contract, check that the subcontractor is licensed in the city where the site is, will work under your post orders, and counts toward your small-business goals. Ares is an SBA-certified woman-owned small business (WOSB250470) and a WBENC-certified Women\u2019s Business Enterprise (WBE2303571), licensed and bonded in Colorado Springs, Denver, and Pueblo.' },
+      { p: 'Relief and surge work is often subcontracted. If you hold the contract, check that the subcontractor is licensed in the city where the site is, will work under your post orders, and counts toward your small-business goals. Ares is an SBA-certified woman-owned small business (WOSB250470) and a WBENC-certified Women\u2019s Business Enterprise (WBE2303571), licensed and bonded in Colorado Springs, Denver, and Pueblo, and holding what each other city we staff across Colorado requires.' },
     ],
     faq: [
       { q: 'How fast can Ares cover a call-out?', a: 'Posts we already staff are covered the same shift from our relief schedule. A new post usually takes about a week, because every officer trains on the site first.' },
@@ -666,7 +682,7 @@ export const INSIGHTS: Insight[] = [
         'Isolated posts at night, far from help.',
         'A history of violence or armed incidents at or near the site.',
       ] },
-      { p: 'Lobbies, offices, most retail, construction sites, and events are usually well served by trained, visible unarmed officers.' },
+      { p: 'Lobbies, offices, building entries, most retail, and construction sites are usually well served by trained, visible unarmed officers.' },
       { h: 'Check what you are required to have' },
       { p: 'Read the solicitation, the lease, and the insurance policy before deciding. Some federal posts and contracts specify armed officers. Some properties and insurers prohibit firearms on site. Either requirement settles the question.' },
       { h: 'Weigh the cost of getting it wrong' },
@@ -772,7 +788,7 @@ export const INSIGHTS: Insight[] = [
     title: 'Construction site security: a checklist for every phase of a build.',
     category: 'Operations',
     ...D,
-    ...U3,
+    ...U4,
     summary: 'An active build is open in ways a finished building is not. A checklist for the gate, the perimeter, and after hours, copper and wire theft, how coverage should change as the site does, and what changes on a military installation or federal site.',
     body: [
       { p: 'An active build is open in ways a finished building is not. Fences move, gates change, and equipment and materials sit on the ground overnight. Most theft and trespass happen in the hours nobody is there.' },
@@ -803,7 +819,7 @@ export const INSIGHTS: Insight[] = [
       { h: 'Change coverage as the site changes' },
       { p: 'A build at excavation needs different coverage than a build at fit-out. Revisit the post orders and staffing whenever gates, hours, or the value on site change.' },
       { h: 'Building on a military installation or federal site' },
-      { p: 'Federal construction adds access rules of its own. Every worker needs the installation’s pass before the first day, and restricted areas inside a base have their own entry rules. Workers who do not meet them may enter only as the installation allows, often under escort. On a busy job that can mean escorts every shift, and many general contractors staff escorts and gate control as a security post so the trades keep working. On a federal contract, a small-business security subcontractor can also count toward the prime’s subcontracting goals.' },
+      { p: 'Federal construction adds access rules of its own. Every worker needs base access before the first day, and most crews get through the gate on their own pass. The escorts are for restricted areas inside the base, which admit only people authorized for unescorted entry to that area. Workers without that authorization can still work there under an escort, and on a busy job that can mean escorts every shift. Many general contractors staff restricted-area escorts and access control as a security post so the trades keep working. On a federal contract, a small-business security subcontractor can also count toward the prime’s subcontracting goals.' },
       { p: 'Ares staffs armed and unarmed security across Colorado and holds what each city requires. Since 2025, Ares has provided restricted-area escort and access control on a Space Force base in Colorado, as a subcontractor on a federal construction program.' },
     ],
     faq: [
@@ -812,7 +828,7 @@ export const INSIGHTS: Insight[] = [
       { q: 'Does a construction site need a guard or a patrol?', a: 'It depends on the phase and the value on site. A staffed gate controls who enters during work hours; after hours, a site needs an officer on post or a patrol that checks it on a schedule and responds to alarms. Many builds use both at different phases.' },
       { q: 'What should a construction gate officer log?', a: 'Every person, vehicle, and delivery that enters, checked against a list, with the time.' },
       { q: 'How do you protect a construction site from copper theft?', a: 'Have wire and copper delivered close to when it goes in, lock it in a container or cage out of sight, and keep it on a perimeter round or under an officer’s eye after hours. Copper theft rose sharply in Colorado in 2026, with Colorado Springs among the hardest hit.' },
-      { q: 'Do construction workers need an escort on a military base?', a: 'Workers without unescorted access to the installation, or to a restricted area inside it, may enter only as the installation allows, often under escort. Many contractors staff escorts as a security post.' },
+      { q: 'Do construction workers need an escort on a military base?', a: 'Usually only inside restricted areas. Most crews get onto the base on their own pass, but a restricted area admits only people authorized for unescorted entry to it, so workers without that authorization work there under an escort. Many contractors staff those escorts as a security post.' },
     ],
     sources: [
       { label: 'DoDM 5200.08, Volume 3: Physical Security Program: Access to DoD Installations', url: 'https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520008_vol3.pdf' },

@@ -1580,3 +1580,39 @@ and URL (it ranks for "can you escort someone on a military base" and "military 
   under the seats, trunk, undercarriage with a mirror); people and vehicles searched again on exit;
   each custody handoff logged with the escort, place, times, and head count; a supervisor signs the
   record. The Ares section adds that every crew has that record.
+
+## 2026-11-30: Insights brought in line with what Ares does; Colorado-wide sweep (owner)
+
+Insights (`U4`, "Updated November 30, 2026", on each article with a real change):
+- Construction site security: the federal section and its FAQ now say crews get on base on their own
+  pass and the escorts are for restricted areas (was: workers without installation access go under
+  escort).
+- Access control officer: the federal section adds the restricted-area entry control point, Security
+  Forces verifying, and contract officers handling the crew's side of entry.
+- What primes look for: new section "On a construction contract, which wage rules cover the officers?"
+  and its FAQ, from DOL's Field Operations Handbook ch. 15 (15e11: guards whose duties are solely
+  guarding are not laborers or mechanics under DBRA, manual work on the project paid at the wage
+  determination rate; 15a03: CWHSSA covers guards), with the source added. The Ares paragraph now says
+  Ares holds what each other city requires and gets licensed in a new city before its posts start.
+- Armed or unarmed: "events" dropped from the unarmed list (Ares is moving away from event work);
+  building entries in its place. No date change.
+- Relief & surge: the Ares line adds the other cities across Colorado. No date change.
+
+Colorado-wide sweep (the three-city or Front Range-only lines left after 2026-11-22):
+- /teaming hero: "builders across Colorado, from the Front Range to the Western Slope" (was "on
+  Colorado's Front Range"); the Licensed row adds "and what each other city requires across Colorado"
+  (to /locations).
+- Home, For prime contractors: "A woman-owned subcontractor for work across Colorado." (was "for
+  Front Range work").
+- Armed and Unarmed role pages: the city FAQs keep their questions (search phrasing) and now answer
+  Colorado-wide.
+- Careers: Armed and Unarmed roles read "Across Colorado" (were the three cities); the Unarmed line no
+  longer leads with patrol.
+- Left as they are, because they are accurate: licensing lines that name the three cities that license
+  security companies (and where Ares is a training provider), the city pages, footer links, and the
+  regional lists that already name all ten cities.
+- Fixed on import: the CWHSSA overtime line says "on contracts over $100,000" (FOH 15a03(b)); 15e11 and
+  15a03 checked on DOL's Chapter 15 page. The access control article says "contract security officers"
+  (was "contract officers", easy to read as contracting officers). The escorts article stays as
+  committed earlier today (30d1c1e, 48942c3); this patch's copy of it, with the base manual citation,
+  was not applied.

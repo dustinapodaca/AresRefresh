@@ -83,7 +83,7 @@ export const ROLE_PAGES: RolePageData[] = [
       },
       {
         q: 'Do you provide armed officers in Denver and Pueblo?',
-        a: 'Yes. Ares is licensed and bonded for armed security in Colorado Springs, Denver, and Pueblo, and is an approved armed training provider in each. Colorado has no statewide license, so each city licenses security companies itself; the license numbers are on each city\u2019s page.',
+        a: 'Yes. Ares is licensed and bonded for armed security in Colorado Springs, Denver, and Pueblo, and is an approved armed training provider in each, and holds what each other city it staffs across Colorado requires. Colorado has no statewide license, so each city licenses security companies itself; the license numbers are on each city\u2019s page.',
       },
       {
         q: 'Who trains them?',
@@ -117,7 +117,7 @@ export const ROLE_PAGES: RolePageData[] = [
       },
       {
         q: 'Do you provide unarmed officers in Colorado Springs, Denver, and Pueblo?',
-        a: 'Yes. Ares is based in Colorado Springs and licensed and bonded for unarmed and armed security in Colorado Springs, Denver, and Pueblo, with officers trained on each post before the first shift. Sites elsewhere on the Front Range can ask; we will tell you plainly whether we can staff them.',
+        a: 'Yes. Ares is based in Colorado Springs and licensed and bonded for unarmed and armed security in Colorado Springs, Denver, and Pueblo, with officers trained on each post before the first shift. We staff sites across Colorado, from the Front Range to the Western Slope and the San Luis Valley, and hold what each city requires.',
       },
       GSA_FAQ,
     ],
