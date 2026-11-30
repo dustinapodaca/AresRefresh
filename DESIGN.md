@@ -1836,9 +1836,12 @@ Few, fast, and crisp. Four to six moments per page.
   same way; it opens by rolling down from behind the bar at full height (420ms), and it reopens on the
   main list. The strip pinned to its foot (the phone, the email, Request a Quote) waits until the
   sheet is down, then rises from the bottom edge (380ms, from 280ms; owner, 2026-11-29: the big white
-  button showing from the first frame was too much), and fades as it drops toward the bottom when it closes (140ms). As the sheet rolls up, the logo
-  bar eases from the open menu's black into the bar's resting glass, so the handoff doesn't blink
-  (owner, 2026-11-29: it dropped to clear, then faded its glass back in). Between the policy pages (/privacy,
+  button showing from the first frame was too much), and fades as it drops toward the bottom when it closes (140ms). The logo bar never changes:
+  it is the resting bar's glass while the menu opens and closes, and the sheet rolls through the
+  bar's strip, from above the screen and back up past it, so the bar darkens and clears as the
+  sheet's edge passes behind it, a wipe rather than a snap (owner, 2026-11-29: the bar was solid
+  black while open and snapped to the see-through glass as the menu closed). Once the sheet is down
+  the bar turns solid over the black, so a long menu page scrolls behind a solid bar. Between the policy pages (/privacy,
   /terms, /accessibility) on phones and tablets, no transition at all (owner, 2026-10-09). A link to the page already open closes
   the menu and scrolls to the top. Not on the first load; nothing under reduced motion.
   `src/components/SmoothAnchors.tsx`.

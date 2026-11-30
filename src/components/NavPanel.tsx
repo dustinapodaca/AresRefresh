@@ -534,7 +534,7 @@ export default function NavPanel() {
     const t = window.setTimeout(() => {
       setLeaving(false);
       setMobileMenu(null);
-    }, quick ? 0 : 320);
+    }, quick ? 0 : 340);
     return () => window.clearTimeout(t);
   }, [mobileOpen]);
   // Once loading, decode them too, so a page that slides in paints its photos in its first frame.

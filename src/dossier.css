@@ -4459,60 +4459,61 @@ html[data-cards] .ds-primes-panel {
 }
 @media (max-width: 767px) { .ds-primes-plain .ds-tc { margin-top: 16px; } }
 
-/* Phone menu, opening and closing (owner, 2026-11-29): one solid sheet. It rolls down from behind the
-   logo bar at its full height (so the strip with the phone and Request a Quote is at the foot from
-   the first frame; the panel used to grow, carrying the strip down the screen), and rolls back up
-   behind the bar to close, uncovering the page from its foot; after a link, the new page. Only the
-   sheet moves: nothing fades through it (a fade put the menu's text over the page's mid-way) and
-   nothing re-lays out (it used to collapse into the bar, jumping as it lost its full-screen size).
-   The card goes clear on phones and the sheet carries the black; the logo bar stays solid above it.
-   Transform only, so a phone busy drawing the new page can't stall it. NavPanel holds 'leaving'
-   while it rolls up. */
+/* Phone menu, opening and closing (owner, 2026-11-29): one solid sheet passing behind the logo bar.
+   - The bar never changes: it is the resting bar's glass (the same tint and blur) open or closed.
+     The sheet is what goes dark behind it. It rolls down from above the screen, through the bar's
+     strip and into place, and rolls back up the same way, so the bar darkens and clears as the
+     sheet's edge passes behind it, a wipe rather than a snap. (The bar was solid black while open
+     and had to change to the glass when it closed, which read as a snap from black to see-through.)
+     The sheet reaches up behind the bar (::before), so the open bar is black glass over black.
+   - Full height from the first frame, so the strip with the phone and Request a Quote never rides
+     down the screen (the panel used to grow); nothing fades through it (a fade put the menu's text
+     over the page's mid-way); nothing re-lays out (it used to collapse into the bar, jumping).
+   - Transform only, so a phone busy drawing a new page can't stall it. NavPanel holds 'leaving'
+     while it rolls up. The card goes clear on phones; the sheet carries the black. */
 @media (max-width: 1023px) {
-  .ds-np-mobile { transition: none; }
+  .ds-np { --np-bar-glass: rgb(8 9 11 / 0.72); --np-bar-blur: blur(24px) saturate(1.3); }
+  html[data-liquid='true'] .ds-np { --np-bar-glass: rgb(8 9 11 / 0.42); --np-bar-blur: blur(18px) saturate(1.4); }
+  .ds-np-card, .ds-np-mobile { transition: none; }
   html .ds-np[data-layout='full'][data-open='true'] .ds-np-card {
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   html .ds-np[data-layout='full'][data-leaving] .ds-np-card { border-bottom-color: transparent; }
-  .ds-np[data-open='true'] .ds-np-mobile { background: #08090b; }
-  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mobile { animation: ds-np-roll-down 420ms cubic-bezier(0.32, 0.72, 0, 1) both; }
-  .ds-np[data-leaving] .ds-np-mobile { animation: ds-np-roll-up 320ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+  .ds-np[data-open='true'] .ds-np-row {
+    background: var(--np-bar-glass);
+    -webkit-backdrop-filter: var(--np-bar-blur);
+    backdrop-filter: var(--np-bar-blur);
+  }
+  .ds-np[data-open='true'] .ds-np-mobile { position: relative; background: #08090b; }
+  .ds-np[data-open='true'] .ds-np-mobile::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--ds-header);
+    background: #08090b; pointer-events: none;
+  }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mobile { animation: ds-np-roll-down 440ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+  .ds-np[data-leaving] .ds-np-mobile { animation: ds-np-roll-up 340ms cubic-bezier(0.32, 0.72, 0, 1) both; }
 }
+/* Once the sheet is down the bar turns solid (it is over the sheet's black then, so nothing shows),
+   so a long menu page scrolls behind a solid bar (owner, 2026-10-15); it is glass again the moment
+   the sheet starts back up. */
+@media (max-width: 1023px) {
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-row { animation: ds-np-bar-solid 440ms step-end both; }
+}
+@keyframes ds-np-bar-solid { to { background-color: #08090b; } }
+@keyframes ds-np-roll-down { from { transform: translateY(calc(-100% - var(--ds-header))); } }
+@keyframes ds-np-roll-up { to { transform: translateY(calc(-100% - var(--ds-header))); } }
 /* The strip pinned to the sheet's foot (the phone, the email, Request a Quote) waits until the sheet
    is down, then rises into place from the bottom edge of the screen (owner, 2026-11-29: the big
    white button showing from the first frame of the roll was too much). On close it fades as it drops
-   toward the bottom, so it is gone before the sheet has lifted far. It is clipped by the sheet, so it never shows below it. */
+   toward the bottom, so it is gone before the sheet has lifted far. The sheet clips it. */
 @media (max-width: 1023px) {
-  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mbtns { animation: ds-np-strip-in 380ms cubic-bezier(0.32, 0.72, 0, 1) 280ms both; }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mbtns { animation: ds-np-strip-in 380ms cubic-bezier(0.32, 0.72, 0, 1) 300ms both; }
   .ds-np[data-leaving] .ds-np-mbtns { animation: ds-np-strip-out 140ms cubic-bezier(0.32, 0.72, 0, 1) both; }
 }
 @keyframes ds-np-strip-in { from { transform: translateY(100%); } }
 @keyframes ds-np-strip-out { to { opacity: 0; transform: translateY(40%); } }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
-  .ds-np-mobile, .ds-np-mbtns, .ds-np-row { animation: none !important; }
+  .ds-np-mobile, .ds-np-mbtns { animation: none !important; }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-row { animation: none; background: #08090b; }
 }
-/* The logo bar hands back to the resting bar without a blink (owner, 2026-11-29). While the sheet
-   rolls up, the bar's solid black eases into the resting glass (the same tint and blur), and when
-   the menu is gone the card takes the glass at once (no fade on phones). The bar used to drop to
-   clear the moment the roll ended and fade its glass back in. */
-@media (max-width: 1023px) {
-  .ds-np-card { transition: none; }
-  .ds-np[data-leaving] .ds-np-row {
-    background: rgb(8 9 11 / 0.72);
-    -webkit-backdrop-filter: blur(24px) saturate(1.3);
-    backdrop-filter: blur(24px) saturate(1.3);
-    animation: ds-np-bar-settle 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
-  }
-  html[data-liquid='true'] .ds-np[data-leaving] .ds-np-row {
-    background: rgb(8 9 11 / 0.42);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
-    backdrop-filter: blur(18px) saturate(1.4);
-  }
-}
-/* From the open bar's black to whatever the rule above sets (a keyframe, not a transition, so it
-   always starts from black). */
-@keyframes ds-np-bar-settle { from { background-color: #08090b; } }
-@keyframes ds-np-roll-down { from { transform: translateY(-100%); } }
-@keyframes ds-np-roll-up { to { transform: translateY(-100%); } }
