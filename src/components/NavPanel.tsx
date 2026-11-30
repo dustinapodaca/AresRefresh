@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import Arrow from './Arrow';
 import PhoneIcon from './PhoneIcon';
@@ -517,9 +517,11 @@ export default function NavPanel() {
   // the new page. (It collapsed back into the bar before, and a link first threw it back to the main
   // list, so a tap showed the list, a jump, then the page.)
   // Closing also resets it, so it always opens on the main list; the reset waits until it is gone.
+  // A layout effect, so 'leaving' is set before the browser paints: with a plain effect a frame (up
+  // to ~60ms after a link) painted the menu fully closed, then it came back and rolled up, a flash.
   const [leaving, setLeaving] = useState(false);
   const wasOpen = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (mobileOpen) {
       wasOpen.current = true;
       setLeaving(false);
