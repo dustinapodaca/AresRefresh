@@ -111,8 +111,10 @@ a.sv-close-call { font-size: 15.75px; }
 @media (max-width: 767px) {
   .sv-close-photo { height: 360px; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 72%, transparent 100%); }
   .sv-close-caption { top: 64px; }
-  /* Phones: the cities sit under the photo, one per row. */
-  .sv-close-cities { position: static; grid-template-columns: 1fr; gap: 0; margin-top: -40px; padding-bottom: 24px; }
+  /* Phones: the cities sit under the photo, one per row. Relative, not static, so the list keeps its
+     z-index above the photo it overlaps by 40px; static, the photo covered the top of the first link
+     (owner, 2026-11-30: Front Range only clicked at its foot). inset: auto drops the desktop offsets. */
+  .sv-close-cities { position: relative; inset: auto; grid-template-columns: 1fr; gap: 0; margin-top: -40px; padding-bottom: 24px; }
   .sv-close-city a { padding: 16px 0 18px; gap: 8px; }
   .sv-close-name { font-size: clamp(30px, 8.6vw, 40px); white-space: nowrap; }
   .sv-close-actions .ds-btn { flex: 1 1 100%; }
