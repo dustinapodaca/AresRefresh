@@ -1462,12 +1462,16 @@ previous page's. New framing copy (N):
 
 - New article at /insights/switching-security-companies, "Switching security companies: what the first 30
   days should look like." (Buying security). From the buyer-demand research: the reader already has a
-  security company and is ready to change (a warm lead), and the reasons buyers leave are the four
-  complaints on About. Sections: signs it is time to switch, read your current contract first (term,
-  notice, auto-renewal, early exit, no-hire clause, who owns keys and logs), line up the new company before
-  the old one leaves (one-shift handover, no gap), keeping the officers you like (Colorado Springs' transfer
-  application, from the City's license page), before the first shift, the first week, weeks two to four,
-  the 30-day review, and Switching to Ares (facts already on the site). Four FAQs, its own plate (the old
+  security company and is planning a change. Sections: when a change makes sense, review your current
+  contract (term, notice, auto-renewal, early exit, no-hire clause, who owns keys and logs), plan the
+  transition before you give notice (a single shift change, no gap), retaining current officers (Colorado
+  Springs' transfer application, from the City's license page), before the first shift, the first week,
+  weeks two to four, the 30-day review, and How Ares starts a new post (facts already on the site).
+  Rewritten on import (owner, 2026-11-29): the draft opened on what clients who came to us from another
+  company said and closed on "Tell us when your current contract ends", which read as courting another
+  company's clients. It is now a neutral guide to changing providers ("provider", "outgoing" and
+  "incoming"), fair to the current company (raise problems with it first), and the Ares section only
+  describes how a post starts. Four FAQs, its own plate (the old
   company's line ending at a rust handover where the new one begins, a check at day 30), routes.json title
   and description, llms.txt. Its quote button names the article like every other (`?from=`).
 - A drafted escorted-access article (airports, utilities, data centers, federal sites) was cut the same day

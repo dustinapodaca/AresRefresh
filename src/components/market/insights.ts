@@ -105,9 +105,10 @@ const D = { date: '2026-10-08', dateLabel: 'October 8, 2026' };
 export const INSIGHTS: Insight[] = [
   {
     // Twelfth article (owner, 2026-11-29): switching security companies, picked from the buyer-demand
-    // research as the next lead piece. The reader already has a security company and is ready to
-    // change, so it is a warm lead, and the reasons buyers leave are the ones Ares answers (the four
-    // complaints on About, "What we do differently"). It replaces a drafted escorted-access article,
+    // research as the next lead piece: the reader already has a security company and is planning a
+    // change. Written as a neutral guide to changing providers (owner, 2026-11-29: the first draft
+    // opened on what clients who came to us said, which read as courting another company's clients;
+    // not the tone). It replaces a drafted escorted-access article,
     // cut the same day as too close to the military escorts article (its planner and access-list
     // section moved there). General, checkable practice plus Ares facts already on the site: the site
     // walk, post orders written with the client, training on the post by leadership, leadership on the
@@ -119,54 +120,54 @@ export const INSIGHTS: Insight[] = [
     category: 'Buying security',
     date: '2026-11-29',
     dateLabel: 'November 29, 2026',
-    summary: 'When to change security companies, what to check in your current contract before you give notice, keeping the officers you like, and what the first 30 days with a new company should look like.',
+    summary: 'How to change security providers without a gap in coverage: what to review in the current contract, how to plan the transition, retaining current officers, and what the first 30 days should include.',
     body: [
-      { p: 'The clients who came to us from another security company told us the same few things: the officer didn’t show and no one called, it was a new face every week, they only heard from the company when the invoice came, and when something went wrong nobody picked up. Changing companies fixes that only if the handover is planned. Here is what to check before you give notice, and what the first 30 days with the new company should look like.' },
-      { h: 'Signs it is time to switch' },
+      { p: 'Changing security providers is mostly a matter of timing. Planned well, the post is never uncovered, and the officers on it know the site from their first shift. This guide covers what to review in your current contract, how to plan the transition, and what the first 30 days with a new provider should include.' },
+      { h: 'When a change makes sense' },
       { list: [
         'Shifts go uncovered, and you find out after the fact.',
-        'A different officer most weeks, and none of them know the site.',
-        'Post orders nobody has updated since the contract started.',
-        'Nobody answers after hours, or someone answers but no one owns the problem.',
-        'You hear about incidents late, or from someone else.',
-        'The company cannot show a current license for your city or a certificate of insurance.',
+        'The officers change often, and few of them know the site.',
+        'The post orders have not been reviewed since the contract started.',
+        'After-hours calls go unanswered, or no one takes ownership of a problem.',
+        'Incidents reach you late, or from someone else.',
+        'The provider cannot show a current license for your city or a certificate of insurance.',
       ] },
-      { p: 'One of these is a conversation with your current company. Several, or the same one again and again, is a reason to start talking to others.' },
-      { h: 'Read your current contract first' },
+      { p: 'Most of these are worth raising with your current provider first. If they persist, it is reasonable to look at others.' },
+      { h: 'Review your current contract' },
       { list: [
         'When the term ends.',
         'The notice period, and how notice has to be given.',
         'Any automatic renewal, and the date notice is due to stop it.',
-        'Whether you can end it early, and what that costs.',
-        'Any clause that limits hiring the company’s officers, if there is one you want to keep.',
+        'Whether the contract can end early, and on what terms.',
+        'Any clause that limits hiring the provider’s officers.',
         'Who owns what is on site: keys, access cards, radios, logs, and the post orders.',
       ] },
-      { p: 'Put the notice date on a calendar. Missing it can renew the contract for another full term.' },
-      { h: 'Line up the new company before the old one leaves' },
-      { p: 'Start talking to new companies while the current contract still has time left, so nothing about the new post is rushed. The new company should walk your site before anything is signed, send a proposal scoped to it, and show you its license for your city and its certificate of insurance. Then set the handover for one shift: the old company’s last shift ends where the new company’s first begins, with no gap between them.' },
-      { h: 'Keeping the officers you like' },
-      { p: 'If an officer from your current company is the best part of the post, ask the new company whether it can hire them, and check your current contract for a clause that limits it. The officer still needs the city’s license under the new employer: in Colorado Springs, an officer moving from one licensed agency to another files a transfer application with the City.' },
+      { p: 'Note the notice date. Missing it can renew the contract for another full term.' },
+      { h: 'Plan the transition before you give notice' },
+      { p: 'Begin conversations with other providers while the current contract still has time to run, so the new post is not rushed. A new provider should walk the site before anything is signed, send a proposal scoped to it, and show its license for your city and its certificate of insurance. Set the transition for a single shift change: the outgoing provider’s last shift ends as the incoming provider’s first begins, with no gap between them.' },
+      { h: 'Retaining current officers' },
+      { p: 'If the officers on your post are working well, raise it with the incoming provider early, and check the current contract for a clause that limits hiring them. An officer who changes employers still needs the city’s license under the new one: in Colorado Springs, an officer moving from one licensed agency to another files a transfer application with the City.' },
       { h: 'Before the first shift' },
       { list: [
         'The site walk, and the post orders written with you.',
-        'Access lists, badges, keys, and alarm codes handed over, and the old company’s access removed.',
+        'Access lists, badges, keys, and alarm codes handed over, and the outgoing provider’s access removed.',
         'Every officer licensed for your city and trained on the post before their first shift.',
         'One contact list: who the officers call, and who you call.',
       ] },
       { h: 'The first week' },
-      { p: 'The first shifts are where problems show. Someone from the new company’s leadership should be on site for the first one, and you should hear from them at the end of it, and every day that week, even when nothing happened.' },
+      { p: 'Problems tend to surface in the first shifts. Someone from the new provider’s leadership should be on site for the first one and report to you at the end of it, and daily through the first week, even when nothing happened.' },
       { h: 'Weeks two to four' },
-      { p: 'The post orders get corrected for what the first shifts found. Relief officers learn the post before they are needed. Reports arrive in the form and on the schedule you asked for.' },
+      { p: 'The post orders are corrected for what the first shifts found. Relief officers learn the post before they are needed. Reports arrive in the form and on the schedule you asked for.' },
       { h: 'The 30-day review' },
-      { p: 'Sit down with the new company at 30 days: any missed or late shifts (the answer should be none), what changed in the post orders, what the reports showed, and what comes next.' },
-      { h: 'Switching to Ares' },
-      { p: 'A member of our leadership walks every site before anything is signed, and we write the post orders with you. Our leadership trains each officer on the post before the first shift and is on site for the first shift. Every contract has on-call scheduling behind it, and we email you when staffing changes or something happens on a shift. A new post usually takes about a week to start, because every officer trains on the site first. Since 2021, we have missed fewer than 1% of shifts. Tell us when your current contract ends, and we will plan the handover around it.' },
+      { p: 'At 30 days, review the transition with the new provider: any missed or late shifts, changes to the post orders, what the reports showed, and what comes next.' },
+      { h: 'How Ares starts a new post' },
+      { p: 'A member of our leadership walks the site before anything is signed, and we write the post orders with you. Leadership trains each officer on the post before the first shift and is on site for that shift. Every contract has on-call scheduling behind it, and we email you when staffing changes or something happens on a shift. A new post usually takes about a week to start, because every officer trains on the site first. Since 2021, we have missed fewer than 1% of shifts. Where a current contract is still running, we set the start date around its notice period.' },
     ],
     faq: [
       { q: 'How much notice do you have to give a security company?', a: 'Whatever your contract says. Check the notice period, how notice has to be given, and any automatic renewal date. Missing that date can renew the contract for another term.' },
-      { q: 'How long does it take to switch security companies?', a: 'The current contract’s notice period, plus the time the new company needs to start. At Ares a new post usually takes about a week, because every officer trains on the site first.' },
-      { q: 'Can a new security company hire my current officers?', a: 'Sometimes. Check your current contract for a clause that limits it. The officer also needs the city’s license under the new company; in Colorado Springs, an officer moving between licensed agencies files a transfer application with the City.' },
-      { q: 'Should there be a gap between the old and new security company?', a: 'No. Set the handover for one shift, with the new company’s first shift starting as the old company’s last one ends, and the access lists, keys, and badges handed over before it.' },
+      { q: 'How long does it take to switch security companies?', a: 'The current contract’s notice period, plus the time the new provider needs to start. At Ares a new post usually takes about a week, because every officer trains on the site first.' },
+      { q: 'Can a new security company hire my current officers?', a: 'Sometimes. Check the current contract for a clause that limits it. An officer who changes employers also needs the city’s license under the new one; in Colorado Springs, an officer moving between licensed agencies files a transfer application with the City.' },
+      { q: 'Should there be a gap between the old and new security company?', a: 'No. Set the transition for a single shift change, with the incoming provider’s first shift starting as the outgoing provider’s last one ends, and the access lists, keys, and badges handed over before it.' },
     ],
     sources: [SRC.cosAgency],
     related: [
