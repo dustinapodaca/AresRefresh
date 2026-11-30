@@ -1833,8 +1833,10 @@ Few, fast, and crisp. Four to six moments per page.
   to throw the menu back to its main list and collapse into the bar, so a tap showed the list, a
   jump, then the page; a dissolve was tried the same day and dropped, the menu's text showed over
   the page's mid-way). The roll is the transition, with no other. The X and Escape close it the
-  same way; it opens by rolling down from behind the bar at full height (420ms), so the strip with
-  the phone and Request a Quote sits at its foot from the first frame, and it reopens on the main list. Between the policy pages (/privacy,
+  same way; it opens by rolling down from behind the bar at full height (420ms), and it reopens on the
+  main list. The strip pinned to its foot (the phone, the email, Request a Quote) waits until the
+  sheet is down, then rises from the bottom edge (380ms, from 280ms; owner, 2026-11-29: the big white
+  button showing from the first frame was too much), and drops back out of the bottom as it closes (160ms). Between the policy pages (/privacy,
   /terms, /accessibility) on phones and tablets, no transition at all (owner, 2026-10-09). A link to the page already open closes
   the menu and scrolls to the top. Not on the first load; nothing under reduced motion.
   `src/components/SmoothAnchors.tsx`.
