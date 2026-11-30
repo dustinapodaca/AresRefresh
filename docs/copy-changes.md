@@ -1573,3 +1573,10 @@ and URL (it ranks for "can you escort someone on a military base" and "military 
   the personal electronics example, and the escort "presenting" the crew.
 - Nothing comes from Ares's own post orders or SOPs: no base name, area designations, forms beyond the
   public AF Form 2586, ratios, or incidents from the post.
+- Later the same day (owner): the shift list and the custody paragraph now describe how Ares's escorts
+  work, from the owner's own inspection and custody record (not published, not in the repo; no base
+  name, form name, or internal codes from it): people searched (bags, containers, pockets, outer
+  layers, shoes) with each person's items listed; vehicles searched (hood, compartments, door pockets,
+  under the seats, trunk, undercarriage with a mirror); people and vehicles searched again on exit;
+  each custody handoff logged with the escort, place, times, and head count; a supervisor signs the
+  record. The Ares section adds that every crew has that record.
