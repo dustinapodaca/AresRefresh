@@ -17,12 +17,16 @@ function FirstRender({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const w = window as unknown as { __ARES_FIRST_RENDER__?: string };
     if (!navigator.webdriver || w.__ARES_FIRST_RENDER__ !== undefined) return;
-    const copy = document.getElementById('root')!.cloneNode(true) as HTMLElement;
-    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    // Copied into a detached document (2026-11-30): a copy made in this page fetched every image in
+    // it, lazy or hidden (the phone menu's photos, the footer marks), which Lighthouse and other
+    // automated checks then counted as page weight. A document with no window loads nothing.
+    const doc = document.implementation.createHTMLDocument('');
+    const copy = doc.importNode(document.getElementById('root')!, true) as HTMLElement;
+    const walker = doc.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
     const texts: Text[] = [];
     while (walker.nextNode()) texts.push(walker.currentNode as Text);
     for (const t of texts) {
-      if (t.nextSibling?.nodeType === Node.TEXT_NODE) t.after(document.createComment(' '));
+      if (t.nextSibling?.nodeType === Node.TEXT_NODE) t.after(doc.createComment(' '));
     }
     w.__ARES_FIRST_RENDER__ = copy.innerHTML;
   }, []);
