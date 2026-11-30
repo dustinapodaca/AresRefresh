@@ -1829,9 +1829,13 @@ Few, fast, and crisp. Four to six moments per page.
   forward get a one-shot soft CSS fade
   (opacity 0.35 to 1, 260ms). **From the phone menu** the page changes behind the menu, and
   the menu, still on the page that was tapped, is drawn back up into the hairline under the logo
-  bar (340ms, the drawer curve, transform only; owner, 2026-11-29, "into the line"). The logo bar
-  never changes: it is the resting bar's glass whether the menu is open or not, and the menu lives
-  only below its hairline, clipped there, so nothing passes behind the glass. A line of rust light
+  bar (340ms, the drawer curve, transform only; owner, 2026-11-29, "into the line"). The menu lives
+  only below the logo bar's hairline, clipped there, so nothing passes behind the bar. The bar is
+  solid black while the menu is open, so it matches the menu on any page (owner, 2026-11-29: glass
+  over a light hero beside the black menu looked odd): it eases from the resting glass to black as
+  the menu unfolds (260ms), holds black while the menu folds into the line, then eases back to the
+  glass (240ms) once the menu is gone. The open menu runs to the screen's last row of pixels (the
+  nav's bottom border is dropped while it is open; it let the page show through there). A line of rust light
   runs along the hairline as the menu opens and shuts, like the site's folds. Opening is the reverse:
   the menu unfolds down out of the line (440ms) at full height; the strip pinned to its foot (the
   phone, the email, Request a Quote) waits until it is down, then rises from the bottom edge (380ms,
@@ -1840,8 +1844,8 @@ Few, fast, and crisp. Four to six moments per page.
   the main list. (Tried and dropped the same day: a dissolve, which put the menu's text over the
   page's; a sheet rolling up behind the bar, which showed the bar going from black to see-through;
   the bar was solid black while open before that, and the menu threw itself back to its main list,
-  then collapsed into the bar with a jump. Fallback if this one doesn't sit right: the bar solid
-  while open, dissolving to glass once the menu has closed.) Between the policy pages (/privacy,
+  then collapsed into the bar with a jump. The glass bar over the open menu, "into the line"
+  alone, was tried the same day; the solid bar was added to it.) Between the policy pages (/privacy,
   /terms, /accessibility) on phones and tablets, no transition at all (owner, 2026-10-09). A link to the page already open closes
   the menu and scrolls to the top. Not on the first load; nothing under reduced motion.
   `src/components/SmoothAnchors.tsx`.

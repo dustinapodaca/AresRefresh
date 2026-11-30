@@ -4481,13 +4481,22 @@ html[data-cards] .ds-primes-panel {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  html .ds-np[data-layout='full'][data-leaving] .ds-np-card { border-bottom-color: transparent; }
+  /* No border at the foot while open: it was the screen's last row of pixels, and see-through, so
+     the page showed under the menu there (owner, 2026-11-29). */
+  html .ds-np[data-layout='full'][data-open='true'] .ds-np-card { border-bottom-width: 0; }
+  /* The bar is solid black while the menu is open, so it matches the menu under it on any page
+     (owner, 2026-11-29: glass over a light hero beside the black menu looked odd). It eases from the
+     resting glass to black as the menu unfolds, holds black while the menu folds back into the line,
+     then eases back to the glass once the menu is gone (the card takes over the same glass). */
   .ds-np[data-open='true'] .ds-np-row {
     position: relative;
-    background: var(--np-bar-glass);
+    background: #08090b;
     -webkit-backdrop-filter: var(--np-bar-blur);
     backdrop-filter: var(--np-bar-blur);
   }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-row { animation: ds-np-bar-dark 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .ds-np[data-leaving] .ds-np-row { background: var(--np-bar-glass); animation: ds-np-bar-clear 240ms cubic-bezier(0.23, 1, 0.32, 1) 260ms both; }
+  .ds-np[data-leaving] .ds-np-mobile { pointer-events: none; }
   html .ds-np[data-open='true'] .ds-np-card > .ds-np-mobile {
     flex: 1 1 auto;
     min-height: 0;
@@ -4512,6 +4521,8 @@ html[data-cards] .ds-primes-panel {
   .ds-np[data-open='true']:not([data-leaving]) .ds-np-row::after { animation: ds-fold-sweep-in 640ms cubic-bezier(0.32, 0.72, 0, 1) both; }
   .ds-np[data-leaving] .ds-np-row::after { animation: ds-fold-sweep-out 440ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 }
+@keyframes ds-np-bar-dark { from { background-color: var(--np-bar-glass); } }
+@keyframes ds-np-bar-clear { from { background-color: #08090b; } }
 @keyframes ds-np-unfold { from { transform: translateY(-100%); } }
 @keyframes ds-np-fold { to { transform: translateY(-100%); } }
 /* The strip pinned to the sheet's foot (the phone, the email, Request a Quote) waits until the sheet
@@ -4525,5 +4536,5 @@ html[data-cards] .ds-primes-panel {
 @keyframes ds-np-strip-in { from { transform: translateY(100%); } }
 @keyframes ds-np-strip-out { to { opacity: 0; transform: translateY(40%); } }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
-  .ds-np-mobile > .ds-np-drop-inner, .ds-np-mbtns, .ds-np-row::after { animation: none !important; }
+  .ds-np-mobile > .ds-np-drop-inner, .ds-np-mbtns, .ds-np-row, .ds-np-row::after { animation: none !important; }
 }
