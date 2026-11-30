@@ -148,10 +148,11 @@
 .ds-sa-region-toggle:focus-visible { outline: 1px solid var(--ds-rust); outline-offset: 4px; }
 .ds-sa-region[data-open] .ds-mk-faq-mark::after { transform: rotate(0deg); }
 .ds-sa-region-grid[data-accordion] .ds-sa-region-line { margin-top: 0; }
-/* No room under the last city: the next region's rule follows it (owner, 2026-11-29: 24px was too
-   much black). It was a margin, which also escaped the fold's clip at the end of the opening and
-   pushed the next region down in one jump; keep any space here as padding inside the panel. */
+/* 12px under the last city (owner, 2026-11-29: 24px was too much black, none too little). Padding
+   inside the panel, not the list's margin: a margin escaped the fold's clip at the end of the
+   opening and pushed the next region down in one jump. */
 .ds-sa-region-grid[data-accordion] .ds-sa-city-list { margin: 16px 0 0; }
+.ds-sa-region-grid[data-accordion] .ds-sa-panel-in { padding-bottom: 12px; }
 .ds-sa-region-grid[data-accordion] .ds-sa-city-list li:last-child { border-bottom: 0; }
 
 /* Licensing, city by city: one ruled table; phones stack each row (city over its two lines). */
