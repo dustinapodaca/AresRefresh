@@ -355,51 +355,62 @@ export const INSIGHTS: Insight[] = [
     date: '2026-10-26',
     dateLabel: 'October 26, 2026',
     // Refreshed 2026-11-29 (owner, buyer-demand research): it ranks ~9 for "can you escort someone on
-    // a military base" and ~7 for "military escorts", so the opening answers that question first, from
-    // the DoDM 5200.08 Vol. 3 rules already in the body. A separate escorted-access article was drafted
-    // and cut the same day (owner: too close to this one); its two best parts moved here: the escort
-    // staffing planner, and who keeps the access list (Ares ranks ~11 for "who is responsible for
-    // maintaining a list of people who are authorized to access secure areas"), from NIST SP 800-53
-    // PE-2 (checked on csf.tools) and AFFARS 5352.242-9000 (passes requested through the contracting
-    // officer), with nothing else attributed to them.
-    ...U3,
-    summary: 'Contractors who cannot get unescorted access to a base, or to a restricted area inside it, can often still do the work with an escort. Who may escort, what an escort does on a shift, and what to line up before a crew mobilizes.',
+    // a military base" and ~7 for "military escorts". A separate escorted-access article was drafted
+    // and cut the same day (owner: too close to this one); its staffing planner and the access-list
+    // section moved here (NIST SP 800-53 PE-2, checked on csf.tools; AFFARS 5352.242-9000, passes
+    // through the contracting officer). Reframed 2026-11-30 (owner): most contractors get on and off a
+    // base on their own pass; the escort work is in and out of restricted areas. So the article now
+    // leads with restricted areas, keeping the title, URL, and the installation-access answer the
+    // searches land on. The restricted-area practice (escort officials selected and trained, items and
+    // vehicles searched in and out, escorted people positively controlled, Security Forces verifying
+    // identity at entry, the example ratios) was checked 2026-11-30 against an Air Force base's own
+    // security instruction, which is not publicly released, so it is stated as general practice and not
+    // cited (owner). AF Form 2586 is public. Nothing in it comes from Ares's own post orders.
+    updated: '2026-11-30',
+    updatedLabel: 'November 30, 2026',
+    summary: 'Most contractors get onto a base on their own pass. The escorts are for restricted areas inside it. Who may escort, what a restricted-area escort does on a shift, and what to line up before a crew mobilizes.',
     body: [
-      { p: 'Can you escort someone onto a military base? Yes, if you are a U.S. citizen with a DoD affiliation (DoD military or civilian, or a DoD contractor or subcontractor), you have unescorted access yourself, and you are provided by the organization or person sponsoring the visit; the person you escort needs an acceptable purpose for being there. The Defense Department’s installation access manual sets that baseline, and each installation adds rules of its own, such as how many people one escort may take.' },
-      { p: 'Contractors working on a military installation need two things before the work starts: access to the installation, and permission to be where the work is. Workers who cannot get unescorted access, or who need to enter a restricted area they are not authorized for, can often still do the work with an escort. On a construction or maintenance job, that can mean escorted crews every day, and someone has to provide the escorts.' },
-      { h: 'Why contractors need escorts' },
-      { p: 'Under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3), unescorted access to an installation takes three things: proof of identity, a determination of fitness (that the person is not likely a risk to the installation, from a review of their records), and an acceptable purpose. People who do not meet those requirements may be granted escorted access instead, if they have an acceptable purpose for being there.' },
-      { p: 'Restricted areas inside a base have rules of their own. On Department of the Air Force installations, which include the Space Force’s, contract work that needs unescorted entry to controlled or restricted areas must follow the Air Force’s personnel security and integrated defense rules. Anyone who does not meet them enters only as the installation allows, often under escort.' },
-      { h: 'Who can serve as an escort' },
-      { p: 'The same manual sets the baseline. An escort:' },
+      { p: 'Most contractors get on and off a military base on their own: a base pass or a Common Access Card gets them through the gate. The escort is for what is inside. Restricted areas, where the flight lines, mission systems, and sensitive facilities are, admit only people authorized for unescorted entry to that area. Workers without that authorization can still do the work there if an escort official brings them in, keeps them under control the whole time, and brings them out.' },
+      { p: 'Can you escort someone onto a military base? Yes. Under the Defense Department’s installation access manual, an escort must be a U.S. citizen with a DoD affiliation who has unescorted access, provided by the organization or person sponsoring the visit, and the person escorted needs an acceptable purpose for being there. But for most contractor crews, the escort that matters is the one into a restricted area.' },
+      { p: 'On a construction or maintenance job inside a restricted area, that can mean escorted crews every shift, and someone has to provide the escorts. This guide covers how the two kinds of access differ, who may escort, what an escort does on a shift, and what to line up before a crew mobilizes.' },
+      { h: 'Base access and restricted-area access are different' },
+      { p: 'Getting onto the installation is the first decision. Under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3), unescorted access to an installation takes proof of identity, a determination of fitness (that the person is not likely a risk to the installation, from a review of their records), and an acceptable purpose. People who do not meet those requirements may be escorted onto the installation instead, if they have an acceptable purpose for being there.' },
+      { p: 'Entering a restricted area is a second, separate decision. On Department of the Air Force installations, which include the Space Force’s, restricted areas fall under the Air Force’s integrated defense rules, and each base writes them into its own security instructions. Unescorted entry takes a restricted area badge, approved on AF Form 2586, Unescorted Entry Authorization Certificate, for that area. A worker with a base pass but no badge for the area enters only under escort.' },
+      { p: 'So on most jobs the question is not whether the crew can get on base. It is whether they can get into the area where the work is.' },
+      { h: 'Who can serve as a restricted-area escort' },
+      { p: 'Inside a restricted area, escorts are escort officials: people who hold unescorted entry to that area, are designated by the unit that sponsors the visit, and are trained for the job. Each base sets the details in its own instructions, including how many people one escort may take, what the escort training covers, and which items may not come in. On one Air Force base, for example, an escort official may take up to 25 people into its restricted areas, and no more than five into its most sensitive ones.' },
+      { p: 'Escorting someone onto the installation itself has a lower bar. Under DoDM 5200.08, Volume 3, that escort:' },
       { list: [
         'Is a U.S. citizen with a DoD affiliation: DoD military or civilian, or a DoD contractor or subcontractor. People with no DoD affiliation cannot escort others onto an installation.',
         'Has been granted unescorted access to the installation.',
         'Is provided by the organization or person sponsoring the visit.',
         'Stays within reasonable visual contact of the people they escort at all times.',
       ] },
-      { p: 'Installations add rules of their own, such as how many people one escort may take and what training escorts need, so the installation’s security office is the place to start.' },
-      { h: 'What an escort does on a shift' },
+      { p: 'Either way, the installation’s security office and the unit that owns the area are the place to start.' },
+      { h: 'What a restricted-area escort does on a shift' },
       { list: [
-        'Meets the crew or delivery at entry and checks who is coming in against the access list.',
-        'Keeps every escorted person in line of sight for the whole time inside the area.',
-        'Keeps the crew to the areas and routes the work allows.',
-        'Logs who came in, with whom, and when they left.',
-        'Reports anything outside the rules to installation security right away.',
+        'Briefs the crew on the area’s rules before entry: where they may go, what they may not bring, and what to do if something goes wrong.',
+        'Makes sure vehicles and hand-carried items are searched before they enter the area.',
+        'Keeps the crew, their items, and their vehicles in sight from the search to the entry control point.',
+        'Brings the crew to the entry control point, where Security Forces verify each person’s identity before letting anyone in.',
+        'Keeps every escorted person under control the whole time inside the area, and keeps the crew to the areas the work allows.',
+        'Makes sure vehicles and items are searched again on the way out, and reports anything outside the rules to Security Forces right away.',
       ] },
+      { p: 'The escort answers for what the group carries in, so inspection and custody have to be one unbroken chain, from the inspection point to the area and back out. An item missed at the start is the escort’s problem inside.' },
       { h: 'Why contractors hire escort officers' },
-      { p: 'Escorting takes people off the work. A crew lead who is escorting cannot also run the crew, and a job with several crews, shifts, or restricted areas can need several escorts at once. Many prime contractors staff escorts as a security post instead, with post orders built around the installation’s rules, so the trades keep working and the escort ratio holds. On a federal contract, a small-business escort subcontractor can also count toward the prime’s small-business subcontracting goals.' },
+      { p: 'Escorting takes people off the work. A crew lead who is escorting cannot also run the crew, and a job with several crews, shifts, or work areas inside the restricted area can need several escorts at once. Many prime contractors staff restricted-area escorts as a security post instead, with post orders built around the base’s rules, so the trades keep working and the escort ratio holds. On a federal contract, a small-business escort subcontractor can also count toward the prime’s small-business subcontracting goals.' },
       { h: 'How many escorts a crew takes' },
-      { p: 'Each installation sets its own escort ratio, and some set different ratios for different areas, so get the number from the installation’s security office first. The ratio then decides staffing: a crew of eleven on a one-to-five ratio needs three escorts, not two, and the count has to hold through breaks, deliveries, and a crew that splits up to work in two places. Work out your own below.' },
+      { p: 'Each base sets its own escort ratio, and some set different ratios for different areas, so get the number from the installation’s security office first. The ratio then decides staffing: a crew of eleven on a one-to-five ratio needs three escorts, not two, and the count has to hold through breaks, deliveries, and a crew that splits up to work in two places. Work out your own below.' },
       { tool: 'escort-planner' },
       { h: 'Who keeps the list of people allowed in' },
-      { p: 'The installation does, not the escort and not the security company. On Air Force and Space Force installations, the contractor requests passes in writing through the contracting officer, and the installation decides who gets one and who may enter its restricted areas. Federal agencies’ security controls, NIST SP 800-53 control PE-2, put the same duty in four steps: develop, approve, and maintain a list of individuals with authorized access to the facility; issue credentials; review the list on a set schedule; and remove people who no longer need access.' },
-      { p: 'The escort works from that list. They check each worker against it at entry, escort the ones who need an escort, and report anyone who is not on it. The site sends the escort company the list and every change to it, and the post orders say who approves a name.' },
+      { p: 'The installation does, not the escort and not the security company. On Air Force and Space Force installations, the contractor requests passes in writing through the contracting officer; the installation and the unit that owns each restricted area decide who may enter it unescorted, and Security Forces check people against those authorizations at the entry control point. Federal agencies’ security controls, NIST SP 800-53 control PE-2, put the same duty in four steps: develop, approve, and maintain a list of individuals with authorized access to the facility; issue credentials; review the list on a set schedule; and remove people who no longer need access.' },
+      { p: 'The escort works with that list rather than holding it. They know which workers on the crew need an escort, present them for verification at entry, and report anyone who should not be there. The site sends the escort company every change to the crew, and the post orders say who approves a name.' },
       { h: 'What to line up before a crew mobilizes' },
       { list: [
-        'The installation’s access process for every worker: base passes, the visitor control center, and who sponsors the request. On Air Force and Space Force installations, the contractor requests passes in writing through the contracting officer.',
-        'The escort ratio and any escort training the installation requires.',
-        'Which areas need escorts, and for whom: the whole site, or only its restricted areas.',
+        'Base access for every worker: base passes, the visitor control center, and who sponsors the request. On Air Force and Space Force installations, the contractor requests passes in writing through the contracting officer.',
+        'Which restricted areas the work is in, and which workers hold unescorted entry and which need an escort.',
+        'The escort ratio for each area, the items the area prohibits, and any escort training the base requires.',
+        'Where inspections happen, and the entry control point’s hours.',
         'Shift times, start dates, and how far ahead the escort schedule has to be set.',
         'Who the escorts report to on site, and who they call when something is outside the rules.',
         'Relief for call-outs, so a missing escort does not stop the crew.',
@@ -407,22 +418,23 @@ export const INSIGHTS: Insight[] = [
       { p: 'Those answers become the escort post order. Ours is a sample of one, with the installation’s values left blank: who may enter, how items are inspected and kept in custody, when the escort stops work, and what gets reported.' },
       { doc: SAMPLE_POST_ORDER },
       { h: 'Colorado installations' },
-      { p: 'Colorado’s Front Range has a dense cluster of military installations, among them Peterson, Schriever, and Buckley Space Force Bases, Cheyenne Mountain Space Force Station, Fort Carson, and the U.S. Air Force Academy. Each sets its own access and escort rules within DoD and service policy, so the escort plan starts with the installation’s security office.' },
+      { p: 'Colorado’s Front Range has a dense cluster of military installations, among them Peterson, Schriever, and Buckley Space Force Bases, Cheyenne Mountain Space Force Station, Fort Carson, and the U.S. Air Force Academy. Each sets its own access, restricted-area, and escort rules within DoD and service policy, so the escort plan starts with the installation’s security office.' },
       { h: 'Ares on military installations' },
-      { p: 'Since 2025, Ares has provided restricted-area escort and access control on a Space Force base in Colorado, alongside installation security, as a subcontractor on a federal construction program. We build the post orders around the installation’s rules, train each officer on the post before the first shift, and back every contract with on-call scheduling.' },
+      { p: 'Since 2025, Ares has provided restricted-area escort and access control on a Space Force base in Colorado, alongside installation security, as a subcontractor on a federal construction program. We build the post orders around the base’s rules, train each officer on the post before the first shift, and back every contract with on-call scheduling.' },
       { p: 'Ares is an SBA-certified woman-owned small business (WOSB250470) and a WBENC-certified Women’s Business Enterprise (WBE2303571), and holds GSA MAS contract 47QSMS25D009Q.' },
     ],
     faq: [
-      { q: 'Can you escort someone on a military base?', a: 'Yes, within the installation’s rules. Under DoDM 5200.08, Volume 3, an escort must be a U.S. citizen with a DoD affiliation who has unescorted access, provided by the organization or person sponsoring the visit, and the person escorted must have an acceptable purpose for being there. Each installation adds its own rules, such as escort ratios and training.' },
-      { q: 'Do contractors need an escort on a military base?', a: 'Not always. Contractors with unescorted access to the installation can work without one, outside any restricted area they are not authorized for. Workers who do not meet the identity, fitness, and purpose requirements for unescorted access may be escorted if they have an acceptable purpose for being there, and restricted areas have entry rules of their own.' },
-      { q: 'Who can be an escort on a DoD installation?', a: 'Under DoDM 5200.08, Volume 3, a U.S. citizen with a DoD affiliation (DoD military or civilian, or a DoD contractor or subcontractor) who has been granted unescorted access, provided by the organization or person sponsoring the visit. People with no DoD affiliation cannot escort. The escort must stay within reasonable visual contact of the people they escort.' },
-      { q: 'How many people can one escort take?', a: 'It depends on the installation. Ask its security office about escort ratios and any escort training before you plan crews and shifts.' },
-      { q: 'Who is responsible for maintaining a list of people who are authorized to access secure areas?', a: 'The organization responsible for the site, not the escort or the security company. On a military installation that is the installation. Under NIST SP 800-53 control PE-2, the organization develops, approves, and maintains the list of individuals with authorized access, issues their credentials, reviews the list on a set schedule, and removes people who no longer need access. Escort and access control officers check people against the list at entry.' },
-      { q: 'Can a security company provide escorts for a construction contractor?', a: 'Yes. Escorts are often staffed by a security subcontractor as a post, under post orders built around the installation’s rules, so the trades keep working.' },
+      { q: 'Why do contractors need escorts on a military base?', a: 'Usually for restricted areas, not for the base itself. Most contractors get onto the installation on their own base pass or Common Access Card. Restricted areas inside it admit only people authorized for unescorted entry to that area, so workers without that authorization need an escort official to bring them in, keep them under control, and bring them out.' },
+      { q: 'Can you escort someone on a military base?', a: 'Onto the installation, yes, within its rules. Under DoDM 5200.08, Volume 3, an escort must be a U.S. citizen with a DoD affiliation who has unescorted access, provided by the organization or person sponsoring the visit, and the person escorted must have an acceptable purpose for being there. Into a restricted area, only escort officials designated for that area may escort, under the base’s own rules.' },
+      { q: 'Who can escort contractors into a restricted area?', a: 'An escort official: someone with unescorted entry to that restricted area, designated by the sponsoring unit and trained as the base requires. Many prime contractors staff these escorts through a security subcontractor as a post, under post orders built around the base’s rules.' },
+      { q: 'How many people can one escort take?', a: 'It depends on the base and the area. On one Air Force base, for example, an escort official may take up to 25 people into its restricted areas and no more than five into its most sensitive ones. Ask the installation’s security office for the ratio before you plan crews and shifts.' },
+      { q: 'Who is responsible for maintaining a list of people who are authorized to access secure areas?', a: 'The organization responsible for the site, not the escort or the security company. On a military installation that is the installation and the unit that owns each restricted area, with Security Forces checking people at entry. Under NIST SP 800-53 control PE-2, the organization develops, approves, and maintains the list of individuals with authorized access, issues their credentials, reviews the list on a set schedule, and removes people who no longer need access.' },
+      { q: 'Can a security company provide escorts for a construction contractor?', a: 'Yes. Escorts are often staffed by a security subcontractor as a post, under post orders built around the base’s rules, so the trades keep working.' },
     ],
     sources: [
       { label: 'DoDM 5200.08, Volume 3: Physical Security Program: Access to DoD Installations', url: 'https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520008_vol3.pdf' },
       { label: 'AFFARS 5352.242-9000, Contractor Access to Department of the Air Force Installations (Acquisition.gov)', url: 'https://www.acquisition.gov/node/57328/printable/print' },
+      { label: 'AF Form 2586, Unescorted Entry Authorization Certificate (Department of the Air Force e-Publishing)', url: 'https://static.e-publishing.af.mil/production/1/af_a4/form/af2586/af2586.pdf' },
       { label: 'DoD Installation Access Guide (U.S. Army)', url: 'https://api.army.mil/e2/c/downloads/2025/08/19/a79c298c/dod-installation-access-guide.pdf' },
       { label: 'NIST SP 800-53 Rev. 5, Security and Privacy Controls, control PE-2 (NIST)', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
     ],

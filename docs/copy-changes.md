@@ -1539,3 +1539,37 @@ decision).
     math; the other seven cities against locations/data.ts.
   - Also on import: the escort planner's number fields no longer snap to 1 when cleared (typing "8"
     after clearing gave "18"); the hidden "came from" field moved out from under the honeypot comment.
+
+## 2026-11-30: military escorts article leads with restricted areas (owner)
+
+Owner: most contractors get on and off a base on their own pass or CAC; the escort work is in and out
+of restricted areas, not onto the base. `/insights/contractor-escorts-military-bases` keeps its title
+and URL (it ranks for "can you escort someone on a military base" and "military escorts") and now:
+- Opens on the difference (with the direct answer to "can you escort someone onto a military base" kept
+  as the second paragraph, for the search it ranks on): base pass gets the crew through the gate; restricted areas admit only
+  people with unescorted entry, so the rest work there under an escort official.
+- New section "Base access and restricted-area access are different": DoDM 5200.08 Vol. 3 for the
+  installation; for restricted areas, Air Force integrated defense rules written into each base's
+  instructions, with unescorted entry on a restricted area badge (AF Form 2586).
+- "Who can serve as a restricted-area escort": escort officials (unescorted entry to the area,
+  designated by the sponsoring unit, trained), with one Air Force base's ratios (25 people per escort,
+  five in its most sensitive areas) as the example; the DoDM installation-escort list kept under it.
+- "What a restricted-area escort does on a shift": brief, have items and vehicles searched before entry,
+  keep custody to the entry control point, where Security Forces verify identity, keep everyone under
+  control inside, have items and vehicles searched again on exit. A line on custody being one unbroken
+  chain.
+- The access-list section and "What to line up" rewritten for restricted areas (which areas and which
+  workers, ratio and prohibited items, inspection point and entry control point hours).
+- FAQs: new lead "Why do contractors need escorts on a military base?"; "Can you escort someone..."
+  now separates the installation from restricted areas; "Who can escort contractors into a restricted
+  area?" replaces the DoD-installation escort FAQ; "Do contractors need an escort..." merged into the
+  new lead; the ratio FAQ gives the one-base example.
+- Sources: AF Form 2586 added. Summary, routes.json description, and llms.txt to match. Updated date
+  2026-11-30 on this article only.
+- Fixed on import (fact-check, owner): the patch cited a base security manual as a public source, but
+  it is released to DoD personnel only. The owner kept its facts (they match Ares's experience) and
+  dropped the citation, so the restricted-area practice and the ratios read as general practice and one
+  base's example, with no manual named. Lines the manual doesn't support were cut: "breaks included",
+  the personal electronics example, and the escort "presenting" the crew.
+- Nothing comes from Ares's own post orders or SOPs: no base name, area designations, forms beyond the
+  public AF Form 2586, ratios, or incidents from the post.
