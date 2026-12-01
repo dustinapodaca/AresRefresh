@@ -2,8 +2,8 @@
 
 **Live preview (owner, 2026-12-01): `?glide`, the Lenis smooth scroll**, back to compare with native scroll.
 `?glide` (or `?glide=on`) turns it on for the session on every page, `?glide=off` turns it off; on the dev
-server a Native / Lenis switch sits at the bottom left. Same settings as Home's glide on 2026-10-20 (lerp
-0.09, wheel 0.9), which the owner found weighted the next day. Mouse wheel and trackpad only (phones scroll
+server a Native / Lenis switch sits at the bottom left. Lighter than Home's glide on 2026-10-20 (lerp 0.09,
+wheel 0.9), which the owner found weighted: lerp 0.13, the wheel at full distance (owner, 2026-12-01). Mouse wheel and trackpad only (phones scroll
 natively either way); off under reduced motion and in automated browsers. Code: `src/lib/glide.ts`,
 `src/components/GlideSwitch.tsx`; hooked into `home/engine.tsx` (ScrollTrigger updates on its frames) and
 `lib/scrollToSection.ts` (in-page links glide with it). Native scroll stays the default.

@@ -2,7 +2,8 @@ import type Lenis from 'lenis';
 
 // The Lenis glide, back as a preview to compare with native scroll (owner, 2026-12-01). It was
 // Home's scroll from 2026-10-20 to 10-21 (the owner found it weighted), then the `?glide` switch
-// until 2026-10-25. Same settings as then (lerp 0.09, wheel 0.9), now on every page.
+// until 2026-10-25. Now on every page, and lighter (owner, 2026-12-01: "slightly less weighted and a
+// bit more responsive"): lerp 0.13 and the wheel at full distance (was 0.09 and 0.9).
 //
 // `?glide` turns it on and it sticks for the session; `?glide=off` turns it off. Only the mouse
 // wheel and trackpad glide (Lenis leaves touch alone, so phones scroll natively either way). Off
@@ -33,7 +34,7 @@ export function startGlide(): Promise<Lenis | null> {
   if (starting) return starting;
   if (!glideWanted()) return (starting = Promise.resolve(null));
   starting = Promise.all([import('lenis'), import('lenis/dist/lenis.css')]).then(([m]) => {
-    lenis = new m.default({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9, autoRaf: true, allowNestedScroll: true });
+    lenis = new m.default({ lerp: 0.13, smoothWheel: true, wheelMultiplier: 1, autoRaf: true, allowNestedScroll: true });
     document.documentElement.dataset.glide = 'lenis';
     // The site's `scroll-behavior: smooth` would ease each of Lenis's frames a second time. A rule with
     // !important, since ScrollTrigger writes `smooth` back inline after each refresh.
