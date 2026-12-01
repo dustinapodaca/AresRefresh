@@ -767,7 +767,7 @@ and `nx-*.css` (class prefix `nx-`).
   ScrollTrigger for every pin and scrub on the browser's own scrolling, loaded by dynamic import on
   Home only, after the first paint, and torn down when Home unmounts. Native scroll since
   2026-10-21 (owner: the Lenis glide felt weighted; flora.ai scrolls like any page): the wheel and
-  trackpad move the page directly and only the animations ease, trailing the scroll by 0.2s
+  trackpad move the page directly and only the animations ease, trailing the scroll by 0.3s (owner, 2026-12-01; was 0.2s)
   (`SCRUB`; was 0.4 to 0.7). The Lenis glide's `?glide` switch and the package were removed with
   the other option switches (owner, 2026-10-25); in-page links use the browser's smooth scroll
   (`scrollToSection`). Every headline reads in word by

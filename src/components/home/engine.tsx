@@ -94,8 +94,9 @@ export function scrollToY(y: number) {
 }
 
 /** How far the animations trail the scroll: a short ease, so they settle softly without the page
- * itself feeling weighted (was 0.4 to 0.7 with the Lenis glide). */
-export const SCRUB = 0.2;
+ * itself feeling weighted (was 0.4 to 0.7 with the Lenis glide; 0.2 until 2026-12-01, when the owner
+ * kept native scroll after a Lenis trial and asked for a touch softer). */
+export const SCRUB = 0.3;
 
 /**
  * Runs `setup` inside a gsap.context scoped to `ref` once the engine is loaded. Everything the
