@@ -1,5 +1,13 @@
 # Options archive
 
+**Live preview (owner, 2026-12-01): `?glide`, the Lenis smooth scroll**, back to compare with native scroll.
+`?glide` (or `?glide=on`) turns it on for the session on every page, `?glide=off` turns it off; on the dev
+server a Native / Lenis switch sits at the bottom left. Same settings as Home's glide on 2026-10-20 (lerp
+0.09, wheel 0.9), which the owner found weighted the next day. Mouse wheel and trackpad only (phones scroll
+natively either way); off under reduced motion and in automated browsers. Code: `src/lib/glide.ts`,
+`src/components/GlideSwitch.tsx`; hooked into `home/engine.tsx` (ScrollTrigger updates on its frames) and
+`lib/scrollToSection.ts` (in-page links glide with it). Native scroll stays the default.
+
 **Removed (owner, 2026-11-22): `?font=`**, the type switch. Die Grotesk D headlines and Die Grotesk B text
 (`ares-btext`) are the site's type, final. The switch and its other forms (`inter`: Inter Tight and Inter,
 the type before; `ares`: plain D text; `ares-dtext`: D text cut to set like Inter) are in tag

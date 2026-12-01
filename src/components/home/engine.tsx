@@ -1,13 +1,15 @@
 import { useEffect, type RefObject } from 'react';
 import type { gsap as GsapType } from 'gsap';
 import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
+import { glide, onGlide } from '../../lib/glide';
 
 // The scroll engine for Home (home-flora, 2026-10-20): GSAP ScrollTrigger for pins and
 // scrubbed timelines, on the browser's own scrolling. Loaded on this page only, after first
 // paint, so no other page carries it. Native scroll (owner, 2026-10-21): the Lenis glide felt
 // weighted; flora.ai scrolls like any page, so the wheel and trackpad move the page directly and
 // only the animations ease. (The `?glide` switch to compare the Lenis glide was removed with the
-// other option switches, owner 2026-10-25.)
+// other option switches, owner 2026-10-25; back as a site-wide preview 2026-12-01, `lib/glide.ts`:
+// when it runs, ScrollTrigger updates on each of its frames.)
 //
 // The resolved page is the default: the prerender (an automated browser), no JavaScript, and
 // reduced motion get every section laid out and fully visible, with nothing pinned or scrubbed.
@@ -22,6 +24,7 @@ export type Engine = {
 
 let enginePromise: Promise<Engine | null> | null = null;
 let engine: Engine | null = null;
+let offGlide: (() => void) | null = null;
 
 export function motionAllowed(): boolean {
   if (typeof window === 'undefined') return false;
@@ -68,6 +71,10 @@ export function loadEngine(): Promise<Engine | null> {
       if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
       document.documentElement.dataset.nxMotion = 'on';
       engine = { gsap, ScrollTrigger };
+      onGlide((l) => {
+        offGlide?.();
+        offGlide = l.on('scroll', ScrollTrigger.update);
+      });
       // Fonts change line lengths and section heights: measure again once they land.
       document.fonts?.ready.then(() => refreshWhenSettled(ScrollTrigger));
       return engine;
@@ -83,14 +90,18 @@ export function destroyEngine() {
     return;
   }
   engine.ScrollTrigger.getAll().forEach((t) => t.kill());
+  offGlide?.();
+  offGlide = null;
   delete document.documentElement.dataset.nxMotion;
   engine = null;
   enginePromise = null;
 }
 
-/** Glide to a scroll position with the browser's smooth scroll. */
+/** Glide to a scroll position: Lenis when the `?glide` preview runs, the browser's smooth scroll otherwise. */
 export function scrollToY(y: number) {
-  window.scrollTo({ top: y, behavior: 'smooth' });
+  const l = glide();
+  if (l) l.scrollTo(y, { duration: 1.2 });
+  else window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
 /** How far the animations trail the scroll: a short ease, so they settle softly without the page

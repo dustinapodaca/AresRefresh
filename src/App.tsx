@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop';
 import NavPanel from './components/NavPanel';
 import Footer from './components/Footer';
 import SmoothAnchors from './components/SmoothAnchors';
+import GlideSwitch from './components/GlideSwitch';
 import Analytics from './components/Analytics';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -123,6 +124,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <GlideSwitch />
       <SmoothAnchors />
       <Analytics />
       <NavPanel />

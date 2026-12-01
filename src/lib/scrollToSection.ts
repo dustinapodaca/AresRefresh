@@ -3,6 +3,8 @@
 // the nav and, below 1200px, the running head. Every rail, table of contents, and "#" link
 // uses this, so every page lands the same way.
 
+import { glide } from './glide';
+
 const reduceMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -31,7 +33,10 @@ export function sectionY(el: HTMLElement): number {
 export function scrollToSection(id: string, opts: { instant?: boolean; focus?: boolean } = {}) {
   const el = document.getElementById(id);
   if (!el) return false;
-  window.scrollTo({ top: sectionY(el), behavior: opts.instant || reduceMotion() ? 'auto' : 'smooth' });
+  // The `?glide` preview runs Lenis (2026-12-01); a native smooth scroll would fight it.
+  const l = glide();
+  if (l) l.scrollTo(sectionY(el), { immediate: !!opts.instant || reduceMotion(), duration: 1.2 });
+  else window.scrollTo({ top: sectionY(el), behavior: opts.instant || reduceMotion() ? 'auto' : 'smooth' });
   if (opts.focus) {
     // Move keyboard and screen-reader focus with the view, without a second jump.
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
