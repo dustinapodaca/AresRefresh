@@ -71,10 +71,15 @@ export function loadEngine(): Promise<Engine | null> {
       if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
       document.documentElement.dataset.nxMotion = 'on';
       engine = { gsap, ScrollTrigger };
-      onGlide((l) => {
-        offGlide?.();
-        offGlide = l.on('scroll', ScrollTrigger.update);
+      let offScroll: (() => void) | null = null;
+      const offHook = onGlide((l) => {
+        offScroll?.();
+        offScroll = l.on('scroll', ScrollTrigger.update);
       });
+      offGlide = () => {
+        offHook();
+        offScroll?.();
+      };
       // Fonts change line lengths and section heights: measure again once they land.
       document.fonts?.ready.then(() => refreshWhenSettled(ScrollTrigger));
       return engine;

@@ -27,24 +27,57 @@ export function glideWanted(): boolean {
 
 let lenis: Lenis | null = null;
 let starting: Promise<Lenis | null> | null = null;
-const waiting: ((l: Lenis) => void)[] = [];
+const hooks = new Set<(l: Lenis) => void>();
 
 /** Start the glide if it was asked for. Safe to call more than once. */
 export function startGlide(): Promise<Lenis | null> {
   if (starting) return starting;
-  if (!glideWanted()) return (starting = Promise.resolve(null));
+  if (!glideWanted()) return Promise.resolve(null);
   starting = Promise.all([import('lenis'), import('lenis/dist/lenis.css')]).then(([m]) => {
     lenis = new m.default({ lerp: 0.13, smoothWheel: true, wheelMultiplier: 1, autoRaf: true, allowNestedScroll: true });
     document.documentElement.dataset.glide = 'lenis';
     // The site's `scroll-behavior: smooth` would ease each of Lenis's frames a second time. A rule with
     // !important, since ScrollTrigger writes `smooth` back inline after each refresh.
-    const style = document.createElement('style');
-    style.textContent = 'html[data-glide="lenis"] { scroll-behavior: auto !important; }';
-    document.head.appendChild(style);
-    waiting.splice(0).forEach((fn) => fn(lenis!));
+    if (!document.getElementById('glide-style')) {
+      const style = document.createElement('style');
+      style.id = 'glide-style';
+      style.textContent = 'html[data-glide="lenis"] { scroll-behavior: auto !important; }';
+      document.head.appendChild(style);
+    }
+    hooks.forEach((fn) => fn(lenis!));
+    listeners.forEach((fn) => fn(true));
     return lenis;
   });
   return starting;
+}
+
+/** Turn the glide on or off in place (the dev switch), and remember it for the session. */
+export function setGlide(on: boolean): Promise<Lenis | null> {
+  try {
+    if (on) sessionStorage.setItem(KEY, '1');
+    else sessionStorage.removeItem(KEY);
+  } catch {
+    /* private mode: this page only */
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.set('glide', on ? 'on' : 'off');
+  window.history.replaceState(window.history.state, '', url);
+  if (on) return startGlide();
+  if (lenis) {
+    lenis.destroy();
+    lenis = null;
+    delete document.documentElement.dataset.glide;
+    listeners.forEach((fn) => fn(false));
+  }
+  starting = null;
+  return Promise.resolve(null);
+}
+
+const listeners = new Set<(on: boolean) => void>();
+/** Hear when the glide turns on or off. Returns the unsubscribe. */
+export function watchGlide(fn: (on: boolean) => void) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
 }
 
 /** The running glide, or null (native scroll). */
@@ -52,10 +85,13 @@ export function glide(): Lenis | null {
   return lenis;
 }
 
-/** Run `fn` with the glide once it is running (never, if it isn't asked for). */
+/** Run `fn` with the glide now if it is running, and again each time it starts. Returns the unsubscribe. */
 export function onGlide(fn: (l: Lenis) => void) {
+  hooks.add(fn);
   if (lenis) fn(lenis);
-  else waiting.push(fn);
+  return () => {
+    hooks.delete(fn);
+  };
 }
 
 /** Drop any glide in progress and take the page where it is now (after a page change jumps it). */

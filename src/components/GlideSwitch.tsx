@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { settleGlide, startGlide } from '../lib/glide';
+import { setGlide, settleGlide, startGlide, watchGlide } from '../lib/glide';
 
 // The `?glide` preview (owner, 2026-12-01; lib/glide.ts): starts Lenis when asked for, drops any glide
 // in progress when the page changes (so a new page that opens at the top isn't carried down by the
-// old page's glide), and on the dev server shows a Native / Lenis switch at the bottom left. Each
-// side reloads the same page with the glide on or off.
+// old page's glide), and on the dev server shows a Native / Lenis switch at the bottom left that turns
+// the glide on or off in place (the site's link handling routes same-page links without a reload).
 export default function GlideSwitch() {
-  const { pathname, search, hash } = useLocation();
+  const { pathname } = useLocation();
   const [on, setOn] = useState(false);
 
   useEffect(() => {
+    const off = watchGlide(setOn);
     startGlide().then((l) => setOn(!!l));
+    return () => {
+      off();
+    };
   }, []);
 
   useEffect(() => {
@@ -19,11 +23,6 @@ export default function GlideSwitch() {
   }, [pathname]);
 
   if (!import.meta.env.DEV) return null;
-  const href = (glide: boolean) => {
-    const q = new URLSearchParams(search);
-    q.set('glide', glide ? 'on' : 'off');
-    return `${pathname}?${q.toString()}${hash}`;
-  };
   const box: React.CSSProperties = {
     position: 'fixed',
     left: 12,
@@ -40,18 +39,20 @@ export default function GlideSwitch() {
   const tab = (active: boolean): React.CSSProperties => ({
     padding: '8px 12px',
     borderRadius: 2,
-    textDecoration: 'none',
+    border: 0,
+    cursor: 'pointer',
+    font: 'inherit',
     color: active ? '#000' : 'rgb(255 255 255 / 0.72)',
     background: active ? '#fff' : 'transparent',
   });
   return (
-    <nav aria-label="Scroll preview" style={box}>
-      <a href={href(false)} style={tab(!on)} aria-current={!on ? 'true' : undefined}>
+    <div role="group" aria-label="Scroll preview" data-glide-switch style={box}>
+      <button type="button" style={tab(!on)} aria-pressed={!on} onClick={() => setGlide(false)}>
         Native
-      </a>
-      <a href={href(true)} style={tab(on)} aria-current={on ? 'true' : undefined}>
+      </button>
+      <button type="button" style={tab(on)} aria-pressed={on} onClick={() => setGlide(true)}>
         Lenis
-      </a>
-    </nav>
+      </button>
+    </div>
   );
 }
