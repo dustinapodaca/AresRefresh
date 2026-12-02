@@ -2,9 +2,9 @@
 
 **Live preview (owner, 2026-12-02): `?brief=`**, the body of Home's industry post brief (02 The sites we
 protect, desktop scene and the stacked list). The top (the "Post brief / Ares Security" tab, the name), the
-industry line, and "Open the <industry> page" stay. Seven forms. On Home's rust wire, still (no drawing, no
-light; owner): `wire` the wire to each service, its line under it; `lines` the wire into a ruled list of
-links with each line and an arrow; `spec` the wire into a two-column ledger. Round four, "clean and modern,
+industry line, and "Open the <industry> page" stay. Seven forms. `wire` Home's rust wire, still (no drawing, no
+light; owner), branching to each service, its line under it; `lines` a ruled list of links with each line
+and an arrow; `spec` a two-column ledger (the wire is on `wire` only, owner). Round four, "clean and modern,
 Apple, Flora, Framer" (owner): `apple` one paragraph each with a bold lead-in ("Access Control Officers.
 Credential checks..."; Apple's "And so much more"); `statement` each service a confident title with a period,
 its line quiet, "Learn more" (Apple's values cards); `flora` each service a small node, a black label bar

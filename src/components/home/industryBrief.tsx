@@ -41,10 +41,10 @@ export function Roles({ ind }: { ind: IndustryPageData }) {
 // Other bodies for the brief, to compare (owner, 2026-12-02: the brief read cluttered, and the services
 // in the data face over plain text felt off). The top (the tab and the industry name), the industry's
 // line, and the closing link are the same in all. All in the text face.
-// On Home's rust wire, still (owner: no drawing, no light):
-//   wire       the wire to each service, its line under it
-//   lines      the wire into a ruled list of links, each service's line under it, an arrow at the right
-//   spec       the wire into a two-column ledger, the service left and its line right
+//   wire       Home's rust wire, still (owner: no drawing, no light), dropping from the industry and
+//              branching to each service, its line under it
+//   lines      a ruled list of links, each service's line under it, an arrow at the right
+//   spec       a two-column ledger, the service left and its line right (In Common With, Lightship)
 // Round four, "clean and modern, Apple, Flora, Framer" (owner):
 //   apple      one paragraph each with a bold lead-in, "Access Control Officers. Credential checks..."
 //              (Apple's "And so much more")
@@ -140,9 +140,9 @@ function Services({ ind, form }: { ind: IndustryPageData; form: Exclude<BriefFor
   }
   if (form === 'spec') {
     return (
-      <dl className="nx-ind-spec nx-wired" aria-label="What we staff">
+      <dl className="nx-ind-spec" aria-label="What we staff">
         {items.map((it) => (
-          <div key={it.slug} className="nx-wt">
+          <div key={it.slug}>
             <dt>
               <Link to={`/services/${it.slug}`}>{it.name}</Link>
             </dt>
@@ -154,9 +154,9 @@ function Services({ ind, form }: { ind: IndustryPageData; form: Exclude<BriefFor
   }
   if (form === 'lines') {
     return (
-      <ul className="nx-ind-svc nx-wired" aria-label="What we staff">
+      <ul className="nx-ind-svc" aria-label="What we staff">
         {items.map((it) => (
-          <li key={it.slug} className="nx-wt">
+          <li key={it.slug}>
             <Link to={`/services/${it.slug}`} className="nx-ind-svc-link">
               <span className="nx-ind-svc-name">{it.name}</span>
               <span className="nx-ind-svc-line">{it.line}</span>

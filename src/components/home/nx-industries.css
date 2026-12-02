@@ -252,16 +252,16 @@
 .nx-ind-wire-name { font-size: 15.5px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--ds-fg); transition: color 180ms var(--ds-ease); }
 .nx-ind-wire-line { font-size: 13px; line-height: 1.45; color: var(--ds-fg-faint); }
 
-/* lines: the wire into a ruled list of links, each service's line under it. */
-.nx-ind-svc { list-style: none; border-top: 1px solid rgb(255 255 255 / 0.12); --wg: 0px; --wy: 22px; }
+/* lines: a ruled list of links, each service's line under it. */
+.nx-ind-svc { list-style: none; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
 .nx-ind-svc li { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
 .nx-ind-svc-link { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; row-gap: 3px; padding: 12px 0 13px; color: var(--ds-fg); text-decoration: none; }
 .nx-ind-svc-name { grid-column: 1; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
 .nx-ind-svc-line { grid-column: 1; font-size: 13.5px; line-height: 1.45; color: var(--ds-fg-faint); }
 .nx-ind-svc-link .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); transition: transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
 
-/* spec: the wire into a two-column ledger, the service left, its line right. */
-.nx-ind-spec { border-top: 1px solid rgb(255 255 255 / 0.12); --wg: 0px; --wy: 22px; }
+/* spec: a two-column ledger, the service left, its line right. */
+.nx-ind-spec { border-top: 1px solid rgb(255 255 255 / 0.12); }
 .nx-ind-spec > div { display: grid; grid-template-columns: 13.25em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
 .nx-ind-spec dt { margin: 0; font-size: 14.5px; font-weight: 500; line-height: 1.4; }
 .nx-ind-spec dt a { color: var(--ds-fg); text-decoration: underline; text-decoration-color: var(--ds-rule-strong); text-underline-offset: 4px; transition: text-decoration-color 180ms var(--ds-ease); }
