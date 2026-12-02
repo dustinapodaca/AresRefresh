@@ -2305,8 +2305,8 @@ html[data-cards='glass'] .ds-ab-cred-card {
    A panel whose state lives in React (Fold) carries data-fold; shut, it is 0px, hidden, and out
    of the tab order. */
 [data-fold='closed'] { height: 0; overflow: hidden; visibility: hidden; }
-/* The line of light: a 1px band of rust runs along the fold's rule as it opens (left to right)
-   and shuts (right to left), like the lit edge of a page turning. Rust as light, never paint:
+/* The line of light: a 1px band of rust runs along the fold's rule as it opens (left to right),
+   like the lit edge of a page turning; none as it shuts (owner, 2026-12-02: was right to left). Rust as light, never paint:
    no glow. The rule sits 1px above the element (a border above it) unless --fold-line-top says. */
 .ds-fold-line { position: relative; }
 .ds-fold-line::before {
@@ -2323,17 +2323,11 @@ html[data-cards='glass'] .ds-ab-cred-card {
 }
 @media (prefers-reduced-motion: no-preference) {
   .ds-fold-line[data-sweep='in']::before { animation: ds-fold-sweep-in 640ms cubic-bezier(0.32, 0.72, 0, 1) both; }
-  .ds-fold-line[data-sweep='out']::before { animation: ds-fold-sweep-out 440ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 }
 @keyframes ds-fold-sweep-in {
   0% { background-position: -60% 0; opacity: 1; }
   65% { opacity: 1; }
   100% { background-position: 160% 0; opacity: 0; }
-}
-@keyframes ds-fold-sweep-out {
-  0% { background-position: 160% 0; opacity: 1; }
-  65% { opacity: 1; }
-  100% { background-position: -60% 0; opacity: 0; }
 }
 @media (hover: hover) and (pointer: fine) {
   .ds-qt-more summary:hover .ds-qt-more-mark::before,
@@ -4535,7 +4529,6 @@ html[data-cards] .ds-primes-panel {
     background-size: 36% 100%;
   }
   .ds-np[data-open='true']:not([data-leaving]) .ds-np-row::after { animation: ds-fold-sweep-in 640ms cubic-bezier(0.32, 0.72, 0, 1) both; }
-  .ds-np[data-leaving] .ds-np-row::after { animation: ds-fold-sweep-out 440ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 }
 @keyframes ds-np-bar-dark { from { background-color: var(--np-bar-glass); } }
 @keyframes ds-np-bar-clear { from { background-color: #08090b; } }

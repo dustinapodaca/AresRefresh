@@ -11,7 +11,8 @@
 //   settling 6px down out of a slight blur (5px) and 0.62 opacity. Shutting, they dim back and
 //   soften as the height folds over them. Turned around mid-way, they go back from where they are.
 // - With a line element (class `ds-fold-line`), a 1px line of rust light runs along the fold's
-//   rule: left to right as it opens, right to left as it shuts (data-sweep, CSS in dossier.css).
+//   rule, left to right as it opens (data-sweep, CSS in dossier.css). Shutting sets data-sweep
+//   'out', which draws nothing (owner, 2026-12-02) and stops an opening sweep still running.
 // - With `nudge`, the tapped row rides up with any fold shutting above it (no scrolling against
 //   it), and if it would still land low on the screen (its foot below 70% of the window) one glide
 //   brings it up to a third of the way down, in step with the opening; the page only moves one way.

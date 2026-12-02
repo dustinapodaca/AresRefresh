@@ -1343,7 +1343,7 @@ docs/contact-concepts.md.
   48px fade, so the contents come out of a soft edge, not a hard cut. The groups follow the
   opening 35ms apart, each settling 6px down out of a 5px blur and 0.62 opacity, and dim and
   soften back as it shuts. A 1px line of rust light runs along the fold's rule, left to right as
-  it opens and right to left as it shuts (no glow). Opened from low on the screen (the row's foot
+  it opens (no glow; none as it shuts, owner 2026-12-02). Opened from low on the screen (the row's foot
   below 70% of the window) the page glides up with it so the row sits a third of the way down,
   and stops the moment the reader scrolls or touches; higher up it stays put. The + turns the
   moment it starts either way; a double click never selects the panel's text. Native details
@@ -1837,7 +1837,8 @@ Few, fast, and crisp. Four to six moments per page.
   speed it has; while it moves the panel's lower edge is a 48px fade; its contents follow the
   opening 35ms apart, each settling 6px down out of a 5px blur and 0.62 opacity, and dim and
   soften back as it shuts; a 1px line of rust light runs along the fold's rule (class
-  `ds-fold-line`), left to right opening and right to left shutting, no glow; the tapped row rides up with
+  `ds-fold-line`), left to right as it opens, no glow, and none as it shuts (owner, 2026-12-02: it ran
+  right to left); the tapped row rides up with
   any fold shutting above it (one open at a time), with no scrolling against it, and if it would
   still land low on the screen (its foot below 70% of the window) one glide brings it up to a third
   of the way down; if the fold above would carry it up under the nav (that fold mostly off screen),
@@ -1878,7 +1879,7 @@ Few, fast, and crisp. Four to six moments per page.
   bar's bottom border is, so the line doesn't change at the handoff (owner, 2026-11-29: drawn below
   the bar over the bare page it read brighter and dropped at the end of the ease). The open menu runs to the screen's last row of pixels (the
   nav's bottom border is dropped while it is open; it let the page show through there). A line of rust light
-  runs along the hairline as the menu opens and shuts, like the site's folds. Opening is the reverse:
+  runs along the hairline as the menu opens (not as it shuts, owner 2026-12-02), like the site's folds. Opening is the reverse:
   the menu unfolds down out of the line (440ms) at full height; the strip pinned to its foot (the
   phone, the email, Request a Quote) waits until it is down, then rises from the bottom edge (380ms,
   from 300ms), and fades as it drops when it closes (140ms). The menu part scrolls on its own under
