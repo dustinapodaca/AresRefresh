@@ -1,12 +1,14 @@
 # Options archive
 
 **Live preview (owner, 2026-12-02): `?brief=`**, the body of Home's industry post brief (02 The sites we
-protect, desktop scene and the stacked list). `lean`: the industry line, then the services as a ruled list
-of links in the text face with an arrow each, then "Open the <industry> page"; no labels, no mono, no
-"What to send us". `lines`: the same with each service's one line under its name in ink faint. The top
-(the "Post brief / Ares Security" tab and the name) is unchanged. Sticks for the session; `?brief=current`
-goes back (the default). Phones' swipe deck is not affected (it never had the body). Code:
-`home/industryBrief.tsx` (`useBriefForm`), `nx-industries.css` (`.nx-ind-svc`).
+protect, desktop scene and the stacked list). The top (the "Post brief / Ares Security" tab, the name), the
+industry line, and "Open the <industry> page" stay; the services are set five ways, all in the text face,
+no "What to send us": `lines` a ruled list of links with each service's line under it; `spec` a two-column
+ledger, service left and line right (In Common With, Lightship); `columns` side by side between hairlines,
+a step number over each (Linear); `rail` the names larger against one vertical rule (Analogue, Locomotive);
+`sentence` one sentence with the services as inline links (Phantom Studios). `lean` (links only) was
+dropped (owner). Sticks for the session; `?brief=current` goes back (the default). Phones' swipe deck is
+not affected. Code: `home/industryBrief.tsx` (`useBriefForm`, `Services`), `nx-industries.css`.
 
 **Removed (owner, 2026-11-22): `?font=`**, the type switch. Die Grotesk D headlines and Die Grotesk B text
 (`ares-btext`) are the site's type, final. The switch and its other forms (`inter`: Inter Tight and Inter,
