@@ -1,6 +1,7 @@
 import { useEffect, type RefObject } from 'react';
 import type { gsap as GsapType } from 'gsap';
 import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
+import { isRestoring, restored } from '../../lib/restoring';
 
 // The scroll engine for Home (home-flora, 2026-10-20): GSAP ScrollTrigger for pins and
 // scrubbed timelines, on the browser's own scrolling. Loaded on this page only, after first
@@ -57,7 +58,11 @@ export function refreshWhenSettled(ScrollTrigger: typeof ScrollTriggerType) {
 
 export function loadEngine(): Promise<Engine | null> {
   if (enginePromise) return enginePromise;
-  if (!motionAllowed()) return (enginePromise = Promise.resolve(null));
+  if (!motionAllowed()) {
+    // No scenes to rebuild (reduced motion): nothing to wait for on Back.
+    restored();
+    return (enginePromise = Promise.resolve(null));
+  }
   enginePromise = Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
     ([g, st]) => {
       const gsap = g.gsap;
@@ -114,6 +119,10 @@ export const SCRUB = 0.25;
 // A page can hold the rest back while its opening plays (`holdScenes`): Home's hero holds them through
 // its load-in, so not even the small pieces land on the light coming up; the reader's first scroll,
 // tap, or key lets them go at once.
+//
+// Coming back to a page partway down (Back or Forward, lib/restoring.ts) builds every scene at once, as
+// before 2026-12-02: the reader lands mid-page, and a page built a piece at a time showed the wrong
+// section there for a moment (owner).
 type Job = { run: () => void; dead: boolean };
 const jobs: Job[] = [];
 let draining = false;
@@ -123,6 +132,7 @@ let gate: Promise<void> = Promise.resolve();
 /** Hold the scenes after the first until `until` settles, the reader first scrolls, taps, or presses a
  *  key, or 4s pass, whichever is first. */
 export function holdScenes(until: Promise<unknown>) {
+  if (isRestoring()) return;
   gate = new Promise<void>((resolve) => {
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll'] as const;
     const go = () => {
@@ -159,10 +169,36 @@ function drain(e: Engine) {
   gate.then(() => idle(next));
 }
 
+let settleQueued = false;
+
+/** Coming back mid-page, every scrubbed scene starts at the top of its timeline and would trail its
+ * way down to the reader's place, showing each step on the way (the industries ran through four of
+ * them). Put each one at the scroll position at once, for the next few frames while the restore
+ * settles (2026-12-02). */
+function snapScrubs(ScrollTrigger: typeof ScrollTriggerType) {
+  let n = 0;
+  const step = () => {
+    ScrollTrigger.getAll().forEach((t) => {
+      const tw = t.getTween();
+      if (tw) tw.progress(1);
+    });
+    if (++n === 2) restored();
+    if (n < 6) requestAnimationFrame(step);
+  };
+  step();
+}
 function build(e: Engine, job: Job) {
-  if (!builtFirst) {
+  if (!builtFirst || isRestoring()) {
     builtFirst = true;
     job.run();
+    if (isRestoring() && !settleQueued) {
+      settleQueued = true;
+      queueMicrotask(() => {
+        settleQueued = false;
+        snapScrubs(e.ScrollTrigger);
+        refreshWhenSettled(e.ScrollTrigger);
+      });
+    }
     return;
   }
   jobs.push(job);

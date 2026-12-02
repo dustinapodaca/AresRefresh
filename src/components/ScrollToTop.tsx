@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
+import { markRestoring } from '../lib/restoring';
 import { sectionY } from '../lib/scrollToSection';
 
 // Where a page starts (owner, 2026-11-22):
@@ -124,7 +125,11 @@ export default function ScrollToTop() {
 
     if (!isFirst && navType === 'POP') {
       const saved = readStore()[key];
-      if (saved !== undefined) return restore(saved);
+      if (saved !== undefined) {
+        // Scenes build all at once while this runs (lib/restoring.ts).
+        if (saved > 0) markRestoring();
+        return restore(saved);
+      }
     }
     // A link that changes only the query (the Insights topic filter) keeps the reader's place.
     if (!isFirst && samePage) return;

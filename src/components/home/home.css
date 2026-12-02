@@ -4,6 +4,9 @@
    own files (nx-*.css) beside this one. */
 
 .nx { background: var(--ds-canvas); color: var(--ds-fg); }
+/* Back or Forward to Home or Services mid-page: hidden for the moment the scroll scenes take to rebuild
+   in place (lib/restoring.ts, at most 700ms), so the unbuilt page never shows at the reader's spot. */
+html[data-restoring] main.nx { visibility: hidden; }
 .nx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nx-w { display: inline-block; white-space: pre; will-change: transform, opacity; }
 .nx-edge { padding-inline: var(--ds-edge); }

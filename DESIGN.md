@@ -1847,7 +1847,10 @@ Few, fast, and crisp. Four to six moments per page.
 - **Where a page starts** (owner, 2026-11-22; `src/components/ScrollToTop.tsx`): a link opens the
   next page at the top (or its anchor); Back and Forward return to where the reader left that page,
   kept per history entry in sessionStorage and retried while Home's and Services' pins grow the page
-  (up to 1.5s, given up the moment the reader scrolls); a link that changes only the query (the
+  (up to 1.5s, given up the moment the reader scrolls); coming back mid-page to Home or Services, their
+  scroll scenes build all at once and jump straight to the reader's place (no trailing through the steps
+  between), the page held hidden for that moment, about 0.15s (owner, 2026-12-02: back from a service
+  page the industries scene flashed through other industries; `lib/restoring.ts`); a link that changes only the query (the
   Insights topics) keeps the place. The first load is left alone, so a reader who scrolls before the
   script runs is no longer sent back to the top; the browser's own restoring is off, so a reload still
   starts at the top.
