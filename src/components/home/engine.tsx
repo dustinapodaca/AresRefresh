@@ -22,6 +22,7 @@ export type Engine = {
 };
 
 let enginePromise: Promise<Engine | null> | null = null;
+let quieted = false;
 let engine: Engine | null = null;
 
 export function motionAllowed(): boolean {
@@ -39,6 +40,19 @@ export function refreshInPlace(ScrollTrigger: typeof ScrollTriggerType) {
   const y = window.scrollY;
   ScrollTrigger.refresh();
   if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+}
+
+// No transitions while ScrollTrigger measures (2026-12-02), whoever asks (this file, a scene, a resize):
+// measuring puts every scene back at its start for a moment and reads the layout, which commits that
+// start state, so the industries brief faded the first industry in and out over the reader's own
+// (owner: "bouncing" after Back). <html data-refreshing> (home.css) turns them off until two frames after.
+function quietRefreshes(ScrollTrigger: typeof ScrollTriggerType) {
+  const root = document.documentElement;
+  ScrollTrigger.addEventListener('refreshInit', () => root.setAttribute('data-refreshing', ''));
+  ScrollTrigger.addEventListener('refresh', () => {
+    void root.offsetHeight;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-refreshing')));
+  });
 }
 
 // When the reader last scrolled, so a re-measure can wait for them to stop: a refresh mid-fling
@@ -71,6 +85,10 @@ export function loadEngine(): Promise<Engine | null> {
       const y = window.scrollY;
       gsap.registerPlugin(ScrollTrigger);
       if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      if (!quieted) {
+        quieted = true;
+        quietRefreshes(ScrollTrigger);
+      }
       document.documentElement.dataset.nxMotion = 'on';
       engine = { gsap, ScrollTrigger };
       // Fonts change line lengths and section heights: measure again once they land.
@@ -178,12 +196,19 @@ let settleQueued = false;
 function snapScrubs(ScrollTrigger: typeof ScrollTriggerType) {
   let n = 0;
   const step = () => {
-    ScrollTrigger.getAll().forEach((t) => {
-      const tw = t.getTween();
-      if (tw) tw.progress(1);
-    });
-    if (++n === 2) restored();
-    if (n < 6) requestAnimationFrame(step);
+    n += 1;
+    if (n <= 4) {
+      // Read the scroll now (so each scrub tween has its target), then finish every tween at once.
+      ScrollTrigger.update();
+      ScrollTrigger.getAll().forEach((t) => {
+        const tw = t.getTween();
+        if (tw) tw.progress(1);
+      });
+    }
+    // Show the page two frames after the last jump, once every state has been drawn with no
+    // transitions (home.css), so nothing starts its fade or slide as it shows.
+    if (n === 6) return restored();
+    requestAnimationFrame(step);
   };
   step();
 }
