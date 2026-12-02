@@ -334,6 +334,16 @@ export const COLORADO_SPRINGS: LocationFile = {
       a: 'Yes. Colorado has no statewide security license, so the City of Colorado Springs licenses contract security agencies itself. Ares holds Colorado Springs Contract Security Agency license 0850744L for armed and unarmed security, and you can check it in the city\u2019s public record from the license section above.',
     },
     {
+      // City buyer searches (Search Console, 2026-12-01): "security companies in colorado springs" and
+      // "armed security colorado springs" landed on Home and the careers page more than here.
+      q: 'Is Ares a Colorado Springs security company?',
+      a: 'Yes. Ares was founded in Colorado Springs in 2021 and is still headquartered here, licensed by the city (Contract Security Agency license 0850744L) for armed and unarmed security. Leadership is a short drive from any post in El Paso or Teller County.',
+    },
+    {
+      q: 'Do you provide armed security in Colorado Springs?',
+      a: 'Yes. Ares staffs armed and unarmed security officers in Colorado Springs under its city license, with armed officers qualified through our NRA-certified firearms instructor, and access control and restricted-area escort for federal, defense, and critical sites.',
+    },
+    {
       q: 'How soon can you start a post in Colorado Springs?',
       // Owner, 2026-10-10: what the start date depends on.
       a: 'It depends on the site, the technical audit we do before anything is signed, how many officers the post needs, and any clearance requirements the site has. Our leadership is based in Colorado Springs, so we can walk the site quickly and train each officer on the post before the first shift. Tell us your date and we will say plainly whether we can meet it.',
@@ -389,6 +399,16 @@ export const DENVER: LocationFile = {
       a: 'Yes. Colorado has no statewide security license, so Denver licenses private security employers itself. Ares holds Denver Private Security Employer license 2021-BFN-0001984 for armed and unarmed security, and you can check it in the city\u2019s public record from the license section above.',
     },
     {
+      // City buyer searches (Search Console, 2026-12-01): "armed security guards denver" landed on the
+      // careers page, and "denver security company" on Home, more than here.
+      q: 'Do you provide armed security guards in Denver?',
+      a: 'Yes. Ares staffs armed and unarmed security officers across Greater Denver under Denver Private Security Employer license 2021-BFN-0001984, with armed officers qualified through our NRA-certified firearms instructor, and access control and restricted-area escort for federal, defense, and critical sites.',
+    },
+    {
+      q: 'Is Ares a Denver security company?',
+      a: 'Ares is a Colorado security company headquartered in Colorado Springs and licensed in Denver, where it is certified by the City as an M/WBE and SBE (vendor 21353671). Leadership comes up from Colorado Springs to walk each Denver site and train officers on the post before the first shift.',
+    },
+    {
       q: 'Do you cover sites outside the city of Denver?',
       a: 'Yes. We staff across Greater Denver, including Aurora, Lakewood, Commerce City, Broomfield, Douglas County, and the DIA corridor. Tell us the address and the hours, and we will tell you plainly whether we can staff it and when.',
     },
@@ -438,6 +458,10 @@ export const PUEBLO: LocationFile = {
     {
       q: 'Does a security company need a Pueblo license?',
       a: 'Yes. Colorado has no statewide security license, and Pueblo licenses security companies through the Pueblo Police Department. Ares holds Pueblo merchant patrol and security license 26422 for armed and unarmed security. Pueblo has no online lookup, so we send a copy on request.',
+    },
+    {
+      q: 'Do you provide armed security in Pueblo?',
+      a: 'Yes. Ares holds Pueblo merchant patrol and security license 26422 for armed and unarmed security, and is an approved armed training provider in Pueblo, so officers are qualified for the city\u2019s armed requirements before they stand a post.',
     },
     {
       q: 'How soon can you start a post in Pueblo?',
@@ -725,6 +749,10 @@ export const FORT_COLLINS: LocationFile = {
     {
       q: 'Does a security company need a Fort Collins license?',
       a: 'Yes. Colorado has no statewide security license, but Fort Collins requires its sales and use tax license, which serves as the city’s business license, of any business that sends employees to work inside city limits, services included. Ares holds one.',
+    },
+    {
+      q: 'Do you provide armed security in Fort Collins?',
+      a: 'Yes. Ares staffs armed and unarmed security officers in Fort Collins and across Larimer County, with armed officers qualified through our NRA-certified firearms instructor. Fort Collins has no security license of its own; Ares holds the city\u2019s sales and use tax license, which serves as its business license.',
     },
     {
       q: 'Do you cover sites outside Fort Collins?',

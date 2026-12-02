@@ -140,6 +140,10 @@ export const ROLE_PAGES: RolePageData[] = [
       {
         // In the buyer's own words (owner, 2026-12-01): "access control security guards" is the
         // second-largest search behind this page and the article; the answer keeps "officers".
+        q: 'Can you staff access control for a prime contractor or a federal program?',
+        a: 'Yes. We staff restricted-area access control on a Space Force base in Colorado today, as a subcontractor on a federal construction program, alongside installation security. Federal agencies can order through our GSA Multiple Award Schedule, and primes can count our work toward their small-business subcontracting goals.',
+      },
+      {
         q: 'Do you provide access control security guards?',
         a: 'Yes. Ares staffs on-site access control officers, armed or unarmed, at gates, docks, lobbies, and building entries across Colorado, trained on your entry points and your site\u2019s systems before the first shift.',
       },
@@ -179,6 +183,15 @@ export const ROLE_PAGES: RolePageData[] = [
         q: 'Have your officers escorted on a military installation?',
         // The base is named once, in the experience row (design review, owner 2026-10-13).
         a: 'Yes. That is our current work: escort and access control alongside installation security, as a subcontractor on a federal construction program.',
+      },
+      {
+        // Big-contract buyers (owner, 2026-12-01: primes and federal programs, not the cheapest bid).
+        q: 'Can you staff escorted access for a prime contractor on a federal contract?',
+        a: 'Yes. That is how we work today. We staff the escort posts as a subcontractor under the prime\u2019s contract, write the post orders around the installation\u2019s rules, and train each officer on the post before the first shift. Ares is an SBA-certified woman-owned small business (WOSB250470) and a WBENC-certified Women\u2019s Business Enterprise (WBE2303571), so the work can count toward the prime\u2019s small-business subcontracting goals.',
+      },
+      {
+        q: 'What happens to escort coverage when an officer calls out?',
+        a: 'The crew keeps working. On-call scheduling is built into every contract, so a call-out is covered from that week\u2019s on-call schedule, and Ares has missed fewer than 1% of shifts since 2021. Escort ratios hold through breaks, deliveries, and a crew that splits up, because relief is planned with the post.',
       },
       {
         q: 'Can you escort construction crews and deliveries?',

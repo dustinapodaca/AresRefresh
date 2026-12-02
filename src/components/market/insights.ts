@@ -77,6 +77,8 @@ const U3 = { updated: '2026-11-29', updatedLabel: 'November 29, 2026' };
 // areas, and the construction, access control, and primes articles brought in line with what Ares does.
 // Set to the deploy date when it goes live.
 const U4 = { updated: '2026-11-30', updatedLabel: 'November 30, 2026' };
+// The search-terms pass (owner, 2026-12-01): escorted access and the guard card, from Search Console.
+const U5 = { updated: '2026-12-01', updatedLabel: 'December 1, 2026' };
 
 // Primary sources, shared across articles.
 const SRC = {
@@ -383,8 +385,7 @@ export const INSIGHTS: Insight[] = [
     // identity at entry, the example ratios) was checked 2026-11-30 against an Air Force base's own
     // security instruction, which is not publicly released, so it is stated as general practice and not
     // cited (owner). AF Form 2586 is public. Nothing in it comes from Ares's own post orders.
-    updated: '2026-11-30',
-    updatedLabel: 'November 30, 2026',
+    ...U5,
     summary: 'Most contractors get onto a base on their own pass. The escorts are for restricted areas inside it. Who may escort, what a restricted-area escort does on a shift, and what to line up before a crew mobilizes.',
     body: [
       { p: 'Most contractors get on and off a military base on their own: a base pass or a Common Access Card gets them through the gate. The escort is for what is inside. Restricted areas, where the flight lines, mission systems, and sensitive facilities are, admit only people authorized for unescorted entry to that area. Workers without that authorization can still do the work there if an escort official brings them in, keeps them under control the whole time, and brings them out.' },
@@ -394,6 +395,8 @@ export const INSIGHTS: Insight[] = [
       { p: 'Getting onto the installation is the first decision. Under the Defense Department’s installation access manual (DoDM 5200.08, Volume 3), unescorted access to an installation takes proof of identity, a determination of fitness (that the person is not likely a risk to the installation, from a review of their records), and an acceptable purpose. People who do not meet those requirements may be escorted onto the installation instead, if they have an acceptable purpose for being there.' },
       { p: 'Entering a restricted area is a second, separate decision. On Department of the Air Force installations, which include the Space Force’s, restricted areas fall under the Air Force’s integrated defense rules, and each base writes them into its own security instructions. Unescorted entry takes a restricted area badge, approved on AF Form 2586, Unescorted Entry Authorization Certificate, for that area. A worker with a base pass but no badge for the area enters only under escort.' },
       { p: 'So on most jobs the question is not whether the crew can get on base. It is whether they can get into the area where the work is.' },
+      { h: 'Escorted access and unescorted access' },
+      { p: 'Unescorted access means a person may enter an area on their own authorization: a base pass for the installation, or a restricted area badge for an area inside it. Escorted access means they may enter only with an escort who holds that authorization, stays with them, and answers for them until they leave. Most contractor crews have unescorted access to the base and escorted access to the restricted area where they work.' },
       { h: 'Who can serve as a restricted-area escort' },
       { p: 'Inside a restricted area, escorts are escort officials: people who hold unescorted entry to that area, are designated by the unit that sponsors the visit, and are trained for the job. Each base sets the details in its own instructions, including how many people one escort may take, what the escort training covers, and which items may not come in. On one Air Force base, for example, an escort official may take up to 25 people into its restricted areas, and no more than five into its most sensitive ones.' },
       { p: 'Escorting someone onto the installation itself has a lower bar. Under DoDM 5200.08, Volume 3, that escort:' },
@@ -443,6 +446,7 @@ export const INSIGHTS: Insight[] = [
     ],
     faq: [
       { q: 'Why do contractors need escorts on a military base?', a: 'Usually for restricted areas, not for the base itself. Most contractors get onto the installation on their own base pass or Common Access Card. Restricted areas inside it admit only people authorized for unescorted entry to that area, so workers without that authorization need an escort official to bring them in, keep them under control, and bring them out.' },
+      { q: 'What is escorted access?', a: 'Entry to a controlled area only in the company of an escort who is authorized for it, stays with the escorted person the whole time, and answers for them until they leave. On a military base, contractors usually have escorted access to restricted areas and unescorted access to the base itself.' },
       { q: 'Can you escort someone on a military base?', a: 'Onto the installation, yes, within its rules. Under DoDM 5200.08, Volume 3, an escort must be a U.S. citizen with a DoD affiliation who has unescorted access, provided by the organization or person sponsoring the visit, and the person escorted must have an acceptable purpose for being there. Into a restricted area, only escort officials designated for that area may escort, under the base’s own rules.' },
       { q: 'Who can escort contractors into a restricted area?', a: 'An escort official: someone with unescorted entry to that restricted area, designated by the sponsoring unit and trained as the base requires. Many prime contractors staff these escorts through a security subcontractor as a post, under post orders built around the base’s rules.' },
       { q: 'How many people can one escort take?', a: 'It depends on the base and the area. On one Air Force base, for example, an escort official may take up to 25 people into its restricted areas and no more than five into its most sensitive ones. Ask the installation’s security office for the ratio before you plan crews and shifts.' },
@@ -457,7 +461,7 @@ export const INSIGHTS: Insight[] = [
       { label: 'NIST SP 800-53 Rev. 5, Security and Privacy Controls, control PE-2 (NIST)', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
     ],
     related: [
-      { label: 'Restricted-Area Escort', to: '/services/restricted-area-escort' },
+      { label: 'Restricted-area escort services', to: '/services/restricted-area-escort' },
       { label: 'Government & Defense', to: '/industries/government-defense' },
       { label: 'Teaming & subcontracting', to: '/teaming' },
       { label: 'What an access control officer does, and when a site needs one', to: '/insights/what-does-an-access-control-officer-do' },
@@ -529,7 +533,7 @@ export const INSIGHTS: Insight[] = [
     ],
     faq: [
       { q: 'Does a security company need a state license in Colorado?', a: 'No. Colorado has no statewide license for security companies or officers. Cities such as Denver, Colorado Springs, and Pueblo license them instead, so check the license for the city where your site is.' },
-      { q: 'What insurance should a security company carry?', a: 'Ask for a certificate of insurance before the first shift showing general liability and workers’ compensation, with coverage for armed work on an armed post, and limits that meet what your own contracts and insurer require. Colorado Springs requires a contract security agency to carry general liability of $1,000,000/$2,000,000, and $1,000,000 each in workers’ compensation and employer’s liability and in auto liability; Denver requires a private security employer to carry at least $1,000,000 in general liability, $100,000 in employer’s liability, and $100,000 in workers’ compensation.' },
+      { q: 'What insurance should a Colorado security company carry?', a: 'Ask for a certificate of insurance before the first shift showing general liability and workers’ compensation, with coverage for armed work on an armed post, and limits that meet what your own contracts and insurer require. Colorado Springs requires a contract security agency to carry general liability of $1,000,000/$2,000,000, and $1,000,000 each in workers’ compensation and employer’s liability and in auto liability; Denver requires a private security employer to carry at least $1,000,000 in general liability, $100,000 in employer’s liability, and $100,000 in workers’ compensation.' },
       { q: 'What documents should I get from a security company before it starts?', a: 'Its license for the city where your site is, each officer’s license and any firearm endorsement, a certificate of insurance naming you as certificate holder, the post orders for your site, and the name and number of whoever covers a call-out.' },
       { q: 'Should a security company see my site before quoting?', a: 'Yes. A quote sent without a site walk is a guess. A good company walks the site first, then sends a proposal scoped to its posts, hours, and duties.' },
     ],
@@ -700,7 +704,7 @@ export const INSIGHTS: Insight[] = [
       { p: 'Walk the site with the security company before anything is signed. A good vendor will tell you when unarmed coverage is enough.' },
     ],
     faq: [
-      { q: 'What is the difference between armed and unarmed security?', a: 'An armed officer carries a firearm on duty, which in Denver, Colorado Springs, and Pueblo takes the city’s firearm endorsement or armed license, with firearms training and a current qualification. An unarmed officer carries no firearm and works by presence, access control, observation, and reporting. Armed coverage costs more and carries more liability.' },
+      { q: 'What is the difference between armed and unarmed security guards?', a: 'An armed officer carries a firearm on duty, which in Denver, Colorado Springs, and Pueblo takes the city’s firearm endorsement or armed license, with firearms training and a current qualification. An unarmed officer carries no firearm and works by presence, access control, observation, and reporting. Armed coverage costs more and carries more liability.' },
       { q: 'Do most sites need armed security?', a: 'No. Lobbies, offices, most retail, and construction sites are usually well served by trained, visible unarmed officers. Armed coverage is usually considered for cash handling, high-value or regulated goods, isolated night posts, or a history of violence.' },
       { q: 'Who decides whether a post must be armed?', a: 'Often the contract, the lease, or the insurer. Some federal posts specify armed officers, and some properties and insurers prohibit firearms on site. Either requirement settles the question.' },
       { q: 'What does an armed security officer need in Colorado?', a: 'It depends on the city. Denver requires a firearm endorsement on the officer’s license, with at least five hours of classroom instruction, three hours of live fire, and a range score of at least 80%, renewed every year. Colorado Springs requires a firearm endorsement backed by a firearm safety and familiarization course. Pueblo issues an armed license that adds a firearms training certificate to the basic training.' },
@@ -766,7 +770,7 @@ export const INSIGHTS: Insight[] = [
     ],
     faq: [
       { q: 'What is a security post order?', a: 'The written instruction set for one security post: its location and hours, its purpose, the duties in order, access rules, patrol routes and checkpoints, who to call for each kind of problem, and what to report.' },
-      { q: 'What does “post” mean in security?', a: 'A post is the place an officer is assigned to work from, such as a gate, a lobby desk, a loading dock, or a patrol route. Post orders are the instructions for that one post; general orders apply to every post at a site.' },
+      { q: 'What does post security mean?', a: 'In security, a post is the place an officer is assigned to work from, such as a gate, a lobby desk, a loading dock, or a patrol route, and post security is coverage built around those posts. Post orders are the instructions for that one post; general orders apply to every post at a site.' },
       { q: 'What is the difference between general orders and post orders?', a: 'General orders apply to every officer at every post, such as conduct, uniforms, and emergency reporting. Post orders add what is specific to one post: its hours, duties, access rules, and contacts.' },
       { q: 'Who writes post orders?', a: 'The security company writes them with the client. The client knows the site and its rules; the security company turns them into instructions an officer can follow on any shift.' },
       { q: 'How often should post orders be updated?', a: 'Whenever gates, hours, tenants, or contacts change, with the officers who stand the post retrained on the change. Each version should show when it was revised and who approved it.' },
@@ -910,7 +914,7 @@ export const INSIGHTS: Insight[] = [
     title: 'Security guard licensing in Colorado: what each city requires.',
     category: 'Licensing',
     ...D,
-    ...U3,
+    ...U5,
     summary: 'Colorado has no statewide security license. What Denver, Colorado Springs, Pueblo, and seven other cities require of security companies and officers, how to get and renew a Denver license, and how to check a company’s license and insurance.',
     body: [
       { p: 'Colorado has no statewide license for security companies or security officers. Cities license them instead, so the rules that apply depend on where the post is. Denver, Colorado Springs, and Pueblo each license the individual officer, and each has its own training, background, insurance, and firearm rules. Many other cities license no security at all.' },
@@ -923,6 +927,7 @@ export const INSIGHTS: Insight[] = [
         'Each officer needs an individual security guard license before starting work. A guard’s firearm, plainclothes, or explosive-detection canine endorsement needs a letter from the guard’s employer, signed by both.',
       ] },
       { h: 'How to get a Denver security guard license' },
+      { p: 'Denver’s individual security guard license is what people often call a Denver guard card: the city makes a badge from the photo you upload when you apply. Colorado itself issues no guard card.' },
       { list: [
         'Get hired by a company that holds a Denver Private Security Employer license. The employer completes a letter of hire, signed by the employer and by you, within 60 days of your application.',
         'Complete the 16-hour course from an eligible training provider. It covers a guard’s duties, communication, working with law enforcement, and use of force. Some employers are eligible providers and train their own officers.',
@@ -976,6 +981,7 @@ export const INSIGHTS: Insight[] = [
     ],
     faq: [
       { q: 'Does Colorado have a statewide security guard license?', a: 'No. Colorado has no statewide license for security companies or officers. A 2025 bill to create one, HB25-1262, was postponed indefinitely in committee and did not become law. Cities such as Denver, Colorado Springs, and Pueblo license security themselves.' },
+      { q: 'Is there a Colorado guard card?', a: 'Not a statewide one. Colorado issues no guard card or state security license. Cities license guards themselves: Denver, for example, issues an individual security guard license with a badge made from the guard’s photo, and the guard must first be hired by a company with a Denver Private Security Employer license. That license is what people usually mean by a Denver guard card.' },
       { q: 'How do you get a Denver security guard license?', a: 'Get hired by a company with a Denver Private Security Employer license, which signs a letter of hire with you. Complete the 16-hour course from an eligible training provider, then apply with an FBI background check, a fitness certificate, an affidavit of your criminal and employment history, a headshot, and valid ID. The city aims to finish an application within seven days.' },
       { q: 'How early can you renew a Denver security guard license?', a: 'Denver’s guidance is to apply for the new license 30 days before the current one expires, with an 8-hour refresher course. A firearm endorsement also needs a range score of at least 80% within the last six months.' },
       { q: 'What insurance does Colorado Springs require of a security company?', a: 'A contract security agency must carry commercial general liability of $1,000,000/$2,000,000, workers’ compensation and employer’s liability of $1,000,000, and automobile liability of $1,000,000, with the City of Colorado Springs as certificate holder.' },

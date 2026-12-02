@@ -103,6 +103,11 @@ export const INDUSTRY_PAGES: IndustryPageData[] = [
         a: 'UEI XQXDN6E33SF4, CAGE 9KL18, and primary NAICS 561612. Every code is on our Capability Statement, with links to check them on SAM.gov and GSA eLibrary.',
       },
       {
+        // "government security contractors" searches (Search Console, 2026-12-01).
+        q: 'Is Ares a government security contractor?',
+        a: 'Yes. Ares holds GSA Multiple Award Schedule contract 47QSMS25D009Q, is active in SAM.gov, and provides restricted-area escort and access control on a Space Force base in Colorado as a subcontractor on a federal construction program. It is an SBA-certified woman-owned small business (WOSB250470) and a WBENC-certified Women\u2019s Business Enterprise (WBE2303571).',
+      },
+      {
         q: 'Do you work with defense contractors?',
         a: 'Yes. We can post officers for access control, visitor screening, and escorts at contractor facilities and on the installations where they work, and we team with primes as a woman-owned small business subcontractor for relief, overflow, and surge coverage under their contracts.',
       },

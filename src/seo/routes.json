@@ -70,7 +70,7 @@
     },
     "/locations/denver": {
       "title": "Security Guard Services in Denver, CO | Ares Security",
-      "description": "Armed and unarmed officers and access control across metro Denver. Minority woman-owned WOSB and WBENC firm, Denver M/WBE and SBE certified.",
+      "description": "Security guard services in Denver: armed and unarmed officers, access control, and restricted-area escort, licensed in Denver and Denver M/WBE certified.",
       "breadcrumbs": [
         {
           "name": "Service Areas",
@@ -255,8 +255,8 @@
       ]
     },
     "/services/restricted-area-escort": {
-      "title": "Restricted-Area Escort in Colorado | Ares Security",
-      "description": "Restricted-area escort for crews, visitors, and deliveries in Colorado: people and vehicles verified, every escort in line of sight, and custody logs.",
+      "title": "Restricted-Area Escort Services in Colorado | Ares Security",
+      "description": "Escorted access for crews, visitors, and deliveries in Colorado restricted areas, staffed for primes and federal programs, with every escort logged.",
       "breadcrumbs": [
         {
           "name": "Services",
@@ -304,7 +304,7 @@
     },
     "/industries/government-defense": {
       "title": "Government & Defense Security in Colorado | Ares Security",
-      "description": "Officers for federal agencies, military bases, and defense contractors in Colorado, through GSA MAS 47QSMS25D009Q, and security escorts for crews on base.",
+      "description": "Government security contractor for federal agencies, military bases, and defense contractors in Colorado: restricted-area escort and GSA MAS 47QSMS25D009Q.",
       "breadcrumbs": [
         {
           "name": "Services",
@@ -440,7 +440,7 @@
     },
     "/insights/contractor-escorts-military-bases": {
       "title": "Contractor Escorts on Military Bases: How They Work | Ares",
-      "description": "Why contractors need escorts for restricted areas on military bases, who may escort, what escorts do on a shift, and what to line up before work starts.",
+      "description": "Escorted access to restricted areas on military bases: why contractors need escorts, who may escort, what escorts do on a shift, and what to line up.",
       "breadcrumbs": [
         {
           "name": "Insights",
@@ -479,7 +479,7 @@
       ]
     },
     "/insights/armed-or-unarmed-security": {
-      "title": "Armed or Unarmed Security: How to Decide | Ares Security",
+      "title": "Armed vs. Unarmed Security: How to Decide | Ares Security",
       "description": "The difference between armed and unarmed security officers, and how to decide: what the officer may have to stop, and what the contract and law require.",
       "breadcrumbs": [
         {

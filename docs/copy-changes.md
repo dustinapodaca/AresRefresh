@@ -1644,3 +1644,35 @@ The Restricted-Area Escort role on /careers read "Requires an active TS clearanc
 "Must hold, or be able to obtain, a security clearance." as "the site's wording everywhere else"; that
 phrase was nowhere on the site, and "or be able to obtain" implied Ares could sponsor one (it has no
 facility clearance). Owner chose the active, no-level line.
+
+## 2026-12-01: search-terms pass, cities and the big-ticket services (owner)
+
+From 90 days of Search Console. Owner: the best visibility for the cities, and for the big-ticket work
+(access control, escorts) that primes and federal programs buy, not the cheapest posts.
+- Escorts article (`U5`): new section "Escorted access and unescorted access" and FAQ "What is
+  escorted access?" ("escort access" 246 impressions at 9.2, "escorted access" 64 at 13.3); search
+  description leads with escorted access; its Related link reads "Restricted-area escort services".
+- /services/restricted-area-escort: Google title "Restricted-Area Escort Services in Colorado",
+  description on escorted access for primes and federal programs; FAQs "Can you staff escorted access
+  for a prime contractor on a federal contract?" and "What happens to escort coverage when an officer
+  calls out?".
+- /services/access-control: FAQ "Can you staff access control for a prime contractor or a federal
+  program?".
+- /industries/government-defense: FAQ "Is Ares a government security contractor?" and the description
+  leads with it ("government security contractors" at 57).
+- City pages: Colorado Springs adds "Is Ares a Colorado Springs security company?" and "Do you provide
+  armed security in Colorado Springs?"; Denver adds "Do you provide armed security guards in Denver?"
+  and "Is Ares a Denver security company?" (description reworded); Pueblo and Fort Collins add an
+  armed security FAQ. City buyer searches had landed on Home and the careers city pages.
+- Careers city pages: under the roles, "Hiring security for a site in <city>? Security guard services
+  in <city> →" to the city page (`.ds-mk-hire`).
+- Licensing article (`U5`): Denver's individual license is what people call a Denver guard card (the
+  City's guard FAQ: a badge made from the applicant's photo); FAQ "Is there a Colorado guard card?".
+- Armed or unarmed: Google title "Armed vs. Unarmed Security: How to Decide"; its difference FAQ asks
+  about "security guards". Post orders: "What does post security mean?" (was "What does 'post' mean
+  in security?"). How to choose: "What insurance should a Colorado security company carry?".
+- llms.txt to match. FAQ questions use "guards" only in the buyer's words; answers say officers.
+- Fix: the careers city pages list roles open "Across Colorado" again (since 2026-11-30 they matched only roles naming the city, so Armed and Unarmed dropped off).
+- Checked on import: every license number, the Space Force work, GSA, SAM, WOSB/WBE, and the Denver
+  vendor number match the site; Denver's guard FAQ says applicants "upload a headshot photo to be used to
+  create a badge". "NRA-certified firearms instructor" is the city pages' own wording. Titles 57 to 59 characters; descriptions 148 to 155.

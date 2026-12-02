@@ -12,7 +12,9 @@ export default function CityJobsPage() {
   const { city } = useParams();
   const c = cityJobsBySlug(city);
   if (!c) return <NotFound />;
-  const roles = ROLES.filter((r) => r.where.includes(c.city));
+  // Roles open across Colorado count in every city (2026-12-01: once Armed and Unarmed read "Across
+  // Colorado", the city pages dropped them).
+  const roles = ROLES.filter((r) => r.where.includes(c.city) || r.where === 'Across Colorado');
   const others = CITY_JOBS.filter((o) => o.slug !== c.slug);
 
   return (
@@ -49,6 +51,15 @@ export default function CityJobsPage() {
               </li>
             ))}
           </ul>
+          {/* For buyers who land here (owner, 2026-12-01: Search Console sent "armed security guards
+              denver" here before the city page). Points them, and Google, at the city's service page. */}
+          <p className="ds-mk-hire">
+            Hiring security for a site in {c.city}?{' '}
+            <Link to={`/locations/${c.slug}`} className="ds-link">
+              Security guard services in {c.city}
+              <Arrow size={14} />
+            </Link>
+          </p>
         </section>
 
         <section className="ds-mk-sec ds-mk-split" aria-labelledby="mk-license">
