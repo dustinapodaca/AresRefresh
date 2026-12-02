@@ -100,8 +100,8 @@ export function scrollToY(y: number) {
 
 /** How far the animations trail the scroll: a short ease, so they settle softly without the page
  * itself feeling weighted (was 0.4 to 0.7 with the Lenis glide; 0.2 until 2026-12-01, when the owner
- * kept native scroll after a Lenis trial and asked for a touch softer). */
-export const SCRUB = 0.3;
+ * kept native scroll after a Lenis trial and asked for a touch softer: 0.3 tried, 0.25 kept). */
+export const SCRUB = 0.25;
 
 // Building the scenes (2026-12-01, owner: Home "hangs for a split second" on load). Every section used
 // to build its scene and re-measure the whole page in one go, as soon as the engine loaded: one task of
