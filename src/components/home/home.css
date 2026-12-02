@@ -214,24 +214,33 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-light { opacity: 0; transfo
 html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transform: translateY(18px); }
 .nx-hero[data-arm='true'] .nx-hero-light { opacity: 0; transform: scale(1.08); }
 .nx-hero[data-arm='true'] .nx-hero-lift { opacity: 0; transform: translateY(18px); }
+/* Keyframes, not transitions (2026-12-01, owner: on the live site the hero "just snaps"): a transition
+   needs a painted frame in the before state, and the live site is quick enough that the terrain's first
+   frame (which starts the load-in) can come before the page's first paint, so the light and copy jumped
+   straight to full. A keyframe animation always plays from its first frame. Same timings as before. */
 .nx-hero[data-arm='true'][data-in='true'] .nx-hero-light {
   opacity: 1;
   transform: none;
-  transition: opacity 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s, transform 2.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation:
+    nx-hero-light-fade 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both,
+    nx-hero-light-scale 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .nx-hero[data-arm='true'][data-in='true'] .nx-hero-lift {
   opacity: 1;
   transform: none;
-  transition: opacity 0.9s var(--ds-ease), transform 0.9s var(--ds-ease);
+  animation: nx-hero-lift 0.9s var(--ds-ease) both;
 }
-.nx-hero[data-arm='true'][data-in='true'] .nx-hero-lead { transition-delay: 0.9s; }
-.nx-hero[data-arm='true'][data-in='true'] .nx-hero-actions { transition-delay: 1.02s; }
-.nx-hero[data-arm='true'][data-in='true'] .nx-hero-proof { transition-delay: 1.14s; }
-.nx-hero[data-arm='true'][data-in='true'] .nx-hero-cue { transition-delay: 1.4s; }
+.nx-hero[data-arm='true'][data-in='true'] .nx-hero-lead { animation-delay: 0.9s; }
+.nx-hero[data-arm='true'][data-in='true'] .nx-hero-actions { animation-delay: 1.02s; }
+.nx-hero[data-arm='true'][data-in='true'] .nx-hero-proof { animation-delay: 1.14s; }
+.nx-hero[data-arm='true'][data-in='true'] .nx-hero-cue { animation-delay: 1.4s; }
+@keyframes nx-hero-light-fade { from { opacity: 0; } }
+@keyframes nx-hero-light-scale { from { transform: scale(1.08); } }
+@keyframes nx-hero-lift { from { opacity: 0; transform: translateY(18px); } }
 /* Done (2026-10-20): the load-in has finished or the reader has scrolled; no transitions, so the
    scroll's motion is never smoothed or delayed by them. */
 .nx-hero[data-arm='true'][data-in='done'] .nx-hero-light,
-.nx-hero[data-arm='true'][data-in='done'] .nx-hero-lift { opacity: 1; transform: none; transition: none; }
+.nx-hero[data-arm='true'][data-in='done'] .nx-hero-lift { opacity: 1; transform: none; transition: none; animation: none; }
 
 @media (max-width: 1023px) {
   .nx-hero-lead { grid-column: 1 / -1; }
