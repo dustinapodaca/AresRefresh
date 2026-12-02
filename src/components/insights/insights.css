@@ -372,4 +372,12 @@
 }
 @media (max-width: 767px) {
   .ds-ep-act .ds-btn { width: 100%; justify-content: center; }
+  /* Phones (owner, 2026-12-02: in two columns the longer labels wrapped and the boxes beside them
+     sat lower): one row per input, the label on the left and a box of one width on the right, so
+     every box lines up down the card. */
+  .ds-ep-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+  .ds-ep-field { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .ds-ep-field > span { flex: 1 1 auto; min-width: 0; font-size: 14px; }
+  .ds-ep-field > .ds-qt-input { flex: 0 0 clamp(96px, 27vw, 124px); width: clamp(96px, 27vw, 124px); padding-left: 14px; }
+  .ds-ep-field > .ds-qt-select { padding-right: 32px; background-position: right 12px center; }
 }
