@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Arrow from '../Arrow';
+import Fold from '../Fold';
 import { INDUSTRY_PAGES, type IndustryPageData } from '../market/industries';
-import { roleBySlug } from '../market/roles';
+import { capabilityFor, roleBySlug } from '../market/roles';
 
 // The post brief for one industry (home-flora, 2026-10-20), shared by the desktop scene, the
 // desktop list, and the phone deck (2026-10-22).
@@ -39,17 +40,18 @@ export function Roles({ ind }: { ind: IndustryPageData }) {
 }
 
 // Other bodies for the brief, to compare (owner, 2026-12-02: the brief read cluttered, and the services
-// in the data face over plain text felt off). The top (the tab and the industry name), the industry's
-// line, and the closing link are the same in every form; only how the services are set changes.
-//   lines     a ruled list of links in the text face, each service's line under it, quiet
-//   spec      a two-column ledger: the service on the left, its line on the right (after In Common With
-//             and Lightship's spec tables)
-//   columns   the three side by side between hairlines, a step number over each (after Linear)
-//   rail      the names larger, stacked tight against one vertical rule, no lines (after Analogue and
-//             Locomotive's capability lists)
-//   sentence  one sentence with the services as inline links (after Phantom Studios)
+// in the data face over plain text felt off; of the first round the owner kept `lines` and `spec`). The
+// top (the tab and the industry name), the industry's line, and the closing link are the same in every
+// form; only how the services are set changes. All in the text face.
+//   lines  a ruled list of links, each service's line under it, quiet
+//   spec   a two-column ledger, the service left and its line right (In Common With, Lightship)
+//   file   a case file's facts, small labels over values side by side: what we staff, what to send
+//          (metic., basement.studio, Attio case-study sidebars)
+//   fold   ruled rows with a +, one open at a time on the site's fold, the first open (Zoox, Airtable)
+//   keys   two-ended rows, the service left and its three keywords right (Deel, Nite Riot)
+//   tiles  each service its own small raised tile inside the card, name over line (Attio, Framer)
 // ?brief=<form> sticks for the session; ?brief=current goes back. The current brief is the default.
-const FORMS = ['lines', 'spec', 'columns', 'rail', 'sentence'] as const;
+const FORMS = ['lines', 'spec', 'file', 'fold', 'keys', 'tiles'] as const;
 type BriefForm = 'current' | (typeof FORMS)[number];
 const isForm = (v: string | null): v is (typeof FORMS)[number] => !!v && (FORMS as readonly string[]).includes(v);
 function useBriefForm(): BriefForm {
@@ -68,25 +70,41 @@ function useBriefForm(): BriefForm {
   return form;
 }
 
-// A service's name inside a sentence: lower case, "&" as "and" (names take "&", sentences "and").
-const inSentence = (name: string) => name.toLowerCase().replace(' & ', ' and ');
+type Item = { slug: string; name: string; line: string; keys: string[] };
+
+function FoldList({ items }: { items: Item[] }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <ul className="nx-ind-fold" aria-label="What we staff">
+      {items.map((it, k) => {
+        const id = `nx-fold-${it.slug}-${k}`;
+        return (
+          <li key={it.slug} data-open={open === k || undefined}>
+            <button type="button" className="nx-ind-fold-row" aria-expanded={open === k} aria-controls={id} onClick={() => setOpen(open === k ? -1 : k)}>
+              <span>{it.name}</span>
+              <span className="nx-ind-plus" aria-hidden="true" />
+            </button>
+            <Fold open={open === k} id={id} className="nx-ind-fold-panel">
+              <p>
+                {it.line}{' '}
+                <Link to={`/services/${it.slug}`} className="nx-ind-fold-link">
+                  The service
+                  <Arrow />
+                </Link>
+              </p>
+            </Fold>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 function Services({ ind, form }: { ind: IndustryPageData; form: Exclude<BriefForm, 'current'> }) {
-  const items = ind.deliver.map((d) => ({ slug: d.role, name: roleBySlug(d.role)?.name ?? d.role, line: d.line }));
-  if (form === 'sentence') {
-    return (
-      <p className="nx-ind-sentence">
-        We staff{' '}
-        {items.map((it, k) => (
-          <span key={it.slug}>
-            <Link to={`/services/${it.slug}`}>{inSentence(it.name)}</Link>
-            {k < items.length - 2 ? ', ' : k === items.length - 2 ? (items.length > 2 ? ', and ' : ' and ') : ''}
-          </span>
-        ))}{' '}
-        here, each trained on your site before the first shift.
-      </p>
-    );
-  }
+  const items: Item[] = ind.deliver.map((d) => {
+    const r = roleBySlug(d.role);
+    return { slug: d.role, name: r?.name ?? d.role, line: d.line, keys: r ? capabilityFor(r).keys : [] };
+  });
   if (form === 'spec') {
     return (
       <dl className="nx-ind-spec" aria-label="What we staff">
@@ -101,34 +119,58 @@ function Services({ ind, form }: { ind: IndustryPageData; form: Exclude<BriefFor
       </dl>
     );
   }
-  if (form === 'columns') {
+  if (form === 'file') {
+    // The ask's first sentence: what to send, without the promise after it.
+    const send = ind.ask.split('. ')[0].replace(/\.$/, '') + '.';
     return (
-      <ol className="nx-ind-cols" aria-label="What we staff">
-        {items.map((it, k) => (
-          <li key={it.slug}>
-            <span className="nx-ind-cols-n ds-data" aria-hidden="true">0{k + 1}</span>
-            <Link to={`/services/${it.slug}`} className="nx-ind-cols-name">{it.name}</Link>
-            <span className="nx-ind-cols-line">{it.line}</span>
-          </li>
-        ))}
-      </ol>
+      <dl className="nx-ind-file">
+        <div>
+          <dt>We staff</dt>
+          <dd>
+            <ul>
+              {items.map((it) => (
+                <li key={it.slug}>
+                  <Link to={`/services/${it.slug}`}>{it.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Send us</dt>
+          <dd>{send.replace(/^Send us /, '').replace(/^./, (c) => c.toUpperCase())}</dd>
+        </div>
+      </dl>
     );
   }
-  if (form === 'rail') {
+  if (form === 'fold') return <FoldList items={items} />;
+  if (form === 'keys') {
     return (
-      <div className="nx-ind-rail">
-        <p className="nx-ind-rail-label">What we staff</p>
-        <ul aria-label="What we staff">
-          {items.map((it) => (
-            <li key={it.slug}>
-              <Link to={`/services/${it.slug}`}>
-                {it.name}
-                <Arrow />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="nx-ind-keys" aria-label="What we staff">
+        {items.map((it) => (
+          <li key={it.slug}>
+            <Link to={`/services/${it.slug}`}>
+              <span className="nx-ind-keys-name">{it.name}</span>
+              <span className="nx-ind-keys-k">{it.keys.join(' \u00b7 ')}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (form === 'tiles') {
+    return (
+      <ul className="nx-ind-tiles" aria-label="What we staff">
+        {items.map((it) => (
+          <li key={it.slug}>
+            <Link to={`/services/${it.slug}`}>
+              <span className="nx-ind-tiles-name">{it.name}</span>
+              <span className="nx-ind-tiles-line">{it.line}</span>
+              <Arrow />
+            </Link>
+          </li>
+        ))}
+      </ul>
     );
   }
   return (

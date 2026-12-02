@@ -2,13 +2,16 @@
 
 **Live preview (owner, 2026-12-02): `?brief=`**, the body of Home's industry post brief (02 The sites we
 protect, desktop scene and the stacked list). The top (the "Post brief / Ares Security" tab, the name), the
-industry line, and "Open the <industry> page" stay; the services are set five ways, all in the text face,
-no "What to send us": `lines` a ruled list of links with each service's line under it; `spec` a two-column
-ledger, service left and line right (In Common With, Lightship); `columns` side by side between hairlines,
-a step number over each (Linear); `rail` the names larger against one vertical rule (Analogue, Locomotive);
-`sentence` one sentence with the services as inline links (Phantom Studios). `lean` (links only) was
-dropped (owner). Sticks for the session; `?brief=current` goes back (the default). Phones' swipe deck is
-not affected. Code: `home/industryBrief.tsx` (`useBriefForm`, `Services`), `nx-industries.css`.
+industry line, and "Open the <industry> page" stay; the services are set six ways, all in the text face, no
+mono: `lines` a ruled list of links with each service's line under it; `spec` a two-column ledger, service
+left and line right (In Common With, Lightship); `file` small labels over values side by side, "We staff"
+(the services as links) and "Send us" (the ask's first sentence) (metic., basement.studio, Attio case-study
+sidebars); `fold` ruled rows with a +, one open at a time on the site's fold, the first open (Zoox,
+Airtable); `keys` two-ended rows, the service left and its three keywords right (Deel, Nite Riot);
+`tiles` each service a small raised tile, name over line, arrow (Attio, Framer). Dropped by the owner:
+`lean`, then `columns`, `rail`, `sentence`. Sticks for the session; `?brief=current` goes back (the
+default). Phones' swipe deck is not affected. Code: `home/industryBrief.tsx` (`useBriefForm`,
+`Services`, `FoldList`), `nx-industries.css`.
 
 **Removed (owner, 2026-11-22): `?font=`**, the type switch. Die Grotesk D headlines and Die Grotesk B text
 (`ares-btext`) are the site's type, final. The switch and its other forms (`inter`: Inter Tight and Inter,

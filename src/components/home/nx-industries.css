@@ -231,7 +231,7 @@
 
 /* ?brief= (owner, 2026-12-02, to compare; industryBrief.tsx): five ways to set the services, all in the
    text face. Rules are white/12% like the brief's; arrows turn rust and nudge on hover (mouse only). */
-.nx-ind-brief :is(.nx-ind-svc, .nx-ind-spec, .nx-ind-cols, .nx-ind-rail, .nx-ind-sentence) { margin: 0 0 20px; }
+.nx-ind-brief :is(.nx-ind-svc, .nx-ind-spec, .nx-ind-file, .nx-ind-fold, .nx-ind-keys, .nx-ind-tiles) { margin: 0 0 20px; }
 
 /* lines: a ruled list of links, each service's line under it. */
 .nx-ind-svc { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
@@ -248,36 +248,46 @@
 .nx-ind-spec dt a { color: var(--ds-fg); text-decoration: underline; text-decoration-color: var(--ds-rule-strong, #2c3037); text-underline-offset: 4px; transition: text-decoration-color 180ms var(--ds-ease); }
 .nx-ind-spec dd { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ds-fg-muted); }
 
-/* columns: three across between hairlines, a step number over each. */
-.nx-ind-cols { list-style: none; margin: 0 0 22px; padding: 16px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-top: 1px solid rgb(255 255 255 / 0.12); }
-.nx-ind-cols li { display: flex; flex-direction: column; gap: 6px; padding: 0 14px; border-left: 1px solid rgb(255 255 255 / 0.12); }
-.nx-ind-cols li:first-child { padding-left: 0; border-left: 0; }
-.nx-ind-cols li:last-child { padding-right: 0; }
-.nx-ind-cols-n { font-size: 12px; color: var(--ds-fg-faint); }
-.nx-ind-cols-name { font-size: 14.5px; font-weight: 500; line-height: 1.3; color: var(--ds-fg); text-decoration: none; }
-.nx-ind-cols-line { font-size: 12.5px; line-height: 1.45; color: var(--ds-fg-faint); }
-@media (max-width: 767px) {
-  .nx-ind-cols { grid-auto-flow: row; grid-template-columns: 1fr; gap: 14px; }
-  .nx-ind-cols li, .nx-ind-cols li:first-child { padding: 0 0 0 12px; border-left: 1px solid rgb(255 255 255 / 0.12); }
-}
+/* file: a case file's facts, small labels over values, side by side. */
+.nx-ind-file { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin: 0 0 22px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.nx-ind-file dt { margin: 0 0 8px; font-size: 12.5px; color: var(--ds-fg-faint); }
+.nx-ind-file dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ds-fg-muted); }
+.nx-ind-file ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.nx-ind-file a { font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--ds-fg); text-decoration: underline; text-decoration-color: var(--ds-rule-strong); text-underline-offset: 4px; transition: text-decoration-color 180ms var(--ds-ease); }
 
-/* rail: the names larger, stacked tight against one vertical rule. */
-.nx-ind-rail { margin: 0 0 22px; }
-.nx-ind-rail-label { margin: 0 0 10px; font-size: 13px; color: var(--ds-fg-faint); }
-.nx-ind-rail ul { list-style: none; margin: 0; padding: 2px 0 2px 16px; border-left: 1px solid rgb(255 255 255 / 0.22); display: grid; gap: 4px; }
-.nx-ind-rail a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--ds-display); font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; color: var(--ds-fg); text-decoration: none; }
-.nx-ind-rail a .ds-arrow { color: var(--ds-fg-faint); opacity: 0; transform: translateX(-4px); transition: opacity 180ms var(--ds-ease), transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
-@media (hover: none) { .nx-ind-rail a .ds-arrow { opacity: 1; transform: none; } }
+/* fold: ruled rows with a +, one open at a time (the site's fold motion). */
+.nx-ind-fold { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.nx-ind-fold li { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+.nx-ind-fold-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border: 0; background: none; font: 500 16px/1.3 var(--ds-text); letter-spacing: -0.01em; color: var(--ds-fg-muted); text-align: left; cursor: pointer; transition: color 180ms var(--ds-ease); }
+.nx-ind-fold li[data-open] .nx-ind-fold-row { color: var(--ds-fg); }
+.nx-ind-plus { position: relative; width: 12px; height: 12px; flex: none; }
+.nx-ind-plus::before, .nx-ind-plus::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -0.75px; border-radius: 1px; background: currentColor; transition: transform 220ms var(--ds-ease); }
+.nx-ind-plus::after { transform: rotate(90deg); }
+.nx-ind-fold li[data-open] .nx-ind-plus::after { transform: rotate(0deg); }
+.nx-ind-fold-panel p { margin: 0; padding: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--ds-fg-muted); }
+.nx-ind-fold-link { display: inline-flex; align-items: center; gap: 5px; margin-left: 2px; color: var(--ds-fg); text-decoration: underline; text-decoration-color: var(--ds-rule-strong); text-underline-offset: 4px; white-space: nowrap; }
 
-/* sentence: the services as inline links in one plain sentence. */
-.nx-ind-sentence { margin: 0 0 22px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.12); font-size: 17px; line-height: 1.55; font-weight: 400; color: var(--ds-fg-muted); }
-.nx-ind-sentence a { color: var(--ds-fg); font-weight: 500; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 4px; transition: text-decoration-color 180ms var(--ds-ease); }
+/* keys: two-ended rows, the service left, its three keywords right. */
+.nx-ind-keys { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.nx-ind-keys li { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+.nx-ind-keys a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; text-decoration: none; }
+.nx-ind-keys-name { font-size: 15.5px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--ds-fg); white-space: nowrap; }
+.nx-ind-keys-k { font-size: 13px; line-height: 1.4; color: var(--ds-fg-faint); text-align: right; transition: color 180ms var(--ds-ease); }
+
+/* tiles: each service its own raised tile, name over line, an arrow at the right. */
+.nx-ind-tiles { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; }
+.nx-ind-tiles a { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 14px; row-gap: 3px; padding: 12px 14px 13px; border-radius: 4px; background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.025)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.1); text-decoration: none; transition: box-shadow 180ms var(--ds-ease), background 180ms var(--ds-ease); }
+.nx-ind-tiles-name { grid-column: 1; font-size: 15px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--ds-fg); }
+.nx-ind-tiles-line { grid-column: 1; font-size: 13px; line-height: 1.45; color: var(--ds-fg-faint); }
+.nx-ind-tiles a .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); transition: transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
 
 @media (hover: hover) and (pointer: fine) {
-  .nx-ind-svc-link:hover .ds-arrow { color: var(--ds-rust); transform: translateX(4px); }
-  .nx-ind-spec dt a:hover, .nx-ind-sentence a:hover { text-decoration-color: var(--ds-fg); }
-  .nx-ind-cols-name:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .nx-ind-rail a:hover .ds-arrow { opacity: 1; transform: translateX(0); color: var(--ds-rust); }
+  .nx-ind-svc-link:hover .ds-arrow, .nx-ind-tiles a:hover .ds-arrow { color: var(--ds-rust); transform: translateX(4px); }
+  .nx-ind-spec dt a:hover, .nx-ind-file a:hover, .nx-ind-fold-link:hover { text-decoration-color: var(--ds-fg); }
+  .nx-ind-fold-row:hover { color: var(--ds-fg); }
+  .nx-ind-keys a:hover .nx-ind-keys-k { color: var(--ds-fg-muted); }
+  .nx-ind-keys a:hover .nx-ind-keys-name { text-decoration: underline; text-decoration-color: var(--ds-rule-strong); text-underline-offset: 4px; }
+  .nx-ind-tiles a:hover { background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.04)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14); }
 }
 
 .nx-ind-foot {
