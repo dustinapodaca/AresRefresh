@@ -127,7 +127,7 @@ export const ROLE_PAGES: RolePageData[] = [
     capabilityId: 'access',
     name: 'Access Control Officers',
     title: 'Access Control Officers.',
-    lead: 'Officers who decide who and what gets in, with a log you can audit.',
+    lead: 'On-site officers who decide who and what gets in, with a log you can audit.',
     sheet: { label: 'Logs', value: 'Visitor and checkpoint logs you can audit' },
     how: 'Access control starts with your access list and the rules behind it: who may enter, when, through which door or gate, and who signs for visitors and deliveries. We write those rules into the post orders, then train each officer on your entry points and your site\u2019s own systems, such as card readers, visitor software, and intercoms, before the first shift. Every person, vehicle, and delivery is checked before entry, and every check is logged, so you can audit who came and went. Badges stay yours to issue; our officers enforce them.',
     ask: 'Tell us the entry points, the hours, and who is allowed in.',
@@ -136,6 +136,12 @@ export const ROLE_PAGES: RolePageData[] = [
       {
         q: 'What does an access control officer do?',
         a: 'Checks every person, vehicle, and delivery against your access list and post orders before they enter, screens and signs in visitors, and keeps a log of who came and went.',
+      },
+      {
+        // In the buyer's own words (owner, 2026-12-01): "access control security guards" is the
+        // second-largest search behind this page and the article; the answer keeps "officers".
+        q: 'Do you provide access control security guards?',
+        a: 'Yes. Ares staffs on-site access control officers, armed or unarmed, at gates, docks, lobbies, and building entries across Colorado, trained on your entry points and your site\u2019s systems before the first shift.',
       },
       {
         q: 'Do you issue badges?',

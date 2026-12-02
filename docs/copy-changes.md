@@ -1619,3 +1619,28 @@ Colorado-wide sweep (the three-city or Front Range-only lines left after 2026-11
 - /teaming Licensed row shortened (owner: too long): "Armed and unarmed, city by city across Colorado",
   linked to the Service Areas licensing table (`/locations#licensing`, new id), as Home's proof row says.
 - Search descriptions trimmed to 155 characters or fewer (owner): the primes article ("What primes check ... wages, and staffing.", llms.txt to match), Colorado Springs ("based here since 2021"), Grand Junction ("qualifies its officers").
+
+## 2026-12-01: access control, buyer search terms (owner)
+
+Search Console, 28 days: the access control article had 365 impressions (up about 1,000%), on page 1
+for "what is an access control officer" (6.7), "access control officer" (8.8), and "entrance control
+officer" (9.9). The two largest searches are buyers: "onsite access control officers" (106, position
+31) and "access control security guards" (90, position 41), and both the article and
+/services/access-control showed for them (31 and 42), splitting the search.
+- /services/access-control: Google title "On-Site Access Control Officers in Colorado | Ares
+  Security" (59), description and lead say "on-site", and a new FAQ in the buyer's words, "Do you
+  provide access control security guards?", answered with "officers" (owner OK'd the one quote of
+  "guards"). llms.txt to match.
+- The article: the opening names "entrance control officer"; a new FAQ "What is an entrance control
+  officer?"; its Related link to the service page reads "On-site access control officers", so the
+  buyer searches point at the service page. No date change (it carries the Nov 30 update).
+- Checked on import: the new title is 59 characters and the description 149; "on-site" and the new FAQ
+  match what the page already says (gates, docks, lobbies; armed and unarmed are both licensed).
+
+## 2026-12-01: Careers escort role, no clearance level (owner)
+
+The Restricted-Area Escort role on /careers read "Requires an active TS clearance." It now reads
+"Requires an active security clearance.": no clearance level on the public site. The Cowork patch had
+"Must hold, or be able to obtain, a security clearance." as "the site's wording everywhere else"; that
+phrase was nowhere on the site, and "or be able to obtain" implied Ares could sponsor one (it has no
+facility clearance). Owner chose the active, no-level line.

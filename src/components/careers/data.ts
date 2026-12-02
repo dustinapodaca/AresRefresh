@@ -29,10 +29,11 @@ export const ROLES: Role[] = [
     where: 'Across Colorado',
   },
   {
-    // Renamed from "TS Cleared Security Escort" (copy audit, owner 2026-10-10); the
-    // requirement line stays as the owner wrote it.
+    // Renamed from "TS Cleared Security Escort" (copy audit, owner 2026-10-10). The requirement line
+    // read "Requires an active TS clearance." until 2026-12-01 (owner): no clearance level on the
+    // public site. Not "or be able to obtain": Ares has no facility clearance and can't sponsor one.
     title: 'Restricted-Area Escort',
-    line: 'Escort and access control inside restricted areas on military installations. Requires an active TS clearance.',
+    line: 'Escort and access control inside restricted areas on military installations. Requires an active security clearance.',
     where: 'Denver',
   },
 ];

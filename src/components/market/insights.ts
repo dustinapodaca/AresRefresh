@@ -199,7 +199,7 @@ export const INSIGHTS: Insight[] = [
     ...U4,
     summary: 'Badges and card readers set the rules for who gets in. An access control officer applies them at the door or gate, handles what the system cannot, and logs who came and went. What the post covers, and when a site needs one.',
     body: [
-      { p: 'An access control officer decides who and what gets into a site. Badges, card readers, and visitor software set the rules; the officer is the person at the door or gate who applies them, handles everything the system cannot, and keeps a record of who came and went.' },
+      { p: 'An access control officer, sometimes called an entrance control officer, decides who and what gets into a site. Badges, card readers, and visitor software set the rules; the officer is the person at the door or gate who applies them, handles everything the system cannot, and keeps a record of who came and went.' },
       { h: 'What an access control officer does' },
       { list: [
         'Checks every person against the access list or a valid credential before entry, and does not wave anyone through on a familiar face.',
@@ -250,6 +250,7 @@ export const INSIGHTS: Insight[] = [
     ],
     faq: [
       { q: 'What does an access control officer do?', a: 'Checks every person, vehicle, and delivery against the site’s access list or credentials before entry, signs in visitors, watches for tailgating, turns away anyone who does not meet the rules, and logs who came and went.' },
+      { q: 'What is an entrance control officer?', a: 'Another name for an access control officer: the officer who holds an entry point, checks people, vehicles, and deliveries against the site’s access list, signs in visitors, and logs who comes and goes.' },
       { q: 'What is tailgating in security?', a: 'Tailgating is when someone follows an authorized person through a controlled door or gate without using their own credential. A card reader cannot stop it; an officer at the entry point can.' },
       { q: 'Do I need a REAL ID to enter a federal building or military base?', a: 'Since May 7, 2025, a state driver’s license or ID card used to enter a federal facility that checks identification must be REAL ID compliant. A passport or another acceptable document works instead. Check the facility’s or installation’s own list before you go.' },
       { q: 'Do access control officers issue badges?', a: 'That depends on the site. Many sites keep badging with their own security or facilities team, and the officers check badges and enforce the rules. Ares officers enforce the site’s badges; issuing them stays with the site.' },
@@ -262,7 +263,7 @@ export const INSIGHTS: Insight[] = [
       { label: 'ISC Standard: Risk Management Process (CISA)', url: 'https://www.cisa.gov/publication/risk-management-process' },
     ],
     related: [
-      { label: 'Access Control Officers', to: '/services/access-control' },
+      { label: 'On-site access control officers', to: '/services/access-control' },
       { label: 'Escorts for contractors on military bases: how they work', to: '/insights/contractor-escorts-military-bases' },
       { label: 'What a security post order is, with an example', to: '/insights/what-is-a-post-order' },
       { label: 'Armed or unarmed security: how to decide', to: '/insights/armed-or-unarmed-security' },
