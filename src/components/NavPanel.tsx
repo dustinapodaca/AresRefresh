@@ -5,6 +5,7 @@ import PhoneIcon from './PhoneIcon';
 import { ROLE_PAGES, capabilityFor } from './market/roles';
 import { INDUSTRY_PAGES } from './market/industries';
 import { responsive } from '../lib/responsive';
+import { SERVICE_PHOTOS } from './servicePhotos';
 
 // The panel nav (owner, 2026-10-13; from a 21st.dev "navbar2" the owner picked, rebuilt for this
 // site: Vite and React Router instead of Next.js, CSS instead of motion, the site's own thin
@@ -258,17 +259,7 @@ function MenuBody({ menu }: { menu: Menu }) {
   );
 }
 
-// The phone menu's photos (owner, 2026-10-15, after gigaenergy.com's phone menu): a real Ares
-// photo beside each service, and the industry pages' own photos on the swipe cards.
-// Each with a short description of the photo itself (2026-11-20: Bing reports an empty alt as missing).
-const SERVICE_PHOTOS: Record<string, { src: string; alt: string; position?: string }> = {
-  armed: { src: '/images/careers-team.jpg', alt: 'Ares officer at the firing range', position: '55% 40%' },
-  unarmed: { src: '/images/officer-portrait.jpg', alt: 'Ares officer with a badge', position: '50% 30%' },
-  access: { src: '/images/backbone-officer.jpg', alt: 'Smiling Ares officer in uniform', position: '40% 30%' },
-  escort: { src: '/images/market/government-military.webp', alt: 'Radomes on a Space Force base in Colorado', position: '30% 60%' },
-  relief: { src: '/images/careers-philosophy.jpg', alt: 'Ares officers at the firing range', position: '50% 55%' },
-  vehicle: { src: '/images/mission-vehicle.jpg', alt: 'Ares patrol vehicles', position: '55% 80%' },
-};
+// The phone menu's photos: servicePhotos.ts (shared with Home's post brief preview).
 
 // Phones: Services as a list with a photo beside each, Industries as a row of photo cards that
 // swipes sideways (owner, 2026-10-15). The earlier plain lists stay at ?mnav=list.

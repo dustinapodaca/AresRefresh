@@ -3,15 +3,17 @@
 **Live preview (owner, 2026-12-02): `?brief=`**, the body of Home's industry post brief (02 The sites we
 protect, desktop scene and the stacked list). The top (the "Post brief / Ares Security" tab, the name), the
 industry line, and "Open the <industry> page" stay; the services are set six ways, all in the text face, no
-mono: `lines` a ruled list of links with each service's line under it; `spec` a two-column ledger, service
-left and line right (In Common With, Lightship); `file` small labels over values side by side, "We staff"
-(the services as links) and "Send us" (the ask's first sentence) (metic., basement.studio, Attio case-study
-sidebars); `fold` ruled rows with a +, one open at a time on the site's fold, the first open (Zoox,
-Airtable); `keys` two-ended rows, the service left and its three keywords right (Deel, Nite Riot);
-`tiles` each service a small raised tile, name over line, arrow (Attio, Framer). Dropped by the owner:
-`lean`, then `columns`, `rail`, `sentence`. Sticks for the session; `?brief=current` goes back (the
-default). Phones' swipe deck is not affected. Code: `home/industryBrief.tsx` (`useBriefForm`,
-`Services`, `FoldList`), `nx-industries.css`.
+mono. Kept: `lines` (a ruled list of links, each service's line under it) and `spec` (a two-column ledger,
+In Common With, Lightship). Third round, "clean, outside the box, modern" (owner): `tabs` the services as
+tabs that advance on their own every 4.5s with a line filling under the current one, its line large below,
+hover pauses (Heron AI, Aurora, Zoox); `wire` Home's rust wire dropping from the industry and branching to
+each service, drawn as the brief comes up with a light running down it once; `command` a command menu, a
+prompt with a caret, the service pointed at lit with a rust edge and its line in the foot (Linear's command
+menu, Intercom); `photos` a real Ares photo beside each service (the phone menu's, now in
+`components/servicePhotos.ts`). Dropped by the owner: `lean`; `columns`, `rail`, `sentence`; `file`, `fold`,
+`keys`, `tiles`. Sticks for the session; `?brief=current` goes back (the default). Phones' swipe deck is not
+affected. Code: `home/industryBrief.tsx` (`useBriefForm`, `Services`, `Tabs`, `Command`),
+`nx-industries.css`.
 
 **Removed (owner, 2026-11-22): `?font=`**, the type switch. Die Grotesk D headlines and Die Grotesk B text
 (`ares-btext`) are the site's type, final. The switch and its other forms (`inter`: Inter Tight and Inter,
