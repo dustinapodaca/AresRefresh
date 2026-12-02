@@ -131,10 +131,19 @@ html[data-terrain='live'] .nx-hero-still { display: none; }
   color: #fff;
   font-family: var(--ds-display);
   font-weight: 600;
-  font-size: clamp(54px, 12.2vw, 188px);
+  /* By the width, and by the height too (owner, 2026-12-02: on a wide, short window the headline ran
+     into the lead): the three lines take 2.64em under the nav and its gap, and the lead, buttons, and
+     proof row about 210px at the foot, so the size is the most that leaves 56px between them. The same
+     188px wherever there is room (1680x900 and up). */
+  font-size: clamp(
+    54px,
+    min(12.2vw, calc((max(100svh, 600px) - var(--ds-header) - clamp(28px, 6vh, 72px) - 266px) / 2.64)),
+    188px
+  );
   line-height: 0.88;
   letter-spacing: -0.058em;
-  /* Three lines on desktop: "Security officers / for sites across / Colorado" (owner, 2026-11-22). */
+  /* Three lines on desktop: "Security officers / for sites across / Colorado" (owner, 2026-11-22). The
+     measure is in em, so the lines break the same at any size. */
   max-width: 7em;
 }
 /* The camera flies into the left stroke of the C of "Colorado" (was the F of "Front Range"; owner, 2026-11-22). */

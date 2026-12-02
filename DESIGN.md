@@ -529,8 +529,11 @@ and `nx-*.css` (class prefix `nx-`).
   off to 02 The sites we protect; the Service Areas page says "Service areas across Colorado") is cut out of
   the black, a window onto the rust terrain moving behind it: a black layer holds the headline
   in white over the ground with `mix-blend-mode: multiply`, so the letters show the land and the
-  h1 stays real text. Inter Tight 600 at `clamp(54px, 12.2vw, 188px)` (phones
-  `clamp(48px, 14.4vw, 80px)`), leading 0.88, three lines on desktop ("Security officers / for sites across / Colorado"), four on phones.
+  h1 stays real text. Inter Tight 600 at `clamp(54px, 12.2vw, 188px)`, and no larger than the window's
+  height allows (owner, 2026-12-02: on a wide, short window the headline ran into the lead): the three
+  lines take 2.64em under the nav and its gap and the foot (lead, buttons, proof) about 210px, so the size
+  is the most that leaves 56px between them; 188px wherever there is room, 1680x900 and up (phones
+  `clamp(48px, 14.4vw, 80px)`), leading 0.88, three lines on desktop at every size ("Security officers / for sites across / Colorado"; the 7em measure keeps the breaks), four on phones.
   The ground is a warm rust field (brightest low and to the right) with the Topography terrain
   screened over it (`#9c4f22`, 26 lines at 1.4px, glow 0.9, brightness 1.5, tilt 32; from 900px
   elevation 0.3, scale 0.7, detail 0.14; phones 0.5, 1, 0.35), or the captured still where the
