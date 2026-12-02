@@ -229,28 +229,33 @@
 .nx-ind-brief .nx-ind-ask { font-size: 13.5px; margin-bottom: 18px; }
 .nx-ind-brief .nx-ind-label { margin-bottom: 8px; }
 
-/* ?brief= (owner, 2026-12-02, to compare; industryBrief.tsx): five ways to set the services, all in the
-   text face. Rules are white/12% like the brief's; arrows turn rust and nudge on hover (mouse only). */
-.nx-ind-brief :is(.nx-ind-svc, .nx-ind-spec, .nx-ind-tabs, .nx-ind-wire, .nx-ind-cmd, .nx-ind-photos) { margin: 0 0 20px; }
+/* ?brief= (owner, 2026-12-02, to compare; industryBrief.tsx): four forms, each hanging its services off
+   Home's rust wire, all in the text face. Rules are white/12% like the brief's; arrows turn rust and
+   nudge on hover (mouse only). */
+.nx-ind-brief :is(.nx-ind-wire, .nx-ind-tabs, .nx-ind-cmd-wrap, .nx-ind-photos) { margin: 0 0 20px; }
 
-/* lines: a ruled list of links, each service's line under it. */
-.nx-ind-svc { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
-.nx-ind-svc li { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
-.nx-ind-svc-link { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; row-gap: 3px; padding: 12px 0 13px; color: var(--ds-fg); text-decoration: none; }
-.nx-ind-svc-name { grid-column: 1; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
-.nx-ind-svc-line { grid-column: 1; font-size: 13.5px; line-height: 1.45; color: var(--ds-fg-faint); }
-.nx-ind-svc-link .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); transition: transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
+/* The wire, still (owner: no drawing, no light). A wired block indents 26px; its rail sits 4px in. Each
+   target (.nx-wt) draws an elbow from the rail into it, starting the gap above it (--wg) and turning at
+   --wy from its top; every target but the last carries the rail on down past itself. --wx is the
+   distance from the target's left edge back to the rail; the first target's elbow reaches up --wl, to
+   the top of the block. */
+.nx-wired { position: relative; padding: 6px 0 0 26px; --wire: rgb(188 111 64 / 0.9); }
+.nx-wt { position: relative; }
+.nx-wt::before { content: ''; position: absolute; left: calc(-1 * var(--wx, 22px)); top: calc(-1 * var(--wg, 14px)); width: calc(var(--wx, 22px) - 7px); height: calc(var(--wg, 14px) + var(--wy, 0.75em)); border-left: 1px solid var(--wire); border-bottom: 1px solid var(--wire); border-bottom-left-radius: 8px; pointer-events: none; }
+.nx-wt:first-child::before { top: calc(-1 * var(--wl, 20px)); height: calc(var(--wl, 20px) + var(--wy, 0.75em)); border-left-color: var(--ds-rust); }
+.nx-wt:not(:last-child)::after { content: ''; position: absolute; left: calc(-1 * var(--wx, 22px)); top: calc(var(--wy, 0.75em) - 8px); bottom: 0; border-left: 1px solid var(--wire); pointer-events: none; }
 
-/* spec: a two-column ledger, the service left, its line right. */
-.nx-ind-spec { margin: 0 0 22px; border-top: 1px solid rgb(255 255 255 / 0.12); }
-.nx-ind-spec > div { display: grid; grid-template-columns: 13.25em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
-.nx-ind-spec dt { margin: 0; font-size: 14.5px; font-weight: 500; line-height: 1.4; }
-.nx-ind-spec dt a { color: var(--ds-fg); text-decoration: underline; text-decoration-color: var(--ds-rule-strong, #2c3037); text-underline-offset: 4px; transition: text-decoration-color 180ms var(--ds-ease); }
-.nx-ind-spec dd { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ds-fg-muted); }
+/* wire: the wire to each service, its line under it. */
+.nx-ind-wire { list-style: none; display: grid; gap: 14px; }
+.nx-ind-wire { --wg: 14px; --wy: 0.75em; }
+.nx-ind-wire a { display: grid; gap: 2px; text-decoration: none; }
+.nx-ind-wire-name { font-size: 15.5px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--ds-fg); transition: color 180ms var(--ds-ease); }
+.nx-ind-wire-line { font-size: 13px; line-height: 1.45; color: var(--ds-fg-faint); }
 
 /* tabs: tabs that advance on their own, a line filling under the current one (4.5s); hover pauses.
    Reduced motion: no fill, so no advance; a click still picks. */
-.nx-ind-tabs { margin: 0 0 22px; }
+.nx-ind-tabs { margin: 0 0 22px; --wg: 0px; --wy: 9px; --wl: 15px; }
+.nx-ind-tabs-panel.nx-wt { --wy: 29px; }
 .nx-ind-tabs-row { display: flex; gap: 22px; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
 .nx-ind-tab { position: relative; padding: 0 0 11px; border: 0; background: none; font: 500 14.5px/1.3 var(--ds-text); letter-spacing: -0.01em; color: var(--ds-fg-faint); cursor: pointer; white-space: nowrap; transition: color 180ms var(--ds-ease); }
 .nx-ind-tab[aria-selected='true'] { color: var(--ds-fg); }
@@ -267,28 +272,11 @@
 .nx-ind-tabs-panel p { margin: 0 0 12px; font-size: 18px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; color: var(--ds-fg); }
 .nx-ind-tabs-panel .ds-link { font-size: 14px; }
 
-/* wire: Home's rust wire. A line drops from the industry and branches to each service on a rounded
-   elbow; it draws top to bottom as the brief comes up and a light runs down it once. */
-.nx-ind-wire { position: relative; list-style: none; margin: 0 0 22px; padding: 6px 0 0 26px; display: grid; gap: 14px; }
-.nx-ind-wire li { position: relative; }
-/* Each service's elbow runs up through the gap above it; every one but the last carries the line on down. */
-.nx-ind-wire li::before { content: ''; position: absolute; left: -22px; top: -14px; width: 15px; height: calc(14px + 0.75em); border-left: 1px solid rgb(188 111 64 / 0.9); border-bottom: 1px solid rgb(188 111 64 / 0.9); border-bottom-left-radius: 8px; }
-.nx-ind-wire li:first-child::before { top: -20px; height: calc(20px + 0.75em); border-left-color: var(--ds-rust); }
-.nx-ind-wire li:not(:last-child)::after { content: ''; position: absolute; left: -22px; top: 0.5em; bottom: 0; border-left: 1px solid rgb(188 111 64 / 0.9); }
-.nx-ind-wire a { display: grid; gap: 2px; text-decoration: none; }
-.nx-ind-wire-name { font-size: 15.5px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--ds-fg); transition: color 180ms var(--ds-ease); }
-.nx-ind-wire-line { font-size: 13px; line-height: 1.45; color: var(--ds-fg-faint); }
-.nx-ind-wire::after { content: ''; position: absolute; left: 2px; top: -6px; width: 5px; height: 5px; border-radius: 50%; background: #f0a470; box-shadow: 0 0 10px 2px rgb(240 164 112 / 0.7); opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .nx-ind-brief[data-on='true'] .nx-ind-wire { animation: nx-wire-draw 760ms cubic-bezier(0.32, 0.72, 0, 1) 120ms both; }
-  .nx-ind-brief[data-on='true'] .nx-ind-wire::after { animation: nx-wire-light 1.4s cubic-bezier(0.4, 0, 0.2, 1) 160ms both; }
-}
-@keyframes nx-wire-draw { from { clip-path: inset(-24px -8px 100% -8px); } to { clip-path: inset(-24px -8px -8px -8px); } }
-@keyframes nx-wire-light { 0% { opacity: 0; top: -6px; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; top: calc(100% - 2.2em); } }
-
 /* command: a command menu. A prompt with a caret, the services as rows (the one pointed at lit, a rust
    edge at its left), its line in the menu's foot. */
-.nx-ind-cmd { margin: 0 0 22px; border-radius: 4px; background: rgb(0 0 0 / 0.42); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.08); overflow: hidden; }
+.nx-ind-cmd-wrap { --wx: 28px; --wg: 0px; --wy: 50%; --wl: 57px; }
+.nx-ind-cmd-wrap .nx-wt::before { width: calc(var(--wx) - 6px); }
+.nx-ind-cmd { margin: 0; border-radius: 4px; background: rgb(0 0 0 / 0.42); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.08); }
 .nx-ind-cmd-q { margin: 0; padding: 12px 14px; border-bottom: 1px solid rgb(255 255 255 / 0.09); font-size: 14.5px; color: var(--ds-fg-faint); }
 .nx-ind-cmd-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 3px; vertical-align: -0.18em; background: var(--ds-fg-muted); }
 @media (prefers-reduced-motion: no-preference) { .nx-ind-cmd-caret { animation: nx-caret 1.1s steps(1) infinite; } }
@@ -304,7 +292,7 @@
 .nx-ind-cmd-foot { margin: 0; padding: 11px 14px 12px; border-top: 1px solid rgb(255 255 255 / 0.09); font-size: 13.5px; line-height: 1.45; color: var(--ds-fg-muted); min-height: calc(2 * 1.45em + 23px); }
 
 /* photos: a real Ares photo beside each service (the phone menu's). */
-.nx-ind-photos { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+.nx-ind-photos { list-style: none; margin: 0 0 22px; display: grid; gap: 10px; --wg: 10px; --wy: 28px; --wl: 20px; }
 .nx-ind-photos a { display: grid; grid-template-columns: 56px 1fr auto; column-gap: 14px; row-gap: 2px; align-items: center; text-decoration: none; }
 .nx-ind-photos-img { grid-row: 1 / span 2; width: 56px; height: 56px; border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); background: #0d0e11; }
 .nx-ind-photos-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.78) brightness(0.84); transition: transform 300ms var(--ds-ease), filter 300ms var(--ds-ease); }
@@ -313,8 +301,7 @@
 .nx-ind-photos a .ds-arrow { grid-column: 3; grid-row: 1 / span 2; color: var(--ds-fg-muted); transition: transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
 
 @media (hover: hover) and (pointer: fine) {
-  .nx-ind-svc-link:hover .ds-arrow, .nx-ind-photos a:hover .ds-arrow { color: var(--ds-rust); transform: translateX(4px); }
-  .nx-ind-spec dt a:hover { text-decoration-color: var(--ds-fg); }
+  .nx-ind-photos a:hover .ds-arrow { color: var(--ds-rust); transform: translateX(4px); }
   .nx-ind-tab:hover { color: var(--ds-fg-muted); }
   .nx-ind-tab[aria-selected='true']:hover { color: var(--ds-fg); }
   .nx-ind-wire a:hover .nx-ind-wire-name { color: #fff; text-decoration: underline; text-decoration-color: var(--ds-rule-strong); text-underline-offset: 4px; }

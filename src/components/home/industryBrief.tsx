@@ -41,20 +41,18 @@ export function Roles({ ind }: { ind: IndustryPageData }) {
 }
 
 // Other bodies for the brief, to compare (owner, 2026-12-02: the brief read cluttered, and the services
-// in the data face over plain text felt off). Kept from the first rounds: `lines` and `spec`. A third
-// round asked for something cleaner and more modern than a list. The top (the tab and the industry name),
-// the industry's line, and the closing link are the same in every form. All in the text face.
-//   lines    a ruled list of links, each service's line under it, quiet
-//   spec     a two-column ledger, the service left and its line right (In Common With, Lightship)
-//   tabs     the services as tabs that advance on their own, a line filling under the current one; its
-//            line large below (Heron AI, Aurora, Zoox); hover pauses, a click picks
-//   wire     Home's rust wire: a line from the industry branches to each service, drawn as the brief
-//            comes up, a light running down it (the prime section's wires)
-//   command  a command menu: a prompt with a caret, the services as rows, the one pointed at lit, its line
-//            in the menu's foot (Linear's command menu, Intercom)
-//   photos   a real Ares photo beside each service (the phone menu's photos)
+// in the data face over plain text felt off). After three rounds the owner kept the rust wire and asked
+// for it on the other three: every form now hangs its services off Home's rust wire, a still line that
+// drops from the industry and branches on a rounded elbow to each one (no drawing, no light; owner). The
+// top (the tab and the industry name), the industry's line, and the closing link are the same in all.
+//   wire     the wire to each service, its line under it
+//   tabs     the wire to tabs that advance on their own (a line filling under the current one) and to the
+//            current one's line, large (Heron AI, Aurora, Zoox); hover pauses, a click picks
+//   command  the wire into each row of a command menu: a prompt with a caret, the row pointed at lit, its
+//            line in the menu's foot (Linear's command menu, Intercom)
+//   photos   the wire to a real Ares photo beside each service (the phone menu's photos)
 // ?brief=<form> sticks for the session; ?brief=current goes back. The current brief is the default.
-const FORMS = ['lines', 'spec', 'tabs', 'wire', 'command', 'photos'] as const;
+const FORMS = ['wire', 'tabs', 'command', 'photos'] as const;
 type BriefForm = 'current' | (typeof FORMS)[number];
 const isForm = (v: string | null): v is (typeof FORMS)[number] => !!v && (FORMS as readonly string[]).includes(v);
 function useBriefForm(): BriefForm {
@@ -100,8 +98,8 @@ function Tabs({ items }: { items: Item[] }) {
   });
   const it = items[k];
   return (
-    <div className="nx-ind-tabs" ref={ref}>
-      <div className="nx-ind-tabs-row" role="tablist" aria-label="What we staff">
+    <div className="nx-ind-tabs nx-wired" ref={ref}>
+      <div className="nx-ind-tabs-row nx-wt" role="tablist" aria-label="What we staff">
         {items.map((t, j) => (
           <button
             key={t.slug}
@@ -119,7 +117,7 @@ function Tabs({ items }: { items: Item[] }) {
           </button>
         ))}
       </div>
-      <div className="nx-ind-tabs-panel" role="tabpanel" key={it.slug}>
+      <div className="nx-ind-tabs-panel nx-wt" role="tabpanel" key={it.slug}>
         <p>{it.line}</p>
         <Link to={`/services/${it.slug}`} className="ds-link">
           {it.name}
@@ -135,13 +133,14 @@ function Command({ items }: { items: Item[] }) {
   const ref = useRef<HTMLDivElement>(null);
   useBriefOn(ref, () => setK(0));
   return (
-    <div className="nx-ind-cmd" ref={ref}>
+    <div className="nx-ind-cmd-wrap nx-wired" ref={ref}>
+    <div className="nx-ind-cmd">
       <p className="nx-ind-cmd-q" aria-hidden="true">
         What does your site need?<span className="nx-ind-cmd-caret" />
       </p>
       <ul aria-label="What we staff">
         {items.map((it, j) => (
-          <li key={it.slug} data-on={j === k || undefined}>
+          <li key={it.slug} className="nx-wt" data-on={j === k || undefined}>
             <Link to={`/services/${it.slug}`} onMouseEnter={() => setK(j)} onFocus={() => setK(j)}>
               <span className="nx-ind-cmd-dot" aria-hidden="true" />
               <span className="nx-ind-cmd-name">{it.name}</span>
@@ -152,6 +151,7 @@ function Command({ items }: { items: Item[] }) {
       </ul>
       <p className="nx-ind-cmd-foot" aria-live="polite">{items[k].line}</p>
     </div>
+    </div>
   );
 }
 
@@ -160,27 +160,13 @@ function Services({ ind, form }: { ind: IndustryPageData; form: Exclude<BriefFor
     const r = roleBySlug(d.role);
     return { slug: d.role, name: r?.name ?? d.role, short: r?.name ?? d.role, line: d.line, cap: r?.capabilityId ?? '' };
   });
-  if (form === 'spec') {
-    return (
-      <dl className="nx-ind-spec" aria-label="What we staff">
-        {items.map((it) => (
-          <div key={it.slug}>
-            <dt>
-              <Link to={`/services/${it.slug}`}>{it.name}</Link>
-            </dt>
-            <dd>{it.line}</dd>
-          </div>
-        ))}
-      </dl>
-    );
-  }
   if (form === 'tabs') return <Tabs items={items} />;
   if (form === 'command') return <Command items={items} />;
   if (form === 'wire') {
     return (
-      <ul className="nx-ind-wire" aria-label="What we staff">
+      <ul className="nx-ind-wire nx-wired" aria-label="What we staff">
         {items.map((it) => (
-          <li key={it.slug}>
+          <li key={it.slug} className="nx-wt">
             <Link to={`/services/${it.slug}`}>
               <span className="nx-ind-wire-name">{it.name}</span>
               <span className="nx-ind-wire-line">{it.line}</span>
@@ -192,11 +178,11 @@ function Services({ ind, form }: { ind: IndustryPageData; form: Exclude<BriefFor
   }
   if (form === 'photos') {
     return (
-      <ul className="nx-ind-photos" aria-label="What we staff">
+      <ul className="nx-ind-photos nx-wired" aria-label="What we staff">
         {items.map((it) => {
           const ph = SERVICE_PHOTOS[it.cap];
           return (
-            <li key={it.slug}>
+            <li key={it.slug} className="nx-wt">
               <Link to={`/services/${it.slug}`}>
                 <span className="nx-ind-photos-img">
                   {ph && <img {...responsive(ph.src, '56px')} alt={ph.alt} loading="lazy" decoding="async" style={{ objectPosition: ph.position }} />}
@@ -211,19 +197,7 @@ function Services({ ind, form }: { ind: IndustryPageData; form: Exclude<BriefFor
       </ul>
     );
   }
-  return (
-    <ul className="nx-ind-svc" data-lines aria-label="What we staff">
-      {items.map((it) => (
-        <li key={it.slug}>
-          <Link to={`/services/${it.slug}`} className="nx-ind-svc-link">
-            <span className="nx-ind-svc-name">{it.name}</span>
-            <span className="nx-ind-svc-line">{it.line}</span>
-            <Arrow />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
+  return null;
 }
 
 export function Brief({ ind, i, scene }: { ind: IndustryPageData; i: number; scene?: boolean }) {
