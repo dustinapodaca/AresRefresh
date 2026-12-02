@@ -33,6 +33,9 @@ export default function SmoothAnchors() {
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+      // A file (the sample post order PDF, llms.txt...), not a page: the browser opens it. Routed in
+      // the app it showed the 404 page (2026-12-02, the escorts article's PDF).
+      if (/\.[a-z0-9]+$/i.test(url.pathname)) return;
 
       const samePage = url.pathname === location.pathname && url.search === location.search;
       const menuOpen = document.querySelector('[data-site-header][data-open="true"]') !== null;
