@@ -229,6 +229,30 @@
 .nx-ind-brief .nx-ind-ask { font-size: 13.5px; margin-bottom: 18px; }
 .nx-ind-brief .nx-ind-label { margin-bottom: 8px; }
 
+/* ?brief=lean|lines (owner, 2026-12-02, to compare): the services as a ruled list of links in the text
+   face, an arrow at the right that turns rust and nudges on hover; `lines` adds each service's line
+   under its name in ink faint. */
+.nx-ind-svc { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.nx-ind-svc li { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+.nx-ind-svc-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 13px 0;
+  color: var(--ds-fg);
+  text-decoration: none;
+}
+.nx-ind-svc[data-lines] .nx-ind-svc-link { padding: 12px 0 13px; row-gap: 3px; }
+.nx-ind-svc-name { grid-column: 1; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.nx-ind-svc-line { grid-column: 1; font-size: 13.5px; line-height: 1.45; color: var(--ds-fg-faint); }
+.nx-ind-svc-link .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); transition: transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .nx-ind-svc-link:hover .ds-arrow { color: var(--ds-rust); transform: translateX(4px); }
+}
+.nx-ind-brief .nx-ind-svc { margin-bottom: 20px; }
+.nx-ind-brief .nx-ind-svc + .nx-ind-actions { margin-top: 2px; }
+
 .nx-ind-foot {
   position: absolute;
   left: 0;

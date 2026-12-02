@@ -1,5 +1,13 @@
 # Options archive
 
+**Live preview (owner, 2026-12-02): `?brief=`**, the body of Home's industry post brief (02 The sites we
+protect, desktop scene and the stacked list). `lean`: the industry line, then the services as a ruled list
+of links in the text face with an arrow each, then "Open the <industry> page"; no labels, no mono, no
+"What to send us". `lines`: the same with each service's one line under its name in ink faint. The top
+(the "Post brief / Ares Security" tab and the name) is unchanged. Sticks for the session; `?brief=current`
+goes back (the default). Phones' swipe deck is not affected (it never had the body). Code:
+`home/industryBrief.tsx` (`useBriefForm`), `nx-industries.css` (`.nx-ind-svc`).
+
 **Removed (owner, 2026-11-22): `?font=`**, the type switch. Die Grotesk D headlines and Die Grotesk B text
 (`ares-btext`) are the site's type, final. The switch and its other forms (`inter`: Inter Tight and Inter,
 the type before; `ares`: plain D text; `ares-dtext`: D text cut to set like Inter) are in tag
