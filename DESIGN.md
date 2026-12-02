@@ -543,7 +543,11 @@ and `nx-*.css` (class prefix `nx-`).
   hairlines, one column below 1024px; a vertical mono "Scroll" cue at the top right at every width (phones and tablets too
   since 2026-10-22, owner), fading out over the first 160px of scroll.
   Load-in where motion runs: the light comes up inside the letters (1.8s) and the copy rises 18px
-  after it (0.9s, from 0.9s). On a first load the hero starts dark from the first paint (owner, 2026-11-13: the
+  after it (0.9s, from 0.9s). Where the terrain runs, the load-in starts on its first drawn frame (at most
+  900ms after the page starts), so the letters and the land come up together, and Home's other scroll
+  scenes build one at a time after it, or at the reader's first scroll (owner, 2026-12-01: the hero hung
+  for a moment and then flowed; building every scene at once froze the page 0.3s on a fast Mac and 1.5s
+  on a slow laptop just as the light came up; `engine.tsx`, `holdScenes`). On a first load the hero starts dark from the first paint (owner, 2026-11-13: the
   prerendered lit hero showed, went black when the script armed the load-in, then came back): index.html's
   inline script sets <html data-hero-arm> where the load-in will run and takes it off after 5s if the
   page's script never starts it; its hash is in public/_headers and public/.htaccess. On scroll the screen holds for 165% of a screen: the copy lifts

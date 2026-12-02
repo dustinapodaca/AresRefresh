@@ -80,9 +80,14 @@ export function loadEngine(): Promise<Engine | null> {
 export function destroyEngine() {
   if (!engine) {
     enginePromise = null;
+    jobs.length = 0;
+    builtFirst = false;
     return;
   }
   engine.ScrollTrigger.getAll().forEach((t) => t.kill());
+  jobs.length = 0;
+  builtFirst = false;
+  gate = Promise.resolve();
   delete document.documentElement.dataset.nxMotion;
   engine = null;
   enginePromise = null;
@@ -98,6 +103,72 @@ export function scrollToY(y: number) {
  * kept native scroll after a Lenis trial and asked for a touch softer). */
 export const SCRUB = 0.3;
 
+// Building the scenes (2026-12-01, owner: Home "hangs for a split second" on load). Every section used
+// to build its scene and re-measure the whole page in one go, as soon as the engine loaded: one task of
+// about 0.3s on a fast Mac and 1.7s on a slow laptop, right as the hero's light came up, so the
+// terrain and the fade stalled. Now the first scene (the hero, the one on screen) builds at once and
+// the rest build one per spare moment of the browser (an idle callback, forced after 600ms), in page
+// order so pins above are always in place before the scenes below measure; one re-measure of the page
+// follows once they are all built and the reader isn't mid-scroll.
+//
+// A page can hold the rest back while its opening plays (`holdScenes`): Home's hero holds them through
+// its load-in, so not even the small pieces land on the light coming up; the reader's first scroll,
+// tap, or key lets them go at once.
+type Job = { run: () => void; dead: boolean };
+const jobs: Job[] = [];
+let draining = false;
+let builtFirst = false;
+let gate: Promise<void> = Promise.resolve();
+
+/** Hold the scenes after the first until `until` settles, the reader first scrolls, taps, or presses a
+ *  key, or 4s pass, whichever is first. */
+export function holdScenes(until: Promise<unknown>) {
+  gate = new Promise<void>((resolve) => {
+    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll'] as const;
+    const go = () => {
+      events.forEach((ev) => window.removeEventListener(ev, go));
+      window.clearTimeout(cap);
+      resolve();
+    };
+    const cap = window.setTimeout(go, 4000);
+    events.forEach((ev) => window.addEventListener(ev, go, { passive: true }));
+    until.then(go, go);
+  });
+}
+
+const idle = (fn: () => void) => {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 600 });
+  else window.setTimeout(fn, 32);
+};
+
+function drain(e: Engine) {
+  if (draining) return;
+  draining = true;
+  const next = () => {
+    let job = jobs.shift();
+    while (job?.dead) job = jobs.shift();
+    if (!job) {
+      draining = false;
+      refreshWhenSettled(e.ScrollTrigger);
+      return;
+    }
+    job.run();
+    idle(next);
+  };
+  gate.then(() => idle(next));
+}
+
+function build(e: Engine, job: Job) {
+  if (!builtFirst) {
+    builtFirst = true;
+    job.run();
+    return;
+  }
+  jobs.push(job);
+  drain(e);
+}
+
 /**
  * Runs `setup` inside a gsap.context scoped to `ref` once the engine is loaded. Everything the
  * setup creates (tweens, ScrollTriggers, matchMedia blocks) is reverted on unmount. With no
@@ -108,25 +179,27 @@ export function useScene(
   setup: (e: Engine, root: HTMLElement) => void | (() => void),
 ) {
   useEffect(() => {
-    let cancelled = false;
     let ctx: gsap.Context | undefined;
     let extra: void | (() => void);
+    const job: Job = { dead: false, run: () => {} };
     loadEngine().then((e) => {
-      const root = ref.current;
-      if (!e || cancelled || !root) return;
-      // Building a scene measures each of its triggers, and each measure jumps to the top and back to
-      // a cached position: keep the reader where they were through all of it (2026-10-23).
-      const y = window.scrollY;
-      ctx = e.gsap.context(() => {
-        extra = setup(e, root);
-      }, root);
-      // Pins above change where everything below starts: measure in page order.
-      e.ScrollTrigger.sort();
-      e.ScrollTrigger.refresh();
-      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      if (!e || job.dead) return;
+      job.run = () => {
+        const root = ref.current;
+        if (job.dead || !root) return;
+        // Building a scene measures each of its triggers, and each measure jumps to the top and back
+        // to a cached position: keep the reader where they were through all of it (2026-10-23).
+        const y = window.scrollY;
+        ctx = e.gsap.context(() => {
+          extra = setup(e, root);
+        }, root);
+        e.ScrollTrigger.sort();
+        if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      };
+      build(e, job);
     });
     return () => {
-      cancelled = true;
+      job.dead = true;
       if (typeof extra === 'function') extra();
       ctx?.revert();
     };

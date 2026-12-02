@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Arrow from '../Arrow';
 import PhoneIcon from '../PhoneIcon';
 import { GSA_ELIBRARY } from './links';
 import { responsive } from '../../lib/responsive';
 import { terrainMode } from '../../lib/terrainSupport';
-import { motionAllowed, useScene, SCRUB } from './engine';
+import { holdScenes, motionAllowed, useScene, SCRUB } from './engine';
 
 // Hero, "The ground" (home-flora, 2026-10-20). One visual, no floating images (owner): the
 // headline is cut out of the black, a window onto the rust terrain moving behind it. Scrolling
@@ -76,18 +76,36 @@ export default function Hero() {
   }, []);
 
   // The headline settles in on first paint (CSS); the motion version is armed by the engine.
-  useEffect(() => {
-    const id = requestAnimationFrame(() => ref.current?.setAttribute('data-in', 'true'));
+  // The light comes up with the land (owner, 2026-12-01: it started before the terrain drew, so the
+  // hero hung for a moment and then flowed): where the terrain runs, the load-in starts on its first
+  // frame, or after 900ms if that hasn't come; with the still, on the next frame as before.
+  const started = useRef(false);
+  const doneTimer = useRef(0);
+  const loadedIn = useRef<() => void>(() => {});
+  // Home's other scenes build once the load-in has played (engine.tsx, holdScenes).
+  useLayoutEffect(() => {
+    if (motionAllowed()) holdScenes(new Promise<void>((resolve) => (loadedIn.current = resolve)));
+  }, []);
+  const begin = useCallback(() => {
+    if (started.current) return;
+    started.current = true;
+    requestAnimationFrame(() => {
+      if (ref.current && !ref.current.dataset.in) ref.current.setAttribute('data-in', 'true');
+    });
     // After the load-in (its last step ends about 2.3s in), drop its transitions so they never
     // smooth or delay the scroll's own motion.
-    const done = window.setTimeout(() => {
+    doneTimer.current = window.setTimeout(() => {
       if (ref.current?.dataset.in === 'true') ref.current.dataset.in = 'done';
+      loadedIn.current();
     }, 2600);
-    return () => {
-      cancelAnimationFrame(id);
-      window.clearTimeout(done);
-    };
   }, []);
+  useEffect(() => {
+    const cap = window.setTimeout(begin, document.documentElement.dataset.terrain === 'live' ? 900 : 0);
+    return () => {
+      window.clearTimeout(cap);
+      window.clearTimeout(doneTimer.current);
+    };
+  }, [begin]);
 
   useScene(ref, ({ gsap, ScrollTrigger }, root) => {
     const stage = root.querySelector<HTMLElement>('.nx-hero-stage')!;
@@ -245,6 +263,7 @@ export default function Hero() {
                 hoverEffect="lift"
                 clickEffect="pulse"
                 control={control}
+                onReady={begin}
               />
             </Suspense>
           )}
