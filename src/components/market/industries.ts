@@ -183,9 +183,10 @@ export const INDUSTRY_PAGES: IndustryPageData[] = [
       'Some hold equipment a business depends on, some hold cash or regulated goods, some never close, like a hospital, and some are still being built. Each needs officers who follow the access list exactly, write everything down, and are armed only where the post calls for it.',
     ],
     deliver: [
+      // Armed before Unarmed here (owner, 2026-12-02).
       { role: 'access-control', line: 'Credential checks at every entry, visitor screening, and dock and gate control, all logged.' },
-      { role: 'unarmed-security-officers', line: 'Posted officers and perimeter rounds on a set schedule, with every checkpoint logged.' },
       { role: 'armed-security-officers', line: 'Armed posts where the risk, the assets, or the contract calls for them.' },
+      { role: 'unarmed-security-officers', line: 'Posted officers and perimeter rounds on a set schedule, with every checkpoint logged.' },
     ],
     why: [
       { label: 'Entry', value: 'Documented, from construction through operations' },
