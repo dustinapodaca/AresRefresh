@@ -548,7 +548,9 @@ and `nx-*.css` (class prefix `nx-`).
   Load-in where motion runs: the light comes up inside the letters (1.8s) and the copy rises 18px
   after it (0.9s, from 0.9s). Where the terrain runs, the load-in starts on its first drawn frame (at most
   900ms after the page starts), so the letters and the land come up together, and Home's other scroll
-  scenes build one at a time after it, or at the reader's first scroll (owner, 2026-12-01: the hero hung
+  scenes build one at a time from 250ms after it starts (owner, 2026-12-02: built after the load-in, they
+  landed under a reader's first scroll and stuttered the fly-in into the C; the light and copy are
+  compositor keyframes, so the builds don't touch them), or at the reader's first scroll (owner, 2026-12-01: the hero hung
   for a moment and then flowed; building every scene at once froze the page 0.3s on a fast Mac and 1.5s
   on a slow laptop just as the light came up; `engine.tsx`, `holdScenes`). On a first load the hero starts dark from the first paint (owner, 2026-11-13: the
   prerendered lit hero showed, went black when the script armed the load-in, then came back): index.html's

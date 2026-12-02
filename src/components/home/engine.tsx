@@ -170,15 +170,17 @@ const idle = (fn: () => void) => {
   else window.setTimeout(fn, 32);
 };
 
-function drain(e: Engine) {
+function drain(_e: Engine) {
   if (draining) return;
   draining = true;
   const next = () => {
     let job = jobs.shift();
     while (job?.dead) job = jobs.shift();
     if (!job) {
+      // No re-measure at the end (2026-12-02): each scene measures itself as it is built, in page order,
+      // so the page is already right; a refresh here landed in the hero's fly-in when the reader paused
+      // and stalled it. Fonts landing still re-measure (loadEngine).
       draining = false;
-      refreshWhenSettled(e.ScrollTrigger);
       return;
     }
     job.run();

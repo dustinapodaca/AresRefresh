@@ -82,7 +82,7 @@ export default function Hero() {
   const started = useRef(false);
   const doneTimer = useRef(0);
   const loadedIn = useRef<() => void>(() => {});
-  // Home's other scenes build once the load-in has played (engine.tsx, holdScenes).
+  // Home's other scenes wait for the load-in to start (engine.tsx, holdScenes).
   useLayoutEffect(() => {
     if (motionAllowed()) holdScenes(new Promise<void>((resolve) => (loadedIn.current = resolve)));
   }, []);
@@ -96,8 +96,11 @@ export default function Hero() {
     // smooth or delay the scroll's own motion.
     doneTimer.current = window.setTimeout(() => {
       if (ref.current?.dataset.in === 'true') ref.current.dataset.in = 'done';
-      loadedIn.current();
     }, 2600);
+    // The other scenes build as the light starts (owner, 2026-12-02: scrolling straight away, they built
+    // under the reader's first scroll and stuttered the fly-in). The light and copy are keyframe
+    // animations the compositor runs, so the builds (about 40ms each, a few) don't touch them.
+    window.setTimeout(() => loadedIn.current(), 250);
   }, []);
   useEffect(() => {
     const cap = window.setTimeout(begin, document.documentElement.dataset.terrain === 'live' ? 900 : 0);
