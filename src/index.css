@@ -79,9 +79,14 @@
        `position: fixed` relative to viewport regardless, so no visual
        regression. */
     overflow-x: hidden;
+    /* Pure black behind everything, every page (owner, 2026-12-02): Safari shows the root's color
+       when the page is pulled past its top or foot, and it was the old off-white on pages without
+       .ds-page (Home, Services, the Capability Statement). */
+    background: #000;
+    color-scheme: dark;
   }
   body {
-    @apply m-0 bg-paper text-ink-2 font-sans antialiased;
+    @apply m-0 bg-canvas text-ink-2 font-sans antialiased;
     font-size: 16px;
     line-height: 1.5;
     overflow-x: hidden;
