@@ -9,6 +9,11 @@
 //   email_click    a mailto: link was clicked
 //   apply_click    a careers Apply link (a mailto with "Application:" in its subject)
 //   file_download  the capability statement PDF (GA4's enhanced measurement sends it)
+//   web_vitals     how fast each page loads and responds for real visitors (owner, 2026-12-02), one event
+//                  per measure: metric_name (LCP, INP, CLS, FCP, TTFB), metric_value (ms; CLS x1000),
+//                  metric_rating (good, needs-improvement, poor), page_path, and device (phone, tablet,
+//                  desktop by width). Google's web-vitals library, loaded after the page, never in the
+//                  first load. See docs/analytics.md for the GA4 custom dimensions to register.
 // No form contents, names, emails, or phone numbers are ever sent.
 
 const ID = import.meta.env.VITE_GA_ID;
@@ -55,6 +60,34 @@ export function startAnalytics() {
   s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
   document.head.appendChild(s);
   document.addEventListener('click', onClick, true);
+  reportVitals();
+}
+
+// Real visitors' Core Web Vitals (owner, 2026-12-02), so speed work can follow what buyers' own phones and
+// office PCs do, not only a test machine. Loaded once the page is idle.
+function reportVitals() {
+  const go = () =>
+    import('web-vitals').then(({ onLCP, onINP, onCLS, onFCP, onTTFB }) => {
+      const w = window.innerWidth;
+      const device = w < 768 ? 'phone' : w < 1024 ? 'tablet' : 'desktop';
+      const send = (m: { name: string; value: number; rating: string; id: string }) =>
+        track('web_vitals', {
+          metric_name: m.name,
+          metric_value: String(Math.round(m.name === 'CLS' ? m.value * 1000 : m.value)),
+          metric_rating: m.rating,
+          metric_id: m.id,
+          page_path: window.location.pathname,
+          device,
+        });
+      onLCP(send);
+      onINP(send);
+      onCLS(send);
+      onFCP(send);
+      onTTFB(send);
+    });
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 4000 });
+  else window.setTimeout(go, 2000);
 }
 
 export function track(name: string, params: Record<string, string> = {}) {

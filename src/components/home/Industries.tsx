@@ -72,8 +72,22 @@ export default function Industries() {
       const briefs = gsap.utils.toArray<HTMLElement>('.nx-ind-brief', scene);
       const segs = gsap.utils.toArray<HTMLElement>('.nx-ind-seg i', scene);
 
-      // The scene is shown only now, so start every photo loading (they were lazy and hidden).
-      imgs.forEach((img) => img.setAttribute('loading', 'eager'));
+      // The scene is shown only now, so its photos can load, but not with the opening (owner, 2026-12-02:
+      // six large photos competed with the hero on a slow connection): they start once the load-in has
+      // played (3s), or sooner if the reader is already within two screens of the scene.
+      let loaded = false;
+      const loadPhotos = () => {
+        if (loaded) return;
+        loaded = true;
+        near.disconnect();
+        window.clearTimeout(afterOpening);
+        imgs.forEach((img) => img.setAttribute('loading', 'eager'));
+      };
+      const near = new IntersectionObserver((entries) => entries.some((en) => en.isIntersecting) && loadPhotos(), {
+        rootMargin: '200% 0px',
+      });
+      near.observe(scene);
+      const afterOpening = window.setTimeout(loadPhotos, 3000);
 
       // Names can run to two lines, so each step slides the list by that name's own offset (its
       // middle lands where the first name's middle started).
@@ -142,6 +156,8 @@ export default function Industries() {
       list.addEventListener('click', onClick);
       foot.addEventListener('click', onClick);
       return () => {
+        near.disconnect();
+        window.clearTimeout(afterOpening);
         list.removeEventListener('click', onClick);
         foot.removeEventListener('click', onClick);
       };

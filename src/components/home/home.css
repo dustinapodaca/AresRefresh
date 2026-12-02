@@ -240,7 +240,8 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
   opacity: 1;
   transform: none;
   animation:
-    nx-hero-light-fade 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both,
+    /* No pause before it (owner, 2026-12-02; was 0.15s): it starts on the terrain's first frame already. */
+    nx-hero-light-fade 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both,
     nx-hero-light-scale 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .nx-hero[data-arm='true'][data-in='true'] .nx-hero-lift {

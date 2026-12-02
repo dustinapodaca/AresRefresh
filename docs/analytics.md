@@ -36,6 +36,15 @@ reports from aressecurity.co (never local dev, deploy previews, or the prerender
 | `email_click` | Any `mailto:` link clicked (except Apply) | The page |
 | `apply_click` | A careers Apply link | The page and the role |
 | `file_download` | The capability statement PDF | Sent by GA4 itself (enhanced measurement) |
+| `web_vitals` | Each page's speed for the real visitor (from 2026-12-02) | `metric_name` (LCP, INP, CLS, FCP, TTFB), `metric_value` (milliseconds; CLS times 1000), `metric_rating` (good, needs-improvement, poor), `page_path`, `device` (phone, tablet, desktop by window width) |
+
+**Speed (web_vitals), one-time setup:** in GA4, Admin > Custom definitions > Create custom dimension
+(event scope) for `metric_name`, `metric_rating`, `page_path`, and `device`, and a custom metric for
+`metric_value`. Then Explore > Free form: rows `metric_name` and `device`, columns `metric_rating`, values Event count
+(the share rated good is the number to watch; GA4 has no 75th percentile), plus the average of
+`metric_value`. Google's
+targets: LCP under 2,500ms, INP under 200ms, CLS under 100 (0.1). The site loads Google's web-vitals
+library after the page is idle, so it adds nothing to the first load.
 
 Never sent: names, emails, phone numbers, organizations, or anything typed in the form.
 
