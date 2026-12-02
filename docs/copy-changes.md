@@ -1675,4 +1675,9 @@ From 90 days of Search Console. Owner: the best visibility for the cities, and f
 - Fix: the careers city pages list roles open "Across Colorado" again (since 2026-11-30 they matched only roles naming the city, so Armed and Unarmed dropped off).
 - Checked on import: every license number, the Space Force work, GSA, SAM, WOSB/WBE, and the Denver
   vendor number match the site; Denver's guard FAQ says applicants "upload a headshot photo to be used to
-  create a badge". "NRA-certified firearms instructor" is the city pages' own wording. Titles 57 to 59 characters; descriptions 148 to 155.
+  create a badge". "NRA-certified firearms instructor" is the city pages' own wording.
+- Reworded on import (owner OK): the new armed answers for Colorado Springs, Denver, and Fort Collins were
+  nearly word for word the same; each now carries its own local facts (Colorado Springs: the city's
+  firearm endorsement and course, training provider, El Paso and Teller; Denver: the endorsement's
+  classroom, live fire, 80% score, yearly renewal, Greater Denver; Fort Collins: no city security
+  license, Loveland and Larimer County). Pueblo's was already its own. Titles 57 to 59 characters; descriptions 148 to 155.

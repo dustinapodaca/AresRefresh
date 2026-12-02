@@ -341,7 +341,7 @@ export const COLORADO_SPRINGS: LocationFile = {
     },
     {
       q: 'Do you provide armed security in Colorado Springs?',
-      a: 'Yes. Ares staffs armed and unarmed security officers in Colorado Springs under its city license, with armed officers qualified through our NRA-certified firearms instructor, and access control and restricted-area escort for federal, defense, and critical sites.',
+      a: 'Yes. Ares holds Colorado Springs Contract Security Agency license 0850744L for armed and unarmed security and is a certified training provider with the city. Armed officers carry the city\u2019s firearm endorsement, which takes a firearm safety and familiarization course, and are qualified by our NRA-certified firearms instructor before they stand a post anywhere in El Paso or Teller County.',
     },
     {
       q: 'How soon can you start a post in Colorado Springs?',
@@ -402,7 +402,7 @@ export const DENVER: LocationFile = {
       // City buyer searches (Search Console, 2026-12-01): "armed security guards denver" landed on the
       // careers page, and "denver security company" on Home, more than here.
       q: 'Do you provide armed security guards in Denver?',
-      a: 'Yes. Ares staffs armed and unarmed security officers across Greater Denver under Denver Private Security Employer license 2021-BFN-0001984, with armed officers qualified through our NRA-certified firearms instructor, and access control and restricted-area escort for federal, defense, and critical sites.',
+      a: 'Yes. Ares holds Denver Private Security Employer license 2021-BFN-0001984 for armed and unarmed security. Denver requires a firearm endorsement on each armed officer\u2019s license, with classroom instruction, live fire, and a range score of at least 80%, renewed every year; our NRA-certified firearms instructor qualifies our officers for it. We staff armed posts across Greater Denver, from Aurora and Lakewood to the DIA corridor.',
     },
     {
       q: 'Is Ares a Denver security company?',
@@ -752,7 +752,7 @@ export const FORT_COLLINS: LocationFile = {
     },
     {
       q: 'Do you provide armed security in Fort Collins?',
-      a: 'Yes. Ares staffs armed and unarmed security officers in Fort Collins and across Larimer County, with armed officers qualified through our NRA-certified firearms instructor. Fort Collins has no security license of its own; Ares holds the city\u2019s sales and use tax license, which serves as its business license.',
+      a: 'Yes, in Fort Collins, Loveland, and across Larimer County. The city has no security license of its own, so what an armed post needs is set by the site and its contract; our armed officers are firearms-qualified by our NRA-certified firearms instructor before the first shift. Ares holds the city\u2019s sales and use tax license, which serves as its business license.',
     },
     {
       q: 'Do you cover sites outside Fort Collins?',
