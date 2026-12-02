@@ -587,9 +587,11 @@ and `nx-*.css` (class prefix `nx-`).
   each new one wiping up from the foot and settling from 1.12; the six names (with mono numbers)
   slide up a large list so the active one sits at the optical center beside a rust tick, the
   others fading with distance; a glass post brief on the right (22px blur) carries that
-  industry's name, short line, "What we staff" (its roles, each a link to the role page), "What
-  to send us", and ends on "Open the <industry> page →" (the per-industry Request a Quote was
-  removed, owner 2026-10-22); a
+  industry's name and short line, then its services as a ruled list of links in the text face (each
+  service's name, its one line under it in ink faint, an arrow at the right that turns rust and nudges
+  on hover; owner, 2026-12-02, after four rounds of options at `?brief=`: the earlier "What we staff"
+  with the services in the data face and "What to send us" read cluttered), and ends on "Open the
+  <industry> page →" (the per-industry Request a Quote was removed, owner 2026-10-22); a
   counter and six segments along the foot. Clicking a name glides to its step; so does clicking a
   segment (each a 44px target whose 2px bar thickens to 6px on hover; the current one rust, those
   passed white; owner, 2026-11-19). Phones and tablets

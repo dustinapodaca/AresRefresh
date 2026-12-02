@@ -1681,3 +1681,10 @@ From 90 days of Search Console. Owner: the best visibility for the cities, and f
   firearm endorsement and course, training provider, El Paso and Teller; Denver: the endorsement's
   classroom, live fire, 80% score, yearly renewal, Greater Denver; Fort Collins: no city security
   license, Loveland and Larimer County). Pueblo's was already its own. Titles 57 to 59 characters; descriptions 148 to 155.
+
+## 2026-12-02: Home post brief (owner)
+
+Home, 02 The sites we protect, the desktop post brief: "What we staff" and "What to send us" (the ask, two
+sentences) are gone; the industry's line is followed by its services as a list of links, each with its
+one line, then "Open the <industry> page". The ask stays on each industry page. Chosen from 18 forms at
+`?brief=` (docs/options-archive.md).

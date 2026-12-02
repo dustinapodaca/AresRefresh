@@ -1,18 +1,11 @@
 # Options archive
 
-**Live preview (owner, 2026-12-02): `?brief=`**, the body of Home's industry post brief (02 The sites we
-protect, desktop scene and the stacked list). The top (the "Post brief / Ares Security" tab, the name), the
-industry line, and "Open the <industry> page" stay. Seven forms. `wire` Home's rust wire, still (no drawing, no
-light; owner), branching to each service, its line under it; `lines` a ruled list of links with each line
-and an arrow; `spec` a two-column ledger (the wire is on `wire` only, owner). Round four, "clean and modern,
-Apple, Flora, Framer" (owner): `apple` one paragraph each with a bold lead-in ("Access Control Officers.
-Credential checks..."; Apple's "And so much more"); `statement` each service a confident title with a period,
-its line quiet, "Learn more" (Apple's values cards); `flora` each service a small node, a black label bar
-(name, keywords) over its line, joined by short connectors (Flora's canvas nodes); `bento` dark tiles on a
-two-column grid, an odd last one across (Framer). Dropped by the owner across the rounds: `lean`; `columns`,
-`rail`, `sentence`; `file`, `fold`, `keys`, `tiles`; `tabs`, `command`, `photos` (git history: 56d07a6,
-6e75fe7, 98fdc59). Sticks for the session; `?brief=current` goes back (the default). Phones' swipe deck is
-not affected. Code: `home/industryBrief.tsx` (`useBriefForm`, `Services`), `nx-industries.css`.
+**Removed (owner, 2026-12-02): `?brief=`**, the Home post brief's body. `lines` was chosen and is the only
+form (the services as a ruled list of links in the text face, each line under it, an arrow). The others
+tried over four rounds, after Mobbin: `lean`, `columns`, `rail`, `sentence`, `file`, `fold`, `keys`,
+`tiles`, `tabs`, `command`, `photos`, `wire` (Home's rust wire), `spec`, `apple`, `statement`, `flora`,
+`bento`, and the earlier brief ("What we staff" in the data face, "What to send us"). In git: 56d07a6,
+6e75fe7, 98fdc59, 7578778 (wire, spec, apple, statement, flora, bento).
 
 **Removed (owner, 2026-11-22): `?font=`**, the type switch. Die Grotesk D headlines and Die Grotesk B text
 (`ares-btext`) are the site's type, final. The switch and its other forms (`inter`: Inter Tight and Inter,
