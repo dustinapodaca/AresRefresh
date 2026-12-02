@@ -48,6 +48,11 @@ library after the page is idle, so it adds nothing to the first load.
 
 Never sent: names, emails, phone numbers, organizations, or anything typed in the form.
 
+Google's script (gtag.js) loads about 3 seconds after the page, once the Home opening has played (owner,
+2026-12-02: starting up, it stalled the hero's terrain for 67-75ms). The page view and anything that
+happens before then are queued and sent when it loads, so a visit shorter than about 3 seconds is not
+counted. Expect slightly fewer users and a lower bounce rate than before that date.
+
 The privacy policy (`/privacy`, effective October 11, 2026) describes this, the `_ga`
 cookies, and Google's opt-out add-on. No consent banner: the site serves a US audience and
 uses no advertising features. Revisit with counsel if Google Ads or remarketing is added.

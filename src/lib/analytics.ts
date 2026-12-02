@@ -14,6 +14,8 @@
 //                  metric_rating (good, needs-improvement, poor), page_path, and device (phone, tablet,
 //                  desktop by width). Google's web-vitals library, loaded after the page, never in the
 //                  first load. See docs/analytics.md for the GA4 custom dimensions to register.
+// Google's own script loads about 3s in, once the opening has played (startAnalytics); events before
+// then are queued, and a visit shorter than that is not counted.
 // No form contents, names, emails, or phone numbers are ever sent.
 
 const ID = import.meta.env.VITE_GA_ID;
@@ -55,12 +57,20 @@ export function startAnalytics() {
   };
   window.gtag('js', new Date());
   window.gtag('config', ID, { send_page_view: false });
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
-  document.head.appendChild(s);
   document.addEventListener('click', onClick, true);
-  reportVitals();
+  // Google's script waits until the opening has played (owner, 2026-12-02): starting up, it took 67-75ms
+  // in the middle of the Home load-in and stalled the terrain inside the headline. Everything sent before
+  // then (the page view, clicks) waits in the dataLayer and goes when it loads; a visit shorter than
+  // about 3s is not counted.
+  const load = () => {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
+    document.head.appendChild(s);
+    reportVitals();
+  };
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  window.setTimeout(() => (w.requestIdleCallback ? w.requestIdleCallback(load, { timeout: 1500 }) : load()), 3000);
 }
 
 // Real visitors' Core Web Vitals (owner, 2026-12-02), so speed work can follow what buyers' own phones and
