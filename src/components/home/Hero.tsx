@@ -5,7 +5,7 @@ import PhoneIcon from '../PhoneIcon';
 import { GSA_ELIBRARY } from './links';
 import { responsive } from '../../lib/responsive';
 import { terrainMode } from '../../lib/terrainSupport';
-import { holdScenes, motionAllowed, useScene, SCRUB } from './engine';
+import { loadEngine, motionAllowed, useScene, SCRUB } from './engine';
 
 // Hero, "The ground" (home-flora, 2026-10-20). One visual, no floating images (owner): the
 // headline is cut out of the black, a window onto the rust terrain moving behind it. Scrolling
@@ -65,27 +65,30 @@ export default function Hero() {
   const [wide, setWide] = useState(false);
   const control = useRef<Control>({ current: {} }).current;
 
+  const terrainWanted = useRef(false);
   useLayoutEffect(() => {
     const html = document.documentElement;
     if (!html.dataset.terrain) html.dataset.terrain = terrainMode();
-    setLive(html.dataset.terrain === 'live');
+    terrainWanted.current = html.dataset.terrain === 'live';
+    // Fetch the terrain's code now, alongside the engine, so mounting it after the scenes waits on nothing.
+    if (terrainWanted.current) void import('./Topography');
     setWide(window.matchMedia('(min-width: 900px)').matches);
     // Arm the load-in before the first paint, only where motion runs; the prerender and reduced
     // motion keep the lit headline from the start.
     if (motionAllowed()) ref.current?.setAttribute('data-arm', 'true');
   }, []);
 
-  // The headline settles in on first paint (CSS); the motion version is armed by the engine.
+  // Build first, then move (owner, 2026-12-02). Every scroll scene on Home builds at once while the
+  // hero is still black (engine.tsx: useScene builds as the engine loads), and only then does the
+  // terrain start and the light come up, so nothing competes with the opening (scenes built during it
+  // stalled the terrain inside the letters) and the scenes are ready for the reader's first scroll
+  // (built after it, they stuttered the fly-in into the C). The terrain mounts on the task after the
+  // engine has loaded, which is after every scene's build.
   // The light comes up with the land (owner, 2026-12-01: it started before the terrain drew, so the
   // hero hung for a moment and then flowed): where the terrain runs, the load-in starts on its first
-  // frame, or after 900ms if that hasn't come; with the still, on the next frame as before.
+  // frame, or 900ms after the terrain is mounted if that hasn't come; with the still, at once.
   const started = useRef(false);
   const doneTimer = useRef(0);
-  const loadedIn = useRef<() => void>(() => {});
-  // Home's other scenes wait for the load-in to start (engine.tsx, holdScenes).
-  useLayoutEffect(() => {
-    if (motionAllowed()) holdScenes(new Promise<void>((resolve) => (loadedIn.current = resolve)));
-  }, []);
   const begin = useCallback(() => {
     if (started.current) return;
     started.current = true;
@@ -97,18 +100,29 @@ export default function Hero() {
     doneTimer.current = window.setTimeout(() => {
       if (ref.current?.dataset.in === 'true') ref.current.dataset.in = 'done';
     }, 2600);
-    // The other scenes build as the light starts (owner, 2026-12-02: scrolling straight away, they built
-    // under the reader's first scroll and stuttered the fly-in). The light and copy are keyframe
-    // animations the compositor runs, so the builds (about 40ms each, a few) don't touch them.
-    window.setTimeout(() => loadedIn.current(), 250);
   }, []);
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    const cap = window.setTimeout(begin, document.documentElement.dataset.terrain === 'live' ? 900 : 0);
+    // Wait for the scenes (the terrain mounts after them), then for the terrain's first frame, 900ms at
+    // most; with the still (no terrain), at once.
+    if (!mounted) return;
+    const cap = window.setTimeout(begin, live ? 900 : 0);
+    return () => window.clearTimeout(cap);
+  }, [mounted, live, begin]);
+  useEffect(() => () => window.clearTimeout(doneTimer.current), []);
+  useEffect(() => {
+    let cancelled = false;
+    loadEngine().then(() =>
+      window.setTimeout(() => {
+        if (cancelled) return;
+        setLive(terrainWanted.current);
+        setMounted(true);
+      }, 0),
+    );
     return () => {
-      window.clearTimeout(cap);
-      window.clearTimeout(doneTimer.current);
+      cancelled = true;
     };
-  }, [begin]);
+  }, []);
 
   useScene(ref, ({ gsap, ScrollTrigger }, root) => {
     const stage = root.querySelector<HTMLElement>('.nx-hero-stage')!;
