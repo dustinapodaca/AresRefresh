@@ -203,7 +203,7 @@
    letters than below the underline (owner, 2026-12-02; was 20px above and 24px below). */
 .nx-ind-brief .nx-ind-svc { margin-bottom: 26px; }
 .nx-ind-brief { padding-bottom: 30px; }
-/* Preview ?foot=strip (owner, 2026-12-03): a darker glass strip from the last service's rule to the
+/* The brief's foot, the default (owner, 2026-12-03; ?foot=current shows the earlier foot above): a darker glass strip from the last service's rule to the
    card's foot, edge to edge, holding only the industry page link, so it reads as the card's way out and
    bookends the black tab at the top. The strip's top edge is that last rule. Like the tab, it sits 1px
    inside the card's edge, so the card's own glass edge runs down the sides and along the foot unbroken

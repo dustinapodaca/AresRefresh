@@ -53,22 +53,23 @@ export function Brief({ ind, scene }: { ind: IndustryPageData; i: number; scene?
   );
 }
 
-// Preview (owner, 2026-12-03): the brief's foot as a darker glass strip from the last service's rule to
-// the card's foot, holding only the industry page link. Desktop scene only; the phone deck keeps its own
-// brief. ?foot=strip sticks for the session; ?foot=current goes back. The current foot is the default.
+// The brief's foot (owner, 2026-12-03): a darker glass strip from the last service's rule to the card's
+// foot, holding only the industry page link; the default. Desktop scene only; the phone deck keeps its
+// own brief. ?foot=current (the link on the card's glass, as before) sticks for the session to compare;
+// ?foot=strip goes back.
 // (`icon`, a page glyph left of the link, and `photo`, a thumbnail of the industry's photo, were tried
 // the same day and dropped: b510fdc.)
 type FootForm = 'current' | 'strip';
 function useFootForm(): FootForm {
-  const [form, setForm] = useState<FootForm>('current');
+  const [form, setForm] = useState<FootForm>('strip');
   useEffect(() => {
     const asked = new URLSearchParams(window.location.search).get('foot');
     try {
-      if (asked === 'strip') sessionStorage.setItem('ares-foot', asked);
+      if (asked === 'current') sessionStorage.setItem('ares-foot', asked);
       else if (asked !== null) sessionStorage.removeItem('ares-foot');
-      setForm(sessionStorage.getItem('ares-foot') === 'strip' ? 'strip' : 'current');
+      setForm(sessionStorage.getItem('ares-foot') === 'current' ? 'current' : 'strip');
     } catch {
-      setForm(asked === 'strip' ? 'strip' : 'current');
+      setForm(asked === 'current' ? 'current' : 'strip');
     }
   }, []);
   return form;

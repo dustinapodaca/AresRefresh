@@ -12,7 +12,13 @@ html[data-restoring] main.nx { visibility: hidden; }
    when the page shows (owner, 2026-12-02: "bouncing" on Back). With none, it shows already settled.
    The same while the scenes re-measure (engine.tsx, refreshInPlace), which puts them back at their
    start for a moment. */
-html:is([data-restoring], [data-refreshing]) main.nx :is(*, *::before, *::after) { transition: none !important; }
+/* Except the Services hero while its opener runs (until data-settled): the opener is CSS transitions,
+   and the engine's first measure lands right as it starts, so the photo and headline snapped to the end
+   (owner, 2026-12-03, since d35bb95). The Home hero's opener is keyframes, which this never touched. */
+html:is([data-restoring], [data-refreshing]) main.nx > :not(.sv-hero:not([data-settled])),
+html:is([data-restoring], [data-refreshing]) main.nx > :not(.sv-hero:not([data-settled])) :is(*, *::before, *::after),
+html:is([data-restoring], [data-refreshing]) main.nx > :not(.sv-hero:not([data-settled]))::before,
+html:is([data-restoring], [data-refreshing]) main.nx > :not(.sv-hero:not([data-settled]))::after { transition: none !important; }
 .nx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nx-w { display: inline-block; white-space: pre; will-change: transform, opacity; }
 .nx-edge { padding-inline: var(--ds-edge); }

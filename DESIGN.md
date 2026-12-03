@@ -597,7 +597,9 @@ and `nx-*.css` (class prefix `nx-`).
   service's name, its one line under it in ink faint, an arrow at the right that turns rust and nudges
   on hover; owner, 2026-12-02, after four rounds of options at `?brief=`: the earlier "What we staff"
   with the services in the data face and "What to send us" read cluttered), and ends on "Open the
-  <industry> page →" (the per-industry Request a Quote was removed, owner 2026-10-22); a
+  <industry> page →" (the per-industry Request a Quote was removed, owner 2026-10-22) alone on a darker
+  glass strip (black 50%) from the last service's rule to the card's foot, 1px inside the card's edge like
+  the tab, so it bookends the tab (owner, 2026-12-03; the earlier foot at `?foot=current`); a
   counter and six segments along the foot. Clicking a name glides to its step; so does clicking a
   segment (each a 44px target whose 2px bar thickens to 6px on hover; the current one rust, those
   passed white; owner, 2026-11-19). Phones and tablets
