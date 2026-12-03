@@ -212,6 +212,31 @@
   .nx-ind-svc-link:hover .ds-arrow { color: var(--ds-rust); transform: translateX(4px); }
 }
 
+/* Preview ?foot= (owner, 2026-12-03): the brief's foot as a darker glass strip, edge to edge across the
+   card's foot, holding only the industry page link; `icon` and `photo` set something left of it. */
+.nx-ind-brief:has(.nx-ind-actions[data-foot]) { padding-bottom: 0; }
+.nx-ind-brief:has(.nx-ind-actions[data-foot]) .nx-ind-svc { margin-bottom: 22px; }
+.nx-ind-actions[data-foot] {
+  margin: 0 -26px;
+  padding: 16px 26px 17px;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 14px;
+  background: rgb(0 0 0 / 0.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+.nx-ind-foot-glyph { flex: none; color: var(--ds-fg-muted); }
+.nx-ind-foot-thumb {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 30px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.nx-ind-foot-thumb img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.78) brightness(0.84); }
+.nx-ind-foot-thumb::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+
 .nx-ind-foot {
   position: absolute;
   left: 0;
