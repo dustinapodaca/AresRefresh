@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Arrow from '../Arrow';
 import { INDUSTRY_PAGES, type IndustryPageData } from '../market/industries';
@@ -25,7 +24,6 @@ export function CardLabel({ label, note }: { label: string; note?: string }) {
 // then the industry page. It replaced "What we staff" (the services in the data face over plain text)
 // and "What to send us", which read cluttered; the ask lives on each industry page.
 export function Brief({ ind, scene }: { ind: IndustryPageData; i: number; scene?: boolean }) {
-  const foot = useFootForm();
   return (
     <>
       {scene && <CardLabel label="Post brief" note="Ares Security" />}
@@ -42,7 +40,7 @@ export function Brief({ ind, scene }: { ind: IndustryPageData; i: number; scene?
           </li>
         ))}
       </ul>
-      <div className="nx-ind-actions" data-foot={scene && foot === 'strip' ? 'strip' : undefined}>
+      <div className="nx-ind-actions">
         {/* Each brief ends on its industry page (owner, 2026-10-22: no quote button per industry). */}
         <Link to={`/industries/${ind.slug}`} className="ds-link">
           Open the {ind.name} page
@@ -51,26 +49,4 @@ export function Brief({ ind, scene }: { ind: IndustryPageData; i: number; scene?
       </div>
     </>
   );
-}
-
-// The brief's foot (owner, 2026-12-03): a darker glass strip from the last service's rule to the card's
-// foot, holding only the industry page link; the default. Desktop scene only; the phone deck keeps its
-// own brief. ?foot=current (the link on the card's glass, as before) sticks for the session to compare;
-// ?foot=strip goes back.
-// (`icon`, a page glyph left of the link, and `photo`, a thumbnail of the industry's photo, were tried
-// the same day and dropped: b510fdc.)
-type FootForm = 'current' | 'strip';
-function useFootForm(): FootForm {
-  const [form, setForm] = useState<FootForm>('strip');
-  useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get('foot');
-    try {
-      if (asked === 'current') sessionStorage.setItem('ares-foot', asked);
-      else if (asked !== null) sessionStorage.removeItem('ares-foot');
-      setForm(sessionStorage.getItem('ares-foot') === 'current' ? 'current' : 'strip');
-    } catch {
-      setForm(asked === 'current' ? 'current' : 'strip');
-    }
-  }, []);
-  return form;
 }

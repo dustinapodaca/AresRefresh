@@ -197,21 +197,15 @@
 /* The services (owner, 2026-12-02, `lines`): a ruled list of links in the text face, each service's
    line under it, an arrow at the right that turns rust and nudges on hover (mouse only). */
 .nx-ind-svc { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid rgb(255 255 255 / 0.12); }
-/* A little more room before the industry page link, so it reads as the card's last word, not a fourth
-   row, and the link centered between the last rule and the card's foot by what shows (the letters'
-   tops to the underline, measured: 30px each side), not by its line box, which has more air above the
-   letters than below the underline (owner, 2026-12-02; was 20px above and 24px below). */
-.nx-ind-brief .nx-ind-svc { margin-bottom: 26px; }
-.nx-ind-brief { padding-bottom: 30px; }
-/* The brief's foot, the default (owner, 2026-12-03; ?foot=current shows the earlier foot above): a darker glass strip from the last service's rule to the
+/* The brief's foot (owner, 2026-12-03; the link on the card's glass before, b510fdc and earlier): a darker glass strip from the last service's rule to the
    card's foot, edge to edge, holding only the industry page link, so it reads as the card's way out and
    bookends the black tab at the top. The strip's top edge is that last rule. Like the tab, it sits 1px
    inside the card's edge, so the card's own glass edge runs down the sides and along the foot unbroken
    (owner, 2026-12-03: the strip's background covered it there). */
-.nx-ind-brief:has(> .nx-ind-actions[data-foot]) { padding-bottom: 0; }
-.nx-ind-brief:has(> .nx-ind-actions[data-foot]) .nx-ind-svc { margin-bottom: 0; }
-.nx-ind-brief:has(> .nx-ind-actions[data-foot]) .nx-ind-svc li:last-child { border-bottom: 0; }
-.nx-ind-brief > .nx-ind-actions[data-foot] {
+.nx-ind-brief { padding-bottom: 0; }
+.nx-ind-brief .nx-ind-svc { margin-bottom: 0; }
+.nx-ind-brief .nx-ind-svc li:last-child { border-bottom: 0; }
+.nx-ind-brief > .nx-ind-actions {
   margin: 0 -25px 1px;
   padding: 17px 25px 17px;
   background: rgb(0 0 0 / 0.5);
