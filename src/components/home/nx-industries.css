@@ -205,13 +205,15 @@
 .nx-ind-brief { padding-bottom: 30px; }
 /* Preview ?foot=strip (owner, 2026-12-03): a darker glass strip from the last service's rule to the
    card's foot, edge to edge, holding only the industry page link, so it reads as the card's way out and
-   bookends the black tab at the top. The strip's top edge is that last rule. */
+   bookends the black tab at the top. The strip's top edge is that last rule. Like the tab, it sits 1px
+   inside the card's edge, so the card's own glass edge runs down the sides and along the foot unbroken
+   (owner, 2026-12-03: the strip's background covered it there). */
 .nx-ind-brief:has(> .nx-ind-actions[data-foot]) { padding-bottom: 0; }
 .nx-ind-brief:has(> .nx-ind-actions[data-foot]) .nx-ind-svc { margin-bottom: 0; }
 .nx-ind-brief:has(> .nx-ind-actions[data-foot]) .nx-ind-svc li:last-child { border-bottom: 0; }
 .nx-ind-brief > .nx-ind-actions[data-foot] {
-  margin: 0 -26px;
-  padding: 17px 26px 18px;
+  margin: 0 -25px 1px;
+  padding: 17px 25px 17px;
   background: rgb(0 0 0 / 0.5);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
   border-radius: 0 0 3px 3px;
