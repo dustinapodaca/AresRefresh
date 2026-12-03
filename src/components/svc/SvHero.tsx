@@ -164,12 +164,12 @@ export default function SvHero() {
   }, []);
 
   // Load-in (motion only): the photo opens, the headline rises, the nodes settle in, then the wires
-  // draw and the lights start (svc.css). Once the last node has settled (1.75s + 5 x 90ms + 0.9s),
+  // draw and the lights start (svc.css). Once the last node has settled (1.1s + 5 x 90ms + 0.9s),
   // data-settled drops the opener's delays, so a node's hover answers at once.
   useLayoutEffect(() => {
     if (motionAllowed()) ref.current?.setAttribute('data-arm', 'true');
     const id = requestAnimationFrame(() => requestAnimationFrame(() => ref.current?.setAttribute('data-in', 'true')));
-    const done = window.setTimeout(() => ref.current?.setAttribute('data-settled', 'true'), 3300);
+    const done = window.setTimeout(() => ref.current?.setAttribute('data-settled', 'true'), 2500);
     // Once the reader scrolls, the window's outline and light follow the scroll, not the opener's
     // delayed fades (owner, 2026-10-25: scrolling right away, the outline lingered).
     const onScroll = () => {
