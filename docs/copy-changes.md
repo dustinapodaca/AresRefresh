@@ -1688,3 +1688,34 @@ Home, 02 The sites we protect, the desktop post brief: "What we staff" and "What
 sentences) are gone; the industry's line is followed by its services as a list of links, each with its
 one line, then "Open the <industry> page". The ask stays on each industry page. Chosen from 18 forms at
 `?brief=` (docs/options-archive.md).
+
+## 2026-12-04: GSA article, escort and access control (owner)
+
+Bing: Copilot cited /insights/buying-security-through-gsa 21 times in 3 months (second to the escorts
+article), but it never named escort or access control.
+- Checked first: GSA's own text for SIN 561612 on eLibrary is "Protective Service Occupations. Includes
+  protective service occupations to support on-site security operations, such as security guards, alarm
+  monitors, baggage inspectors, corrections and court security officers, etc." It names neither escort
+  nor access control, and GSA's Security and Protection category page names "police and guard services"
+  but not those posts. So the article says GSA's description does not name them; it does not claim they
+  are named. Cited: the eLibrary SIN 561612 page (new source) and GSA Advantage.
+- Opening: "Security guard and patrol services sit under SIN 561612" is now "Security guard services sit
+  under SIN 561612, which GSA titles Protective Service Occupations" (the old title wasn't GSA's).
+- New section "What security work can be ordered this way": GSA's description; armed and unarmed posts
+  (the SIN names security guards, not split by armed or unarmed; check each vendor's guard labor
+  categories); access control and restricted-area escort (not named by GSA; many SIN 561612 holders
+  describe that work in their terms and price lists; the ordering contracting officer confirms the fit).
+- "How to find schedule holders": GSA Advantage's Services search matches words in each contractor's
+  Terms & Conditions and price list (its results read "Matches found in Terms & Conditions", checked
+  2026-12-04), so "escort Colorado" or "access control Colorado" finds vendors whose documents name the
+  work; it also returns vendors in other lines of work, so check for SIN 561612. eLibrary's SIN list has
+  the same search kept to the SIN.
+- "Ares on the schedule" names armed and unarmed officers, access control posts, and restricted-area
+  escorts. No claim that Ares comes up in those searches (the price list wording is being updated).
+- FAQ: new "Can an agency buy restricted-area escort or access control through a GSA Schedule?",
+  answered only as far as GSA's description goes; the SIN FAQ gives GSA's title and description; the
+  Colorado FAQ adds the GSA Advantage search.
+- Updated December 4, 2026. Summary, description (152 characters), and llms.txt to match. No prices.
+- Pueblo, "Does a subcontracted security officer need a local office?": not added. Pueblo's Merchant
+  Patrol chapter (Title IX, Ch. 12, read in full on Municode 2026-12-04) and PPD's application say
+  nothing about an office either way, so no primary source answers it.

@@ -79,11 +79,14 @@ const U3 = { updated: '2026-11-29', updatedLabel: 'November 29, 2026' };
 const U4 = { updated: '2026-11-30', updatedLabel: 'November 30, 2026' };
 // The search-terms pass (owner, 2026-12-01): escorted access and the guard card, from Search Console.
 const U5 = { updated: '2026-12-01', updatedLabel: 'December 1, 2026' };
+const U6 = { updated: '2026-12-04', updatedLabel: 'December 4, 2026' };
 
 // Primary sources, shared across articles.
 const SRC = {
   sam: { label: 'SAM.gov entity registrations', url: 'https://sam.gov' },
   elibrary: { label: 'GSA eLibrary', url: 'https://www.gsaelibrary.gsa.gov/' },
+  sin561612: { label: 'SIN 561612, Protective Service Occupations (GSA eLibrary)', url: 'https://www.gsaelibrary.gsa.gov/ElibMain/sinDetails.do?executeQuery=YES&scheduleNumber=MAS&flag=&filter=&specialItemNumber=561612' },
+  gsaAdvantage: { label: 'GSA Advantage', url: 'https://www.gsaadvantage.gov/' },
   far84: { label: 'FAR subpart 8.4, Federal Supply Schedules (Acquisition.gov)', url: 'https://www.acquisition.gov/far/subpart-8.4' },
   // GSA has already found schedule prices fair and reasonable; agencies may still ask for discounts.
   far8404: { label: 'FAR 8.404, Use of Federal Supply Schedules (Acquisition.gov)', url: 'https://www.acquisition.gov/far/8.404' },
@@ -850,22 +853,36 @@ export const INSIGHTS: Insight[] = [
   },
   {
     // Refreshed 2026-11-19 (owner): ranks around 11. Added how to find schedule holders on eLibrary by SIN, and how Service Contract Labor Standards wage determinations work on schedule orders (GSA's SCLS guidance).
+    // Refreshed 2026-12-04 (owner, Bing: 21 Copilot citations in 3 months): escort and access control.
+    // GSA's own SIN 561612 text (eLibrary, checked 2026-12-04) is "Protective Service Occupations ...
+    // to support on-site security operations, such as security guards, alarm monitors, baggage
+    // inspectors, corrections and court security officers, etc." It names neither escort nor access
+    // control, so the article says so and does not claim they are named. GSA Advantage's Services
+    // search reports "Matches found in Terms & Conditions" (checked 2026-12-04). Ares is not claimed
+    // to come up in those searches (owner: the price list wording is being updated).
     slug: 'buying-security-through-gsa',
     title: 'How agencies can buy security services through a GSA Schedule.',
     category: 'Federal & teaming',
     ...D,
-    ...U2,
-    summary: 'The GSA Multiple Award Schedule lets agencies order security services at pre-negotiated ceiling prices through streamlined procedures. How ordering works, how to find schedule holders in Colorado, how wage determinations apply, and how to check a vendor.',
+    ...U6,
+    summary: 'The GSA Multiple Award Schedule lets agencies order security services at pre-negotiated ceiling prices through streamlined procedures. How ordering works, what security work fits SIN 561612, including escort and access control posts, how to find schedule holders in Colorado, how wage determinations apply, and how to check a vendor.',
     body: [
-      { p: 'The GSA Multiple Award Schedule (MAS) is a set of long-term, government-wide contracts with pre-negotiated ceiling prices. Security guard and patrol services sit under SIN 561612.' },
+      { p: 'The GSA Multiple Award Schedule (MAS) is a set of long-term, government-wide contracts with pre-negotiated ceiling prices. Security guard services sit under SIN 561612, which GSA titles Protective Service Occupations.' },
       { h: 'How ordering works' },
       { p: 'Agencies place orders against a vendor’s schedule contract using the ordering procedures in FAR subpart 8.4, often by sending a request for quotes to schedule holders through GSA eBuy. There is no need to open a new full and open competition, and agencies can still ask for a price reduction on a specific order.' },
+      { h: 'What security work can be ordered this way' },
+      { p: 'GSA describes SIN 561612 as protective service occupations that support on-site security operations, such as security guards, alarm monitors, baggage inspectors, and corrections and court security officers. A security order has to fit that scope and the services on the vendor’s own schedule contract.' },
+      { list: [
+        'Armed and unarmed officer posts. The SIN names security guards without dividing them into armed and unarmed, so check which guard labor categories each vendor’s price list offers.',
+        'Access control and restricted-area escort. GSA’s description does not name these posts. Many SIN 561612 holders describe access control or escort work in their terms and price lists, and whether a particular post fits the SIN and a vendor’s contract is for the ordering contracting officer to confirm.',
+      ] },
       { h: 'Set-asides' },
       { p: 'Agencies may set aside orders under the schedule for small businesses, including women-owned small businesses, at their discretion.' },
       { h: 'How to find schedule holders' },
       { list: [
         'Search GSA eLibrary for SIN 561612 to list every contractor on it, with each one’s city and state.',
         'Open a contractor’s page for its socioeconomic status, contract period, and price list.',
+        'Search GSA Advantage’s Services catalog for the post you need together with the state, such as “escort Colorado” or “access control Colorado”. The search matches words in each contractor’s Terms & Conditions and price list, so it finds vendors whose documents name that work. It also returns vendors that do other kinds of work, so check that each one holds SIN 561612. The SIN 561612 list on eLibrary has its own search of terms and price lists, which keeps the results to that SIN.',
         'Send a request for quotes through GSA eBuy to the schedule holders you choose, or set the order aside for small businesses.',
       ] },
       { h: 'Wage determinations on security orders' },
@@ -878,16 +895,17 @@ export const INSIGHTS: Insight[] = [
         'Ask for the vendor’s licenses in the city where the work is, since Colorado has no statewide security license.',
       ] },
       { h: 'Ares on the schedule' },
-      { p: 'Ares holds GSA MAS contract 47QSMS25D009Q under SIN 561612, is active on SAM.gov (UEI XQXDN6E33SF4, CAGE 9KL18), and is an SBA-certified woman-owned small business (WOSB250470).' },
+      { p: 'Ares staffs armed and unarmed security officers, access control posts, and restricted-area escorts in Colorado. It holds GSA MAS contract 47QSMS25D009Q under SIN 561612, is active on SAM.gov (UEI XQXDN6E33SF4, CAGE 9KL18), and is an SBA-certified woman-owned small business (WOSB250470).' },
     ],
     faq: [
-      { q: 'Which GSA Schedule SIN covers security guard services?', a: 'SIN 561612 under the GSA Multiple Award Schedule covers security guard and patrol services.' },
+      { q: 'Which GSA Schedule SIN covers security guard services?', a: 'SIN 561612, Protective Service Occupations, under the GSA Multiple Award Schedule. GSA describes it as protective service occupations that support on-site security operations, such as security guards, alarm monitors, baggage inspectors, and corrections and court security officers.' },
+      { q: 'Can an agency buy restricted-area escort or access control through a GSA Schedule?', a: 'GSA’s description of SIN 561612 does not name escort or access control posts; it covers protective service occupations that support on-site security operations, such as security guards. Many SIN 561612 holders describe access control and escort work in their terms and price lists. Search for those words on GSA Advantage or within the SIN on eLibrary, read the vendor’s price list, and confirm with the ordering contracting officer that the post fits the SIN and the vendor’s contract.' },
       { q: 'Does an agency need full and open competition to order from a GSA Schedule?', a: 'No. Orders follow the procedures in FAR subpart 8.4, often through a request for quotes sent to schedule holders on GSA eBuy, and agencies can still ask for a price reduction on a specific order.' },
       { q: 'Can GSA Schedule orders be set aside for small businesses?', a: 'Yes. Agencies may set aside orders under the schedule for small businesses, including women-owned small businesses, at their discretion.' },
-      { q: 'How do I find GSA Schedule security contractors in Colorado?', a: 'Search GSA eLibrary for SIN 561612. The list shows each contractor’s city and state, and each contractor’s page shows its socioeconomic status, contract period, and price list.' },
+      { q: 'How do I find GSA Schedule security contractors in Colorado?', a: 'Search GSA eLibrary for SIN 561612. The list shows each contractor’s city and state, and each contractor’s page shows its socioeconomic status, contract period, and price list. To find vendors for a particular post, search GSA Advantage’s Services catalog for the post and the state, such as “escort Colorado”, which matches words in contractors’ Terms & Conditions and price lists.' },
       { q: 'Do Service Contract Act wages apply to GSA Schedule security orders?', a: 'Yes. Security services are covered by the Service Contract Labor Standards. The ordering contracting officer names the wage determination for the place of performance in the order, and the contractor must pay at least those wages and benefits.' },
     ],
-    sources: [SRC.far84, SRC.elibrary, SRC.gsaScls, SRC.wageDeterminations, SRC.sam],
+    sources: [SRC.sin561612, SRC.far84, SRC.elibrary, SRC.gsaAdvantage, SRC.gsaScls, SRC.wageDeterminations, SRC.sam],
     related: [
       { label: 'Government & Defense', to: '/industries/government-defense' },
       { label: 'Capability Statement', to: '/capability-statement' },
