@@ -2,7 +2,8 @@ import { useRef, type CSSProperties } from 'react';
 import { STAGES } from '../services/data';
 import { SystemIcon } from '../services/Systems';
 import { readIn, useScene, words, SCRUB } from '../home/engine';
-import { cssPanSupported, panRange, panSheet } from '../../lib/stickyPan';
+import PanCue from '../home/PanCue';
+import { cssPanSupported, panCue, panRange, panSheet, placeCue } from '../../lib/stickyPan';
 import './sv-process.css';
 
 // 03 Process, "The workflow canvas" (home-flora, 2026-10-22), after FLORA's workflow canvas (media
@@ -66,6 +67,7 @@ type WireRef = { el: SVGPathElement; from: HTMLElement; to: HTMLElement; kind: '
 
 export default function SvProcess() {
   const ref = useRef<HTMLElement>(null);
+  const cueRef = useRef<HTMLParagraphElement>(null);
 
   // The head reads in on every layout.
   useScene(ref, (engine, root) => {
@@ -99,6 +101,10 @@ export default function SvProcess() {
       };
       root.dataset.arm = 'true';
       root.dataset.hpan = 'on';
+      // The Scroll cue (owner, 2026-12-04, as on Home's prime row): from the moment the frame holds until
+      // just before the row stops sliding.
+      const cueEl = cueRef.current;
+      const cue = panCue(cueEl);
       let first = 0;
       let end = 1;
       let span = 1;
@@ -149,6 +155,7 @@ export default function SvProcess() {
             if ((n.dataset.lit === 'true') !== on) n.dataset.lit = String(on);
           });
           setSys(prog >= sysAt);
+          cue(prog > 0.001 && prog < Math.min(1, doneAt) - 0.04);
           const done = prog >= doneAt;
           if ((root.dataset.done === 'true') !== done) {
             if (done) root.dataset.done = 'true';
@@ -181,12 +188,13 @@ export default function SvProcess() {
               `.sv-pr[data-pan='css'] .sv-pr-rail i { animation: sv-pr-fill linear both; animation-timeline: --svpr; animation-range: ${panRange(endS, run, 0, fullAt)}; }`,
           );
           lit();
+          placeCue(cueEl, stick, top, [title, view]);
         };
         layout();
         let width = window.innerWidth;
         // Width changes only: Safari's bars sliding away change the height, and the hold shouldn't jump.
         const onResize = () => {
-          if (window.innerWidth === width) return;
+          if (window.innerWidth === width) return placeCue(cueEl, stick, top, [title, view]);
           width = window.innerWidth;
           layout();
           ScrollTrigger.refresh();
@@ -201,6 +209,7 @@ export default function SvProcess() {
           window.removeEventListener('scroll', lit);
           window.removeEventListener('resize', onResize);
           sheet.remove();
+          if (cueEl) delete cueEl.dataset.on;
           delete root.dataset.pan;
           delete root.dataset.arm;
           delete root.dataset.hpan;
@@ -233,6 +242,7 @@ export default function SvProcess() {
           if ((n.dataset.lit === 'true') !== on) n.dataset.lit = String(on);
         });
         if (sysIndex >= 0) setSys(stops[sysIndex] + tx <= viewW * SYS_AT);
+        cue(prog > 0.001 && prog < 0.96);
         const done = p >= 0.999;
         if ((root.dataset.done === 'true') !== done) {
           if (done) root.dataset.done = 'true';
@@ -240,6 +250,10 @@ export default function SvProcess() {
         }
       };
       measure();
+      // The frame (the head and the row) sits where the pin holds the heading.
+      const stickEl = root.querySelector<HTMLElement>('.sv-pr-stick')!;
+      const placeGsap = () =>
+        placeCue(cueEl, stickEl, pinTop() - (title.getBoundingClientRect().top - stickEl.getBoundingClientRect().top), [title, view]);
       // The pan; the section lets go the moment the line is full (owner, 2026-10-25: no hold).
       const tween = gsap.timeline({
         defaults: { ease: 'none' },
@@ -256,15 +270,19 @@ export default function SvProcess() {
           onRefresh: () => {
             measure();
             paint();
+            placeGsap();
           },
         },
       });
+      window.addEventListener('resize', placeGsap);
       // force3D: the row stays on its GPU layer at rest too (see Prime.tsx).
       tween.to(track, { x: () => -distance(), duration: 1, force3D: true });
       paint();
       return () => {
         tween.scrollTrigger?.kill();
         tween.kill();
+        window.removeEventListener('resize', placeGsap);
+        if (cueEl) delete cueEl.dataset.on;
         gsap.set(track, { clearProps: 'transform' });
         delete root.dataset.arm;
         delete root.dataset.hpan;
@@ -492,6 +510,8 @@ export default function SvProcess() {
       <p className="sv-pr-handoff nx-edge">The same four stages run at every post, in every city we cover.</p>
       </div>
       <div className="sv-pr-runway" aria-hidden="true" />
+      {/* Phones and tablets: the Scroll cue while the row slides (owner, 2026-12-04; fixed, home.css). */}
+      <PanCue ref={cueRef} />
     </section>
   );
 }

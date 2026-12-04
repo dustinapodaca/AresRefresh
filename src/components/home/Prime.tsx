@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Arrow from '../Arrow';
 import { readIn, useScene, words, SCRUB } from './engine';
-import { cssPanSupported, frames, panRange, panSheet } from '../../lib/stickyPan';
+import PanCue from './PanCue';
+import { cssPanSupported, frames, panCue, panRange, panSheet, placeCue } from '../../lib/stickyPan';
 import './nx-prime.css';
 
 // For prime contractors (home-flora, 2026-10-20): the prime, Ares, and the three posts as cards with
@@ -21,6 +22,7 @@ type Wire = { id: string; d: string; x1: number; y1: number; x2: number; y2: num
 export default function Prime() {
   const ref = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const cueRef = useRef<HTMLParagraphElement>(null);
   const [wires, setWires] = useState<Wire[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
@@ -182,6 +184,12 @@ export default function Prime() {
         return Math.max(0, Math.min(1, (at - start) / Math.max(1, postsAt * line))) * postsAt;
       };
 
+      // The Scroll cue (owner, 2026-12-04): from the moment the frame holds until just before the row
+      // stops sliding, so the reader keeps scrolling down rather than trying to swipe.
+      const cueEl = cueRef.current;
+      const cue = panCue(cueEl);
+      const cueOn = (prog: number) => prog > 0.001 && prog < PAN - 0.04;
+
       // Where scroll-driven animations run (owner, 2026-10-25: the scripted pan was choppy on an
       // iPhone): the frame holds with position: sticky over a runway as long as the pan, and the row's
       // slide, the rail, the posts falling, and the escort note are CSS animations on the section's view
@@ -200,6 +208,7 @@ export default function Prime() {
         let tipShown = '';
         const lit = () => {
           const prog = Math.max(0, Math.min(1, (top - padT - grid.getBoundingClientRect().top) / run));
+          cue(cueOn(prog));
           const rail = railAt(prog);
           const at = g.viewW * 0.62 + dist * (Math.min(prog, PAN) / PAN);
           const tip = g.start + rail * g.line;
@@ -258,12 +267,13 @@ export default function Prime() {
             ].join('\n'),
           );
           lit();
+          placeCue(cueEl, frame, top, [frame]);
         };
         layout();
         let width = window.innerWidth;
         // Width changes only: Safari's bars sliding away change the height, and the hold shouldn't jump.
         const onResize = () => {
-          if (window.innerWidth === width) return;
+          if (window.innerWidth === width) return placeCue(cueEl, frame, top, [frame]);
           width = window.innerWidth;
           layout();
           ScrollTrigger.refresh();
@@ -278,6 +288,7 @@ export default function Prime() {
           window.removeEventListener('scroll', lit);
           window.removeEventListener('resize', onResize);
           sheet.remove();
+          if (cueEl) delete cueEl.dataset.on;
           delete root.dataset.pan;
           delete view.dataset.hpan;
           delete canvas.dataset.hpan;
@@ -298,6 +309,7 @@ export default function Prime() {
       let tipOn = '';
       const paint = () => {
         const prog = tl ? tl.progress() : 0;
+        cue(cueOn(prog));
         const tx = Number(gsap.getProperty(canvas, 'x')) || 0;
         const { start, line, postsAt, viewW, railW, lefts } = g;
         // The reading line, 62% across the screen, in the row's own coordinates.
@@ -345,9 +357,12 @@ export default function Prime() {
           onRefresh: () => {
             measure();
             paint();
+            placeCue(cueEl, frame, holdTop(), [frame]);
           },
         },
       });
+      const placeOnResize = () => placeCue(cueEl, frame, holdTop(), [frame]);
+      window.addEventListener('resize', placeOnResize);
       // force3D: the row stays on its GPU layer at rest too (GSAP's auto flips it back to 2D when the
       // scroll stops, and iOS re-rasterizes the wide row each time it starts again).
       tl.fromTo(canvas, { x: 0 }, { x: () => -distance(), duration: PAN, force3D: true }, 0);
@@ -367,6 +382,8 @@ export default function Prime() {
       return () => {
         tl.scrollTrigger?.kill();
         tl.kill();
+        window.removeEventListener('resize', placeOnResize);
+        if (cueEl) delete cueEl.dataset.on;
         gsap.set(canvas, { clearProps: 'x' });
         for (const el of [fill, tipEl]) el.style.removeProperty('transform');
         tipEl.style.removeProperty('opacity');
@@ -497,6 +514,8 @@ export default function Prime() {
           </div>
         </div>
         </div>
+        {/* Phones and tablets: the Scroll cue while the row slides (owner, 2026-12-04; fixed, home.css). */}
+        <PanCue ref={cueRef} />
         {/* Phones: the runway the frame holds over while the row slides (sticky, where supported). */}
         <div className="nx-prime-runway" aria-hidden="true" />
       </div>

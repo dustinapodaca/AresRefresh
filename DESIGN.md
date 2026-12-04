@@ -679,7 +679,14 @@ and `nx-*.css` (class prefix `nx-`).
   iPhone), the frame holds with `position: sticky` over a runway as long as the pan, and the row's slide,
   the rail and its tip, the posts falling, and the note are CSS animations on the section's view timeline, so they move with the scroll itself; script
   only measures on load and resize and flips the lit states (`lib/stickyPan.ts`). Other browsers keep the
-  GSAP pin. Reduced motion and the
+  GSAP pin.
+  The Scroll cue (owner, 2026-12-04): the hero's vertical "Scroll" (13px data face, capitals, ink faint)
+  fixed at the screen's right edge, centered in the free band under the row's lowest text and never more
+  than 48px up, so the reader keeps scrolling down rather than swiping. It fades in (240ms) the moment the
+  frame holds and out just before the row stops sliding; it stays hidden on screens too short to hold it
+  with 16px clear on each side (about 640px tall and under on Services, under 640 on Home). Phones and
+  tablets with motion only (`PanCue.tsx`, `placeCue` in `lib/stickyPan.ts`).
+  Reduced motion and the
   resolved page: one column, built. The Government & Defense page keeps its own panel (below).
 - **03 Quality:** "Quality [photo] over quantity.": the patrol vehicles sit in the headline as a
   word-sized photo (`clamp(48px, 11.4vw, 196px)`). Its headline reads in from the moment it comes up the
@@ -1011,7 +1018,14 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   iPhone), the frame holds with `position: sticky` over a runway as long as the pan, and the row's slide
   and the rust fill are CSS animations on the section's view timeline, so they move with the scroll itself; script
   only measures on load and resize and flips the lit states (`lib/stickyPan.ts`). Other browsers keep the
-  GSAP pin. Reduced motion and the resolved page: the four stacked on a rust wire.
+  GSAP pin.
+  The Scroll cue (owner, 2026-12-04): the hero's vertical "Scroll" (13px data face, capitals, ink faint)
+  fixed at the screen's right edge, centered in the free band under the row's lowest text and never more
+  than 48px up, so the reader keeps scrolling down rather than swiping. It fades in (240ms) the moment the
+  frame holds and out just before the row stops sliding; it stays hidden on screens too short to hold it
+  with 16px clear on each side (about 640px tall and under on Services, under 640 on Home). Phones and
+  tablets with motion only (`PanCue.tsx`, `placeCue` in `lib/stickyPan.ts`).
+  Reduced motion and the resolved page: the four stacked on a rust wire.
 - **04 The relief schedule.** An example week of day, swing, and night posts on a canvas card; in view
   it loops one moment: Thursday night's officer is out (red), an "On-call" cursor picks the shift up
   from this week's on-call slot and it locks in green ("Covered the same shift from this week's on-call

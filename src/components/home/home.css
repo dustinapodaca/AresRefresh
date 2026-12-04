@@ -342,3 +342,31 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
   .nx .nx-careers { padding-top: 72px; }
   .nx .nx-contact { padding-top: 104px; }
 }
+
+/* The Scroll cue on the phone pans (owner, 2026-12-04): Home's For prime contractors row and the Services
+   four stages slide sideways as the reader scrolls down. The hero's vertical "Scroll", fixed in the
+   screen's lower right (the black under the row is empty there in both), shown from the moment the frame
+   holds until just before the slide ends (lib/stickyPan.ts panCue). Centered in the free band under the
+   row's lowest text, never more than 48px up, and hidden where that band is too short (placeCue).
+   Phones and tablets, motion only. */
+.nx-pan-cue { display: none; }
+@media (max-width: 1023px) {
+  html[data-nx-motion='on'] .nx-pan-cue {
+    display: block;
+    position: fixed;
+    right: var(--ds-edge);
+    bottom: var(--cue-b, 48px);
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ds-fg-faint);
+    writing-mode: vertical-rl;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 240ms var(--ds-ease);
+  }
+  html[data-nx-motion='on'] .nx-pan-cue[data-on='true'] { opacity: 1; }
+  html[data-nx-motion='on'] .nx-pan-cue[data-room='false'] { visibility: hidden; }
+}
