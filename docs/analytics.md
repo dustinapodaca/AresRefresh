@@ -31,12 +31,16 @@ reports from aressecurity.co (never local dev, deploy previews, or the prerender
 | Event | When | Details sent |
 |---|---|---|
 | `page_view` | Every page, including in-site navigation | Page address and title |
-| `generate_lead` | The quote form was sent successfully | The service picked (e.g. "Armed Security Officers") |
+| `generate_lead` | The quote form was sent successfully | The service picked (e.g. "Armed Security Officers") and `came_from`, the Insight the reader came from ("Insight: <slug>", or "none"; from 2026-12-04) |
 | `phone_call` | Any `tel:` link tapped | The page it was tapped on |
 | `email_click` | Any `mailto:` link clicked (except Apply) | The page |
 | `apply_click` | A careers Apply link | The page and the role |
 | `file_download` | The capability statement PDF | Sent by GA4 itself (enhanced measurement) |
 | `web_vitals` | Each page's speed for the real visitor (from 2026-12-02) | `metric_name` (LCP, INP, CLS, FCP, TTFB), `metric_value` (milliseconds; CLS times 1000), `metric_rating` (good, needs-improvement, poor), `page_path`, `device` (phone, tablet, desktop by window width) |
+
+**Custom definitions (registered 2026-12-04):** event-scoped dimensions `metric_name`, `metric_rating`,
+`page_path`, `device`, `service`, and `came_from`, and the custom metric `metric_value` (milliseconds). GA4
+fills them only from the day they are registered; earlier events stay unreadable by these fields.
 
 **Speed (web_vitals), one-time setup:** in GA4, Admin > Custom definitions > Create custom dimension
 (event scope) for `metric_name`, `metric_rating`, `page_path`, and `device`, and a custom metric for
@@ -58,6 +62,12 @@ cookies, and Google's opt-out add-on. No consent banner: the site serves a US au
 uses no advertising features. Revisit with counsel if Google Ads or remarketing is added.
 
 ### Keeping our own visits out (owner, 2026-10-19)
+
+- Automated browsers never report (2026-12-04): `navigator.webdriver` (Playwright, Puppeteer,
+  Selenium) or a user agent naming HeadlessChrome, Lighthouse, PageSpeed Insights, WebPageTest,
+  GTmetrix, or Pingdom. Before this, speed tests of the live site counted as visitors: Nov 30 shows
+  68 "Direct" sessions from Denver on 800x600 and 412x823 screens. Read Direct and city numbers
+  from before Dec 4 with that in mind.
 
 - Local dev, deploy previews, and the prerender never report: Analytics loads only on
   aressecurity.co and www.aressecurity.co.

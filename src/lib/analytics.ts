@@ -26,6 +26,19 @@ const HOSTS = ['aressecurity.co', 'www.aressecurity.co'];
 // it, as does clearing the browser's site data.
 const OPT_OUT = 'ares-notrack';
 
+// Automated browsers never report (owner, 2026-12-04): on Nov 30 speed tests and headless checks of the
+// live site made 68 "Direct" sessions in a day (800x600 and 412x823 screens, almost none engaged), which
+// buried the real visitors. Playwright, Puppeteer, and Selenium set navigator.webdriver; Lighthouse and
+// PageSpeed Insights name themselves in the user agent; headless Chrome says HeadlessChrome.
+function automated() {
+  try {
+    if (navigator.webdriver) return true;
+    return /HeadlessChrome|Chrome-Lighthouse|Google-PageSpeed|PTST|GTmetrix|Pingdom/i.test(navigator.userAgent);
+  } catch {
+    return false;
+  }
+}
+
 function optedOut() {
   try {
     const q = new URLSearchParams(window.location.search);
@@ -48,7 +61,7 @@ declare global {
 let started = false;
 
 export function startAnalytics() {
-  if (started || !ID || !HOSTS.includes(window.location.hostname) || optedOut()) return;
+  if (started || !ID || !HOSTS.includes(window.location.hostname) || automated() || optedOut()) return;
   started = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
@@ -83,7 +96,8 @@ function reportVitals() {
       const send = (m: { name: string; value: number; rating: string; id: string }) =>
         track('web_vitals', {
           metric_name: m.name,
-          metric_value: String(Math.round(m.name === 'CLS' ? m.value * 1000 : m.value)),
+          // A number, not text (2026-12-04): GA4's custom metric "Metric value" counts numbers only.
+          metric_value: Math.round(m.name === 'CLS' ? m.value * 1000 : m.value),
           metric_rating: m.rating,
           metric_id: m.id,
           page_path: window.location.pathname,
@@ -100,7 +114,7 @@ function reportVitals() {
   else window.setTimeout(go, 2000);
 }
 
-export function track(name: string, params: Record<string, string> = {}) {
+export function track(name: string, params: Record<string, string | number> = {}) {
   window.gtag?.('event', name, params);
 }
 

@@ -156,8 +156,9 @@ export default function Contact() {
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: toWeb3Forms(quote, key) });
       const data = await res.json();
       if (data.success) {
-        // A conversion in Google Analytics: which service, nothing the reader typed.
-        track('generate_lead', { service: quote.service });
+        // A conversion in Google Analytics: which service, and the Insight the reader came from (2026-12-04),
+        // nothing the reader typed.
+        track('generate_lead', { service: quote.service, came_from: quote.cameFrom || 'none' });
         setStatus(null);
         setToast({ kind: 'sent', email: quote.email, subject: subjectFor(quote) });
         form.reset();
