@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Arrow from '../Arrow';
 import { readIn, useScene, words, SCRUB } from './engine';
@@ -25,7 +25,10 @@ export default function Prime() {
   const [size, setSize] = useState({ w: 0, h: 0 });
 
   // Wires are measured from the nodes' real boxes, so they follow the layout at every width.
-  useEffect(() => {
+  // A layout effect (2026-12-04): React then draws the wires in the same step, before the scene can be
+  // built. With useEffect, when GSAP was already cached the scene was built first, found no wires (the
+  // "GSAP target not found" warnings), and the wires sat fully drawn instead of drawing with the scroll.
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const measure = () => {
@@ -107,13 +110,18 @@ export default function Prime() {
       tl.fromTo(tags[0], { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.06 }, 0.2);
       tl.fromTo(nodes[1], { opacity: 0.25, y: 24 }, { opacity: 1, y: 0, duration: 0.12 }, 0.3);
       tl.fromTo(notes[0], { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.1 }, 0.42);
-      tl.fromTo(
-        '.nx-pw[data-w^="w-post"]',
-        { strokeDashoffset: (_: number, t: SVGPathElement) => Number(t.dataset.len) },
-        { strokeDashoffset: 0, duration: 0.24, stagger: 0.05 },
-        0.48,
-      );
-      tl.fromTo(nodes.slice(2), { opacity: 0.25, y: 24 }, { opacity: 1, y: 0, duration: 0.1, stagger: 0.05 }, 0.68);
+      // One tween per post, not one staggered tween (2026-12-04): after a refresh re-recorded the
+      // timeline, a stagger's second and third targets lost their start state, so Access Control and
+      // Relief & Surge sat lit, their wires drawn, from the start.
+      [0, 1, 2].forEach((k) => {
+        tl.fromTo(
+          `.nx-pw[data-w="w-post-${k}"]`,
+          { strokeDashoffset: (_: number, t: SVGPathElement) => Number(t.dataset.len) },
+          { strokeDashoffset: 0, duration: 0.24 },
+          0.48 + k * 0.05,
+        );
+        tl.fromTo(nodes[2 + k], { opacity: 0.25, y: 24 }, { opacity: 1, y: 0, duration: 0.1 }, 0.68 + k * 0.05);
+      });
       tl.fromTo(notes.slice(1), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.1, stagger: 0.06 }, 0.86);
       return () => {
         delete canvas.dataset.build;
