@@ -80,6 +80,9 @@ export default function Coverage() {
           opacity: 1,
           ease: 'none',
           stagger: 0.12,
+          // Written at once, like the headline (readIn, 2026-12-04): a lazy first render landed inside the
+          // map timeline's revert and left the rows at full until their turn, then they dropped and rose.
+          lazy: false,
           scrollTrigger: { trigger: root.querySelector('.nx-cv-cities'), start, end, scrub: SCRUB },
         },
       );

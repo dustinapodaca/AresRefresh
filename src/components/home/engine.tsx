@@ -205,7 +205,12 @@ export function useScene(
 }
 
 /** The scroll-read headline (flora-like): each word rises from faint to full ink as the line
- * travels up the screen, scrubbed, so scrolling back un-reads it. */
+ * travels up the screen, scrubbed, so scrolling back un-reads it.
+ * `lazy: false` (2026-12-04, owner: "Quality over quantity" and "Where we work" skipped): creating the
+ * trigger re-measures the scenes above, and one with invalidateOnRefresh (Prime's, Quality's pin) is
+ * reverted while that runs; a lazy first render landed inside that revert and cleared the words'
+ * faint start instead of setting it, so each word sat at full ink until its turn, then dropped to
+ * faint and read in again. Written at once, the start state is in place before anything measures. */
 export function readIn(e: Engine, el: Element | null, start = 'top 88%', end = 'top 50%') {
   if (!el) return;
   const ws = el.querySelectorAll('.nx-w');
@@ -213,7 +218,7 @@ export function readIn(e: Engine, el: Element | null, start = 'top 88%', end = '
   e.gsap.fromTo(
     ws,
     { opacity: 0.12, yPercent: 38 },
-    { opacity: 1, yPercent: 0, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start, end, scrub: true } },
+    { opacity: 1, yPercent: 0, ease: 'none', stagger: 0.1, lazy: false, scrollTrigger: { trigger: el, start, end, scrub: true } },
   );
 }
 
