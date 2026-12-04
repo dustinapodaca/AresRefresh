@@ -1716,6 +1716,17 @@ article), but it never named escort or access control.
   answered only as far as GSA's description goes; the SIN FAQ gives GSA's title and description; the
   Colorado FAQ adds the GSA Advantage search.
 - Updated December 4, 2026. Summary, description (152 characters), and llms.txt to match. No prices.
-- Pueblo, "Does a subcontracted security officer need a local office?": not added. Pueblo's Merchant
-  Patrol chapter (Title IX, Ch. 12, read in full on Municode 2026-12-04) and PPD's application say
-  nothing about an office either way, so no primary source answers it.
+- Pueblo, "Does a subcontracted security officer need a local office?": first left out, since Pueblo's
+  Merchant Patrol chapter (Title IX, Ch. 12, read in full on Municode 2026-12-04) and PPD's application
+  say nothing about an office either way. Then added (owner OK) as our reading of the code, cited to it:
+
+## 2026-12-04: licensing article, Pueblo company license and the local-office question (owner)
+
+- Pueblo list: two new lines. The City licenses the company too (merchant patrol or security guard
+  service license, bond, liability insurance; statements from two reputable citizens of the City who
+  have known the applicant two years, 9-12-3(1)b; officers must work for a licensed company, 9-12-2),
+  and the chapter does not require the company or its officers to have an office in Pueblo.
+- New FAQ "Does a subcontracted security officer need a local office in Pueblo?": the chapter has no
+  office requirement; what it requires is licensing; other City rules outside the chapter can still
+  apply, so confirm with the City. Source added: the chapter on Municode.
+- Updated December 4, 2026. Title, description, and llms.txt unchanged.

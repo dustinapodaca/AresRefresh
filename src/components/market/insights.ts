@@ -926,13 +926,16 @@ export const INSIGHTS: Insight[] = [
     // patch's $1M/$500K/$100K were the old code's limits, and the City's code site, still pending
     // codification, shows them), and the 2027-2029 fees ($135, $160, $190, late +50%). Added the
     // other seven Ares cities (CITIES in locations/data.ts) and how to check a company. Not answered
-    // yet, so not claimed: Pueblo County's armed rules, and whether a subcontracted officer needs a
-    // local office in Pueblo.
+    // yet, so not claimed: Pueblo County's armed rules.
+    // 2026-12-04 (owner, Bing: "Does a subcontracted security officer need a local office in Pueblo?"):
+    // the City's Merchant Patrol chapter (Title IX, Ch. 12, read in full on Municode 2026-12-04) has no
+    // office or place-of-business requirement. The answer says the chapter has none (our reading of the
+    // code, owner OK), what it does require (9-12-2, 9-12-3, 9-12-6), and to confirm other City rules.
     slug: 'colorado-security-licensing',
     title: 'Security guard licensing in Colorado: what each city requires.',
     category: 'Licensing',
     ...D,
-    ...U5,
+    ...U6,
     summary: 'Colorado has no statewide security license. What Denver, Colorado Springs, Pueblo, and seven other cities require of security companies and officers, how to get and renew a Denver license, and how to check a company’s license and insurance.',
     body: [
       { p: 'Colorado has no statewide license for security companies or security officers. Cities license them instead, so the rules that apply depend on where the post is. Denver, Colorado Springs, and Pueblo each license the individual officer, and each has its own training, background, insurance, and firearm rules. Many other cities license no security at all.' },
@@ -971,6 +974,8 @@ export const INSIGHTS: Insight[] = [
         'An unarmed license takes a basic security guard training certificate from an approved training company, two reference letters from local residents, fingerprints, and a records check. A felony in the last 10 years is grounds for denial.',
         'An armed license adds a firearms training certificate.',
         'Licenses expire on December 31 of the year they are issued, so Pueblo guards renew every year.',
+        'The City also licenses the security company, under its Merchant Patrol code (Title IX, Chapter 12): a merchant patrol or security guard service license, with a bond and liability insurance. The application needs written statements from two reputable citizens of the City who have known the applicant for at least two years. Pueblo officers must work for a licensed company.',
+        'The chapter does not require the company or its officers to have an office in Pueblo.',
       ] },
       { h: 'The other cities we staff' },
       { p: 'Most Colorado cities license no security, though many require a business license of any company working there. What the other seven cities where Ares works require, from each city’s code and its written answers to Ares:' },
@@ -1003,6 +1008,7 @@ export const INSIGHTS: Insight[] = [
       { q: 'How do you get a Denver security guard license?', a: 'Get hired by a company with a Denver Private Security Employer license, which signs a letter of hire with you. Complete the 16-hour course from an eligible training provider, then apply with an FBI background check, a fitness certificate, an affidavit of your criminal and employment history, a headshot, and valid ID. The city aims to finish an application within seven days.' },
       { q: 'How early can you renew a Denver security guard license?', a: 'Denver’s guidance is to apply for the new license 30 days before the current one expires, with an 8-hour refresher course. A firearm endorsement also needs a range score of at least 80% within the last six months.' },
       { q: 'What insurance does Colorado Springs require of a security company?', a: 'A contract security agency must carry commercial general liability of $1,000,000/$2,000,000, workers’ compensation and employer’s liability of $1,000,000, and automobile liability of $1,000,000, with the City of Colorado Springs as certificate holder.' },
+      { q: 'Does a subcontracted security officer need a local office in Pueblo?', a: 'Pueblo’s Merchant Patrol code (Title IX, Chapter 12) has no office requirement for the officer or the company. What it requires is licensing: the officer holds a Pueblo security guard license and works for a company that holds the City’s merchant patrol or security guard service license, with a bond and liability insurance, and working for an unlicensed company is unlawful. Other City requirements outside that chapter can still apply, so confirm with the City for your site.' },
       { q: 'What insurance does Denver require of a security company?', a: 'A private security employer must carry at least $1,000,000 in general liability per occurrence, $100,000 in employer’s liability, and $100,000 in workers’ compensation for the whole term of its license.' },
     ],
     sources: [
@@ -1011,6 +1017,7 @@ export const INSIGHTS: Insight[] = [
       SRC.denverEmployer,
       SRC.cosAgency,
       SRC.puebloGuard,
+      { label: 'Pueblo Code of Ordinances, Title IX, Chapter 12, Merchant Patrol (Municode)', url: 'https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=TITIXLIPE_CH12MEPA' },
       { label: '2023 Sunrise Review: Private Security Guards (Colorado DORA, COPRRR)', url: 'https://coprrr.colorado.gov/sites/coprrr/files/documents/2023-Sunrise-Private-Security-Guards.pdf' },
       { label: 'HB25-1262, Regulate Private Security Officers & Agencies (Colorado General Assembly)', url: 'https://leg.colorado.gov/bills/hb25-1262' },
     ],
