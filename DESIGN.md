@@ -682,7 +682,10 @@ and `nx-*.css` (class prefix `nx-`).
   GSAP pin. Reduced motion and the
   resolved page: one column, built. The Government & Defense page keeps its own panel (below).
 - **03 Quality:** "Quality [photo] over quantity.": the patrol vehicles sit in the headline as a
-  word-sized photo (`clamp(48px, 11.4vw, 196px)`). Desktop with motion: the stage pins for 270%
+  word-sized photo (`clamp(48px, 11.4vw, 196px)`). Its headline reads in from the moment it comes up the
+  screen (finishing at the middle like the others), and on desktop with motion the room above it is 32px
+  under the beat (owner, 2026-12-04: once the headline started faint, the gap under the prime block read
+  as empty too long). Desktop with motion: the stage pins for 270%
   of a screen; the photo grows out of the line to fill the screen while the headline blurs away;
   the four facts (Established, Primary NAICS, Longest client, Post training) come in as small
   glass chips, each with a rust leader line drawn to a point on the cars; then a beat on the finished

@@ -98,7 +98,8 @@
 
 /* ------------------------------------------------ Motion: the photo becomes the spec sheet */
 @media (min-width: 1024px) {
-  html[data-nx-motion='on'] .nx-quality { padding-top: var(--ds-beat); }
+  /* A touch less room above (owner, 2026-12-04): 32px under the beat. */
+  html[data-nx-motion='on'] .nx-quality { padding-top: calc(var(--ds-beat) - 32px); }
   html[data-nx-motion='on'] .nx-q-stage {
     display: block;
     height: 100svh;

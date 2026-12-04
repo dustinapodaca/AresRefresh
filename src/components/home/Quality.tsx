@@ -42,7 +42,9 @@ export default function Quality() {
 
   useScene(ref, (e, root) => {
     const { gsap } = e;
-    readIn(e, root.querySelector('.nx-q-title'));
+    // Reads in from the moment it comes up the screen (owner, 2026-12-04: with the faint start the gap
+    // above it read as empty for too long), finishing at the middle like the others.
+    readIn(e, root.querySelector('.nx-q-title'), 'top bottom', 'top 50%');
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1024px)', () => {
       const stage = root.querySelector<HTMLElement>('.nx-q-stage')!;
