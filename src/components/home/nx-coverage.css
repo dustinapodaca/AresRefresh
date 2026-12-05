@@ -154,6 +154,13 @@
   .nx-cv-mono { font-size: 19px; } /* about 12px on a phone's map (owner, 2026-10-25; was 12) */
   .nx-cv-city-note { font-size: 13px; }
 }
+/* Tablets (2026-12-05): the lead in a reading measure, and the map no wider than 48rem and no taller
+   than the screen under the nav (it ran past a Fold held sideways and spread its labels across an
+   iPad Pro); it keeps to the left edge with the headline and the regions. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx-cv-lead { max-width: 60ch; }
+  .nx-cv-map { width: min(100%, 48rem, (100svh - var(--ds-header) - 96px) * 1.36); align-self: flex-start; }
+}
 
 /* The read-in words are inline blocks, which drop their trailing space; keep it. */
 

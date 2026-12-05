@@ -110,5 +110,10 @@
   .nx-ct-quote p, .nx-ct-quote .ds-btn { grid-column: 1 / -1; justify-self: stretch; }
   .nx-ct-phone { letter-spacing: -0.06em; }
 }
+/* Fold open and small tablets (600 to 767px, 2026-12-05): the quote button at its own width under the
+   line, not stretched across the page (it ran about 650px). */
+@media (min-width: 600px) and (max-width: 767px) {
+  .nx-ct-quote .ds-btn { justify-self: start; }
+}
 
 /* The read-in words are inline blocks, which drop their trailing space; keep it. */

@@ -21,6 +21,8 @@ const STILL = responsive('/images/hero-topo/terrain-desktop.webp');
 const TEL = 'tel:+17196963966';
 // The most the headline layer is ever scaled on the fly-in (see measure()).
 const MAX_ZOOM = 40;
+// Tablets: 600px up to the desktop forms (the layout ranges in dossier.css and lib/ranges.ts).
+const TABLET = '(min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait)';
 
 type Control = { current: Record<string, unknown> & { wake?: () => void } };
 
@@ -92,31 +94,85 @@ export default function Hero() {
   // stage fits the window (no 600px floor). Portrait phones only; measured on layout, not on screen, so
   // the load-in's lift and the fly-in's zoom don't count; again once the fonts are in and when the width
   // changes.
+  // Tablets (owner, 2026-12-05, decision D): the first screen is one stack, the headline as large as the
+  // room above the lead, buttons, and proof row allows (and the width), in the phones' four lines or the
+  // desktop's three, whichever sets it larger; what room is left goes half above the headline and half
+  // under the proof row, so a tall iPad has no black band and a Fold held sideways no overlap. Measured
+  // like the short phones: on layout, again once the fonts are in and when the screen changes size.
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
-    const fit = () => {
-      delete root.dataset.short;
-      if (window.innerWidth >= 600) return;
-      const stage = root.querySelector<HTMLElement>('.nx-hero-stage')!;
-      const mask = root.querySelector<HTMLElement>('.nx-hero-mask')!;
-      const title = root.querySelector<HTMLElement>('.nx-hero-title')!;
-      const copy = root.querySelector<HTMLElement>('.nx-hero-copy')!;
+    const svhNow = () => {
       const probe = document.createElement('div');
       probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
       document.body.appendChild(probe);
       const svh = probe.offsetHeight;
       probe.remove();
+      return svh;
+    };
+    const fit = () => {
+      delete root.dataset.short;
+      delete root.dataset.fit;
+      root.style.removeProperty('--nx-hero-fs');
+      root.style.removeProperty('--nx-hero-pad');
+      const stage = root.querySelector<HTMLElement>('.nx-hero-stage')!;
+      const mask = root.querySelector<HTMLElement>('.nx-hero-mask')!;
+      const title = root.querySelector<HTMLElement>('.nx-hero-title')!;
+      const copy = root.querySelector<HTMLElement>('.nx-hero-copy')!;
+      if (window.innerWidth >= 600) {
+        // Not in an automated browser (the prerender's 800px window would bake its sizes into the
+        // static page for every screen; without the script the CSS sizes stand in).
+        if (window.matchMedia(TABLET).matches && !navigator.webdriver) fitTablet(stage, mask, title, copy);
+        return;
+      }
+      const svh = svhNow();
       const titleFoot = mask.offsetTop + title.offsetTop + title.offsetHeight;
       if (copy.offsetTop - titleFoot < 24 || stage.offsetHeight > svh + 1) root.dataset.short = 'true';
+    };
+    const fitTablet = (stage: HTMLElement, mask: HTMLElement, title: HTMLElement, copy: HTMLElement) => {
+      const svh = svhNow();
+      const ms = getComputedStyle(mask);
+      const top = parseFloat(ms.paddingTop);
+      const width = mask.clientWidth - parseFloat(ms.paddingLeft) - parseFloat(ms.paddingRight);
+      const foot = stage.offsetHeight - copy.offsetTop;
+      const gap = Math.min(64, Math.max(32, svh * 0.05));
+      const room = stage.offsetHeight - top - foot - gap;
+      // Each line's width in em, set in the headline's own face and tracking.
+      const probe = title.cloneNode(true) as HTMLElement;
+      probe.removeAttribute('id');
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-size:100px;max-width:none;width:auto';
+      mask.appendChild(probe);
+      const em = (s: string) => {
+        probe.textContent = s;
+        return probe.getBoundingClientRect().width / 100;
+      };
+      const four = Math.max(em('Security'), em('officers for'), em('sites across'), em('Colorado'));
+      const three = Math.max(em('Security officers'), em('for sites across'), em('Colorado'));
+      probe.remove();
+      // Three lines run the full width on the first line, so they keep clear of the Scroll cue at the
+      // top right; four lines start on "Security", which leaves it room.
+      const by4 = Math.min((width / four) * 0.98, room / (4 * 0.88));
+      const by3 = Math.min(((width - 40) / three) * 0.98, room / (3 * 0.88));
+      const lines = by4 >= by3 ? 4 : 3;
+      const size = Math.floor(Math.min(220, Math.max(54, Math.max(by4, by3))));
+      const spare = Math.max(0, room - lines * 0.88 * size);
+      root.dataset.fit = String(lines);
+      root.style.setProperty('--nx-hero-fs', `${size}px`);
+      root.style.setProperty('--nx-hero-pad', `${Math.floor(spare / 2)}px`);
     };
     fit();
     let alive = true;
     void document.fonts?.ready.then(() => alive && fit());
     let w = window.innerWidth;
+    let h = window.matchMedia(TABLET).matches ? svhNow() : 0;
     const onResize = () => {
-      if (window.innerWidth === w) return;
+      // Phones only when the width changes (the address bar sliding never re-fits); tablets when the
+      // screen turns or a split view changes its height too.
+      const tablet = window.matchMedia(TABLET).matches;
+      const nh = tablet ? svhNow() : 0;
+      if (window.innerWidth === w && nh === h) return;
       w = window.innerWidth;
+      h = nh;
       fit();
     };
     window.addEventListener('resize', onResize);

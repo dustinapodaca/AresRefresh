@@ -17,9 +17,17 @@
     --card: min(80vw, 420px);
   }
 }
+/* Tablets (2026-12-05): the six names, the card, and the meter with its "Swipe" one centered column,
+   the card's width (IndustryDeck.tsx sets --nx-dk-w: up to 560px, and no more than lets the three show
+   in one screen); they had run the full width around a 480px card. */
 @media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
-  .nx-dk { --card: 46vw; }
+  .nx-dk :is(.ds-ind-index, .nx-dk-controls, .nx-sk-hint) {
+    box-sizing: content-box;
+    max-width: var(--nx-dk-w, 480px);
+    margin-inline: auto;
+  }
 }
+
 
 /* The backdrop: the active photo, blurred and dimmed into black, fading out at both ends. */
 .nx-dk-ambient {
@@ -189,4 +197,12 @@
   opacity: 1;
   transform: none;
   transition: opacity 0.6s var(--ds-ease), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Held sideways (a Fold), the card on its side, the photo beside the brief, so the names, the card, and
+   the meter show in one screen. */
+@media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) {
+  .nx-sk-card { grid-template-rows: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .nx-sk-photo { aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid rgb(255 255 255 / 0.08); }
+  .nx-sk-body { padding: 18px 20px 14px; }
 }

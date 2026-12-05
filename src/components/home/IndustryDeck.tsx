@@ -23,6 +23,9 @@ import './nx-ind-deck.css';
 // us, and the rest (owner: streamline the text on phones; the full briefs stay on desktop). The
 // active photo, blurred, is the section's backdrop.
 
+// Tablets: 600px up to the desktop forms (the layout ranges in dossier.css and lib/ranges.ts).
+const TABLET = '(min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait)';
+
 const framing = (ind: IndustryPageData): CSSProperties => ({ objectPosition: ind.image.position ?? '50% 60%' });
 
 function Card({ ind, i }: { ind: IndustryPageData; i: number }) {
@@ -126,22 +129,65 @@ export default function IndustryDeck() {
         s.setAttribute('aria-hidden', String(!front));
       });
     };
-    const fit = () => {
-      // The full column on phones, up to 480px on tablets.
-      const width = Math.round(Math.min(window.innerWidth - 40, 480));
-      const bodies = Array.from(el.querySelectorAll<HTMLElement>('.nx-sk-body'));
-      el.style.width = `${width}px`;
-      // Each brief at its own height, out of the card's flow for the moment it is measured.
-      const tallest = Math.max(
+    const bodies = Array.from(el.querySelectorAll<HTMLElement>('.nx-sk-body'));
+    // Each brief at its own height, out of the card's flow for the moment it is measured.
+    const tallestBrief = (w?: number) =>
+      Math.max(
         ...bodies.map((b) => {
-          b.style.cssText = 'position:absolute;left:0;right:0;top:0;height:auto';
+          b.style.cssText = w ? `position:absolute;left:0;top:0;height:auto;width:${w}px` : 'position:absolute;left:0;right:0;top:0;height:auto';
           const h = b.offsetHeight;
           b.style.cssText = '';
           return h;
         }),
       );
-      el.style.height = `${Math.round(width / 1.5 + 1 + tallest)}px`;
+    // Upright, the photo over the brief; held sideways (side), the photo beside it at 4:3 or taller.
+    const size = (width: number, side: boolean) => {
+      el.style.width = `${width}px`;
       sw.update();
+      const h = side ? Math.max(Math.round(((width / 2) * 3) / 4), tallestBrief(Math.round(width / 2))) : Math.round(width / 1.5 + 1 + tallestBrief());
+      el.style.height = `${h}px`;
+      sw.update();
+    };
+    const fit = () => {
+      const root = rootRef.current;
+      if (!root) return;
+      root.style.removeProperty('--nx-dk-w');
+      if (!window.matchMedia(TABLET).matches) {
+        // The full column on phones.
+        const width = Math.round(Math.min(window.innerWidth - 40, 480));
+        el.style.width = `${width}px`;
+        el.style.height = `${Math.round(width / 1.5 + 1 + tallestBrief())}px`;
+        sw.update();
+        return;
+      }
+      // Tablets (2026-12-05): the card, the six names above it, and the meter under it one width,
+      // up to 560px upright, and no larger than lets the three show in one screen under the nav. Held
+      // sideways (a Fold), the card lies on its side, the photo beside the brief, up to 640px.
+      const controls = root.querySelector<HTMLElement>('.nx-dk-controls')!;
+      const edge = parseFloat(getComputedStyle(controls).paddingLeft) || 32;
+      const card = el.querySelector<HTMLElement>('.nx-sk-card');
+      const side = !!card && getComputedStyle(card).gridTemplateColumns.trim().split(/\s+/).length === 2;
+      let width = Math.round(Math.min(window.innerWidth - 2 * edge, side ? 640 : 560));
+      root.style.setProperty('--nx-dk-w', `${width}px`);
+      size(width, side);
+      const index = root.querySelector<HTMLElement>('.ds-ind-index');
+      const stage = el.parentElement!;
+      const hint = root.querySelector<HTMLElement>('.nx-sk-hint')!;
+      const top = index ? index.offsetTop : stage.offsetTop;
+      const around = stage.offsetTop + el.offsetTop - top + (hint.offsetTop + hint.offsetHeight - (stage.offsetTop + el.offsetTop + el.offsetHeight));
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
+      document.body.appendChild(probe);
+      const svh = probe.offsetHeight;
+      probe.remove();
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ds-header')) || 64;
+      const room = svh - header - 32 - around;
+      const over = el.offsetHeight - room;
+      if (over > 0) {
+        width = Math.max(360, Math.round(width - over * (side ? 2.67 : 1.5)));
+        root.style.setProperty('--nx-dk-w', `${width}px`);
+        size(width, side);
+      }
     };
     fit();
     sync();

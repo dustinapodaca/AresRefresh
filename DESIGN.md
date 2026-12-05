@@ -578,6 +578,13 @@ and `nx-*.css` (class prefix `nx-`).
   dims to 22% as it leaves and a shade rises from its foot, so it melts into the black above 01. The layer carries no `will-change`:
   with it, Chrome on a Mac kept its zoomed tiles and drew only "Fro" on the way back up
   (2026-10-20).
+  Tablets (owner, 2026-12-05, decision D; 600px up to the desktop forms): the first screen is one stack.
+  `Hero.tsx` sizes the headline to the room above the lead, buttons, and proof row and to the width, in
+  the phones' four lines or the desktop's three, whichever sets it larger (four on every upright tablet
+  checked, three on a Fold held sideways), and splits what room is left above the headline and under the
+  proof row, so no black band on a tall iPad and no overlap on a short landscape screen. Sideways, the
+  lead sits beside the phone link and button and the proof row runs three across; upright, the proof row
+  keeps to 40rem, and the lead no longer ends on a lone "shift.".
 - **01 Record:** "The record so far." with one lead line ("Federal agencies and commercial
   clients hold us to the same record."). Each proof gets its own moment: the figure in the data face
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
@@ -592,7 +599,11 @@ and `nx-*.css` (class prefix `nx-`).
   moment arrives. Phones and tablets pin the same way since 2026-10-25 (owner; they had the three stacked), about 80% of a
   screen per figure, everything a step smaller so each figure, its lines, and its diagram fit one screen
   (checked at 390 by 664, Safari with its bars showing); 64px from the lead to the meter (owner, 2026-10-26; was about 136), and no bottom padding once pinned, since the frame ends on its own room (owner, 2026-10-26: about 245px from the last diagram to 02's headline, was 310). The resolved page: the three stacked, every
-  diagram built.
+  diagram built. Tablets pinned (2026-12-05): one column flush left under the headline and meter (the
+  figure and its lines had been centered), the lines at 17px in a 40rem column, the figure sized by the
+  height too (`min(21vw, 15svh)`, up to 176px), and the diagrams no wider than 36rem so the squares stay
+  near the desktop's size; on tall upright tablets (1000px and taller) the diagrams go deeper in a 24rem
+  column (the hundred 10 by 10, the criteria 9 by 5, thicker bars), so an iPad Pro held upright is filled.
 - **02 Industries:** "The sites we protect." and its lead. Desktop with motion (1024px and up):
   the scene pins for about 80% of a screen per industry in the owner's order (Government & Defense;
   Commercial & Retail; Critical & High-Liability Sites; Institutional & Community; Construction,
@@ -644,6 +655,10 @@ and `nx-*.css` (class prefix `nx-`).
   sees there are more to swipe to. Everywhere else (desktop without motion, the prerender, no JavaScript; on phones
   until the deck has drawn): six stacked blocks, the photo (16:10, 4px corners, its number in mono)
   beside or above the same brief.
+  Tablets (2026-12-05): the six names, the card, and the meter with its "Swipe" are one centered column at
+  the card's width (they had run the full width around a 480px card), up to 560px upright and never more
+  than lets all three show in one screen under the nav (`IndustryDeck.tsx`); held sideways (a Fold) the
+  card lies on its side, the photo beside the brief, up to 640px.
 - **Questions buyers ask** (owner, 2026-11-20; between 02 Industries and For prime contractors; first
   placed before 05, moved up the same day: too low): a quiet way into Insights for buyers not ready to
   call, not a numbered section: no Statement headline, pin, or scene. From a Cowork handoff (owner,
@@ -781,6 +796,8 @@ and `nx-*.css` (class prefix `nx-`).
   them. Each ring of dots flashes full rust as the light passes, then settles to 28% (owner, 2026-11-22, was 40%:
   the fully lit state read too orange); pointing at a region brings its dots back to full. "COLORADO" moves to the top right
   there. Pointing at a region lights it and dims the other two. Resolved: all three lit.
+  Tablets (2026-12-05): the lead keeps to 60ch, and the map to 48rem and to the screen's height under the
+  nav (it ran past a Fold held sideways and spread its labels across an upright iPad Pro), flush left.
 - **05 Careers:** "Now hiring armed and unarmed officers." over two Ares officers seen from
   behind. From 768px with motion the stage pins for 150% of a screen and the photo opens from a
   narrow vertical slit to the full screen, two rust edges riding out like a door; the headline
@@ -796,6 +813,8 @@ and `nx-*.css` (class prefix `nx-`).
   line draws in as its underline, an arrow at its end; the email and base in mono beneath. Then,
   quieter, the quote line and Request a Quote, and a low rust horizon that comes up as the page
   ends and hands over to the footer's closing light.
+  From 600 to 767px (2026-12-05) the quote button keeps its own width under the line (it stretched about
+  650px).
 - **Phones:** about 130 to 150px between one section and the next (owner, 2026-10-25, as on Services; was
   168 to 216px); the Contact foot keeps its room for the light rising into the footer.
 - **Motion and the resolved page.** The scroll engine (`components/home/engine.tsx`): GSAP
