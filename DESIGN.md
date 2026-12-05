@@ -932,7 +932,7 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
     glides; the card is `svc-<id>`). Wires leave from the middle of each node's foot (from its top for
     the two below the post bar) and curve into the bar's side; they redraw as the leave runs so they
     meet the nodes on the way back up. Lead in #c4c8ce, Request a Quote and "See the six industries →"
-    (to `#divisions`); 1024 to 1279px the lead narrows to 36ch so it clears the side nodes. Scrolling:
+    (to `#divisions`); 1024 to 1279px the lead narrows to 36ch so it clears the side nodes; 1024 to 1199 wide, landscape (2026-12-05), a key's dot ends its line rather than starting the next. Scrolling:
     the stage holds (sticky, 90vh) while the photo closes to a framed window and dims, the nodes spread
     out and fade, and the copy lifts away. (The phones' glass Ares mark was tried here too, with a hold
     while it played, and removed the same day, owner 2026-11-13: too busy.)
@@ -968,6 +968,13 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
     canvas draws it from a bitmap at 2x and read soft on a phone; owner, 2026-10-25), centered in the
     window (owner, 2026-10-25: back where it started), it stays over the photo while the window opens. Phones only and lazy-loaded (desktop never fetches it); reduced motion shows the component's
     still mark. (Was the towers dimmed behind a centered headline with the lead in a black glass card.)
+  - Tablets (600px up to the desktop forms; 2026-12-05): the phones' window, sized up, in place of a
+    centered headline over a 2x3 grid of the nodes (it repeated "What we staff" and the canopy never
+    showed). The headline holds 80px from the phones and grows with the width, capped by the height
+    (`min(max(80px, 10.4vw), 112px, max(52px, 14svh - 38px))`); from 768 the lead is 18px in a 44ch
+    column with Request a Quote and "See the six industries →" (the nav has no quote button there), and
+    on a wide, short screen (a Fold sideways) the lead and actions sit side by side so the window keeps
+    its height.
 - **01 What we staff.** (owner, 2026-10-24; the bundle's "Pick a service."): the headline left, the
   lead right; six tall panels (pure black with the site's glass edge and top line, no dot grid or
   corner light; owner 2026-10-25) (armed, unarmed, access, escort, patrol, relief; owner 2026-10-26: Mobile Patrol before Relief & Surge Coverage, everywhere the six services appear), each a big number (the data face; owner, 2026-10-25) and
@@ -981,6 +988,10 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   (owner, 2026-10-25) the six are one height with the text at the foot of every card and each piece
   centered between the header and the text (at least 20px and 24px clear), and each piece waits at its start until its card is
   swiped in (most of it on screen), then runs; it pauses when swiped away and picks up where it was.
+  600 to 767 (2026-12-05): the swipe row with each card capped at `clamp(320px, 62vw, 400px)` (it was 82vw,
+  up to 630px, and the drawings set every card's height, leaving the lists in empty bands); two across
+  doesn't fit there (a 260px column can't hold the Armed rows). From 768, and on upright big tablets
+  (1024x1366), two by three, every example whole.
 - **02 The sites we protect.** (`divisions`): the six industries in a row running off the right edge
   (swipe, wheel, drag, arrows, a progress bar); on desktop the row drifts left as the page passes. With a mouse or
   trackpad the row is not a native scroller (owner, 2026-11-13: scrolling the page over it caught the row and snapped
@@ -1000,6 +1011,9 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   same as the meter's steps, and follows the swipe (owner, 2026-10-26; `IndustryIndex.tsx`). No
   counters, capitals, dots, or glow. It shows only once the
   page's script runs (the prerender and no-JavaScript page have no row to move).
+  Tablets (2026-12-05): one set of controls, the name index; the progress bar and arrows that also
+  showed from 768 are gone below the desktop forms. The heading grows from the phones' 34px
+  (`clamp(34px, 5.2vw, 56px)` from 600, no step at 768), and the index keeps to a 600px column.
 - **Phone swipe controls** (both rows above; owner, 2026-10-25; `SwipeControls.tsx`): under the row,
   the same as Home's industry deck and the Capability Statement's reasons: a meter with one step per
   card (passed steps white, the current one rust; tap a step to go there), no arrows (owner, 2026-10-25:
@@ -1045,6 +1059,11 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   little wider, and the systems by their short names (Card readers, CCTV, Visitor software, Radios, Gates
   and docks, Alarms), one line each, so stage 03 shows whole.
   Reduced motion and the resolved page: the four stacked on a rust wire.
+  Tall tablets (600px wide and 900px tall up to the desktop forms; 2026-12-05): the held frame filled the
+  top half with room kept for the waiting intro card, so there the intro reads under the heading from the
+  start as the lead (no card), the stages are a step larger (400 to 500px columns, titles 28 to 34px, body
+  16.5px), and the frame holds centered in the screen under the nav; the closing line keeps clear of the
+  Scroll cue's lane. Shorter tablets (690x830, 830x690) keep the phones' frame.
 - **04 The relief schedule.** An example week of day, swing, and night posts on a canvas card; in view
   it loops one moment: Thursday night's officer is out (red), an "On-call" cursor picks the shift up
   from this week's on-call slot and it locks in green ("Covered the same shift from this week's on-call
@@ -1054,6 +1073,9 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   **Pueblo**." with the call link and Request a Quote, then Denver in front of the Front Range dissolving
   into the black with the three cities as large links over its foot (each arrow stays beside the last
   word when a name wraps). Desktop with motion: the photo opens from an inset as it scrolls in.
+  Tablets (2026-12-05): the phones' close, widened: the three regions one per row under the photo
+  (three across wrapped unevenly), the names holding 40px from 600 (they dropped to 30 at 768) up to
+  48, the line `clamp(30px, 4.4vw, 44px)` in a 17em column, the button its own width.
 - **Phones:** about 88 to 120px between one section's last line and the next one's first (owner,
   2026-10-23).
 - The resolved page (prerender, no JavaScript, reduced motion, automated browsers) shows every section

@@ -4,9 +4,10 @@ import Arrow from '../Arrow';
 import { CAPABILITIES } from '../capability/data';
 import { motionAllowed, useScene, SCRUB } from '../home/engine';
 import { responsive } from '../../lib/responsive';
-import { DESKTOP } from '../../lib/ranges';
+import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
-// Phones only: the glass Ares mark in the window (WebGL, so it loads on its own and never on desktop).
+// Phones and tablets (the window form, below the desktop forms since 2026-12-05): the glass Ares mark
+// in the window (WebGL, so it loads on its own and never on desktop).
 const SvGlassMark = lazy(() => import('./SvGlassMark'));
 
 // Services hero, second form (owner, 2026-10-23: keep our image, animate it, as impactful on open as
@@ -53,7 +54,7 @@ export default function SvHero() {
   const ref = useRef<HTMLElement>(null);
   const [phone, setPhone] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
+    const mq = window.matchMedia(BELOW_DESKTOP);
     const on = () => setPhone(mq.matches);
     on();
     mq.addEventListener('change', on);
@@ -186,7 +187,7 @@ export default function SvHero() {
     };
   }, []);
 
-  // Phones: the window runs from just under the headline to just above the lead (--wt, --wb).
+  // Phones and tablets: the window runs from just under the headline to just above the lead (--wt, --wb).
   useLayoutEffect(() => {
     const root = ref.current;
     if (!root) return;
@@ -194,7 +195,7 @@ export default function SvHero() {
     const title = root.querySelector<HTMLElement>('.sv-hero-title')!;
     const panel = root.querySelector<HTMLElement>('.sv-hero-panel')!;
     const copy = root.querySelector<HTMLElement>('.sv-hero-copy')!;
-    const phone = window.matchMedia('(max-width: 767px)');
+    const phone = window.matchMedia(BELOW_DESKTOP);
     const measure = () => {
       if (!phone.matches) return;
       // Layout boxes, not the transformed ones: the headline lines rise and the scroll lifts it.
@@ -220,9 +221,9 @@ export default function SvHero() {
   // mid load-in at opacity 0, and they never came back (2026-10-23).
   useScene(ref, ({ gsap }, root) => {
     const mm = gsap.matchMedia();
-    // Phones (2026-10-25, "the window"): the stage holds (CSS sticky) while the window opens out to
+    // Phones and tablets (2026-10-25, "the window"; tablets since 2026-12-05): the stage holds (CSS sticky) while the window opens out to
     // the whole screen; the headline lifts away and the shade comes up under the lead.
-    mm.add('(max-width: 767px)', () => {
+    mm.add(BELOW_DESKTOP, () => {
       const photo = root.querySelector<HTMLElement>('.sv-photo')!;
       const edge = root.querySelector<HTMLElement>('.sv-hero-stage')!;
       const title = root.querySelector<HTMLElement>('.sv-hero-title')!;

@@ -7,6 +7,11 @@ import { cssPanSupported, panCue, panRange, panSheet, placeCue } from '../../lib
 import './sv-process.css';
 import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
+// Tall tablets with the pan (2026-12-05): the frame is centered and the intro reads under the heading
+// (sv-process.css, the same query).
+const TALL_TABLET =
+  '(min-width: 600px) and (min-height: 900px) and (max-width: 1023px), (min-width: 600px) and (min-height: 900px) and (max-width: 1199px) and (orientation: portrait)';
+
 // 03 Process, "The workflow canvas" (home-flora, 2026-10-22), after FLORA's workflow canvas (media
 // nodes with a label bar, joined by curved wires on a dot grid). The four stages are four large
 // nodes on one wide canvas, wired left to right; stage 03 sprouts the six systems officers learn
@@ -136,9 +141,15 @@ export default function SvProcess() {
       // in a black card under the row.
       // About 88px under the nav on a regular phone (owner, 2026-10-25: halfway between centered and
       // 20px), less on short screens so the row stays in view.
-      const pinTop = () =>
-        (parseFloat(getComputedStyle(root).getPropertyValue('--ds-header')) || 64) +
-        Math.round(Math.max(36, Math.min(88, (window.innerHeight - 640) * 0.45)));
+      // Tall tablets (2026-12-05; sv-process.css): the intro reads under the heading and the whole frame
+      // holds centered in the screen under the nav, so it never fills only the top half.
+      const tall = window.matchMedia(TALL_TABLET);
+      const stickFrame = root.querySelector<HTMLElement>('.sv-pr-stick')!;
+      const pinTop = () => {
+        const header = parseFloat(getComputedStyle(root).getPropertyValue('--ds-header')) || 64;
+        if (tall.matches) return header + Math.round(Math.max(36, (window.innerHeight - header - stickFrame.offsetHeight) / 2));
+        return header + Math.round(Math.max(36, Math.min(88, (window.innerHeight - 640) * 0.45)));
+      };
       // Where scroll-driven animations run (owner, 2026-10-25: the scripted pan was choppy on an
       // iPhone): the section's frame holds with position: sticky over a runway as long as the pan, and
       // the row's slide and the rust fill are CSS animations on the section's view timeline
