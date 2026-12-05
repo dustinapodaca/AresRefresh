@@ -3081,6 +3081,11 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 @media (min-width: 600px) and (max-width: 1199px) {
   .ds-nf-code { font-size: clamp(132px, min(34vw, 30svh), 330px); }
 }
+/* Tall tablets (pass 2, 2026-12-05): the stage at most 56rem, about what the numerals and the card need,
+   so on a 1366px screen they don't float in the middle of 300px of dark above and below. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-nf-stage { min-height: min(100svh, 56rem); }
+}
 @media (hover: hover) and (pointer: fine) {
   .ds-nf-routes a:hover .ds-arrow { transform: translateX(4px); color: var(--ds-rust); }
 }

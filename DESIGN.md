@@ -1620,7 +1620,8 @@ Owner request: modern, clean, a glass panel over an aurora. Concept: docs/notfou
   the footer. Ambient; still under reduced motion.
   From 600 to 1199px (2026-12-05) the numerals are sized by the screen's height too
   (`min(34vw, 30svh)`), so on short landscape screens (1024 by 768, Fold sideways) they clear the nav and
-  the card's call line stays on the first screen.
+  the card's call line stays on the first screen. On tablets (pass 2, 2026-12-05) the stage is at most
+  56rem tall, so on a 1366px screen the numerals and card don't float in the middle of the screen.
 - A dark glass card (canvas at 55% over a 22px blur, a white/10% edge, 4px corners, up to
   680px) rides up over the numerals' foot so they blur beneath it; the text starts below
   that frosted strip, never on it. Inside: "Page not found." (display-lg), one line of
