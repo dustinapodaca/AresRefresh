@@ -32,7 +32,10 @@ export default function Careers() {
       const ws = root.querySelectorAll('.nx-cr-title .nx-w');
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: stage, start: 'top top', end: '+=150%', pin: true, scrub: SCRUB },
+        // Tablets hold for 70% of a screen, not the desktop's 150% (owner, 2026-12-05: "so long on
+        // tablet portrait views"; on a tall upright iPad the hold ran 1,770 to 2,050px after a full
+        // screen of photo). The same moments, over less scroll.
+        scrollTrigger: { trigger: stage, start: 'top top', end: ctx.conditions.tablet ? '+=70%' : '+=150%', pin: true, scrub: SCRUB },
       });
       tl.fromTo(photo, { clipPath: `inset(0% ${a}% 0% ${a}%)` }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 0.5 }, 0)
         .fromTo(img, { scale: 1.35 }, { scale: 1, ease: 'power2.inOut', duration: 0.5 }, 0)
