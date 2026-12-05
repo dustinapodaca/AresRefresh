@@ -5,12 +5,11 @@ import PhoneIcon from './PhoneIcon';
 import { ROLE_PAGES, capabilityFor } from './market/roles';
 import { INDUSTRY_PAGES } from './market/industries';
 import { responsive } from '../lib/responsive';
-import { DESKTOP } from '../lib/ranges';
+import { DESKTOP, TABLET } from '../lib/ranges';
 
 // Tablets (600px up to the desktop forms; owner decision C, 2026-12-05): the phone menu opens as a
 // side sheet from the right over the dimmed page (dossier.css, "Tablet menu"). The same range as the
 // CSS's tablet-only rules.
-const TABLET = '(min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait)';
 
 // The panel nav (owner, 2026-10-13; from a 21st.dev "navbar2" the owner picked, rebuilt for this
 // site: Vite and React Router instead of Next.js, CSS instead of motion, the site's own thin

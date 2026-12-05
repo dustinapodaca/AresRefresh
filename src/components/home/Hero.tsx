@@ -6,6 +6,7 @@ import { GSA_ELIBRARY } from './links';
 import { responsive } from '../../lib/responsive';
 import { terrainMode } from '../../lib/terrainSupport';
 import { loadEngine, motionAllowed, useScene, SCRUB } from './engine';
+import { TABLET } from '../../lib/ranges';
 
 // Hero, "The ground" (home-flora, 2026-10-20). One visual, no floating images (owner): the
 // headline is cut out of the black, a window onto the rust terrain moving behind it. Scrolling
@@ -22,7 +23,6 @@ const TEL = 'tel:+17196963966';
 // The most the headline layer is ever scaled on the fly-in (see measure()).
 const MAX_ZOOM = 40;
 // Tablets: 600px up to the desktop forms (the layout ranges in dossier.css and lib/ranges.ts).
-const TABLET = '(min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait)';
 
 type Control = { current: Record<string, unknown> & { wake?: () => void } };
 

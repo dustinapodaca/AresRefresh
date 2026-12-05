@@ -12,6 +12,7 @@ import { responsive } from '../../lib/responsive';
 import { N } from './industryBrief';
 import { loadEngine, motionAllowed, refreshWhenSettled } from './engine';
 import './nx-ind-deck.css';
+import { TABLET } from '../../lib/ranges';
 
 // 02 on phones and tablets (owner, 2026-10-22): the six industries as swipeable cards; swipe (or tap
 // the arrows) for the next. Since 2026-10-23 (owner, after
@@ -24,7 +25,6 @@ import './nx-ind-deck.css';
 // active photo, blurred, is the section's backdrop.
 
 // Tablets: 600px up to the desktop forms (the layout ranges in dossier.css and lib/ranges.ts).
-const TABLET = '(min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait)';
 
 const framing = (ind: IndustryPageData): CSSProperties => ({ objectPosition: ind.image.position ?? '50% 60%' });
 

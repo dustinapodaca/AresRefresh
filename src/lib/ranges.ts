@@ -4,3 +4,5 @@
 // out in each @media rule.
 export const DESKTOP = '(min-width: 1024px) and (orientation: landscape), (min-width: 1200px)';
 export const BELOW_DESKTOP = '(max-width: 1023px), (max-width: 1199px) and (orientation: portrait)';
+/** Tablets: 600px up to the desktop forms (the phone forms widened to 767, the tablet forms from 768). */
+export const TABLET = '(min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait)';
