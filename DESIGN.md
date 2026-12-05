@@ -1340,6 +1340,11 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   first, with "All N articles →". A sample document (the escort post order PDF, 2026-11-19) sits in
   the text as its preview image like a photo (4px corners, the hairline edge), a mono caption (what,
   pages, format), and the download as a quiet link with an arrow (`.ds-mk-doc`).
+- **Tablets (2026-12-05).** From 600 to 899px the featured card sets its plate beside the copy at half
+  each, and an article's "More insights" go two across, an odd last card taking the full width with its
+  plate in the left half; from 600 to 767px the phone row cards go two across, each as tall as its row
+  with its footer at the foot. On tablets the article is a 40rem column (headline, plate, and text, about
+  75 characters a line); laptops below 1200 keep 46rem.
 - **Lead tools and attribution (owner, 2026-11-29: Insights should bring in leads, not just readers).**
   An article can hold a tool (`{ tool: ... }` in its body). The first is the escort staffing planner
   (`EscortPlanner.tsx`, class prefix `ds-ep-`) in the military escorts article (it was built for a separate
@@ -1466,6 +1471,9 @@ per city. No rail, no close, no photo, no section numbers.
   coordinates and a 25-mile scale bar in mono. The drawing is SVG; its words are HTML laid
   over it from the same projection, in CSS pixels (faint 12px, landmark 14px, other cities
   15px, the city 13 to 20px by plate width so it always ends inside the frame).
+  Tablets from 768px (2026-12-05): the map beside the copy as on desktop (half each below 1024px, the
+  city's name at the phone's 15px; 7 and 5 columns on an upright 1024 to 1199), so "Security in <city>"
+  comes up close under the first screen; the quote button stays (the tablet bar has none).
 - **Security in <city>.** (copy audit, 2026-10-10): right after the opening, the headline
   left and one paragraph of about 120 to 130 words right (`local` in data.ts), only facts
   already on the site and "ready to staff" wording, never current clients. Two questions
@@ -1517,9 +1525,13 @@ ServiceAreas.tsx`, `components/locations/ColoradoMap.tsx`, `areas.css`, class pr
   was a 260ms and 200ms grid-rows ease);
   closed panels leave the tab order; a link to a region (`/locations#western-slope`) opens it. Each column carries the region's id (`#front-range`, `#western-slope`,
   `#san-luis-valley`). After Shopify's "Where we hire" and Slack's "Explore by region".
+  From 768 to 899px (2026-12-05) each region is a band: its name and line on the left, its cities on
+  the right, one rule across both; the three columns come in at 900.
 - **Licensing, city by city.** One ruled table, City / What the city requires / What Ares holds
   (numbers in the data face); phones stack each row.
 - Then the questions (FAQPage JSON-LD) and the ask strip.
+  On tablets (2026-12-05) the questions open on their own beat, without the extra margin that left
+  about 200px of black under the licensing table.
 - **City pages** use one component for all ten. Each region has its own map plate (`REGIONS` in
   `data.ts`: bounds, roads, dashed state borders), so a Western Slope page draws I-70, US-50 and
   US-550 with the UTAH line; the San Luis Valley plate (widened east for Trinidad, 2026-11-22) draws
@@ -1548,6 +1560,9 @@ Owner request: modern, clean, a glass panel over an aurora. Concept: docs/notfou
   rust and amber aurora (the footer's glow, pooled behind the numerals) and soft conic
   beams from above that sway ±9deg over 16s, like a search light. The light fades out before
   the footer. Ambient; still under reduced motion.
+  From 600 to 1199px (2026-12-05) the numerals are sized by the screen's height too
+  (`min(34vw, 30svh)`), so on short landscape screens (1024 by 768, Fold sideways) they clear the nav and
+  the card's call line stays on the first screen.
 - A dark glass card (canvas at 55% over a 22px blur, a white/10% edge, 4px corners, up to
   680px) rides up over the numerals' foot so they blur beneath it; the text starts below
   that frosted strip, never on it. Inside: "Page not found." (display-lg), one line of
@@ -1622,6 +1637,9 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   call link, on a hairline-strong rule.
 - **Routes:** ruled links, a title (Inter Tight 600, 20 to 24px) and a line, three across
   from 768px, arrows nudge on hover.
+  Two across from 768 to 899px (2026-12-05: three left about 220px a column); three from 900. The
+  pages' prose (`.ds-mk-prose`: "What is at stake", "Security in <city>") sits in a 34em column on
+  tablets, about 70 characters a line.
 - **Insights:** redesigned 2026-11-19 as "The Reading Room" (Components, "Insights", above). Until
   then: the index as ruled rows (title, summary, category and date in a right column on desktop);
   articles in one 46rem reading column with Sources, Related, the questions, and more insights.
@@ -1725,7 +1743,7 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   2026-10-15): the open card is a column whose menu part grows to fill it.
   Tablets (600px up to the desktop forms; owner decision C, 2026-12-05): the same menu opens as a side
   sheet 440px wide on the right, hung from the black bar's hairline to the foot of the screen, over the
-  page dimmed to 44% black, with the same pages that slide and the strip pinned at its foot; it slides
+  page under a 56% black dim, with the same pages that slide and the strip pinned at its foot; it slides
   in from the right (440ms, the drawer curve) and out (340ms). Escape, the X, a tap on the dimmed page,
   and a page change close it; while open the page is inert, the focus goes to the first link, and it
   returns to the menu button on close. Phones keep the full-screen menu.
@@ -1824,6 +1842,8 @@ and each page's close carry it). Same canvas, no top rule, a `beat` above it.
   this). Marks 26px tall below 1024px (22px from 700 to 899px, owner 2026-10-19). Phones (below 700px): a 2x2 cross with the fifth mark
   centered across the bottom. Contracting labels are uppercase like GSA MAS: DENVER,
   B2G VID.
+  Since 2026-12-05 the cross is for phones only (below 600px): from 600 to 699px the row of five with
+  19px marks, and the identifiers keep label and value on one line from 600 (was 640).
 - **The closing stage** (owner request: "aurora or gradient or opacity or glass"): the ARES
   letters of the text logo across the full container (only the letters, not SECURITY),
   over a slow rust and amber light rising from the bottom edge (soft radial glows, a

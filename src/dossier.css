@@ -371,8 +371,9 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   .ds-footer-cols a.ds-ft-pdf { margin-top: 12px; margin-bottom: -4px; }
   .ds-footer-cols a.ds-ft-verify { margin-top: 8px; margin-bottom: -4px; }
 }
-/* Phones: an even 2x2. The identifiers stack (label over value) to fit a half column. */
-@media (max-width: 639px) {
+/* Phones: an even 2x2. The identifiers stack (label over value) to fit a half column. (Under 600px since
+   2026-12-05: from 600 a half column holds label and value on one line, as from 640 before.) */
+@media (max-width: 599px) {
   .ds-footer-cols > div { padding-left: 14px; }
   .ds-footer-cols a { font-size: 16px; }
   .ds-ft-status { font-size: 16px; }
@@ -411,10 +412,17 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   .ds-certs img { height: 22px; }
   .ds-certs img[src*='cert-wbenc'] { height: 28px; }
 }
+/* Tablets from 600 to 699px (2026-12-05): the row of five, as from 700, a step smaller again so the
+   widest marks clear their lines (the phones' cross left the footer sparse at this width). */
+@media (min-width: 600px) and (max-width: 699px) {
+  .ds-certs img { height: 19px; }
+  .ds-certs img[src*='cert-wbenc'] { height: 25px; }
+}
 /* Phones (owner, 2026-10-23): GSA, the contract vehicle, on its own band across the top between two
    hairlines, the same height as each row below it, then a 2x2 cross of SBA, Denver, Women Owned,
-   WBENC (Denver a touch smaller: its bold, wide wordmark read larger at the same height). */
-@media (max-width: 699px) {
+   WBENC (Denver a touch smaller: its bold, wide wordmark read larger at the same height). (Under 600px
+   since 2026-12-05.) */
+@media (max-width: 599px) {
   .ds-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: stretch; gap: 0; }
   .ds-certs li { justify-content: center; min-height: 76px; padding: 16px 12px; }
   .ds-certs .ds-certs-rule { display: none; }
@@ -2787,6 +2795,23 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   /* The nav carries the quote button here; the call link stays under the lead. */
   .ds-loc-actions .ds-btn { display: none; }
 }
+/* Tablets, city pages (2026-12-05): from 768px the map sits beside the copy, as on desktop, so the
+   page's first screen holds the headline, lead, and map and "Security in <city>" follows close
+   under them (stacked, the 560px plate pushed it off the screen). The quote button stays: the
+   tablet bar has none. Long text in a 62ch column. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-loc-open-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
+  .ds-loc-open-copy { grid-column: 1 / span 7; }
+  .ds-loc-open .ds-loc-map { grid-column: 8 / span 5; max-width: none; }
+}
+/* Below 1024px the two take half each, so the map is wide enough for its names (the city's ran past
+   the plate at 280px). */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ds-loc-open-copy { grid-column: 1 / span 6; }
+  .ds-loc-open .ds-loc-map { grid-column: 7 / span 6; }
+  /* A phone-sized plate, so the city's name at the phone's size: at 17px it flipped onto the landmark. */
+  .ds-loc-open .ds-loc-focus { font-size: 15px; }
+}
 
 /* Licensed here: the city's license as a ledger (Home's row, without the fold). */
 .ds-loc-local { padding-top: var(--ds-beat); }
@@ -2973,6 +2998,12 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-nf-routes .ds-arrow { color: #c4c8ce; }
 .ds-nf-call { margin: 24px 0 0; font-size: 15px; color: #c4c8ce; }
 @media (min-width: 640px) { .ds-nf-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Tablets and small laptops (600 to 1199px, 2026-12-05): the numerals sized by the screen's height too,
+   so on a short landscape screen (1024 by 768, Fold sideways) they clear the nav and the card's call
+   line stays on the first screen; upright tablets keep their size. */
+@media (min-width: 600px) and (max-width: 1199px) {
+  .ds-nf-code { font-size: clamp(132px, min(34vw, 30svh), 330px); }
+}
 @media (hover: hover) and (pointer: fine) {
   .ds-nf-routes a:hover .ds-arrow { transform: translateX(4px); color: var(--ds-rust); }
 }
@@ -3091,6 +3122,9 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-routes .ds-small { grid-column: 1; font-size: 14px; line-height: 1.45; }
 .ds-mk-routes .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); }
 @media (min-width: 768px) { .ds-mk-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablets from 768 to 899px (2026-12-05): two across; three left about 220px a column, the titles on two
+   lines and the lines five or six deep. Three from 900. */
+@media (min-width: 768px) and (max-width: 899px) { .ds-mk-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Questions: the heading left (sticky on desktop), the accordion right. */
 .ds-mk-faq { display: grid; gap: 28px; padding-top: var(--ds-beat); }
@@ -3149,6 +3183,11 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-split { display: grid; gap: 24px; }
 .ds-mk-split > h2 { margin: 0; }
 .ds-mk-prose p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: var(--ds-fg-muted); max-width: 60ch; text-wrap: pretty; }
+/* Tablets (2026-12-05): stacked under its headline the prose ran near 85 characters a line; a 34em column
+   keeps it near 70. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-mk-prose p { max-width: 34em; }
+}
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-mk-split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-mk-split > h2 { grid-column: 1 / span 5; }
