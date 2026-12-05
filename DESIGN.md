@@ -994,6 +994,14 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
     column with Request a Quote and "See the six industries →" (the nav has no quote button there), and
     on a wide, short screen (a Fold sideways) the lead and actions sit side by side so the window keeps
     its height.
+    From 768 since the second pass (2026-12-05, owner decision F: "the image on the hero in the services
+    page, too big"): desktop proportions. The headline about the desktop's size for the width
+    (`min(max(62px, 9vw), 104px, max(52px, 14svh - 38px))`), the window capped (`--win`, about 38% of the
+    screen's height, 540px at most) and no longer the full column (about 4:3, 60 to 80% of the column,
+    centered; SvHero sets `--wg`, which the clip, the outline, the scroll's opening, and the glass plate
+    read), the lead 18 to 20px centered and balanced over the centered actions, the four held as one group
+    in the middle of the first screen. A Fold held sideways stacks the lead over the actions too (56ch).
+    The window still opens out to the whole screen on scroll and the glass mark still plays in it.
 - **01 What we staff.** (owner, 2026-10-24; the bundle's "Pick a service."): the headline left, the
   lead right; six tall panels (pure black with the site's glass edge and top line, no dot grid or
   corner light; owner 2026-10-25) (armed, unarmed, access, escort, patrol, relief; owner 2026-10-26: Mobile Patrol before Relief & Surge Coverage, everywhere the six services appear), each a big number (the data face; owner, 2026-10-25) and
@@ -1001,6 +1009,7 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   patrol round, a visitor log, an escort plan, a patrol route, a relief week; no "Example" label and no status lines under the escort plan or patrol route (owner, 2026-10-25); running
   only in view, still under reduced motion), and the service's name (a link to its page), line, and
   keys at the foot. Desktop three by two; phones a swipe row with the shared swipe controls under it (below).
+  Tablets from 768 (2026-12-05, second pass): the headline and the lead side by side as on desktop.
   From 1024 to 1199 wide (2026-12-05: at 1024 to about 1100 the examples ran over the titles) the 4:5 panel is a
   floor, not a limit, so a panel grows to hold its example, and below 1100 the Armed and Access rows take the
   small phones' compact form. On phones
@@ -1083,6 +1092,11 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   start as the lead (no card), the stages are a step larger (400 to 500px columns, titles 28 to 34px, body
   16.5px), and the frame holds centered in the screen under the nav; the closing line keeps clear of the
   Scroll cue's lane. Shorter tablets (690x830, 830x690) keep the phones' frame.
+  Second pass (2026-12-05): from 640px tall (so a Fold upright, 690x830, and sideways, 830x690, too; their
+  frames left 330px of black for the waiting card) the same frame, fitted to the screen: the heading
+  `clamp(36px, min(7.6vw, 6.3svh), 88px)`, the stages `clamp(360px, 46vw, 520px)` (two in view on a tall
+  iPad), titles, paragraphs (16 to 21px), the systems, and the gaps growing with the screen's height, so the
+  frame fills about 65 to 75% of a tall screen. Under 760px tall the systems take their short names.
 - **04 The relief schedule.** An example week of day, swing, and night posts on a canvas card; in view
   it loops one moment: Thursday night's officer is out (red), an "On-call" cursor picks the shift up
   from this week's on-call slot and it locks in green ("Covered the same shift from this week's on-call
@@ -1504,6 +1518,12 @@ docs/careers-concepts.md. Rail marks: Roles, Why people stay, Apply.
   rest rest at 0.8. Roles hands straight to this section (its hand-off
   line was removed by the owner). Tablets (2026-12-05): the held photo is at most 44% of the screen's
   height (cropped, not narrowed), so on a Fold held sideways a reason has room under it (it left 47px).
+  Second pass (2026-12-05, owner decision E): from 768 the desktop's two columns, fitted: the headline
+  beside the paragraph, the photo held on the left (7 columns, its height `clamp(280px, 46svh, 600px)`,
+  centered under the nav and running head; the crop goes upright on a tall iPad, the officer framed to
+  keep "SECURITY" whole), the reasons passing on the right (5 columns, about 40% of the screen each), the
+  reason in view read at the middle of the screen as on desktop. On every tablet the section opens on the
+  full beat after "Jobs by city" (it was the tight one, about 70px, while the reasons sat far apart).
 - **04 Apply (the close):** "Send us your résumé." with the careers email large in mono over
   the rust light.
 - **Rail (`list`):** the section names in Inter, dimmed, the current one in ink with a 6px
@@ -1701,7 +1721,9 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   articles in one 46rem reading column with Sources, Related, the questions, and more insights.
 - **Jobs by city (`/careers/<city>`):** open roles on hairlines with Apply (email with the
   role and city), licensing handled, why people stay (two by two) with the Indeed rating,
-  other cities.
+  other cities. Tablets (2026-12-05, second pass; class `ds-cj`): the licensing note follows the roles on
+  the tight beat, "Why people stay" keeps the full beat, and the other cities close on the tight beat (every
+  section had the same full beat, so the page read as evenly spaced boxes).
 - **Quote form:** "About the post" adds square chips (40px, 2px corners, ink when chosen;
   never pills) for location, officers on post, schedule, and start, and selects for site
   type and how they heard. Prefilled from `?service=` and `?industry=`.
