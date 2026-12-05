@@ -7,10 +7,10 @@ import { cssPanSupported, panCue, panRange, panSheet, placeCue } from '../../lib
 import './sv-process.css';
 import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
-// Tall tablets with the pan (2026-12-05): the frame is centered and the intro reads under the heading
-// (sv-process.css, the same query).
+// Tablets with the pan (2026-12-05; 640px tall and up since the second pass): the frame is fitted to the
+// screen, centered, and the intro reads under the heading (sv-process.css, the same query).
 const TALL_TABLET =
-  '(min-width: 600px) and (min-height: 900px) and (max-width: 1023px), (min-width: 600px) and (min-height: 900px) and (max-width: 1199px) and (orientation: portrait)';
+  '(min-width: 600px) and (min-height: 640px) and (max-width: 1023px), (min-width: 600px) and (min-height: 640px) and (max-width: 1199px) and (orientation: portrait)';
 
 // 03 Process, "The workflow canvas" (home-flora, 2026-10-22), after FLORA's workflow canvas (media
 // nodes with a label bar, joined by curved wires on a dot grid). The four stages are four large
