@@ -1311,7 +1311,8 @@ Teaming is two companies, so the hero is two photos, not one card.
 - **From the contract to the first shift.** Five steps (send the contract; who we can staff and when;
   post orders written with you, with mutual non-solicitation; trained on your post; relief behind every
   post) on a hairline that fills rust with the scroll, each number turning rust as it is reached
-  (across on desktop, down on phones).
+  (across on desktop, down on phones; from 768px up to the desktop forms three and two across, each
+  step's own hairline filling in turn, pass 2, 2026-12-05).
 - **Questions,** the shared questions block, then the close: "Send us the contract." with the phone as
   the largest object (the data face, a rust rule drawing under it), the email and city in mono (stacked
   on phones), Talk teaming, and a low rust horizon into the footer.
