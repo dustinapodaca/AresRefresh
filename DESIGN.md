@@ -932,7 +932,7 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
     glides; the card is `svc-<id>`). Wires leave from the middle of each node's foot (from its top for
     the two below the post bar) and curve into the bar's side; they redraw as the leave runs so they
     meet the nodes on the way back up. Lead in #c4c8ce, Request a Quote and "See the six industries →"
-    (to `#divisions`); 1024 to 1279px the lead narrows to 36ch so it clears the side nodes. Scrolling:
+    (to `#divisions`); 1024 to 1279px the lead narrows to 36ch so it clears the side nodes; 1024 to 1199 wide, landscape (2026-12-05), a key's dot ends its line rather than starting the next. Scrolling:
     the stage holds (sticky, 90vh) while the photo closes to a framed window and dims, the nodes spread
     out and fade, and the copy lifts away. (The phones' glass Ares mark was tried here too, with a hold
     while it played, and removed the same day, owner 2026-11-13: too busy.)

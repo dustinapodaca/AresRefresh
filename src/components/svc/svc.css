@@ -380,6 +380,15 @@
   .sv-hero-title { font-size: clamp(48px, 14.4vw, 80px); } /* Home's phone size before its 6px bump: Services stays the smaller (owner) */
 }
 
+/* Laptops and landscape tablets, 1024 to 1199 wide (2026-12-05): a key's dot ends its line instead of
+   starting the next ("· GPS-verified"). The separators in the markup go to zero size (their spaces still
+   let the line break) and each key but the last carries its dot. 1200 and up unchanged. */
+@media (min-width: 1024px) and (max-width: 1199px) and (orientation: landscape) {
+  .sv-node-keys > span { font-size: 0; }
+  .sv-node-key { font-size: 13px; }
+  .sv-node-keys > span:not(:last-child) .sv-node-key::after { content: '\00a0\00b7\00a0'; content: '\00a0\00b7\00a0' / ''; }
+}
+
 /* Narrow desktops (1024 to 1279px): the lead fits between the side nodes (it ran under 02 and 05). */
 @media (min-width: 1024px) and (orientation: landscape) and (max-width: 1279px), (min-width: 1200px) and (max-width: 1279px) {
   .sv-hero-lead { max-width: 36ch; }
