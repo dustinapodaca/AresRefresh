@@ -278,6 +278,13 @@ sizes are unchanged.
 - **Order of beats on Home:** see Components, "Home" (2026-10-20).
 - **Copy hand-offs:** each section ends on a line that sets up the next headline, so the
   headlines read as one argument.
+- **Layout ranges (owner, 2026-12-05; docs/tablet-plan.md, `src/lib/ranges.ts`):** phones under 600px;
+  tablets from 600px up to the desktop forms (the phone forms widened from 600 to 767, the tablet forms from
+  768; a short landscape screen such as a Fold held sideways adds short-height rules); the desktop forms on
+  landscape screens from 1024px and on everything from 1200px. A tablet held upright up to 1199px (iPad Pro
+  12.9, Surface) gets the tablet forms: every 1024 split is written as `(min-width: 1024px) and (orientation:
+  landscape), (min-width: 1200px)` and its complement, and scripts use `DESKTOP` / `BELOW_DESKTOP`. Tablets
+  have wider edges than phones: the gutter is clamp(32px, 4vw, 48px) from 600px to the desktop forms.
 - **Mobile (below 768px):** single column, gutters 20px, the rail becomes the running
   head, ledger rows stack (label above value), buttons run full width.
 

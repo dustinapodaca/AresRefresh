@@ -7,6 +7,7 @@ import { INSIGHTS, insightBySlug } from '../market/insights';
 import { useScene } from './engine';
 import '../insights/insights.css';
 import './nx-reads.css';
+import { DESKTOP } from '../../lib/ranges';
 
 // From the Insights (2026-11-20, owner: a way into the articles from Home, "not a huge section like
 // the others"). An interlude between 02 The sites we protect and For prime contractors, not a
@@ -34,7 +35,7 @@ export default function Reads() {
     if (!rule) return;
     // Desktop: done when the rule reaches the middle of the screen (owner, 2026-11-20: it finished too
     // soon, at 62% down). Smaller screens keep the shorter draw.
-    const end = window.matchMedia('(min-width: 1024px)').matches ? 'top 50%' : 'top 62%';
+    const end = window.matchMedia(DESKTOP).matches ? 'top 50%' : 'top 62%';
     e.gsap.fromTo(
       rule,
       { scaleX: 0 },

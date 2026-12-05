@@ -4,6 +4,7 @@ import Arrow from '../Arrow';
 import { CAPABILITIES } from '../capability/data';
 import { motionAllowed, useScene, SCRUB } from '../home/engine';
 import { responsive } from '../../lib/responsive';
+import { DESKTOP } from '../../lib/ranges';
 
 // Phones only: the glass Ares mark in the window (WebGL, so it loads on its own and never on desktop).
 const SvGlassMark = lazy(() => import('./SvGlassMark'));
@@ -68,7 +69,7 @@ export default function SvHero() {
     const post = root.querySelector<HTMLElement>('.sv-hero-post')!;
     const paths = Array.from(root.querySelectorAll<SVGPathElement>('.sv-hero-wires path[data-w]'));
     const lights = Array.from(root.querySelectorAll<SVGPathElement>('.sv-hero-wires path[data-l]'));
-    const wide = window.matchMedia('(min-width: 1024px)');
+    const wide = window.matchMedia(DESKTOP);
     let raf = 0;
     const draw = () => {
       raf = 0;
@@ -258,7 +259,7 @@ export default function SvHero() {
         edge.style.removeProperty('--edge-o');
       };
     });
-    mm.add('(min-width: 1024px)', () => {
+    mm.add(DESKTOP, () => {
       const photo = root.querySelector<HTMLElement>('.sv-photo')!;
       const nodes = gsap.utils.toArray<HTMLElement>('.sv-hero-node', root);
       const tl = gsap.timeline({

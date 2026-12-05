@@ -44,10 +44,23 @@
   --ds-edge: calc(var(--ds-gutter) + max(0px, (100vw - var(--ds-max) - 2 * var(--ds-gutter)) / 2));
 }
 
+/* The layout ranges (owner, 2026-12-05; docs/tablet-plan.md, src/lib/ranges.ts):
+   - phones, under 600px: the phone forms.
+   - tablets, 600px up to the desktop forms: the phone forms widened from 600 to 767, the tablet forms
+     from 768; a short landscape screen (Fold held sideways) adds the short-height rules.
+   - desktop forms: landscape screens from 1024px and everything from 1200px. A tablet held upright up to
+     1199px (iPad Pro 12.9, Surface) gets the tablet forms. Every @media rule that splits at 1024 is
+     written as the pair (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) and its
+     complement (max-width: 1023px), (max-width: 1199px) and (orientation: portrait).
+   Tablets get wider edges than phones (owner: 32 to 48px, like Stripe, Linear, and Flora). */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  :root { --ds-gutter: clamp(2rem, 4vw, 3rem); }
+}
+
 /* Sticky positioning and view timelines need an ancestor chain with no scroll
    container. `overflow-x: hidden` on html/body creates one; `clip` stops
    horizontal overflow without it. Unlayered, so it beats the base layer. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   :root { --ds-header: 84px; } /* 8px slimmer (owner, 2026-10-08; was 92) */
 }
 
@@ -250,7 +263,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 /* Nav: the mark alone (aspect 407.7 x 425.9), 6px shorter with the slimmer bar (owner,
    2026-10-08; was 44px and 52px). */
 .ds-header .ds-mark { width: 36px; height: 38px; background: #fff; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-header .ds-mark { width: 44px; height: 46px; }
 }
 
@@ -320,7 +333,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   transition: color 180ms var(--ds-ease);
 }
 .ds-ft-profiles a:hover { color: var(--ds-fg); }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-ft-top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-ft-intro { grid-column: 1 / span 7; }
   .ds-ft-reach { grid-column: 10 / span 3; }
@@ -368,7 +381,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   .ds-footer-cols a.ds-data, .ds-ft-ids li > span:last-child:not(.ds-data) { font-size: 14px; }
   .ds-ft-ids li > .ds-data { font-size: 14.625px; } /* beside the 13px labels */
 }
-@media (min-width: 1024px) { .ds-footer-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .ds-footer-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .ds-certs {
   /* Five equal cells across the footer's full width with the lines between them, each mark
@@ -389,7 +402,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-certs img[src*='cert-gsa-footer'] { filter: none; opacity: 0.9; }
 /* The WBENC mark has fine print that blurs at 32px; give it a little more room and ink. */
 .ds-certs img[src*='cert-wbenc'] { height: 38px; opacity: 0.85; }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-certs img { height: 26px; }
   .ds-certs img[src*='cert-wbenc'] { height: 32px; }
 }
@@ -759,7 +772,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-keyrow li { padding-top: 16px; border-top: 1px solid var(--ds-rule-strong); }
 .ds-keyrow .ds-data { display: block; font-size: 15px; overflow-wrap: anywhere; }
 .ds-keyrow .ds-small { display: block; margin-top: 8px; font-size: 13px; }
-@media (min-width: 1024px) { .ds-keyrow .ds-data { font-size: 18px; } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .ds-keyrow .ds-data { font-size: 18px; } }
 @media (min-width: 900px) {
   .ds-keyrow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 }
@@ -806,7 +819,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-founder-story { margin: 0; font-family: var(--ds-text); font-size: clamp(20px, 1.9vw, 26px); font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; color: var(--ds-fg-muted); max-width: 34ch; text-wrap: pretty; }
 .ds-founder-story > span { color: var(--ds-fg); }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-founder { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-founder[data-form='letter'] h2 { grid-column: 1 / span 4; }
   .ds-founder-letter { grid-column: 6 / span 7; }
@@ -926,14 +939,14 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-map-label { font-family: var(--ds-text); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ds-fg); }
 .ds-map-label-faint { font-family: var(--ds-data); font-variant-numeric: tabular-nums slashed-zero; font-size: 19px; letter-spacing: 0.08em; fill: var(--ds-fg-faint); }
 .ds-map-ring { opacity: 0.6; transform-box: fill-box; transform-origin: center; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-map-label { font-size: 15px; }
   .ds-map-label-faint { font-size: 13px; }
 }
 
 /* ---------- The swipe-row meter (People, Capability Why Ares), below 1024px ---------- */
 .ds-steps-meta { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-steps-meta { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
   .ds-steps-meta .ds-data { font-size: 12px; color: var(--ds-fg-faint); }
   .ds-steps-bar { position: relative; flex: 1; height: 1px; background: var(--ds-rule-strong); overflow: hidden; }
@@ -1197,7 +1210,7 @@ html.svc-hold .ds-footer {
 }
 /* Desktop: the bento. Six columns; Divisions.tsx sets each card's span, its order, and
    which outer corners it holds. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-svc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ds-svc-card,
   .ds-svc-card[data-open='true'][data-col='right'] { order: var(--lo); grid-column: span var(--span); }
@@ -1288,7 +1301,7 @@ html.svc-hold .ds-footer {
 @media (min-width: 768px) {
   .ds-svc-stage-tags { margin-left: calc(2.25rem + 8px); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* The axis spans the body columns (5 to 12). */
   .ds-svc-axis { margin-left: calc(100% / 3 + 8px); }
   .ds-svc-stage { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; padding: 28px 0 40px; }
@@ -1298,7 +1311,7 @@ html.svc-hold .ds-footer {
 }
 .ds-svc-process .ds-handoff { margin-top: var(--ds-beat-tight); }
 /* The head's forms on desktop (/services?stagehead=, owner 2026-10-16; Process.tsx). */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-svc-process-head[data-head='head'] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-svc-process-head[data-head='head'] h2 { grid-column: 1 / span 7; }
   .ds-svc-process-head[data-head='head'] .ds-lead { grid-column: 8 / span 5; margin-top: 0; }
@@ -1310,7 +1323,7 @@ html.svc-hold .ds-footer {
    Tapping a number swipes to that stage. */
 .ds-svc-meter { display: none; }
 .ds-svc-next { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-svc-gantt { timeline-scope: --ds-svc-swipe; }
   .ds-svc-meter { display: block; }
   .ds-svc-meter-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
@@ -1392,12 +1405,12 @@ html.svc-hold .ds-footer {
   }
   .ds-svc-next:active .ds-arrow { transform: translateX(3px); }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-svc-stage { flex-basis: 62%; }
 }
 /* Position indicators: tied to the swipe, so they stay on under reduced motion. */
 @supports (animation-timeline: scroll()) {
-  @media (max-width: 1023px) {
+  @media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
     .ds-svc-meter-track span {
       display: block;
       animation: ds-bar linear both;
@@ -1513,7 +1526,7 @@ html[data-cards] .ds-relief-panel {
   .ds-relief-grid { grid-template-columns: 52px repeat(7, minmax(0, 1fr)); gap: 6px; }
   .ds-relief-cell { height: 30px; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-relief-panel { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; padding: 48px; }
   .ds-relief-copy { grid-column: 1 / span 5; }
   .ds-relief-fig { grid-column: 7 / span 6; }
@@ -1528,7 +1541,7 @@ html[data-cards] .ds-relief-panel {
 /* Phones and tablets (the swipe row): short names on smaller tags, so the six take about three
    rows instead of six (owner, 2026-10-16). */
 .ds-svc-sys-short { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-svc-sys { gap: 6px; margin-top: 14px; }
   .ds-svc-sys li { min-height: 30px; padding: 4px 10px 4px 8px; gap: 7px; font-size: 13px; }
   .ds-svc-sys li svg { width: 14px; height: 14px; }
@@ -1664,7 +1677,7 @@ html[data-cards] .ds-relief-panel {
 .ds-heard-answer { margin: 10px 0 0; font-size: 18px; line-height: 1.5; color: var(--ds-fg); max-width: 44ch; }
 .ds-heard-close { margin-top: var(--ds-beat-tight); }
 .ds-heard-close .ds-handoff { margin-top: 0; font-size: 22px; } /* a tad larger (owner, 2026-10-25; was 20) */
-@media (min-width: 1024px) { .ds-heard-close .ds-handoff { font-size: 24px; max-width: none; } } /* one line on desktop */
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .ds-heard-close .ds-handoff { font-size: 24px; max-width: none; } } /* one line on desktop */
 .ds-heard-cta { display: inline-flex; margin-top: 16px; }
 
 /* Waiting (armed, not yet reached): the complaint in muted ink, no line, the answer 12px low. */
@@ -1683,7 +1696,7 @@ html[data-cards] .ds-relief-panel {
 .ds-heard-glow i:nth-child(2) { left: 20%; top: 22%; width: 64%; height: 56%; background: radial-gradient(closest-side, rgb(104 51 22 / 0.29), rgb(89 43 18 / 0.11) 58%, rgb(89 43 18 / 0) 100%); animation: ds-pg-b 29s ease-in-out infinite; }
 .ds-heard-glow i:nth-child(3) { left: 38%; top: 34%; width: 40%; height: 34%; background: radial-gradient(closest-side, rgb(156 86 43 / 0.19), rgb(138 74 35 / 0.06) 60%, rgb(138 74 35 / 0) 100%); animation: ds-pg-c 23s ease-in-out infinite; }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-heard-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-heard-head { grid-column: 1 / span 5; position: sticky; top: calc(var(--ds-header) + 48px); }
   .ds-heard-cards { grid-column: 7 / span 6; }
@@ -1714,7 +1727,7 @@ html[data-cards='glass'] .ds-heard-card {
    live only on the checked and swapped states, so arming never animates backwards. */
 .ds-ab-cred { padding-top: var(--ds-beat-open); }
 .ds-ab-cred-head { display: grid; gap: 20px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-ab-cred-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-ab-cred-head h2 { grid-column: 1 / span 6; }
   .ds-ab-cred-head p { grid-column: 7 / span 6; }
@@ -1787,7 +1800,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
    while the card passes over it, from over the photo's foot by 72px at the start to the photo clear
    below the card (144px) at the end: the officer passes behind the glass and comes out the other side
    as the second officer. An empty block after the card is the room the photo ends in. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-ab-cred[data-anim='phone'] { --plate-h: min(125vw, 58svh); }
   .ds-ab-cred[data-anim='phone'] .ds-ab-cred-frame { display: block; }
   /* A held photo stops at its container's content edge (padding doesn't count), so the room comes
@@ -1813,7 +1826,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 
 /* Desktop, armed: a 260vh stage with a sticky frame; the plate (55%) at the left, the card over
    its right edge by about 15% of its width, so the glass bends the photo. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-ab-cred-card { padding: 24px 28px 18px; }
   .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-stage { height: 260vh; }
   .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-frame { position: sticky; top: var(--ds-header); display: block; height: calc(100vh - var(--ds-header)); }
@@ -1867,7 +1880,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 .ds-cs-hero-grid { display: grid; gap: 28px; padding-top: calc(var(--ds-header) + 28px); }
 /* The place caption (2026-10-12), top right under the nav like About's and the quote page's. */
 .ds-cs-hero-cap { position: absolute; z-index: 1; right: var(--ds-gutter); top: calc(var(--ds-header) + 12px); margin: 0; color: var(--ds-fg); } /* full ink, no shadow (owner, 2026-10-18); the 70% ink fell to 2.8:1 on the sunset */
-@media (min-width: 1024px) { .ds-cs-hero-cap { top: calc(var(--ds-header) + 20px); } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .ds-cs-hero-cap { top: calc(var(--ds-header) + 20px); } }
 /* Phones (below 900px): the copy starts low in the light so the panels show above the
    headline. */
 @media (max-width: 899px) {
@@ -1887,7 +1900,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 }
 /* "Capability Statement." on one line on desktop only (owner, 2026-10-06); it runs a few
    px past the 7-column copy column at 1440, into open space. Below 1024px it wraps. */
-@media (min-width: 1024px) { .ds-cs-hero-copy h1 { white-space: nowrap; } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .ds-cs-hero-copy h1 { white-space: nowrap; } }
 .ds-cs-hero-copy .ds-lead { margin-top: 20px; max-width: 44ch; }
 .ds-cs-hero-copy .ds-actions { margin-top: 28px; }
 .ds-cs-spec { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 24px 0 0; font-size: 12px; color: var(--ds-fg-muted); } /* muted, not faint: it sits on the photo */
@@ -1954,7 +1967,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 
 /* ---------- Shared section head ---------- */
 .ds-cs-head { display: grid; gap: 18px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-cs-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-cs-head h2 { grid-column: 1 / span 6; }
   .ds-cs-head p { grid-column: 7 / span 6; }
@@ -2029,7 +2042,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
   .ds-cs-card-line, .ds-cs-keys, .ds-cs-includes { margin-left: calc(2.25rem + 8px); }
   .ds-cs-includes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* Six tracks, closed cards span two, so a short last row can widen without a hole. */
   .ds-cs-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ds-cs-card { grid-column: span 2; }
@@ -2083,7 +2096,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 .ds-cs-past-list h3 { margin: 0; font-family: var(--ds-text); font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--ds-fg); }
 .ds-cs-past-where { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ds-fg-muted); }
 .ds-cs-past-term { margin: 0; font-size: 13px; color: var(--ds-fg); }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-cs-past-list li { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr); column-gap: 24px; align-items: baseline; }
   .ds-cs-past-term { text-align: right; }
 }
@@ -2123,7 +2136,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 @media (min-width: 768px) {
   .ds-cs-specs div { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 16px; align-items: baseline; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-cs-buy-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-cs-vehicle { grid-column: 1 / span 7; }
   .ds-cs-paths { grid-column: 9 / span 4; }
@@ -2160,7 +2173,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 .ds-cs-thumb img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
 @media (hover: hover) and (pointer: fine) { .ds-cs-thumb:hover { transform: translateY(-4px); } }
 .ds-cs-close-copy .ds-actions { margin-top: 28px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-cs-close { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
   .ds-cs-thumb { grid-column: 1 / span 3; width: 100%; max-width: 260px; }
   .ds-cs-close-copy { grid-column: 5 / span 8; }
@@ -2204,7 +2217,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 /* ---------- The intake (form) and the contact column ---------- */
 .ds-qt-form { display: grid; gap: 48px; min-width: 0; }
 .ds-qt-body { display: grid; gap: var(--ds-beat-tight); padding-block: var(--ds-beat-tight) var(--ds-beat); }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-qt-body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
   .ds-qt-form { grid-column: 1 / span 6; }
   .ds-qt-side { grid-column: 8 / span 5; }
@@ -2502,7 +2515,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   background: radial-gradient(closest-side, rgb(188 111 64 / 0.2), rgb(188 111 64 / 0));
   pointer-events: none;
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-qt-talk::before { left: -10%; right: 0; }
 }
 .ds-qt-phone {
@@ -2545,7 +2558,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 }
 .ds-cr-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: saturate(0.8) brightness(0.72); }
 /* Desktop: the chapel's spires rise behind the headline (owner, 2026-10-09). */
-@media (min-width: 1024px) { .ds-cr-hero img { object-position: 50% 40%; } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .ds-cr-hero img { object-position: 50% 40%; } }
 .ds-cr-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.3) 38%, rgb(0 0 0 / 0) 60%); }
 .ds-cr-hero figcaption { position: absolute; z-index: 1; right: var(--ds-gutter); top: calc(var(--ds-header) + 12px); margin: 0; color: var(--ds-fg); } /* full ink, no shadow, as the Capability caption (owner, 2026-10-18; was 70% ink, 3.5:1) */
 .ds-cr-open-copy { position: relative; margin-top: -4.5rem; }
@@ -2619,7 +2632,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-cr-where { font-size: 15px; color: var(--ds-fg-muted); }
 .ds-cr-apply { grid-column: 1 / -1; }
 .ds-cr-apply .ds-link { display: inline-flex; align-items: center; gap: 6px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-cr-row { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 1fr); column-gap: 24px; padding: 26px 0; }
   .ds-cr-row-head { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: grid; padding: 0 0 12px; border-top: 0; font-family: var(--ds-data); font-variant-numeric: tabular-nums slashed-zero; font-size: 13px; color: var(--ds-fg-faint); }
   .ds-cr-role, .ds-cr-apply { grid-column: auto; }
@@ -2677,7 +2690,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-cr-reasons li[data-active] > .ds-data { color: var(--ds-rust); }
 .ds-cr-reasons h3 { margin: 0 0 6px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--ds-fg); }
 .ds-cr-reasons .ds-small { max-width: 46ch; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-cr-why-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-cr-why-intro h2 { grid-column: 1 / span 5; }
   .ds-cr-why-text { grid-column: 7 / span 6; }
@@ -2717,11 +2730,11 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-cr-apply-side .ds-actions { justify-self: stretch; }
   .ds-cr-apply-side .ds-actions .ds-btn { width: 100%; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-cr-apply .ds-link,
   .ds-cr-proof-email { padding-block: 12px; margin-block: -12px; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-cr-apply-close { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-cr-apply-copy { grid-column: 1 / span 6; }
   .ds-cr-apply-side { grid-column: 7 / span 6; }
@@ -2738,7 +2751,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-loc-actions { margin-top: 32px; }
 /* The service and industry pages' hero: no quote button from 1024px, where the nav carries it (owner,
    2026-11-22). */
-@media (min-width: 1024px) { .ds-mk-role-actions .ds-btn { display: none; } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .ds-mk-role-actions .ds-btn { display: none; } }
 .ds-loc-map { position: relative; margin: 0; max-width: 560px; }
 .ds-loc-map svg { display: block; width: 100%; height: auto; }
 /* The map's words are HTML over the drawing, in CSS pixels, so they hold their size at
@@ -2766,7 +2779,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 }
 .ds-loc-ring { opacity: 0.6; }
 .ds-loc-pulse { opacity: 0; transform-box: fill-box; transform-origin: center; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-loc-open { padding-top: calc(var(--ds-header) + var(--ds-beat)); }
   .ds-loc-open-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
   .ds-loc-open-copy { grid-column: 1 / span 7; }
@@ -2789,7 +2802,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-loc-ledger .ds-ledger-row:has(.ds-ledger-route a) .ds-ledger-route { margin-top: 0; justify-self: end; text-align: right; }
 }
 .ds-loc-routes-inline { display: inline-flex; flex-wrap: wrap; gap: 6px 20px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-loc-license-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-loc-license-head h2 { grid-column: 1 / span 6; }
   .ds-loc-license-head .ds-body { grid-column: 8 / span 5; }
@@ -2989,7 +3002,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 @media (hover: hover) and (pointer: fine) {
   .ds-lg-docs a:hover, .ds-lg-toc a:hover { color: var(--ds-fg); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-lg-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: calc(var(--ds-header) + var(--ds-beat)); }
   .ds-lg-side { grid-column: 1 / span 3; position: sticky; top: calc(var(--ds-header) + 32px); align-self: start; }
   .ds-lg-doc { grid-column: 5 / span 7; }
@@ -3044,7 +3057,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-hero[data-terrain] > .ds-mk-open :is(a, button, summary, input, select, textarea) { pointer-events: auto; }
 .ds-mk-open-copy .ds-lead { margin-top: 24px; max-width: 46ch; }
 .ds-mk-open-copy .ds-actions { margin-top: 32px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-mk-open { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding-top: calc(var(--ds-header) + var(--ds-beat)); }
   .ds-mk-open-copy { grid-column: 1 / span 7; }
   .ds-mk-open .ds-mk-sheet, .ds-mk-open .ds-mk-sheet-wrap { grid-column: 9 / span 4; }
@@ -3111,7 +3124,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    question from inside the box, which clips; the 4px it loses is the line's own leading. */
 .ds-mk-faq-a { overflow: hidden; }
 .ds-mk-faq-list details p { margin: -4px 0 0; padding: 0 0 22px; font-size: 16px; line-height: 1.65; color: var(--ds-fg-muted); max-width: 64ch; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-mk-faq { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-mk-faq-head { grid-column: 1 / span 4; position: sticky; top: calc(var(--ds-header) + 32px); }
   .ds-mk-faq-list { grid-column: 6 / span 7; }
@@ -3126,7 +3139,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 /* The ask: one plain line, the button and the phone, on a strong hairline. */
 .ds-mk-ask { display: grid; gap: 22px; margin-top: var(--ds-beat); padding-top: 28px; border-top: 1px solid var(--ds-rule-strong); }
 .ds-mk-ask-line { margin: 0; font-family: var(--ds-display); font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: var(--ds-fg); max-width: 32ch; text-wrap: balance; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-mk-ask { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
   .ds-mk-ask-line { grid-column: 1 / span 7; }
   .ds-mk-ask .ds-actions { grid-column: 9 / span 4; margin: 0; justify-content: flex-end; }
@@ -3136,7 +3149,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-split { display: grid; gap: 24px; }
 .ds-mk-split > h2 { margin: 0; }
 .ds-mk-prose p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: var(--ds-fg-muted); max-width: 60ch; text-wrap: pretty; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-mk-split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-mk-split > h2 { grid-column: 1 / span 5; }
   .ds-mk-split > :not(h2) { grid-column: 7 / span 6; }
@@ -3154,7 +3167,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 @media (max-width: 767px) {
   .ds-mk-ind-band img { object-position: var(--mk-mpos, var(--mk-pos, 50% 60%)); scale: var(--mk-mzoom, 1); transform-origin: var(--mk-morigin, 50% 50%); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-mk-ind-open { padding-top: calc(var(--ds-header) + var(--ds-beat)); }
   /* The headline on the left, the lead to its right with the call link under it, the pair centered on
      the headline (owner, 2026-11-22: the call link sat alone at the right once the quote button left
@@ -3178,7 +3191,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-post-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ds-fg-faint); }
 .ds-mk-post-meta .ds-data { font-size: 14px; } /* the date in the data face, a step above the category (2026-10-25) */
 .ds-mk-posts .ds-arrow { grid-column: 2; grid-row: 1 / span 3; align-self: center; color: var(--ds-fg-muted); }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-mk-posts a { grid-template-columns: minmax(0, 1fr) 15rem auto; align-items: start; }
   .ds-mk-post-meta { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; padding-top: 4px; }
   .ds-mk-posts .ds-arrow { grid-column: 3; }
@@ -3365,7 +3378,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   mask-composite: intersect;
 }
 .ds-primes-panel > * { position: relative; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-primes-panel::before {
     -webkit-mask-image: linear-gradient(to right, transparent 34%, #000 58%), radial-gradient(ellipse 62% 92% at 74% 50%, #000 42%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 34%, #000 58%), radial-gradient(ellipse 62% 92% at 74% 50%, #000 42%, transparent 100%);
@@ -3408,7 +3421,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   background: var(--qt-chev), linear-gradient(var(--ds-card), var(--ds-card)) padding-box, var(--qt-e) border-box;
 }
 .ds-tm-flow { max-width: 560px; margin: 8px 0 0; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* Under "What the prime gets." in the left column; the sheet spans both rows. */
   .ds-tm-gets > h2 { grid-row: 1; }
   .ds-tm-gets > .ds-mk-sheet { grid-row: 1 / span 2; }
@@ -3481,7 +3494,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    panel with less padding, a narrower diagram, and no proof list. */
 .ds-primes-panel.ds-primes-compact { margin-top: 0; }
 @media (min-width: 768px) { .ds-primes-panel.ds-primes-compact { padding: 32px; } }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* The pipeline in the compact panel (Government, owner 2026-10-15): the copy in 5 columns beside it. */
   .ds-primes-panel.ds-primes-compact[data-form='pipeline'] .ds-primes-copy { grid-column: 1 / span 5; }
 }
@@ -3565,7 +3578,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-np-drop { display: none; }
 
 /* Desktop */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-np { padding: 8px 16px 0; }
   /* Three columns, so the links stay centered whatever the button on the right says. */
   /* The button sits as far from the right edge as the logo from the left (owner, 2026-10-13). */
@@ -3680,11 +3693,11 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-np[data-layout='full'] .ds-np-mobile[data-open] { border-top: 1px solid rgb(255 255 255 / 0.08); }
 .ds-np[data-layout='full'] .ds-np-menu { border-top: 0; padding-top: 26px; padding-bottom: 30px; }
 .ds-np[data-layout='full'] .ds-np-mlist { border-top: 0; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-np[data-layout='full'] .ds-np-actions { margin-right: 0; }
 }
 /* Phones, edge to edge: the open list covers the whole screen, like the old menu sheet. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   /* The open sheet is pinned to all four edges instead of sized in vh units: on Android Chrome the
      address bar hides on scroll and the viewport grows, which left a strip of page uncovered at
      the bottom (owner, 2026-10-13). The header stretches to the bottom; the card fills it. */
@@ -3713,7 +3726,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 /* Phones: 28px to about 33px (owner, 2026-10-13: 2px past the first 112%). */
 .ds-np[data-compact] .ds-np-brand .ds-mark { transform: scale(1.19); transition-delay: 140ms; }
 .ds-np:not([data-compact]) .ds-np-divider { transition-delay: 180ms; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-np[data-compact] .ds-np-wordmark { transform: translateX(-62px) scale(0.35); }
   /* Desktop: 31px to about 39px. */
   .ds-np[data-compact] .ds-np-brand .ds-mark { transform: scale(1.26); }
@@ -3729,7 +3742,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    the line goes; on the way back the button folds into the line and the line goes. The line is at its
    right edge and the button opens out to the left (owner, 2026-10-23). */
 .ds-np-cta-wrap { position: relative; display: inline-flex; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-np[data-home] .ds-np-cta-wrap::before {
     content: '';
     position: absolute;
@@ -3780,7 +3793,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-np-sub-more { gap: 8px !important; font-size: 16px !important; font-weight: 500; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 5px; }
 /* Desktop: the menus always fit, so the card is not a scroll container at all; a stray wheel or
    trackpad swipe over it scrolls the page instead of bouncing the card (owner, 2026-10-13). */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-np-card { overflow: hidden; max-height: none; overscroll-behavior: auto; }
 }
 
@@ -3866,7 +3879,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   /* 15px on top so a two-line name clears the corner dot (375px check, owner 2026-10-16). */
   .ds-pipe-post { margin-top: calc(var(--i) * 18px); padding: 15px 6px 11px 8px; font-size: 13px; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-primes-panel[data-form='pipeline'] { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
   /* The copy sits centered in the panel beside the pipeline (owner, 2026-10-15; it was sticky). */
   .ds-primes-panel[data-form='pipeline'] .ds-primes-copy { grid-column: 1 / span 6; align-self: center; }
@@ -3876,7 +3889,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 /* The page under an open desktop menu (owner, 2026-10-15): light glass, a soft blur with very
    little black, fading in and out with the menu. Desktop only; the phone menu covers the screen. */
 .ds-np-scrim { display: none; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* Frosted like Figma's Glass (owner, 2026-10-15): a heavy blur with the color lifted, a pale
      white frost over very little black, a sheen of light from the top under the nav, and a fine
      grain so it reads as etched glass, not a dimmed screen. (Figma's edge refraction has no CSS
@@ -3995,7 +4008,7 @@ html[data-liquid='true'] .ds-np-card {
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   backdrop-filter: blur(18px) saturate(1.4);
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   html[data-liquid='true'] .ds-np[data-open='true'] .ds-np-card { background: rgb(8 9 11 / 0.82); }
 }
 
@@ -4029,7 +4042,7 @@ html[data-cards='glass'] .ds-pipe :is(.ds-pipe-card, .ds-pipe-post) {
    sits on the bottom of the screen while the menu is open, however short the list above it. The
    open card (which fills the screen) is a column; the menu part grows to fill it and pushes the
    strip to the foot, where it stays stuck (sticky) while a long list scrolls behind it. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-np[data-open='true'] .ds-np-card { display: flex; flex-direction: column; }
   .ds-np[data-open='true'] .ds-np-mobile { flex: 1 0 auto; }
   .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { display: flex; flex-direction: column; }
@@ -4090,7 +4103,7 @@ html[data-cards='glass'] .ds-pipe :is(.ds-pipe-card, .ds-pipe-post) {
 .ds-np-pane-sub { padding-bottom: 36px; }
 /* The open phone menu (owner, 2026-10-15): the logo bar stays at the top, and on a section page the
    Back row stays just under it; everything else scrolls behind them (both solid). */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-np[data-open='true'] .ds-np-row { position: sticky; top: 0; z-index: 3; background: #08090b; box-shadow: 0 1px 0 rgb(255 255 255 / 0.1); }
   .ds-np-backbar {
     position: sticky; top: calc(var(--ds-header) - 1px); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -4185,7 +4198,7 @@ html[data-cards='glass'] .ds-ap-card::after { display: none; }
   .ds-ap-wrap { position: absolute; inset-inline: 0; top: 0; margin: 0; display: flex; justify-content: flex-end; transform: translateY(-26%); }
   .ds-ap-card { width: min(400px, 40%); padding: 26px 28px; }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-ap-head { padding-top: calc(var(--ds-header) + clamp(40px, 7vh, 80px)); }
   .ds-ap-stage { margin-top: clamp(40px, 6vh, 64px); }
   .ds-ap-photo { aspect-ratio: auto; height: clamp(520px, 74svh, 820px); }
@@ -4207,7 +4220,7 @@ html[data-cards='glass'] .ds-ap-card::after { display: none; }
    with its rust tip; each tile lifts, a light runs once round its edge, a shine sweeps across it,
    its line brightens, and its green tag comes up as the line reaches it. Built and still by default
    (no JS, reduced motion); the dim start only applies once the script runs it ([data-live]). */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-primes-panel.ds-primes-compact[data-form='strip'] .ds-primes-copy {
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end;
   }
@@ -4365,7 +4378,7 @@ html[data-cards] .ds-primes-panel {
   pointer-events: none;
 }
 /* Phones and tablets: a smaller wedge, under the diagram at the panel's foot. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-primes-panel::before { right: -40px; bottom: -110px; width: 520px; height: 300px; }
   .ds-primes-panel::after { right: 120px; bottom: 40px; width: 360px; height: 110px; }
 }
@@ -4407,7 +4420,7 @@ html[data-cards] .ds-primes-panel {
   background-size: 160px 160px; opacity: 0.07; mix-blend-mode: overlay;
 }
 /* Phones and tablets: the diagram sits under the copy, so the light stays in the panel's lower part. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-primes-panel > .ds-pglow-css {
     -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.6) 26%, transparent 48%);
     mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.6) 26%, transparent 48%);
@@ -4472,7 +4485,7 @@ html[data-cards] .ds-primes-panel {
      Quote never rides down the screen); nothing fades through it; nothing re-lays out.
    - Transform only, so a phone busy drawing a new page can't stall it. NavPanel holds 'leaving'
      while it closes. The card goes clear on phones; the menu part carries the black. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-np { --np-bar-glass: rgb(8 9 11 / 0.72); --np-bar-blur: blur(24px) saturate(1.3); }
   html[data-liquid='true'] .ds-np { --np-bar-glass: rgb(8 9 11 / 0.42); --np-bar-blur: blur(18px) saturate(1.4); }
   .ds-np-card, .ds-np-mobile { transition: none; }
@@ -4541,12 +4554,12 @@ html[data-cards] .ds-primes-panel {
    is down, then rises into place from the bottom edge of the screen (owner, 2026-11-29: the big
    white button showing from the first frame of the roll was too much). On close it fades as it drops
    toward the bottom, so it is gone before the sheet has lifted far. The sheet clips it. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .ds-np[data-open='true']:not([data-leaving]) .ds-np-mbtns { animation: ds-np-strip-in 380ms cubic-bezier(0.32, 0.72, 0, 1) 300ms both; }
   .ds-np[data-leaving] .ds-np-mbtns { animation: ds-np-strip-out 140ms cubic-bezier(0.32, 0.72, 0, 1) both; }
 }
 @keyframes ds-np-strip-in { from { transform: translateY(100%); } }
 @keyframes ds-np-strip-out { to { opacity: 0; transform: translateY(40%); } }
-@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce), (max-width: 1199px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
   .ds-np-mobile > .ds-np-drop-inner, .ds-np-mbtns, .ds-np-row, .ds-np-row::after { animation: none !important; }
 }

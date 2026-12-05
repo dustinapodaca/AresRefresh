@@ -152,7 +152,7 @@
 }
 .cc-certs { font-size: 13px; letter-spacing: 0.06em; color: rgb(255 255 255 / 0.6); }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .cx-hero { min-height: 0; padding-bottom: 72px; }
   .cx-hero-grid { grid-template-columns: 1fr; }
   .cx-hero-photo::after { background: linear-gradient(180deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.6) 75%, #000 100%); }

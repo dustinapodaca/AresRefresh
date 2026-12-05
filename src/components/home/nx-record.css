@@ -228,7 +228,7 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   padding-top: 0;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .nx-rec-head h2, .nx-rec-lead { grid-column: 1 / -1; }
   .nx-rec-copy, .nx-rec-viz { grid-column: 1 / -1; }
   .nx-rec-num { font-size: clamp(88px, 26vw, 160px); }

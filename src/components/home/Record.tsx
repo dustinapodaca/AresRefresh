@@ -3,6 +3,7 @@ import Arrow from '../Arrow';
 import { INDEED_REVIEWS } from '../careers/data';
 import { readIn, useScene, words, SCRUB } from './engine';
 import './nx-record.css';
+import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
 // 01 The record (home-flora, 2026-10-20): "Proof you can see." Each of the three figures gets a
 // whole screen and a diagram drawn only from its own number, never a count we don't have:
@@ -152,7 +153,7 @@ export default function Record() {
     const mm = gsap.matchMedia();
     // Pinned at every width where motion runs (phones and tablets too since 2026-10-25, owner; they
     // had the three stacked): about a screen per figure on desktop, a little less on a phone.
-    mm.add({ wide: '(min-width: 1024px)', narrow: '(max-width: 1023px)' }, (ctx) => {
+    mm.add({ wide: DESKTOP, narrow: BELOW_DESKTOP }, (ctx) => {
       const narrow = !!ctx.conditions?.narrow;
       root.dataset.pin = 'on';
       // Narrow screens: every slide's words take the tallest one's height, so the three line up.

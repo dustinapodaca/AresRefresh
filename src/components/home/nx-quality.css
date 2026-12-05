@@ -84,7 +84,7 @@
 .nx-q-fact dd { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: var(--ds-fg); }
 .nx-q-fact dd.ds-data { font-size: 18px; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .nx-q-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Stacked in rows, each fact sits midway between its line and the next one's (owner, 2026-10-23:
      it was 16px above and 6px below, close to the line under it). */
@@ -97,7 +97,7 @@
 }
 
 /* ------------------------------------------------ Motion: the photo becomes the spec sheet */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* A touch less room above (owner, 2026-12-04): 32px under the beat. */
   html[data-nx-motion='on'] .nx-quality { padding-top: calc(var(--ds-beat) - 32px); }
   html[data-nx-motion='on'] .nx-q-stage {

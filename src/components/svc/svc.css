@@ -136,12 +136,12 @@
   .sv-hero-node a:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), 0 14px 34px rgb(0 0 0 / 0.5), 0 0 0 4px rgb(188 111 64 / 0.12); transform: translateY(-2px); }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .sv-hero-node { position: absolute; left: var(--x); top: var(--y); width: clamp(196px, 15vw, 236px); z-index: 2; }
   /* Right-hand nodes are placed by their right edge, so they never run off the canvas. */
   .sv-hero-node:nth-child(n + 4) { left: auto; right: calc(100% - var(--x) - clamp(196px, 15vw, 236px)); }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-hero-stage { display: block; min-height: 0; padding-bottom: 56px; }
   .sv-hero-copy { margin: 24px auto 0; }
   .sv-hero-wires { display: none; }
@@ -222,7 +222,7 @@
 }
 /* Desktop (owner, 2026-10-23): the nodes are the site's dark glass, as plain CSS frost (a moderate
    blur, a light color lift), not the Chrome-only liquid filter, so it stays light on the GPU. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .sv-hero-node a {
     background: var(--ds-glass-wash, linear-gradient(180deg, rgb(0 0 0 / 0.52), rgb(0 0 0 / 0.4) 55%, rgb(0 0 0 / 0.32)));
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
@@ -230,7 +230,7 @@
     box-shadow: inset 0 0 0 1px var(--ds-glass-edge, rgb(255 255 255 / 0.1)), var(--ds-glass-top, inset 0 1px 0 rgb(255 255 255 / 0.14)), 0 12px 36px rgb(0 0 0 / 0.28);
   }
 }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine), (min-width: 1200px) and (hover: hover) and (pointer: fine) {
   .sv-hero-node a:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24), var(--ds-glass-top, inset 0 1px 0 rgb(255 255 255 / 0.14)), 0 12px 36px rgb(0 0 0 / 0.32), 0 0 0 4px rgb(188 111 64 / 0.12); }
 }
 .sv-hero-wires path[data-w] { stroke: rgb(255 255 255 / 0.3); }
@@ -298,7 +298,7 @@
   .sv-photo-drift { animation: none !important; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-hero-stage { padding-top: calc(var(--ds-header) + 56px); }
   .sv-photo-shade {
     background: linear-gradient(180deg, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.35) 30%, rgb(0 0 0 / 0.55) 60%, #000 100%);
@@ -313,7 +313,7 @@
 /* The hold (desktop, motion on): an empty block after the stage gives the hero 90vh more to scroll,
    and the stage sticks while the aperture closes. Sticky, not a pinned spacer, so the opener is
    never interrupted. (Padding wouldn't do: sticky stays inside the parent's content box.) */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   html[data-nx-motion='on'] .sv-hero-hold { height: 90vh; }
   html[data-nx-motion='on'] .sv-hero-stage { position: sticky; top: 0; }
 }
@@ -381,7 +381,7 @@
 }
 
 /* Narrow desktops (1024 to 1279px): the lead fits between the side nodes (it ran under 02 and 05). */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (orientation: landscape) and (max-width: 1279px), (min-width: 1200px) and (max-width: 1279px) {
   .sv-hero-lead { max-width: 36ch; }
 }
 

@@ -5,6 +5,7 @@ import { readIn, useScene, words, SCRUB } from './engine';
 import PanCue from './PanCue';
 import { cssPanSupported, frames, panCue, panRange, panSheet, placeCue } from '../../lib/stickyPan';
 import './nx-prime.css';
+import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
 // For prime contractors (home-flora, 2026-10-20): the prime, Ares, and the three posts as cards with
 // black label tabs, joined by wires; the three proof points sit as small notes beside the card they
@@ -73,7 +74,7 @@ export default function Prime() {
     const canvas = root.querySelector<HTMLElement>('.nx-prime-canvas')!;
 
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    mm.add(DESKTOP, () => {
       const paths = () => gsap.utils.toArray<SVGPathElement>('.nx-pw', canvas);
       const order = ['prime', 'ares', 'post-0', 'post-1', 'post-2'];
       const nodes = order.map((k) => canvas.querySelector<HTMLElement>(`[data-node="${k}"]`)!);
@@ -132,7 +133,7 @@ export default function Prime() {
     // Phones and tablets (owner, 2026-10-25; was a rail drawing down one column): the cards sit in a
     // row on a rail, the row holds the screen and slides sideways with the scroll, and each card and
     // the note under it light as they reach the reading line. Scrubbed, so scrolling back rewinds it.
-    mm.add('(max-width: 1023px)', () => {
+    mm.add(BELOW_DESKTOP, () => {
       const view = root.querySelector<HTMLElement>('.nx-prime-view')!;
       const frame = root.querySelector<HTMLElement>('.nx-prime-frame')!;
       frame.dataset.hpan = 'on';

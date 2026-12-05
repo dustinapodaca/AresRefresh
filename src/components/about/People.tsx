@@ -3,6 +3,7 @@ import Arrow from '../Arrow';
 import { INDEED_REVIEWS } from '../careers/data';
 import { STANDARDS } from './data';
 import { responsive } from '../../lib/responsive';
+import { DESKTOP } from '../../lib/ranges';
 
 const n2 = (i: number) => String(i + 1).padStart(2, '0');
 // Desktop: the share of the stage at which each row checks (owner, 2026-10-18). Row 03 also
@@ -50,7 +51,7 @@ export default function People() {
   useEffect(() => {
     const root = ref.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const desktop = window.matchMedia('(min-width: 1024px)').matches;
+    const desktop = window.matchMedia(DESKTOP).matches;
     if (!desktop) {
       const mid = window.innerHeight / 2;
       root.querySelectorAll<HTMLElement>('.ds-ab-cred-row').forEach((row) => {

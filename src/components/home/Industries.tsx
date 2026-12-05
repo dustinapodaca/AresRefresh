@@ -6,6 +6,7 @@ import { Brief, N } from './industryBrief';
 import { responsive } from '../../lib/responsive';
 import { readIn, useScene, words, SCRUB, scrollToY } from './engine';
 import './nx-industries.css';
+import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
 // Phones and tablets (owner, 2026-10-22: the stacked list ran too long): a swipe deck, loaded on
 // its own below 1024px so desktop never fetches its motion library.
@@ -51,7 +52,7 @@ export default function Industries() {
     // Not in the prerender (2026-10-22): its snapshot is narrower than 1024px, so the deck mounted
     // and its script and stylesheet were baked into index.html for every visitor, render-blocking.
     if (navigator.webdriver) return;
-    const mq = window.matchMedia('(max-width: 1023px)');
+    const mq = window.matchMedia(BELOW_DESKTOP);
     const on = () => setDeck(mq.matches);
     on();
     mq.addEventListener('change', on);
@@ -63,7 +64,7 @@ export default function Industries() {
     readIn(engine, root.querySelector('.nx-ind-title'));
 
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    mm.add(DESKTOP, () => {
       const scene = root.querySelector<HTMLElement>('.nx-ind-scene')!;
       const shots = gsap.utils.toArray<HTMLElement>('.nx-ind-shot', scene);
       const imgs = shots.map((s) => s.querySelector('img')!);

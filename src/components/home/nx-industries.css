@@ -20,7 +20,7 @@
   max-width: 40ch;
 }
 /* 20px on desktop, like the hero lead (owner, 2026-11-22; was 17px there too). */
-@media (min-width: 1024px) { .nx-ind-lead { font-size: 20px; } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .nx-ind-lead { font-size: 20px; } }
 /* The all-services link under the lead (owner: phones and tablets 2026-10-22, desktop 2026-10-23). */
 .nx-ind-head .nx-ind-all { grid-column: 9 / span 4; justify-self: start; font-size: 15px; }
 
@@ -60,7 +60,7 @@
 .nx-ind-item-name a { color: inherit; text-decoration: none; }
 .nx-ind-item-name a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .nx-ind-title, .nx-ind-lead { grid-column: 1 / -1; }
   .nx-ind-head .nx-ind-all { grid-column: 1 / -1; }
   .nx-ind-photo, .nx-ind-copy { grid-column: 1 / -1; }
@@ -72,7 +72,7 @@
 /* ------------------------------------------------ The scene */
 .nx-ind-scene { display: none; }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   html[data-nx-motion='on'] .nx-ind-static { display: none; }
   html[data-nx-motion='on'] .nx-ind-scene {
     display: block;
@@ -266,7 +266,7 @@
    gap with a margin instead (local to this section). */
 
 /* Desktop list: the photo rides beside its brief (sticky), taller, so the row has no dead space. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .nx-ind-photo {
     position: sticky;
     top: calc(var(--ds-header) + 24px);

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Arrow from '../Arrow';
 import { CAREERS_EMAIL, INDEED_REVIEWS, REASONS, ROLES, applyHref } from './data';
 import { responsive } from '../../lib/responsive';
+import { BELOW_DESKTOP } from '../../lib/ranges';
 
 // 01 Roles: a quiet table on hairlines (Runway and Linear's open roles on Mobbin). Each
 // Apply opens an email with the role in the subject.
@@ -73,7 +74,7 @@ export function Why() {
       // the screen, so the line is the middle of the open area beneath it.
       let line = window.innerHeight / 2;
       const lens = document.querySelector<HTMLElement>('.ds-cr-lens');
-      if (lens && window.matchMedia('(max-width: 1023px)').matches) {
+      if (lens && window.matchMedia(BELOW_DESKTOP).matches) {
         // Where the photo ends once it is stuck, so the first reason waits for it too.
         const stuckBottom = parseFloat(getComputedStyle(lens).top) + lens.offsetHeight;
         line = (stuckBottom + window.innerHeight) / 2;

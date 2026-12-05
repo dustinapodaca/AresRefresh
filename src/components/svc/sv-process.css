@@ -114,7 +114,7 @@
 
 /* The scroll-drawn wire (phones and tablets, with the engine): hidden until armed. */
 .sv-pr-rail { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-pr-track { position: relative; }
   .sv-pr[data-arm='true'] .sv-pr-stages::before { background: rgb(255 255 255 / 0.12); box-shadow: none; }
   .sv-pr[data-arm='true'] .sv-pr-rail { display: block; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; z-index: 1; pointer-events: none; }
@@ -136,17 +136,17 @@
   .sv-pr[data-done='true'] .sv-pr-handoff { opacity: 1; }
   .sv-pr[data-arm='true'] .sv-pr-node[data-lit='true'] .sv-pr-syslist li::before { background: var(--ds-rust); box-shadow: 0 0 8px rgb(188 111 64 / 0.6); transition-delay: calc(0.35s + var(--k) * 0.09s); }
 }
-@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce), (max-width: 1199px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
   .sv-pr-rail { display: none !important; }
 }
 
 /* Desktop without the engine: the four as a row. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .sv-pr-stages { padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .sv-pr-stages::before, .sv-pr-node::before { display: none; }
   .sv-pr-syslist { grid-template-columns: 1fr; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-pr-title, .sv-pr-intro { grid-column: 1 / -1; }
   .sv-pr-handoff { padding-left: calc(var(--ds-edge) + 30px); }
 }
@@ -157,7 +157,7 @@
 }
 
 /* ------------------------------------------------ The canvas (desktop, with motion) */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   html[data-nx-motion='on'] .sv-pr-view {
     position: relative;
     height: 100vh;
@@ -296,7 +296,7 @@
    under the row. Each stage is an open column, no box: its number, its title, its paragraph, under
    one hairline across the row that fills rust as you read (after the editorial step rows of Craft
    Agency and Trawelt on Mobbin; no glows, tip, or keyword triplets, the AI-tells pass). */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-pr[data-hpan='on'] .sv-pr-stick { display: flex; flex-direction: column; }
   /* Where scroll-driven animations run (SvProcess.tsx, lib/stickyPan.ts): the frame holds by sticky
      over a runway as long as the pan; the slide and the fill run on this view timeline. */
@@ -392,7 +392,7 @@
    (owner, 2026-10-25): the number and the stage's keys in a pure black tab across the card's top,
    white Inter, the keys fainter at the right; the card under it pure black with the glass edge. The
    tab draws its sides and top; the card's own top edge is the line between them. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .sv-pr-bar {
     margin: 0;
     padding: 8px 22px 9px;
@@ -418,7 +418,7 @@
 /* Phones and tablets: the systems list in the owner's order (2026-10-25): card readers, visitor
    management, gate and dock controls, intercoms and radios, CCTV, alarm panels (desktop keeps the
    satellites' order). */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   /* --o: the place each reads in, for the fall-in stagger (2026-10-26). */
   .sv-pr-syslist li:nth-child(1) { order: 1; --o: 0; }
   .sv-pr-syslist li:nth-child(3) { order: 2; --o: 1; }
@@ -432,14 +432,14 @@
    320x568 and 375x548): the systems take their short names, one line each, so stage 03 fits whole.
    Elsewhere the full names. */
 .sv-pr-sys-short { display: none; }
-@media (max-width: 1023px) and (max-height: 619px), (max-width: 339px) {
+@media (max-width: 1023px) and (max-height: 619px), (max-width: 1199px) and (orientation: portrait) and (max-height: 619px), (max-width: 339px) {
   .sv-pr-sys-long { display: none; }
   .sv-pr-sys-short { display: inline; }
 }
 /* The same short screens with motion: the held frame a step tighter (owner, 2026-12-04), so Guard
    training's list ends inside the window and the Scroll cue has room under stages 01 and 02. The
    stage a little wider, so each short name takes one line. */
-@media (max-width: 1023px) and (max-height: 619px), (max-width: 339px) {
+@media (max-width: 1023px) and (max-height: 619px), (max-width: 1199px) and (orientation: portrait) and (max-height: 619px), (max-width: 339px) {
   .sv-pr[data-hpan='on'] .sv-pr-title { font-size: clamp(32px, 10.4vw, 40px); }
   .sv-pr[data-hpan='on'] .sv-pr-view { margin-top: 16px; }
   .sv-pr[data-hpan='on'] .sv-pr-stages { padding-top: 18px; gap: 24px; }

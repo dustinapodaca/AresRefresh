@@ -5,6 +5,7 @@ import { readIn, useScene, words, SCRUB } from '../home/engine';
 import PanCue from '../home/PanCue';
 import { cssPanSupported, panCue, panRange, panSheet, placeCue } from '../../lib/stickyPan';
 import './sv-process.css';
+import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
 // 03 Process, "The workflow canvas" (home-flora, 2026-10-22), after FLORA's workflow canvas (media
 // nodes with a label bar, joined by curved wires on a dot grid). The four stages are four large
@@ -84,7 +85,7 @@ export default function SvProcess() {
     // tops fills rust to a reading line (62% across); each stage comes up as the line reaches it.
     // No card boxes, glows, or tip (AI-tells pass, owner 2026-10-25). Scrubbed, so it reverses on the
     // way up. The stacked list stays the resolved default.
-    mm.add('(max-width: 1023px)', () => {
+    mm.add(BELOW_DESKTOP, () => {
       const { gsap, ScrollTrigger } = engine;
       const view = root.querySelector<HTMLElement>('.sv-pr-view')!;
       const track = root.querySelector<HTMLElement>('.sv-pr-track')!;
@@ -306,7 +307,7 @@ export default function SvProcess() {
         ScrollTrigger.refresh();
       };
     });
-    mm.add('(min-width: 1024px)', () => {
+    mm.add(DESKTOP, () => {
       const { gsap, ScrollTrigger } = engine;
       const view = root.querySelector<HTMLElement>('.sv-pr-view')!;
       const track = root.querySelector<HTMLElement>('.sv-pr-track')!;

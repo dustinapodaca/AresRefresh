@@ -5,6 +5,7 @@ import PhoneIcon from '../PhoneIcon';
 import { responsive } from '../../lib/responsive';
 import { useScene, SCRUB } from '../home/engine';
 import './sv-close.css';
+import { DESKTOP } from '../../lib/ranges';
 
 // The close on /services-next (home-flora, 2026-10-22), after FLORA's last screen: one two-tone
 // line with the actions beside it ("A new medium needs a new canvas."), then a band like FLORA's
@@ -26,7 +27,7 @@ export default function SvClose() {
 
   useScene(ref, ({ gsap }, root) => {
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    mm.add(DESKTOP, () => {
       const band = root.querySelector('.sv-close-band');
       gsap.fromTo(
         root.querySelector('.sv-close-photo'),

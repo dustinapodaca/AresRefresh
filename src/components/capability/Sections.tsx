@@ -10,6 +10,7 @@ import { responsive } from '../../lib/responsive';
 import CopyButton from './CopyButton';
 import { ROLE_PAGES, capabilityFor } from '../market/roles';
 import { RouteRow } from '../market/parts';
+import { DESKTOP } from '../../lib/ranges';
 
 const n2 = (i: number) => String(i + 1).padStart(2, '0');
 
@@ -29,7 +30,7 @@ const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
 function useCols() {
   const [cols, setCols] = useState(1);
   useLayoutEffect(() => {
-    const wide = window.matchMedia('(min-width: 1024px)');
+    const wide = window.matchMedia(DESKTOP);
     const mid = window.matchMedia('(min-width: 768px)');
     const sync = () => setCols(wide.matches ? 3 : mid.matches ? 2 : 1);
     sync();

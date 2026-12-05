@@ -176,12 +176,12 @@ html[data-terrain='live'] .nx-hero-still { display: none; }
   max-width: 44ch;
 }
 /* A tad bigger on desktop (owner, 2026-11-22; was 18px there too). */
-@media (min-width: 1024px) { .nx-hero-lead { font-size: 20px; } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .nx-hero-lead { font-size: 20px; } }
 .nx-hero-actions { grid-column: 8 / span 5; display: flex; gap: 22px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
 .nx-hero-call { display: inline-flex; align-items: center; gap: 8px; font-family: var(--ds-data); font-variant-numeric: tabular-nums slashed-zero; font-size: 15.75px; }
 .nx-hero-call .ds-phone-icon { width: 18px; height: 18px; }
 /* Desktop (owner, 2026-10-23): the phone number first, then the quote button at the far right. */
-@media (min-width: 1024px) { .nx-hero-call { order: -1; } }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) { .nx-hero-call { order: -1; } }
 /* Beside the 14px button, capitals matched (1.125x; owner, 2026-11-22); over .ds-link's 15px. */
 a.nx-hero-call { font-size: 15.75px; }
 .nx-hero-proof {
@@ -267,7 +267,7 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
 .nx-hero[data-arm='true'][data-in='done'] .nx-hero-light,
 .nx-hero[data-arm='true'][data-in='done'] .nx-hero-lift { opacity: 1; transform: none; transition: none; animation: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .nx-hero-lead { grid-column: 1 / -1; }
   .nx-hero-actions { grid-column: 1 / -1; justify-content: flex-start; }
   .nx-hero-proof { grid-template-columns: 1fr; gap: 10px; }
@@ -358,7 +358,7 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
    row's lowest text, never more than 48px up, and hidden where that band is too short (placeCue).
    Phones and tablets, motion only. */
 .nx-pan-cue { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   html[data-nx-motion='on'] .nx-pan-cue {
     display: block;
     position: fixed;

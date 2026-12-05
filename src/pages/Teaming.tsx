@@ -10,6 +10,7 @@ import { PDF_URL } from '../components/capability/data';
 import { motionAllowed } from '../components/home/engine';
 import { responsive } from '../lib/responsive';
 import '../components/teaming/tb.css';
+import { DESKTOP } from '../lib/ranges';
 
 // Teaming and subcontracting, "Your contract, our officers" (owner, 2026-10-26: the second of two
 // forms from the teaming-previews bundle, live at /teaming in place of the market-parts page). The page
@@ -294,7 +295,7 @@ function Steps() {
     const el = ref.current;
     if (!el || !motionAllowed()) return;
     const steps = Array.from(el.querySelectorAll<HTMLElement>('.tb-step'));
-    const across = window.matchMedia('(min-width: 1024px)');
+    const across = window.matchMedia(DESKTOP);
     el.dataset.live = 'true';
     let raf = 0;
     const update = () => {

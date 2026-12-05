@@ -102,7 +102,7 @@
   opacity: 0;
   pointer-events: none;
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .nx-cv-cue { display: none; }
 }
 .nx-cv-svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -142,7 +142,7 @@
   70%, 100% { stroke-opacity: 0; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .nx-cv-title, .nx-cv-lead { grid-column: 1 / -1; }
   /* Phones and tablets: the lead under the headline, then the map, then the regions. */
   .nx-cv-body { display: flex; flex-direction: column; gap: 40px; align-items: stretch; margin-top: 24px; }

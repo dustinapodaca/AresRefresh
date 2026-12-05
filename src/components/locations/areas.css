@@ -4,8 +4,8 @@
 .ds-sa-open { padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
 .ds-sa-open-grid { display: grid; gap: 40px; }
 .ds-sa-open-copy .ds-lead { margin-top: 24px; max-width: 46ch; }
-.ds-sa-map { max-width: none; }
-@media (min-width: 1024px) {
+.ds-loc-map.ds-sa-map { max-width: none; } /* beats .ds-loc-map's 560px (dossier.css loads later; 2026-12-05) */
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-sa-open { padding-top: calc(var(--ds-header) + var(--ds-beat)); }
   .ds-sa-open-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
   .ds-sa-open-copy { grid-column: 1 / span 5; }
@@ -158,7 +158,7 @@
 /* Licensing, city by city: one ruled table; phones stack each row (city over its two lines). */
 .ds-sa-rules { padding-top: var(--ds-beat); }
 .ds-sa-rules-head { display: grid; gap: 20px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-sa-rules-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-sa-rules-head h2 { grid-column: 1 / span 6; }
   .ds-sa-rules-head .ds-body { grid-column: 8 / span 5; }

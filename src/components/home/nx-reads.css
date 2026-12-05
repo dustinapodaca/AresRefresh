@@ -115,7 +115,7 @@
 
 /* Tablets: the head stacks, the three keep their row with the plate over the title as a short 3:1
    band (the Insights index's phone band), so the strip stays low. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .nx-reads-title { grid-column: 1 / span 9; }
   .nx-reads-line { grid-column: 1 / span 9; }
   .nx-reads-all { grid-column: 10 / -1; }

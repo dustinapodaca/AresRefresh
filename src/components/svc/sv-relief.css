@@ -196,7 +196,7 @@
 }
 @keyframes sv-rl-swap { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-rl-copy, .sv-rl-card { grid-column: 1 / -1; }
 }
 @media (max-width: 599px) {

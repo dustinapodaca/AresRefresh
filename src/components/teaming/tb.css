@@ -173,7 +173,7 @@
 .tb-credit-label { order: 2; margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--ds-fg-muted); }
 /* Desktop (owner, 2026-11-30): each number and its label centered in its column, so the three sit
    centered in the page between their dividers. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .tb-credit > div, .tb-credit > div + div { align-items: center; text-align: center; padding-left: 24px; padding-right: 24px; }
 }
 .tb-more { margin: clamp(40px, 5vw, 64px) 0 0; border-top: 1px solid var(--tb-edge-2); }
@@ -239,7 +239,7 @@
 }
 
 /* ------------------------------------------------------------- Tablets and phones */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .tb-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tb-row-photo { grid-row: span 2; }
   .tb-steps { grid-template-columns: 1fr; gap: 28px; padding-left: 28px; }

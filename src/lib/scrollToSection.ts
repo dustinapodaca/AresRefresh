@@ -2,6 +2,7 @@
 // (its top plus its own padding, so the heading, not the empty space above it) a set gap below
 // the nav and, below 1200px, the running head. Every rail, table of contents, and "#" link
 // uses this, so every page lands the same way.
+import { DESKTOP } from './ranges';
 
 const reduceMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +17,7 @@ export function sectionY(el: HTMLElement): number {
   const header = document.querySelector<HTMLElement>('[data-site-header]')?.offsetHeight ?? 0;
   // The running head shows below 1200px once the reader is past the opening.
   const runhead = document.querySelector('.ds-runhead') && window.innerWidth < 1200 ? px(getComputedStyle(root).getPropertyValue('--ds-runhead')) : 0;
-  const gap = window.innerWidth >= 1024 ? 32 : 24;
+  const gap = window.matchMedia(DESKTOP).matches ? 32 : 24;
   // Sections land on their content (inside their top padding); a card or row lands on itself.
   const pad = el.tagName === 'SECTION' ? px(getComputedStyle(el).paddingTop) : 0;
   // The layout position (offsetTop ignores transforms, so a scroll-driven transform mid-run

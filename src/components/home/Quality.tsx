@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { responsive } from '../../lib/responsive';
 import { readIn, useScene, SCRUB } from './engine';
 import './nx-quality.css';
+import { DESKTOP } from '../../lib/ranges';
 
 // 03 Quality (home-flora, 2026-10-20): the photo becomes the spec sheet. The patrol vehicles sit
 // inside the headline as a word-sized image, "Quality [photo] over quantity."; scrolling holds the
@@ -46,7 +47,7 @@ export default function Quality() {
     // above it read as empty for too long), finishing at the middle like the others.
     readIn(e, root.querySelector('.nx-q-title'), 'top bottom', 'top 50%');
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    mm.add(DESKTOP, () => {
       const stage = root.querySelector<HTMLElement>('.nx-q-stage')!;
       const title = root.querySelector<HTMLElement>('.nx-q-title')!;
       const slot = root.querySelector<HTMLElement>('.nx-q-slot')!;

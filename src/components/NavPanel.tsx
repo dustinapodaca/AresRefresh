@@ -5,6 +5,7 @@ import PhoneIcon from './PhoneIcon';
 import { ROLE_PAGES, capabilityFor } from './market/roles';
 import { INDUSTRY_PAGES } from './market/industries';
 import { responsive } from '../lib/responsive';
+import { DESKTOP } from '../lib/ranges';
 
 // The panel nav (owner, 2026-10-13; from a 21st.dev "navbar2" the owner picked, rebuilt for this
 // site: Vite and React Router instead of Next.js, CSS instead of motion, the site's own thin
@@ -532,7 +533,7 @@ export default function NavPanel() {
     }
     if (!wasOpen.current) return;
     wasOpen.current = false;
-    const quick = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(min-width: 1024px)').matches;
+    const quick = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia(DESKTOP).matches;
     if (!quick) setLeaving(true);
     const t = window.setTimeout(() => {
       setLeaving(false);
@@ -599,7 +600,7 @@ export default function NavPanel() {
   useEffect(() => {
     // Desktop only (2026-10-22): phones and tablets never show these menus, and fetched about
     // 700 KB of photos on every page for them; their own menu loads its photos as it opens.
-    if (!window.matchMedia('(min-width: 1024px)').matches) return;
+    if (!window.matchMedia(DESKTOP).matches) return;
     let t = 0;
     const warm = () => {
       t = window.setTimeout(() => {

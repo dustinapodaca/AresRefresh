@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { scrollToSection } from '../lib/scrollToSection';
+import { BELOW_DESKTOP } from '../lib/ranges';
 
 // How clicks move around the site (owner, 2026-10-09).
 // - Same-page "#" links glide to their section (src/lib/scrollToSection.ts).
@@ -64,7 +65,7 @@ export default function SmoothAnchors() {
       // Between the policy pages on phones and tablets, no transition at all (owner,
       // 2026-10-09): the documents switch in place.
       const POLICIES = ['/privacy', '/terms', '/accessibility'];
-      if (POLICIES.includes(location.pathname) && POLICIES.includes(url.pathname) && window.matchMedia('(max-width: 1023px)').matches) {
+      if (POLICIES.includes(location.pathname) && POLICIES.includes(url.pathname) && window.matchMedia(BELOW_DESKTOP).matches) {
         const root = document.documentElement;
         root.setAttribute('data-nav-quiet', '');
         navigate(to);
@@ -84,7 +85,7 @@ export default function SmoothAnchors() {
 
       // Phones and tablets use the View Transition (smooth while a phone renders); desktop
       // keeps the soft CSS fade the owner prefers there (2026-10-09), set by ScrollToTop.
-      if (canTransition && !reduceMotion() && window.matchMedia('(max-width: 1023px)').matches) {
+      if (canTransition && !reduceMotion() && window.matchMedia(BELOW_DESKTOP).matches) {
         // While it runs, the CSS fade stands down (it still covers back and forward).
         const root = document.documentElement;
         root.setAttribute('data-vt-running', '');

@@ -249,7 +249,7 @@
   .svs-panel { padding: 22px 20px 20px; }
   .svs-name { font-size: 19px; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .svs-title, .svs-lead { grid-column: 1 / -1; }
   .svs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -302,13 +302,13 @@
    cut the visitor log's last row and the keys at the foot. From 1024 to 1199 the 4:5 is a floor, not a limit: a panel grows to
    hold its example (a row of panels keeps one height). Below 1100 the Armed and Access rows take the
    small phones' compact form, since the panel is as narrow as a phone's card. 1200 and up unchanged. */
-@media (min-width: 1024px) and (max-width: 1199px) {
+@media (min-width: 1024px) and (orientation: landscape) and (max-width: 1199px) {
   /* The 4:5 height as a floor, from the grid's width (a clipped box won't grow past aspect-ratio). */
   .svs-grid { container-type: inline-size; }
   .svs-panel { aspect-ratio: auto; min-height: calc((100cqi - 32px) * 5 / 12); }
   .svs-demo { min-height: auto; }
 }
-@media (min-width: 1024px) and (max-width: 1099px) {
+@media (min-width: 1024px) and (orientation: landscape) and (max-width: 1099px) {
   .svs-q, .svs-r, .svs-v { padding-left: 8px; padding-right: 8px; }
   .svs-q li, .svs-v li { gap: 6px; }
   .svs-q-who i { display: none; }

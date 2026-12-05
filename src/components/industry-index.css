@@ -1,6 +1,6 @@
 /* The industry name row above the phone swipe rows (IndustryIndex.tsx; owner, 2026-10-26). */
 .ds-ind-index { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   /* Three across, two down, every name the same size and evenly spaced (owner, 2026-10-26). */
   .ds-ind-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; margin: 0 0 22px; }
   .ds-ind-index-name {
@@ -26,7 +26,7 @@
   .ds-ind-index-name[aria-current='true'] { color: var(--ds-fg); box-shadow: inset 0 0 0 1px var(--ds-fg); }
   .ds-ind-index-name:focus-visible { outline: 2px solid var(--ds-rust); outline-offset: 2px; }
 }
-@media (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+@media (max-width: 1023px) and (hover: hover) and (pointer: fine), (max-width: 1199px) and (orientation: portrait) and (hover: hover) and (pointer: fine) {
   .ds-ind-index-name:hover { color: var(--ds-fg); }
 }
 @media (prefers-reduced-motion: reduce) {

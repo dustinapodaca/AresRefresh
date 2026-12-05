@@ -8,6 +8,7 @@ import { INDUSTRY_PAGES } from '../market/industries';
 import { responsive } from '../../lib/responsive';
 import { readIn, useScene, words, SCRUB } from '../home/engine';
 import './sv-industries.css';
+import { DESKTOP } from '../../lib/ranges';
 
 // 02 Industries (home-flora, 2026-10-22; redrawn 2026-10-25, owner: the AI-tells pass, after the
 // industry rows of Dropbox and Beside on Mobbin). The six industries in the owner's order, in a row that
@@ -145,7 +146,7 @@ export default function SvIndustries() {
     readIn(engine, root.querySelector('.sv-ind-title'));
     const { gsap } = engine;
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    mm.add(DESKTOP, () => {
       gsap.fromTo(
         root.querySelector('.sv-ind-drift'),
         { x: 140 },

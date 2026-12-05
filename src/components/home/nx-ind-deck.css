@@ -5,7 +5,7 @@
 
 .nx-dk { display: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   /* The list stays until the deck has drawn (it loads after the page), so the prerender and pages
      without JavaScript keep every industry. */
   .nx-ind:has(.nx-dk) .nx-ind-static { display: none; }
@@ -17,7 +17,7 @@
     --card: min(80vw, 420px);
   }
 }
-@media (min-width: 600px) and (max-width: 1023px) {
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
   .nx-dk { --card: 46vw; }
 }
 
