@@ -177,6 +177,13 @@
   .cc-foot { padding-top: 16px; }
   .cc-gsa { width: 26px; height: 26px; }
 }
+/* The smallest phones (2026-12-04): at 320 the UEI and the GSA MAS number ended in an ellipsis. Under
+   360px each takes the card's width (the first and third fields), and the shorter fields pair up beside
+   them (dense), so every identifier shows whole. */
+@media (max-width: 359px) {
+  .cc:not(.cc-compact) .cc-fields { grid-auto-flow: row dense; }
+  .cc:not(.cc-compact) .cc-field:is(:nth-child(1), :nth-child(3)) { grid-column: 1 / -1; }
+}
 
 /* ------------------------------------------------------- Document layout */
 .cx-doc {
@@ -594,6 +601,8 @@ a.cx-path { text-decoration: underline; text-decoration-color: rgb(255 255 255 /
   /* The GSA mark at the tile's top right (owner, 2026-10-23: it was hidden on phones). */
   .cx-group:first-of-type .cx-ledger-row { position: relative; }
   .cx-group:first-of-type .cx-ledger-row dt .cx-mark { position: absolute; top: 14px; right: 14px; width: auto; }
+  /* Its label wraps short of the mark (2026-12-04: at 320 "GSA Multiple Award Schedule" ran under it). */
+  .cx-group:first-of-type .cx-ledger-row:has(.cx-mark) dt { padding-right: 52px; }
   .cx-group:first-of-type .cx-id { font-size: 15px; }
   .cx-group:first-of-type .cx-id .ds-data { font-size: inherit; } /* tiles: mono labels over mono values */
   .cx-group:first-of-type .cx-id-note { font-size: 13px !important; }

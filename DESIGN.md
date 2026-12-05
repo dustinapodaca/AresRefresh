@@ -1205,7 +1205,9 @@ tilt and one fade-up per block (`data-rv`, once).
 - **05 Codes and certifications.** "All data matches our SAM.gov registration." Three groups (Codes and
   registration, Certifications, Licensing) as ledgers: the mark, label, value (copy where useful), note.
   Marks are white silhouettes in a 56px slot with the label 32px past it; the square GSA mark keeps its
-  colors at 40px. Phones: the first group as two-column tiles, the GSA mark at its tile's top right.
+  colors at 40px. Phones: the first group as two-column tiles, the GSA mark at its tile's top right, its label
+  wrapping short of it (2026-12-04). Under 360px the company card's UEI and GSA MAS fields take the card's
+  width so neither ends in an ellipsis.
 
 ### Teaming page ("Your contract, our officers", live since 2026-10-26, owner)
 The second of two forms in the owner's teaming-previews bundle (the first, "The teaming sheet", read
