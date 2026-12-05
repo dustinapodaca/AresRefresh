@@ -65,6 +65,8 @@
 .nx-odo { display: inline-block; height: 1em; overflow: hidden; }
 .nx-odo-strip { display: flex; flex-direction: column; transform: translateY(-75%); }
 .nx-odo-strip > span { display: block; height: 1em; line-height: 1; }
+/* The resolved figure (no odometer): one digit set as the strip's last cell. */
+.nx-odo-still { line-height: 1; }
 /* Each column is as wide as the digit it lands on, so a face whose digits differ in width (owner,
    2026-10-25) leaves no gap after a narrow 1; the digits it rolls through only show while rolling. */
 .nx-odo-strip > span:not(:last-child) { width: 0; white-space: nowrap; }

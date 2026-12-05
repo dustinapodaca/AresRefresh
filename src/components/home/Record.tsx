@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 import Arrow from '../Arrow';
 import { INDEED_REVIEWS } from '../careers/data';
-import { readIn, useScene, words, SCRUB } from './engine';
+import { readIn, useScene, useSplitWords, words, SCRUB } from './engine';
 import './nx-record.css';
 import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
@@ -58,6 +58,26 @@ function Figure({ figure }: { figure: string }) {
   // The value's own part rolls; a denominator ("/45", "/5") stays put and reads quieter.
   const [own, denom] = figure.split('/');
   const chars = own.split('');
+  // Plain text where the engine doesn't run (2026-12-05, as the headlines): the static HTML read the
+  // figure, then every digit each odometer rolls through ("<1%<4321%"). The odometers after hydration.
+  const roll = useSplitWords();
+  if (!roll)
+    return (
+      <p className="nx-rec-num">
+        <span className="nx-rec-digits">
+          {chars.map((c, i) =>
+            /\d/.test(c) ? (
+              // eslint-disable-next-line react/no-array-index-key
+              <span key={i} className="nx-odo nx-odo-still">{c}</span>
+            ) : (
+              // eslint-disable-next-line react/no-array-index-key
+              <span key={i} className="nx-rec-sym">{c}</span>
+            ),
+          )}
+          {denom && <span className="nx-rec-denom">/{denom}</span>}
+        </span>
+      </p>
+    );
   return (
     <p className="nx-rec-num">
       <span className="nx-sr">{figure}</span>

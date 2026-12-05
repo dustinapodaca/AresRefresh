@@ -58,14 +58,15 @@ export function Seo({ path, noindex = false }: Props) {
           description: meta.description,
           url,
           provider: { '@id': `${HOST}/#localbusiness` },
-          // The cities, then the state itself, since the pages say anywhere in Colorado (2026-12-05).
+          // The cities, then the state itself where the page says anywhere in Colorado (2026-12-05). A
+          // city page (/locations/<city>) names its city alone.
           areaServed: [
             ...(meta.areaServed ?? []).map((city) => ({
               '@type': 'City',
               name: city,
               containedInPlace: { '@type': 'State', name: 'Colorado' },
             })),
-            { '@type': 'State', name: 'Colorado' },
+            ...(path.startsWith('/locations/') ? [] : [{ '@type': 'State', name: 'Colorado' }]),
           ],
         }
       : null;

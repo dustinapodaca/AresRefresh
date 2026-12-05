@@ -1447,8 +1447,7 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
 - **Article:** crumbs ending on the topic (Home / Insights / Buying security, the topic a link to the
   filtered index; the JSON-LD trail unchanged), the headline, and the byline (owner, 2026-11-27, after
   Quartz, Uxcel, Matter, and Substack on Mobbin; was one mono run of topic, dates, time, and author):
-  on a hairline, "By Dustin Apodaca" (15px, the name in ink, to /about since 2026-12-05, owner; it went to
-  LinkedIn, which stays in the author's JSON-LD) over the post date and
+  on a hairline, "By Dustin Apodaca ↗" (15px, the name in ink, to LinkedIn) over the post date and
   "Updated <date>" (14px, ink faint, a middle dot between), and "N min read" (about 230 words a
   minute) at the right, level with the dates. No labels, text face only. Phones: "<date> · N min
   read", then "Updated <date>" on its own line. Then, where the article has one, the short answer (owner,

@@ -59,7 +59,8 @@ export default function InsightPage() {
       name: 'Dustin Apodaca',
       jobTitle: 'Business Development & Technology Manager',
       worksFor: { '@id': `${HOST}/#organization` },
-      url: `${HOST}/about`,
+      // His LinkedIn, the page about him (2026-12-05: About is the company's and doesn't mention him).
+      url: AUTHOR_LINKEDIN,
       sameAs: [AUTHOR_LINKEDIN],
     },
     publisher: { '@id': `${HOST}/#localbusiness` },
@@ -99,9 +100,10 @@ export default function InsightPage() {
             <div className="ds-in-byline-who">
               <p>
                 By{' '}
-                {/* To the About page (owner, 2026-12-05: the author tied to the company); LinkedIn stays
-                    in the Person's sameAs. */}
-                <Link to="/about" className="ds-link">Dustin Apodaca</Link>
+                <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer" className="ds-link" aria-label="Dustin Apodaca on LinkedIn (new tab)">
+                  Dustin Apodaca
+                  <Arrow external size={12} />
+                </a>
               </p>
               <p className="ds-in-byline-when">
                 <time dateTime={a.date}>{a.dateLabel}</time>

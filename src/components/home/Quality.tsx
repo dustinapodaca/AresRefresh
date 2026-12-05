@@ -38,6 +38,13 @@ const CALLOUTS: { chip: [number, number]; point: [number, number] }[] = [
   { chip: [0.56, 0.42], point: [0.534, 0.742] }, // Post training: the door mark
 ];
 
+// The photo's 480px copy, for the word-sized slot in the headline.
+const SLOT_SRC = (() => {
+  const r = responsive(PHOTO);
+  const m = r.srcSet?.match(/(\S+) 480w/);
+  return m ? m[1] : r.src;
+})();
+
 export default function Quality() {
   const ref = useRef<HTMLElement>(null);
   const split = useSplitWords();
@@ -174,8 +181,10 @@ export default function Quality() {
           {split ? <span className="nx-w" aria-hidden="true">Quality</span> : 'Quality'}{' '}
           <span className="nx-q-slot" aria-hidden="true">
             {/* 1.9em of the headline, which sets at the Statement's clamp(48px, 8.4vw, 150px)
-                (measured 2026-10-22): 92px to 285px wide. */}
-            <img {...responsive(PHOTO, '(max-width: 575px) 92px, (min-width: 1786px) 285px, 16vw')} alt="Ares patrol vehicles" loading="lazy" decoding="async" />
+                (measured 2026-10-22): 92px to 285px wide. A background, not an <img> (2026-12-05): an
+                image's alt inside the h2 read as words of the headline ("Quality Ares patrol vehicles over
+                quantity"), and an empty alt is what Bing flags. The 480px copy is enough for 285px. */}
+            <span className="nx-q-slot-img" style={{ backgroundImage: `url(${SLOT_SRC})` }} />
           </span>{' '}
           {split ? (
             <>
