@@ -120,7 +120,9 @@ export default function Hero() {
       const title = root.querySelector<HTMLElement>('.nx-hero-title')!;
       const copy = root.querySelector<HTMLElement>('.nx-hero-copy')!;
       if (window.innerWidth >= 600) {
-        if (window.matchMedia(TABLET).matches) fitTablet(stage, mask, title, copy);
+        // Not in an automated browser (the prerender's 800px window would bake its sizes into the
+        // static page for every screen; without the script the CSS sizes stand in).
+        if (window.matchMedia(TABLET).matches && !navigator.webdriver) fitTablet(stage, mask, title, copy);
         return;
       }
       const svh = svhNow();
