@@ -967,7 +967,10 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   one word at the top, a small working example of the post in the middle (a qualification card, a
   patrol round, a visitor log, an escort plan, a patrol route, a relief week; no "Example" label and no status lines under the escort plan or patrol route (owner, 2026-10-25); running
   only in view, still under reduced motion), and the service's name (a link to its page), line, and
-  keys at the foot. Desktop three by two; phones a swipe row with the shared swipe controls under it (below). On phones
+  keys at the foot. Desktop three by two; phones a swipe row with the shared swipe controls under it (below).
+  From 1024 to 1199 wide (2026-12-05: at 1024 to about 1100 the examples ran over the titles) the 4:5 panel is a
+  floor, not a limit, so a panel grows to hold its example, and below 1100 the Armed and Access rows take the
+  small phones' compact form. On phones
   (owner, 2026-10-25) the six are one height with the text at the foot of every card and each piece
   centered between the header and the text (at least 20px and 24px clear), and each piece waits at its start until its card is
   swiped in (most of it on screen), then runs; it pauses when swiped away and picks up where it was.
