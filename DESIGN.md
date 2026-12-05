@@ -599,7 +599,11 @@ and `nx-*.css` (class prefix `nx-`).
   moment arrives. Phones and tablets pin the same way since 2026-10-25 (owner; they had the three stacked), about 80% of a
   screen per figure, everything a step smaller so each figure, its lines, and its diagram fit one screen
   (checked at 390 by 664, Safari with its bars showing); 64px from the lead to the meter (owner, 2026-10-26; was about 136), and no bottom padding once pinned, since the frame ends on its own room (owner, 2026-10-26: about 245px from the last diagram to 02's headline, was 310). The resolved page: the three stacked, every
-  diagram built.
+  diagram built. Tablets pinned (2026-12-05): one column flush left under the headline and meter (the
+  figure and its lines had been centered), the lines at 17px in a 40rem column, the figure sized by the
+  height too (`min(21vw, 15svh)`, up to 176px), and the diagrams no wider than 36rem so the squares stay
+  near the desktop's size; on tall upright tablets (1000px and taller) the diagrams go deeper in a 24rem
+  column (the hundred 10 by 10, the criteria 9 by 5, thicker bars), so an iPad Pro held upright is filled.
 - **02 Industries:** "The sites we protect." and its lead. Desktop with motion (1024px and up):
   the scene pins for about 80% of a screen per industry in the owner's order (Government & Defense;
   Commercial & Retail; Critical & High-Liability Sites; Institutional & Community; Construction,

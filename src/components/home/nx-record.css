@@ -268,6 +268,36 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   .nx-record[data-pin='on'] .nx-bar { height: 14px; }
 }
 
+/* Tablets, pinned (2026-12-05; 600px up to the desktop forms): one column flush left under the headline
+   and the meter (the figure and its lines were centered while the diagram ran flush left), the lines in
+   a reading measure, the diagram no wider than 36rem so its squares stay near the desktop's size (at the
+   full width of an iPad they grew to about 48px), and the figure sized by the height as well. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx-record[data-pin='on'] .nx-rec-moment { align-items: flex-start; }
+  .nx-record[data-pin='on'] .nx-rec-copy { max-width: 40rem; }
+  .nx-record[data-pin='on'] .nx-rec-viz { width: min(100%, 40rem); }
+  .nx-record[data-pin='on'] :is(.nx-rec-grid, .nx-rec-bars) { max-width: 36rem; }
+  .nx-record[data-pin='on'] .nx-rec-num { font-size: clamp(72px, min(21vw, 15svh), 176px); }
+  .nx-record[data-pin='on'] .nx-rec-line { font-size: 17px; max-width: 46ch; }
+  .nx-record[data-pin='on'] .nx-rec-grid { gap: 5px; }
+  .nx-record[data-pin='on'] .nx-rec-bars { gap: 10px; }
+  .nx-record[data-pin='on'] .nx-bar { height: 18px; }
+  .nx-record[data-pin='on'] .nx-rec-tabs { font-size: 14px; letter-spacing: 0; }
+  .nx-record[data-pin='on'] .nx-rec-tab { padding-left: 10px; }
+}
+/* Tall upright tablets (iPad mini, Air, Pro): room for deeper diagrams in one 24rem column, the hundred
+   as the desktop's 10 by 10 field, the 45 criteria 9 by 5, the five bars a step thicker, so the three
+   come out near one height. */
+@media (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 1000px) {
+  .nx-record[data-pin='on'] :is(.nx-rec-grid, .nx-rec-bars) { max-width: 24rem; }
+  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='criteria'] { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .nx-record[data-pin='on'] .nx-rec-grid { gap: 6px; }
+  .nx-record[data-pin='on'] .nx-rec-bars { gap: 16px; }
+  .nx-record[data-pin='on'] .nx-bar { height: 28px; }
+  .nx-record[data-pin='on'] .nx-rec-moment { gap: clamp(32px, 4svh, 56px); }
+}
+
 /* The meter's short label (owner, 2026-12-04): under 334px wide "Client rating" reads "Rating". */
 .nx-rec-tab-short { display: none; }
 @media (max-width: 333px) {
