@@ -87,6 +87,45 @@ export default function Hero() {
   // The light comes up with the land (owner, 2026-12-01: it started before the terrain drew, so the
   // hero hung for a moment and then flowed): where the terrain runs, the load-in starts on its first
   // frame, or 900ms after the terrain is mounted if that hasn't come; with the still, at once.
+  // Short phones (owner, 2026-12-04): where the headline and the foot of the first screen don't both fit
+  // (an iPhone SE in Safari, small Androids), the proof row moves just under the first screen and the
+  // stage fits the window (no 600px floor). Portrait phones only; measured on layout, not on screen, so
+  // the load-in's lift and the fly-in's zoom don't count; again once the fonts are in and when the width
+  // changes.
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const fit = () => {
+      delete root.dataset.short;
+      if (window.innerWidth >= 600) return;
+      const stage = root.querySelector<HTMLElement>('.nx-hero-stage')!;
+      const mask = root.querySelector<HTMLElement>('.nx-hero-mask')!;
+      const title = root.querySelector<HTMLElement>('.nx-hero-title')!;
+      const copy = root.querySelector<HTMLElement>('.nx-hero-copy')!;
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
+      document.body.appendChild(probe);
+      const svh = probe.offsetHeight;
+      probe.remove();
+      const titleFoot = mask.offsetTop + title.offsetTop + title.offsetHeight;
+      if (copy.offsetTop - titleFoot < 24 || stage.offsetHeight > svh + 1) root.dataset.short = 'true';
+    };
+    fit();
+    let alive = true;
+    void document.fonts?.ready.then(() => alive && fit());
+    let w = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === w) return;
+      w = window.innerWidth;
+      fit();
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      alive = false;
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
+
   const started = useRef(false);
   const doneTimer = useRef(0);
   const begin = useCallback(() => {
@@ -336,6 +375,20 @@ export default function Hero() {
           Scroll
         </p>
       </div>
+      {/* On short phones only (data-short, above): the same proof row, just under the first screen. */}
+      <ul className="nx-hero-proof nx-hero-proof-below" aria-label="Proof">
+        <li>
+          {/* The GSA mark (owner, 2026-10-23): the official logo, cropped to its square, 96px for 3x screens. */}
+          <img className="nx-hero-gsa" src="/images/gsa-mark.webp" alt="GSA" width={16} height={16} decoding="async" />
+          <span>GSA MAS</span>{' '}
+          <a href={GSA_ELIBRARY} target="_blank" rel="noopener noreferrer" className="ds-data">
+            47QSMS25D009Q
+            <Arrow external size={12} />
+          </a>
+        </li>
+        <li>Minority woman-owned (WOSB, WBENC, M/WBE)</li>
+        <li>Licensed city by city across Colorado</li>
+      </ul>
     </section>
   );
 }

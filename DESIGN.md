@@ -543,7 +543,9 @@ and `nx-*.css` (class prefix `nx-`).
   right; owner, 2026-10-23) (the phone link hidden on phones, owner 2026-10-22: the nav's
   handset carries it), then the proof row (the GSA mark in white, 16px, then GSA MAS 47QSMS25D009Q to eLibrary;
   Minority woman-owned (WOSB, WBENC, M/WBE: Denver's certification, owner 2026-10-23); Licensed city by city across Colorado, since 2026-11-22) on white/14%
-  hairlines, one column below 1024px; a vertical mono "Scroll" cue at the top right at every width (phones and tablets too
+  hairlines, one column below 1024px (on short phones, where the headline and this foot don't both fit, the
+  proof row moves just under the first screen, which then fits the window: an iPhone SE in Safari, small
+  Androids; owner, 2026-12-04; `data-short` in `Hero.tsx`); a vertical mono "Scroll" cue at the top right at every width (phones and tablets too
   since 2026-10-22, owner), fading out over the first 160px of scroll.
   Load-in where motion runs: the light comes up inside the letters (1.8s) and the copy rises 18px
   after it (0.9s, from 0.9s). Build first, then move (owner, 2026-12-02): every scroll scene on Home builds in one go while the hero

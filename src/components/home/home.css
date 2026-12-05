@@ -273,6 +273,14 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
   .nx-hero-proof { grid-template-columns: 1fr; gap: 10px; }
   .nx-hero-proof li { padding-top: 8px; font-size: 14px; }
 }
+/* Short phones (owner, 2026-12-04; Hero.tsx sets data-short): the proof row moves just under the first
+   screen, which fits the window. */
+.nx-hero-proof-below { display: none; }
+@media (max-width: 599px) {
+  .nx-hero[data-short='true'] .nx-hero-stage { min-height: 0; }
+  .nx-hero[data-short='true'] .nx-hero-copy .nx-hero-proof { display: none; }
+  .nx-hero[data-short='true'] .nx-hero-proof-below { display: grid; margin: 24px var(--ds-edge) 0; }
+}
 /* Phones (owner, 2026-10-22): no phone number under the lead; the nav's handset is the call link. */
 @media (max-width: 767px) {
   .nx-hero-actions .nx-hero-call { display: none; }
