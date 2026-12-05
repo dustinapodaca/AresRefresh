@@ -1,198 +1,198 @@
 {
   "/": {
-    "hash": "56111953cc55d34bd3db8a94f247979cd8a1567d",
+    "hash": "355784c023844f20ded155af14c4fad34b44bd50",
     "date": "2026-12-05"
   },
   "/about": {
-    "hash": "5b97268ef6d29f2a71c31a7fbd6cb6149a81e81a",
-    "date": "2026-11-23"
+    "hash": "3bd6f412ed385a2fc9c99aa0c7f4fb2c2ef1e7fa",
+    "date": "2026-12-05"
   },
   "/services": {
-    "hash": "881e56ab983ad4ea6fb8396b2dacb4a78a9f78bc",
+    "hash": "98e5c1187e6ff73c3b1244fc540a08f8ba3443d7",
     "date": "2026-12-05"
   },
   "/capability-statement": {
-    "hash": "91fe31b0f65d3873778a9b6c5be949649f5bb29e",
-    "date": "2026-11-23"
+    "hash": "35178267883fcf939c5a745a3ce1096b545c945b",
+    "date": "2026-12-05"
   },
   "/careers": {
-    "hash": "1f01ff0409b165a21031d6e6233c20a080bbbb3c",
-    "date": "2026-12-02"
+    "hash": "c375d58f6e52a5f76817187966f9fbe57c19c8d4",
+    "date": "2026-12-05"
   },
   "/contact": {
-    "hash": "69fd082e156211bbb61b5714b29a2bbc97145428",
-    "date": "2026-11-28"
+    "hash": "46d7a08c319dd96bc32788c4b7e23babe45e17a6",
+    "date": "2026-12-05"
   },
   "/teaming": {
-    "hash": "e828a3752cb1d721aad1f273a855e8bc7f36b5cb",
-    "date": "2026-11-30"
+    "hash": "e391b1e67897be9304e4d981eb6732fde5f2cef3",
+    "date": "2026-12-05"
   },
   "/locations": {
-    "hash": "e5f9983d66a9a472b5d5fad1baada2c5eac78c60",
-    "date": "2026-11-23"
+    "hash": "e6192c0dbc9b2b3acf5606f4d5a438192dc674b5",
+    "date": "2026-12-05"
   },
   "/locations/colorado-springs": {
-    "hash": "4bd84233352d7a12bd12896def45ff82dc7969fc",
-    "date": "2026-12-02"
+    "hash": "b1e9f8d260cd45cfa9989f5268c544a896b95993",
+    "date": "2026-12-05"
   },
   "/locations/denver": {
-    "hash": "15ec1024f7ff97cc1c99a4461cc109420643b65a",
-    "date": "2026-12-02"
+    "hash": "f2054835e808dc9a103116a78310cb31deba1881",
+    "date": "2026-12-05"
   },
   "/locations/pueblo": {
-    "hash": "358c5689e7a4b865ee453cdded013294a271fe61",
-    "date": "2026-12-02"
+    "hash": "588b94150d48cf81e008faa2e96ef9d3034053b1",
+    "date": "2026-12-05"
   },
   "/locations/grand-junction": {
-    "hash": "8d45f6a95af0f3bfeb1ee64f8fa0f00c72e83b4e",
-    "date": "2026-11-30"
+    "hash": "ec1caef2e7a9db46cb4d6937970357b61c063e87",
+    "date": "2026-12-05"
   },
   "/locations/glenwood-springs": {
-    "hash": "4996aae8c7d63a6ba327caea37fe272f66c26788",
-    "date": "2026-11-23"
+    "hash": "b96dda2b2422e66fa18fb23983750559baf06ece",
+    "date": "2026-12-05"
   },
   "/locations/montrose": {
-    "hash": "9205bf0ffd2b3a0b57f4ffbb0e68aac62fd83474",
-    "date": "2026-11-23"
+    "hash": "f2f95c80f2de443e01074f5f3a77eb19ac669287",
+    "date": "2026-12-05"
   },
   "/locations/durango": {
-    "hash": "b94e4939a48498aee1a257f3398e5ef357788f99",
-    "date": "2026-11-23"
+    "hash": "af5af3af6173d1a3e34056d19ebf8de559d65504",
+    "date": "2026-12-05"
   },
   "/locations/alamosa": {
-    "hash": "e405b76b4ac6ebb89edeea1e4f181984d5458328",
-    "date": "2026-11-23"
+    "hash": "03b94ea61c185b63fe0b47fede88a567949569a4",
+    "date": "2026-12-05"
   },
   "/locations/fort-collins": {
-    "hash": "12b2f747d083890e7ae1746442540fae0130fa7b",
-    "date": "2026-12-02"
+    "hash": "687596c14ee4856e59ca5c19c069c08dc712ef6c",
+    "date": "2026-12-05"
   },
   "/locations/trinidad": {
-    "hash": "d07e4c2d84294af782ff8805271406522c2088a5",
-    "date": "2026-11-23"
+    "hash": "b325caa13a1ea108f771e2e7095fb65cac988f35",
+    "date": "2026-12-05"
   },
   "/privacy": {
-    "hash": "756a37d1696f687007df3b619a9dc99e29e09650",
-    "date": "2026-11-23"
+    "hash": "32ac7b896137526f664f926d7ae294559b7014ec",
+    "date": "2026-12-05"
   },
   "/terms": {
-    "hash": "5fd7ed7b6768b1be862826f0941407e5611d5100",
-    "date": "2026-11-23"
+    "hash": "8ef96b0e83c50373224ca96beeeb8302f0e303bc",
+    "date": "2026-12-05"
   },
   "/accessibility": {
-    "hash": "f51a11bbe976a97b4ae4f410706b83ad4adbfbd5",
-    "date": "2026-11-23"
+    "hash": "f9603d77d096adfbfd540604e7e357c7b679d6f9",
+    "date": "2026-12-05"
   },
   "/services/armed-security-officers": {
-    "hash": "375aa601e63f5acf1d267464e43cb6b66a65d238",
-    "date": "2026-11-30"
+    "hash": "aaeae1ecc14008c9c88f5d11d715ce855929279c",
+    "date": "2026-12-05"
   },
   "/services/unarmed-security-officers": {
-    "hash": "f14def1da5d7622cf63f39941ad6f64a4c2e0b0d",
-    "date": "2026-11-30"
+    "hash": "db541127bfd1d01e1bd58192468c7c9f41f7ca85",
+    "date": "2026-12-05"
   },
   "/services/access-control": {
-    "hash": "1109f6d66756ad5bd6371452cfe54f716242e357",
-    "date": "2026-12-02"
+    "hash": "c589768d98167b3d1f95971844c50a1f9e846a24",
+    "date": "2026-12-05"
   },
   "/services/restricted-area-escort": {
-    "hash": "8739d82b649169963b4ef63cc895e026627c633d",
-    "date": "2026-12-02"
+    "hash": "b34ab2f4f71bad25c8a23285d07ec99d48353ec2",
+    "date": "2026-12-05"
   },
   "/services/mobile-patrol": {
-    "hash": "1da4a605f377597c6e71c4bd23263ec4196a1b2e",
-    "date": "2026-11-23"
+    "hash": "064139a60575f7fdf77b600ac55b63e6a919aab1",
+    "date": "2026-12-05"
   },
   "/services/relief-surge-coverage": {
-    "hash": "b60a20dfaea88540001f4acb371b8366c5c4dde2",
-    "date": "2026-11-23"
+    "hash": "208ed0f22b01913ec4cb6207d9e56311ac1fe130",
+    "date": "2026-12-05"
   },
   "/industries/government-defense": {
-    "hash": "ccaf0c885c5671583ea0ecdac1f4acee45dae383",
-    "date": "2026-12-02"
+    "hash": "e368ec2ace16d3118ecd6990ee6eeca520728888",
+    "date": "2026-12-05"
   },
   "/industries/commercial-property": {
-    "hash": "075964049d34f800a6bd26ac80856a93fd832ca9",
-    "date": "2026-11-23"
+    "hash": "658be38e74a41e194bd0923fce5041fe107177bc",
+    "date": "2026-12-05"
   },
   "/industries/critical-infrastructure": {
-    "hash": "b958595e9bc802024620f604d95d66e0b916b307",
-    "date": "2026-12-02"
+    "hash": "6defb0fdadec606521c4aeab92f5121cb1de7b70",
+    "date": "2026-12-05"
   },
   "/industries/institutional-community": {
-    "hash": "83b72a3bf1400606fd9ffa71bb0f29e2475ea705",
-    "date": "2026-11-23"
+    "hash": "0bf8d2977ecb00f134b3a8d46d05d6f942042ca7",
+    "date": "2026-12-05"
   },
   "/industries/construction-industrial": {
-    "hash": "3cda12bb05317ae4974d8b7061a2a940a8d99e75",
-    "date": "2026-11-23"
+    "hash": "23dbf23488eac64c8676a5bb1b1e8eb4ec665da5",
+    "date": "2026-12-05"
   },
   "/industries/airport-transportation": {
-    "hash": "c5fc862ef01dec961dae498e47c5b6c9d3454fd9",
-    "date": "2026-11-23"
+    "hash": "927e50bc0387d99c55e6129e2dd2fd7a9fb0f685",
+    "date": "2026-12-05"
   },
   "/insights": {
-    "hash": "ca1fb5672970ec4e2d95729fde14d295e7e3e219",
-    "date": "2026-12-04"
+    "hash": "2fed4d2518f421b564405d9f672993b4f04d0f3c",
+    "date": "2026-12-05"
   },
   "/insights/switching-security-companies": {
-    "hash": "27137efac6f7e73a8bb57477c50a72dbff0d3f61",
-    "date": "2026-11-30"
+    "hash": "2f7f40d210fe1358716bf55b29cf741c1e0e1d0d",
+    "date": "2026-12-05"
   },
   "/insights/what-does-an-access-control-officer-do": {
-    "hash": "61dfe88540d9c8e94aebb28e42ea98be30947290",
-    "date": "2026-12-02"
+    "hash": "3a3b3b6c1d4c308c94e83fe529b538d188e699fc",
+    "date": "2026-12-05"
   },
   "/insights/what-primes-look-for-security-subcontractor": {
-    "hash": "7508b018711ad2b5736888cc9fbea3b77794de57",
-    "date": "2026-12-04"
+    "hash": "41e9262be9540eaf074443f76ebee2b6789957de",
+    "date": "2026-12-05"
   },
   "/insights/contractor-escorts-military-bases": {
-    "hash": "ca6b92d3a1279020636300b0b52a27eb053395c8",
-    "date": "2026-12-04"
+    "hash": "95acd388cdcd8ee1e855a82538d372daf7c07dc7",
+    "date": "2026-12-05"
   },
   "/insights/how-to-choose-a-security-company-colorado": {
-    "hash": "9804354a87107aa15023af43756c2f01335e85a4",
-    "date": "2026-12-02"
+    "hash": "2cc0b65db1ede176bbc72b5fcf5da8f24053da8f",
+    "date": "2026-12-05"
   },
   "/insights/security-guard-cost-colorado": {
-    "hash": "d6ca6ae054044cd49b45db68b4772412d20f83f9",
-    "date": "2026-11-30"
+    "hash": "9b0f64e4ab4d7856a8d57c1b71ee9ec3251142d5",
+    "date": "2026-12-05"
   },
   "/insights/relief-surge-coverage": {
-    "hash": "e5f6cef58b4e6a462fee953bbe77d3ebe2f81003",
-    "date": "2026-11-30"
+    "hash": "ebddcf4e70d54490891e49d9373874731a86cafb",
+    "date": "2026-12-05"
   },
   "/insights/armed-or-unarmed-security": {
-    "hash": "2946484d275b3231ce13954b04a08c63b8ed93e7",
-    "date": "2026-12-02"
+    "hash": "37f84c51176318f6bace22378e03950b2cc08c9d",
+    "date": "2026-12-05"
   },
   "/insights/what-is-a-post-order": {
-    "hash": "33d278d1580d9f9cfd872c5a387aff8e3a74e210",
-    "date": "2026-12-02"
+    "hash": "74c2f26a3557062a2825d373001baefa80174999",
+    "date": "2026-12-05"
   },
   "/insights/construction-site-security": {
-    "hash": "3b08d3a283681207e141fd069c6dc5888204896a",
-    "date": "2026-11-30"
+    "hash": "915624c7930248bfde98d557347364b9582ce0d6",
+    "date": "2026-12-05"
   },
   "/insights/buying-security-through-gsa": {
-    "hash": "6316f10730d483e9163a3144c6ed6bebdbdf2d96",
-    "date": "2026-12-04"
+    "hash": "e2ff496b9befe08548d1562a26eebea094cde5bd",
+    "date": "2026-12-05"
   },
   "/insights/colorado-security-licensing": {
-    "hash": "53d153ddbb4419128df22d36cc4605fea7b83142",
-    "date": "2026-12-04"
+    "hash": "2e35b5ce07c5c899fecc85ebe68d15296f355530",
+    "date": "2026-12-05"
   },
   "/careers/colorado-springs": {
-    "hash": "99662d9c535dd112084a312b365397f7c373746d",
-    "date": "2026-12-02"
+    "hash": "efa26acef3563d0f0026b97c4580ba98f6e3eb20",
+    "date": "2026-12-05"
   },
   "/careers/denver": {
-    "hash": "66b61de13a2f305d008a43de392df179aa1daa85",
-    "date": "2026-12-02"
+    "hash": "ca2c1d29129759ee5c15bc24ffbcfdfc955bef94",
+    "date": "2026-12-05"
   },
   "/careers/pueblo": {
-    "hash": "03133e307617b4f6edf17319d900f0bc8ac95975",
-    "date": "2026-12-02"
+    "hash": "8910c210d15cec78cb3d2d72a631bd695592fe99",
+    "date": "2026-12-05"
   }
 }
