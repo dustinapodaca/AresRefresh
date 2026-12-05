@@ -267,3 +267,10 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   .nx-record[data-pin='on'] .nx-rec-bars { gap: 8px; }
   .nx-record[data-pin='on'] .nx-bar { height: 14px; }
 }
+
+/* The meter's short label (owner, 2026-12-04): under 334px wide "Client rating" reads "Rating". */
+.nx-rec-tab-short { display: none; }
+@media (max-width: 333px) {
+  .nx-rec-tab-long { display: none; }
+  .nx-rec-tab-short { display: inline; }
+}

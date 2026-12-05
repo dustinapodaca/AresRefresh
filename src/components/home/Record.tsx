@@ -15,6 +15,7 @@ import './nx-record.css';
 // The three proofs (owner, 2026-10-06 to 2026-10-18).
 const VALUES: {
   name: string;
+  short?: string; // the meter's label under 334px wide (owner, 2026-12-04)
   figure: string;
   caption: string;
   href?: string;
@@ -29,6 +30,7 @@ const VALUES: {
   {
     // Was "Integrity" with 16/18 (owner, 2026-10-10: all five past performance evaluations).
     name: 'Client rating',
+    short: 'Rating',
     figure: '43/45',
     caption: 'Criteria rated Very Good or Exceptional',
     line: 'Across five past performance evaluations since 2021, clients rated Ares Very Good or Exceptional on 43 of 45 criteria, with none below Satisfactory.',
@@ -252,7 +254,14 @@ export default function Record() {
         <div className="nx-rec-tabs nx-edge" aria-hidden="true">
           {VALUES.map((v, i) => (
             <span key={v.name} className="nx-rec-tab" data-live={i === 0} style={{ ['--k' as string]: i, ['--n' as string]: VALUES.length } as CSSProperties}>
-              {v.name}
+              {v.short ? (
+                <>
+                  <span className="nx-rec-tab-long">{v.name}</span>
+                  <span className="nx-rec-tab-short">{v.short}</span>
+                </>
+              ) : (
+                v.name
+              )}
             </span>
           ))}
           <span className="nx-rec-meter">
