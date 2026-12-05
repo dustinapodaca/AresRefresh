@@ -10,7 +10,7 @@ import { PDF_URL } from '../components/capability/data';
 import { motionAllowed } from '../components/home/engine';
 import { responsive } from '../lib/responsive';
 import '../components/teaming/tb.css';
-import { DESKTOP } from '../lib/ranges';
+import { WIDE } from '../lib/ranges';
 
 // Teaming and subcontracting, "Your contract, our officers" (owner, 2026-10-26: the second of two
 // forms from the teaming-previews bundle, live at /teaming in place of the market-parts page). The page
@@ -287,7 +287,9 @@ function Credit() {
   );
 }
 
-// Five steps on one hairline that fills rust with the scroll (across on desktop, down on phones).
+// Five steps on one hairline that fills rust with the scroll (across on desktop, down on phones). From
+// 768px up to the desktop forms (pass 2, 2026-12-05) they run three and two across, each step's own hairline
+// filling in turn (--f per step), on the desktop's timing.
 function Steps() {
   const ref = useRef<HTMLOListElement>(null);
 
@@ -295,7 +297,7 @@ function Steps() {
     const el = ref.current;
     if (!el || !motionAllowed()) return;
     const steps = Array.from(el.querySelectorAll<HTMLElement>('.tb-step'));
-    const across = window.matchMedia(DESKTOP);
+    const across = window.matchMedia(WIDE);
     el.dataset.live = 'true';
     let raf = 0;
     const update = () => {
@@ -308,6 +310,7 @@ function Steps() {
         steps.forEach((s, i) => {
           const on = p >= (i + 0.35) / steps.length;
           if ((s.dataset.on === 'true') !== on) s.dataset.on = String(on);
+          s.style.setProperty('--f', Math.min(1, Math.max(0, p * steps.length - i)).toFixed(4));
         });
       } else {
         p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.4)));

@@ -707,9 +707,26 @@ export default function CapabilityStatement() {
   useEffect(() => {
     const card = document.querySelector('.cx-hero .cc');
     if (!card) return;
-    const io = new IntersectionObserver(([e]) => setBar(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
+    let past = false;
+    let atFoot = false;
+    const update = () => setBar(past && !atFoot);
+    const io = new IntersectionObserver(([e]) => {
+      past = !e.isIntersecting && e.boundingClientRect.top < 0;
+      update();
+    }, { threshold: 0 });
     io.observe(card);
-    return () => io.disconnect();
+    // Tablets (pass 2, 2026-12-05): the bar lets go once the footer comes up the screen, so it doesn't sit
+    // over the footer to the end of the page. Phones keep it.
+    const footer = document.querySelector('.ds-footer');
+    const fo = new IntersectionObserver(([e]) => {
+      atFoot = e.isIntersecting && window.matchMedia('(min-width: 600px)').matches;
+      update();
+    }, { threshold: 0 });
+    if (footer) fo.observe(footer);
+    return () => {
+      io.disconnect();
+      fo.disconnect();
+    };
   }, []);
 
   // One fade-up per block, once (motion only), and the rail's index follows the reader.

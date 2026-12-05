@@ -338,6 +338,15 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   .ds-ft-intro { grid-column: 1 / span 7; }
   .ds-ft-reach { grid-column: 10 / span 3; }
 }
+/* Tablets from 768px (pass 2, 2026-12-05): the desktop's two columns, the statement on the left and the
+   phone, email, and profiles at the right, level with its foot (stacked, the reach block sat under the
+   statement and the right half of the screen was empty). Five columns for the reach, so the email and the
+   three profiles each keep one line (the statement's 24ch ends well inside its seven). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-ft-top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .ds-ft-intro { grid-column: 1 / span 7; }
+  .ds-ft-reach { grid-column: 8 / span 5; }
+}
 
 /* Columns (Retool): each opens on a vertical hairline, the links set larger in ink. */
 .ds-footer-cols { display: grid; gap: 40px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2584,11 +2593,17 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-qt-next li > .ds-data { padding-top: 2px; font-size: 14px; color: var(--ds-fg-faint); }
 .ds-qt-next-name { margin: 0 0 2px; font-size: 15px; font-weight: 500; color: var(--ds-fg); }
 .ds-qt-where .ds-qt-map { margin: 20px 0 0; }
-/* Tablets from 768px (2026-12-05): under the form, the call and the next steps on the left, the map on
-   the right (full width it was nearly a screen tall on a Fold held sideways). */
+/* Tablets from 768px (2026-12-05; pass 2 the same day): under the form, "Rather talk?" beside the map,
+   then "What happens next" across the full width under both, its three steps side by side (with the
+   steps under the call on the left, the map ended about 200px above them and a third of the block sat
+   empty). */
 @media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-qt-side { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 56px; }
-  .ds-qt-where { grid-column: 2; grid-row: 1 / span 2; }
+  .ds-qt-talk { grid-column: 1; grid-row: 1; }
+  .ds-qt-where { grid-column: 2; grid-row: 1; }
+  .ds-qt-next { grid-column: 1 / -1; grid-row: 2; }
+  .ds-qt-next ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .ds-qt-next li { padding-right: 8px; }
 }
 
 /* ============================================================
@@ -3066,6 +3081,11 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 @media (min-width: 600px) and (max-width: 1199px) {
   .ds-nf-code { font-size: clamp(132px, min(34vw, 30svh), 330px); }
 }
+/* Tall tablets (pass 2, 2026-12-05): the stage at most 56rem, about what the numerals and the card need,
+   so on a 1366px screen they don't float in the middle of 300px of dark above and below. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-nf-stage { min-height: min(100svh, 56rem); }
+}
 @media (hover: hover) and (pointer: fine) {
   .ds-nf-routes a:hover .ds-arrow { transform: translateX(4px); color: var(--ds-rust); }
 }
@@ -3163,6 +3183,20 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-sheet dt { font-size: 13px; color: var(--ds-fg-faint); }
 .ds-mk-sheet dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ds-fg); }
 .ds-mk-sheet dd .ds-link { display: inline-flex; align-items: center; gap: 6px; }
+/* A sheet across the full width (pass 2, 2026-12-05): from 600px the label in three columns beside its
+   value in nine, so a row reads across instead of a short label over a short value with the right of
+   the row empty. That is every sheet from 600 to 767, and the role pages' opening sheet up to the
+   desktop forms (from 768 "Why Ares here" sits beside its headline, label over value as on desktop). */
+@media (min-width: 600px) and (max-width: 767px) {
+  .ds-mk-sheet > div { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
+  .ds-mk-sheet dt { grid-column: 1 / span 3; }
+  .ds-mk-sheet dd { grid-column: 4 / span 9; }
+}
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-mk-open .ds-mk-sheet > div { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
+  .ds-mk-open .ds-mk-sheet dt { grid-column: 1 / span 3; }
+  .ds-mk-open .ds-mk-sheet dd { grid-column: 4 / span 9; }
+}
 
 .ds-mk-sec { padding-top: var(--ds-beat); }
 .ds-mk-sec-tight { padding-top: var(--ds-beat-tight); }
@@ -3184,9 +3218,13 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-routes .ds-small { grid-column: 1; font-size: 14px; line-height: 1.45; }
 .ds-mk-routes .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); }
 @media (min-width: 768px) { .ds-mk-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Tablets from 768 to 899px (2026-12-05): two across; three left about 220px a column, the titles on two
-   lines and the lines five or six deep. Three from 900. */
-@media (min-width: 768px) and (max-width: 899px) { .ds-mk-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Tablets from 768px (pass 2, 2026-12-05; the first pass set two across up to 899, which left a fifth
+   route alone on its row): the columns follow the count, so no row ends on an orphan. Three across for
+   three, five (three and two), or six; two across for two or four. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-mk-routes:has(> li:nth-child(2):last-child),
+  .ds-mk-routes:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* Questions: the heading left (sticky on desktop), the accordion right. */
 .ds-mk-faq { display: grid; gap: 28px; padding-top: var(--ds-beat); }
@@ -3240,6 +3278,14 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-mk-ask-line { grid-column: 1 / span 7; }
   .ds-mk-ask .ds-actions { grid-column: 9 / span 4; margin: 0; justify-content: flex-end; }
 }
+/* Tablets from 768px (pass 2, 2026-12-05): the desktop's line beside its actions, fitted. The button
+   and the call link keep their one row at the right and the line takes the rest (the desktop's four
+   columns would wrap them at 768); stacked, the line ran in a 300px column over buttons with the
+   right half of the screen empty. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-mk-ask { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; }
+  .ds-mk-ask .ds-actions { margin: 0; flex-wrap: nowrap; justify-content: flex-end; }
+}
 
 /* Headline left, content right. */
 .ds-mk-split { display: grid; gap: 24px; }
@@ -3247,10 +3293,12 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-prose p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: var(--ds-fg-muted); max-width: 60ch; text-wrap: pretty; }
 /* Tablets (2026-12-05): stacked under its headline the prose ran near 85 characters a line; a 34em column
    keeps it near 70. */
-@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 600px) and (max-width: 767px) {
   .ds-mk-prose p { max-width: 34em; }
 }
-@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
+/* From 768px (pass 2, 2026-12-05; was desktop only): the headline left, the prose or sheet right, as on
+   desktop. Stacked, the prose sat under its headline in a 34em column with the right 40% empty. */
+@media (min-width: 768px) {
   .ds-mk-split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-mk-split > h2 { grid-column: 1 / span 5; }
   .ds-mk-split > :not(h2) { grid-column: 7 / span 6; }
@@ -4690,6 +4738,14 @@ html[data-cards] .ds-primes-panel {
 }
 @keyframes ds-np-sheet-in { from { transform: translateX(100%); } }
 @keyframes ds-np-sheet-out { to { transform: translateX(100%); } }
+/* Tall tablets (900px and taller; pass 2, 2026-12-05): the sheet is as tall as its page, the strip right
+   under the list, and the dimmed page shows below it. Hung to the foot of the screen, the five main links
+   sat over 700 to 850px of empty sheet before the strip. A section's page that runs longer than the
+   screen still scrolls inside it. Short tablets (a Fold held sideways) keep the full-height sheet. */
+@media (min-width: 600px) and (max-width: 1023px) and (min-height: 900px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 900px) {
+  html .ds-np[data-open='true'] .ds-np-card > .ds-np-mobile { flex: 0 1 auto; }
+  .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { flex: 0 0 auto; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+}
 @media (prefers-reduced-motion: reduce) {
   .ds-np-dim { transition: none !important; }
 }

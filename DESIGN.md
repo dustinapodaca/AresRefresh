@@ -1230,7 +1230,9 @@ tilt and one fade-up per block (`data-rv`, once).
   on the button; the gap, the button's padding, and both labels step down from their full size at 390px
   to 12px type at 320px so the pair fits; owner, 2026-10-25; the link smaller, 13px at 390px, owner 2026-10-26), the spec line "1 page · PDF · 1.5 MB · 2026"
   (hidden on phones; on phones the headline sits lower, about 200px under the nav). Beside it (under it
-  below 1024px; up to 560px wide there, 720px from 768px on tablets, 2026-12-05) **the company card**: the CR80 badge ratio on desktop, the site's black glass (wash,
+  below 1024px; up to 560px wide there, 720px from 768px on tablets, 2026-12-05; beside it again, as on
+  desktop, from 1024px held upright and on landscape tablets, 420px wide there with its height and the
+  fields two across, pass 2, 2026-12-05) **the company card**: the CR80 badge ratio on desktop, the site's black glass (wash,
   edge, top line, 22px blur at 1.65, soft shadow; every line 4.96:1 or better over the sunset), 4px
   corners, no glow or sheen; the mark and the wordmark with a 1px rule between them like the nav's
   (from 600px larger: the mark 38px, the rule 44px, the wordmark 118px; owner, 2026-11-13) and
@@ -1267,10 +1269,12 @@ tilt and one fade-up per block (`data-rv`, once).
   current one lit), and Download the PDF; it lets go when its foot meets the end of the last section.
   Below 1100px the rail is replaced by a slim bar that slides down under the nav once the hero card has
   scrolled away: the current section (opens the index), a PDF button, and a row of the identifiers that
-  copy with a tap (a 6px strip tucked under the nav so no seam shows). Five sections, "01 / 05" to
+  copy with a tap (a 6px strip tucked under the nav so no seam shows); from 600px it lets go once the
+  footer comes up the screen (pass 2, 2026-12-05: it stayed over the whole footer). Five sections, "01 / 05" to
   "05 / 05"; no closing Download section (owner, 2026-10-23: the hero, rail, and bar carry the PDF).
 - **01 Core competencies.** The six as a ruled list: mono number, the title as a link to its service
-  page, one line, and what it includes as small tags (dropped on phones).
+  page, one line, and what it includes as small tags (dropped on phones; under the line from 768 to
+  899px, pass 2, 2026-12-05, where beside it they stacked one per line).
 - **02 Why Ares.** Four cards in a 2x2 grid on hairlines, each led by a large mono figure: "Restricted
   areas", "4-stage deployment" (both two lines at every width), "43 / 45", "4.8 / 5", then the title
   (the second reads "Ready before the first shift"; owner), the body, and a mono source line (the
@@ -1339,7 +1343,8 @@ Teaming is two companies, so the hero is two photos, not one card.
 - **From the contract to the first shift.** Five steps (send the contract; who we can staff and when;
   post orders written with you, with mutual non-solicitation; trained on your post; relief behind every
   post) on a hairline that fills rust with the scroll, each number turning rust as it is reached
-  (across on desktop, down on phones).
+  (across on desktop, down on phones; from 768px up to the desktop forms three and two across, each
+  step's own hairline filling in turn, pass 2, 2026-12-05).
 - **Questions,** the shared questions block, then the close: "Send us the contract." with the phone as
   the largest object (the data face, a rust rule drawing under it), the email and city in mono (stacked
   on phones), Talk teaming, and a low rust horizon into the footer.
@@ -1420,8 +1425,8 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   the text as its preview image like a photo (4px corners, the hairline edge), a mono caption (what,
   pages, format), and the download as a quiet link with an arrow (`.ds-mk-doc`).
 - **Tablets (2026-12-05).** From 600 to 899px the featured card sets its plate beside the copy at half
-  each, and an article's "More insights" go two across, an odd last card taking the full width with its
-  plate in the left half; from 600 to 767px the phone row cards go two across, each as tall as its row
+  each; an article's "More insights" go three across from 768px (pass 2, 2026-12-05; was from 900) and
+  two across from 600 to 767, an odd last card taking the full width with its plate in the left half; from 600 to 767px the phone row cards go two across, each as tall as its row
   with its footer at the foot. On tablets the article is a 40rem column (headline, plate, and text, about
   75 characters a line); laptops below 1200 keep 46rem.
 - **Lead tools and attribution (owner, 2026-11-29: Insights should bring in leads, not just readers).**
@@ -1501,8 +1506,9 @@ docs/contact-concepts.md.
 - **The contact column (5 columns, from column 8):** "Rather talk?" with the phone in
   mono (30 to 40px) over the rust light, the email; "What happens next" as three ruled
   steps; the Colorado coverage map from Home. On desktop the column scrolls with the form, the two one height (owner, 2026-11-27; the map block was sticky while the form scrolled, 2026-10-08). Phones: the intake first, then this column. Tablets from 768px (2026-12-05): under the
-  form in two columns, the call and the next steps on the left, the map on the right (full width it was
-  nearly a screen tall on a Fold held sideways).
+  form in two columns, "Rather talk?" on the left and the map on the right, then "What happens next"
+  across both, its three steps side by side (pass 2 the same day: under the call, the steps left the map
+  ending 200px above them; full width the map was nearly a screen tall on a Fold held sideways).
 
 ### Careers page ("The Roster", 2026-10-05)
 Recruits: the roles first, the reasons beside real Ares people. Concept and Mobbin board:
@@ -1563,7 +1569,8 @@ per city. No rail, no close, no photo, no section numbers.
   already on the site and "ready to staff" wording, never current clients. Two questions
   per city (the city's license, and starting a post or the area covered) sit after the
   sites list as the shared questions block, with FAQPage JSON-LD. Pueblo's "where our CEO
-  started" line waits for Deidre.
+  started" line waits for Deidre. From 768px (pass 2, 2026-12-05) the headline and paragraph sit side by
+  side as on desktop (the market pages' `.ds-mk-split`).
 - **Licensed in <city>:** Colorado has no statewide license; the city licenses security
   companies itself. The city's license as Home's ledger row (label, mono value, route):
   license number with "Verify ↗" (on its line at the right at every width; owner, 2026-10-08) (the city's public record; Colorado Springs: Accela;
@@ -1609,8 +1616,9 @@ ServiceAreas.tsx`, `components/locations/ColoradoMap.tsx`, `areas.css`, class pr
   was a 260ms and 200ms grid-rows ease);
   closed panels leave the tab order; a link to a region (`/locations#western-slope`) opens it. Each column carries the region's id (`#front-range`, `#western-slope`,
   `#san-luis-valley`). After Shopify's "Where we hire" and Slack's "Explore by region".
-  From 768 to 899px (2026-12-05) each region is a band: its name and line on the left, its cities on
-  the right, one rule across both; the three columns come in at 900.
+  From 768 to 899px (2026-12-05; pass 2 the same day) each region is a band under one rule: its name
+  with its line beside it, then its cities two across under both (on the right of the name, about 250px
+  sat empty under it); the three columns come in at 900.
 - **Licensing, city by city.** One ruled table, City / What the city requires / What Ares holds
   (numbers in the data face); phones stack each row.
 - Then the questions (FAQPage JSON-LD) and the ask strip.
@@ -1646,7 +1654,8 @@ Owner request: modern, clean, a glass panel over an aurora. Concept: docs/notfou
   the footer. Ambient; still under reduced motion.
   From 600 to 1199px (2026-12-05) the numerals are sized by the screen's height too
   (`min(34vw, 30svh)`), so on short landscape screens (1024 by 768, Fold sideways) they clear the nav and
-  the card's call line stays on the first screen.
+  the card's call line stays on the first screen. On tablets (pass 2, 2026-12-05) the stage is at most
+  56rem tall, so on a 1366px screen the numerals and card don't float in the middle of the screen.
 - A dark glass card (canvas at 55% over a 22px blur, a white/10% edge, 4px corners, up to
   680px) rides up over the numerals' foot so they blur beneath it; the text starts below
   that frosted strip, never on it. Inside: "Page not found." (display-lg), one line of
@@ -1680,7 +1689,9 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   (#8b4920) accents drifting on the black at 0.38 opacity, faint (owner), rings where the pointer moves,
   running up behind the nav and masked into the canvas at its foot; loaded on its own after the page,
   not in the prerender or automated browsers, still under reduced motion; beside it a spec
-  sheet on hairlines (label 13px faint over value 16px ink; GSA routes to eLibrary). Then
+  sheet on hairlines (label 13px faint over value 16px ink; GSA routes to eLibrary; across the full width
+  below the desktop forms, from 600px the label in three columns beside its value in nine, pass 2,
+  2026-12-05). Then
   "What the post covers." (four duties two by two, the mono number on the title's line),
   "Where it is asked for." (industry routes), questions, an ask strip, "More services.".
 - **Industry pages (`/industries/<slug>`):** a long headline (up to 15em), lead and actions
@@ -1718,12 +1729,16 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   the answer opens and shuts on the site's fold motion (Motion, "Folds"; owner, 2026-11-27; was a
   260ms ease open and 200ms shut); native details without JS, a snap under reduced motion. FAQPage JSON-LD in the body.
 - **Ask strip:** one plain line (Inter Tight 500, 22 to 30px), the quote button and the
-  call link, on a hairline-strong rule.
+  call link, on a hairline-strong rule. Beside each other from 768px (pass 2, 2026-12-05; was desktop
+  only): on tablets the line takes the room the button and call link leave on their one row.
 - **Routes:** ruled links, a title (Inter Tight 600, 20 to 24px) and a line, three across
   from 768px, arrows nudge on hover.
-  Two across from 768 to 899px (2026-12-05: three left about 220px a column); three from 900. The
-  pages' prose (`.ds-mk-prose`: "What is at stake", "Security in <city>") sits in a 34em column on
-  tablets, about 70 characters a line.
+  On tablets from 768px the columns follow the count (pass 2, 2026-12-05; the first pass set two across
+  to 899, which left a fifth route alone): three across for three, five, or six, two across for two or
+  four. Headline over prose (`.ds-mk-split`: "What is at stake", "Security in <city>", "How it works at
+  your site", "Why Ares here") is side by side from 768px (pass 2, 2026-12-05; was desktop only), the
+  headline in columns 1 to 5 and the prose or sheet in 7 to 12; from 600 to 767 stacked, the prose in a
+  34em column and a full-width sheet's label beside its value.
 - **Insights:** redesigned 2026-11-19 as "The Reading Room" (Components, "Insights", above). Until
   then: the index as ruled rows (title, summary, category and date in a right column on desktop);
   articles in one 46rem reading column with Sources, Related, the questions, and more insights.
@@ -1830,7 +1845,10 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   page under a 56% black dim, with the same pages that slide and the strip pinned at its foot; it slides
   in from the right (440ms, the drawer curve) and out (340ms). Escape, the X, a tap on the dimmed page,
   and a page change close it; while open the page is inert, the focus goes to the first link, and it
-  returns to the menu button on close. Phones keep the full-screen menu.
+  returns to the menu button on close. Phones keep the full-screen menu. On tall tablets (900px and
+  taller; pass 2, 2026-12-05) the sheet is as tall as its page, the strip right under the list and the
+  dimmed page below it (hung to the foot, the five links sat over 700 to 850px of empty sheet); a Fold
+  held sideways keeps the full-height sheet.
   Home on desktop (owner, 2026-10-23): the nav's Request a Quote waits until the wordmark folds in at
   01 (the hero carries its own), or a menu opens. It comes out of a line, the mirror of the wordmark
   going into the mark: a hairline draws in at its right edge, the button opens out of it to the left,
@@ -1906,7 +1924,8 @@ and each page's close carry it). Same canvas, no top rule, a `beat` above it.
   under it (Inter Tight 500, 26 to 36px, ink, balanced, about 24ch) in 7 columns; on the
   right (3 columns, bottom-aligned) the phone and email in mono at 15px (small: the close
   above carries the phone large), then the profiles as quiet external links: LinkedIn,
-  Google (Business), Indeed. These are the only social profiles. Phones: stacked.
+  Google (Business), Indeed. These are the only social profiles. Phones: stacked. Tablets from 768px
+  (pass 2, 2026-12-05; stacked before, the right half empty): the same two columns, the reach in 8 to 12.
 - **Columns** (Retool): each opens on a 1px vertical hairline (hairline strong), a mono
   uppercase label in ink faint (plain text tied to its list, not a heading; design review, owner 2026-10-13), links in Inter 18px ink (16px on phones). Company (About
   Us, Services, Insights, Capability Statement, Teaming, Careers; Insights and Careers swapped, owner

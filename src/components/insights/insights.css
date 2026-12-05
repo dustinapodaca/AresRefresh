@@ -324,13 +324,15 @@
 .ds-in-card-title { padding: 0 52px 0 20px; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; text-wrap: pretty; }
 .ds-in-card-go { position: absolute; right: 20px; bottom: 22px; color: var(--ds-fg-muted); }
 .ds-in-card-go .ds-arrow { transition: transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
-@media (min-width: 900px) {
+/* Three across from 768px (pass 2, 2026-12-05; was from 900): three cards, three columns, no card alone
+   on a row. */
+@media (min-width: 768px) {
   .ds-in-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 }
-/* Tablets from 600 to 899px (2026-12-05): two across (stacked, the three plates ran about a screen and a
+/* Tablets from 600 to 767px (2026-12-05): two across (stacked, the three plates ran about a screen and a
    half); an odd last card takes the full width with its plate in the left half, beside its topic and
    title, so the row ends square. */
-@media (min-width: 600px) and (max-width: 899px) {
+@media (min-width: 600px) and (max-width: 767px) {
   .ds-in-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .ds-in-cards > li:nth-child(odd):last-child { grid-column: 1 / -1; }
   .ds-in-cards > li:nth-child(odd):last-child .ds-in-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 8px; align-content: start; padding-bottom: 0; }
