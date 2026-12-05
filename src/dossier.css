@@ -835,7 +835,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-founder h2 { margin: 0; }
 .ds-founder-story { margin: 0; font-family: var(--ds-text); font-size: clamp(20px, 1.9vw, 26px); font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; color: var(--ds-fg-muted); max-width: 34ch; text-wrap: pretty; }
 .ds-founder-story > span { color: var(--ds-fg); }
-.ds-founder-entity { margin: 24px 0 0; font-size: 15px; line-height: 1.6; color: var(--ds-fg-muted); max-width: 52ch; }
+.ds-founder-entity { margin: 24px 0 0; font-size: 13px; line-height: 1.6; color: var(--ds-fg-faint); max-width: 60ch; }
 
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-founder { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
