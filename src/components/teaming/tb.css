@@ -314,6 +314,29 @@
   .tb-close-meta { flex-direction: column; gap: 6px; }
   .tb-close-meta > span[aria-hidden] { display: none; }
 }
+/* Tablets, 600 to 767 (the widened phone form, 2026-12-05): each partner's photo beside its name and line,
+   the posts under both (the photo ran the full width, about 370px tall), and the three numbers across. */
+@media (min-width: 600px) and (max-width: 767px) {
+  .tb-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 24px; }
+  .tb-row-roles { grid-column: 1 / -1; }
+  .tb-credit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tb-credit > div { padding: 24px 16px 26px 0; }
+  .tb-credit > div + div { padding-left: 16px; border-top: 0; border-left: 1px solid var(--tb-edge); }
+  .tb-credit-value { font-size: clamp(22px, 4.1vw, 30px); }
+  .tb-credit-label { font-size: 14px; }
+}
+/* Tablets (2026-12-05): the two halves' names level, each line held to two lines' room (one ran a line
+   short, so its name sat lower). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .tb-half-line { min-height: 3em; }
+}
+/* Short landscape tablets (a Fold held sideways, 830x690): the photos shorter, so the headline, the lead,
+   and the buttons fit the first screen. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 760px) {
+  .tb-pair { height: clamp(260px, 44svh, 380px); }
+  .tb-title { margin-top: 24px; }
+  .tb-hero-side { margin-top: 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tb-step, .tb-step-n { transition: none !important; }
 }

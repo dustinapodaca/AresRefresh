@@ -1249,20 +1249,24 @@ Teaming is two companies, so the hero is two photos, not one card.
   Talk teaming and "Capability Statement (PDF)" (on phones side by side on one row, the link centered on
   the button, stepping down to 12px type at 320px like the Capability Statement hero; owner, 2026-10-26). On phones each panel has a soft dark corner at its foot left behind the
   copy (owner, 2026-10-26). On load (motion only) the halves close in on the seam while the photos
-  settle, the wire draws out from the middle, then the label comes up.
+  settle, the wire draws out from the middle, then the label comes up. Tablets from 768px (2026-12-05):
+  each half's line holds two lines' room so the two names sit level; on a short landscape tablet (a Fold
+  held sideways) the panels are 44% of the screen's height, so the buttons show on the first screen.
 - **Who we team with.** Three wide rows on hairlines: a 16:9 photo strip (the Space Force base at golden hour, cloud-free edit, for primes (owner, 2026-10-26; was the
   radomes behind the fence), the
   Ares patrol vehicles for guard companies (owner, 2026-10-26; was an Ares officer), offices in Colorado
   Springs under Pikes Peak, the builder's sign edited out, for builders (owner, 2026-10-26; was the data
   center campus), cropped in 1.16x from the left so another company's name on the brick building there
   stays out of frame), the partner and its line, and
-  the posts it needs as ruled links.
+  the posts it needs as ruled links. From 600 to 767 (2026-12-05) the photo sits beside the name and line
+  with the posts under both (full width it was about 370px tall).
 - **What the prime gets.** The line on subcontracting goals as the lead, then the three certification
   numbers large in the data face (WOSB250470, WBE2303571, 21353671) with their labels (each centered in
   its column from 1024px; owner, 2026-11-30), then a short
   ledger (links in it take the row's type): licensed ("Armed and unarmed, city by city across Colorado", the link to the Service Areas
   licensing table, `/locations#licensing`; owner, 2026-11-30, was each of three cities a link, 2026-10-26), reliability, past performance, the GSA MAS contract vehicle, and the identifiers as
-  a link to the Capability Statement (they live there, not here).
+  a link to the Capability Statement (they live there, not here). The three numbers run across from
+  600px (2026-12-05; they stacked with big gaps from 600 to 767).
 - **From the contract to the first shift.** Five steps (send the contract; who we can staff and when;
   post orders written with you, with mutual non-solicitation; trained on your post; relief behind every
   post) on a hairline that fills rust with the scroll, each number turning rust as it is reached
