@@ -4,7 +4,7 @@ import Arrow from '../Arrow';
 import { CAPABILITIES } from '../capability/data';
 import { motionAllowed, useScene, SCRUB } from '../home/engine';
 import { responsive } from '../../lib/responsive';
-import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
+import { DESKTOP, BELOW_DESKTOP, TABLET_WIDE } from '../../lib/ranges';
 
 // Phones and tablets (the window form, below the desktop forms since 2026-12-05): the glass Ares mark
 // in the window (WebGL, so it loads on its own and never on desktop).
@@ -196,6 +196,7 @@ export default function SvHero() {
     const panel = root.querySelector<HTMLElement>('.sv-hero-panel')!;
     const copy = root.querySelector<HTMLElement>('.sv-hero-copy')!;
     const phone = window.matchMedia(BELOW_DESKTOP);
+    const tablet = window.matchMedia(TABLET_WIDE);
     const measure = () => {
       if (!phone.matches) return;
       // Layout boxes, not the transformed ones: the headline lines rise and the scroll lifts it.
@@ -203,6 +204,17 @@ export default function SvHero() {
       const foot = stage.offsetHeight - (copy.offsetTop + panel.offsetTop) + 26;
       root.style.setProperty('--wt', `${Math.round(top)}px`);
       root.style.setProperty('--wb', `${Math.round(foot)}px`);
+      // Tablets from 768 (2026-12-05, owner decision F): the window is capped, not the full column. Its
+      // height is set by svc.css (--win, the room between the headline and the lead); its width follows
+      // from that, about 4:3, never under 60% of the column or over 80%, and centered (--wg, the side
+      // inset the clip, the outline, and the scroll's opening read).
+      if (tablet.matches) {
+        const pad = parseFloat(getComputedStyle(stage).paddingLeft) || 0;
+        const inner = stage.clientWidth - 2 * pad;
+        const h = Math.max(1, stage.offsetHeight - foot - top);
+        const w = Math.min(inner * 0.8, Math.max(inner * 0.6, h * 1.34));
+        root.style.setProperty('--wg', `${Math.round((stage.clientWidth - w) / 2)}px`);
+      } else root.style.removeProperty('--wg');
     };
     measure();
     document.fonts?.ready.then(measure);
@@ -234,7 +246,8 @@ export default function SvHero() {
       // every refresh, after the headline or the lead reflow).
       const px = (name: string) => parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
       const shut = () => {
-        const g = parseFloat(getComputedStyle(edge).paddingLeft) || 16;
+        // The window's side inset: measured on tablets from 768 (--wg, set inline above), else the gutter.
+        const g = parseFloat(root.style.getPropertyValue('--wg')) || parseFloat(getComputedStyle(edge).paddingLeft) || 16;
         return `inset(${px('--wt')}px ${g}px ${px('--wb')}px ${g}px round 4px)`;
       };
       const tl = gsap.timeline({

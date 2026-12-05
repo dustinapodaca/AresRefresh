@@ -58,7 +58,10 @@ export default function SvGlassMark() {
     const measure = () => {
       const f = Math.min(1, el.clientWidth / (LOGO_SIZE * 1.9), el.clientHeight / (LOGO_SIZE * 1.5));
       const unit = LOGO_SIZE * f;
-      const w = stage.clientWidth - 2 * (parseFloat(getComputedStyle(stage).paddingLeft) || 0);
+      // The window's width: the stage less its side inset (--wg on tablets from 768, SvHero) or its padding.
+      const hero = stage.closest<HTMLElement>('.sv-hero');
+      const inset = parseFloat(hero?.style.getPropertyValue('--wg') ?? '') || parseFloat(getComputedStyle(stage).paddingLeft) || 0;
+      const w = stage.clientWidth - 2 * inset;
       const h = el.clientHeight - 2 * ROOM_Y;
       const side = (size: number) => Math.max(0, (size / GLASS_SWELL - unit) / (2 * unit));
       setFit(f);
@@ -68,7 +71,14 @@ export default function SvGlassMark() {
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     ro.observe(stage);
-    return () => ro.disconnect();
+    // The inset is set on the hero's style once the headline and lead are measured.
+    const hero = stage.closest<HTMLElement>('.sv-hero');
+    const mo = new MutationObserver(measure);
+    if (hero) mo.observe(hero, { attributes: true, attributeFilter: ['style'] });
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+    };
   }, []);
 
   useEffect(() => {
