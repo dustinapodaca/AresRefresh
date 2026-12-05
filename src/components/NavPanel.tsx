@@ -462,11 +462,10 @@ export default function NavPanel() {
   // snapped in a moment late). It starts on the first touch of the menu button, a beat before the
   // tap lands, and stays on. The pages are still never fetched for a reader who doesn't open the menu.
   const [phoneWarm, setPhoneWarm] = useState(false);
-  // The phone menu's pages mount after hydration (owner, 2026-12-05, the SEO / AI visibility handoff):
-  // the prerender saves the first render, so the static HTML holds the nav's links once (the bar's),
-  // not a second time in the folded phone menu. Folded shut and inert until tapped, so nothing moves.
-  const [phonePages, setPhonePages] = useState(false);
-  useEffect(() => setPhonePages(true), []);
+  // The phone menu's pages stay in the first render (2026-12-05): tried mounting them after hydration
+  // to keep the nav out of the static HTML twice, but they are its only copy of the links to the six
+  // services and six industries (the desktop menus render on open), so crawlers that don't run
+  // JavaScript lost them on every page.
   const cardRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   // Desktop (owner, 2026-10-13): the menus open on hover. A short delay before opening keeps a
@@ -812,7 +811,7 @@ export default function NavPanel() {
           {/* Phones: the menu's pages, sliding over one another. */}
           <div id="np-mobile" className="ds-np-mobile" data-open={mobileOpen || leaving || undefined} {...(mobileOpen ? {} : { inert: '' })}>
             <div className="ds-np-drop-inner">
-              {phonePages && <SlideMenu panel={mobileMenu} setPanel={setMobileMenu} backRef={backRef} warm={phoneWarm} />}
+              <SlideMenu panel={mobileMenu} setPanel={setMobileMenu} backRef={backRef} warm={phoneWarm} />
               {/* Phones (owner, 2026-10-13): pinned to the bottom of the open menu, so it stays on
                   screen while the list scrolls: the phone and the profiles, the email, then the main
                   button. (The PDF button was dropped from the phone menu.) */}
