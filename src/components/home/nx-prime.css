@@ -135,7 +135,7 @@
 .nx-prime[data-pan='css'] .nx-prime-runway { display: block; }
 .nx-prime[data-pan='css'] .nx-pn-post { transform-origin: 50% 100%; }
 
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .nx-prime-copy { grid-column: 1 / -1; position: static; }
   /* A text link here, not the button (owner, 2026-10-25). */
   .nx-prime-copy .nx-prime-cta { display: none; }
@@ -183,7 +183,7 @@
 /* ---- Phones and tablets with motion: the row that slides sideways (owner, 2026-10-25). The cards
    sit on a rail across their tops; the rail fills rust up to the reading line with a bright tip, and
    each card (and the note under it) lights as it reaches the line. */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   /* The frame: the heading, its line, and the text link over the row, pinned together. */
   .nx-prime-frame[data-hpan='on'] { display: block; grid-column: 1 / -1; }
   .nx-prime-frame[data-hpan='on'] .nx-prime-line { margin: 18px 0 12px; /* 12px to the Teaming link (owner, 2026-10-25; was 4) */ font-size: 17px; }
@@ -322,7 +322,7 @@
 /* Tablets from 768px (owner, 2026-12-05, decision E): the desktop's wired cards, the copy over them (beside
    them the cards would be too narrow for their names), the canvas across the full width with its rows a
    step closer on a short screen. The wires draw with the scroll as on desktop (Prime.tsx). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .nx-prime-copy { grid-column: 1 / -1; position: static; }
   .nx-prime-line { max-width: 44ch; }
   .nx-prime-view { grid-column: 1 / -1; margin-left: 0; }

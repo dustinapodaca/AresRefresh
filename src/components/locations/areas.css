@@ -36,7 +36,7 @@
 }
 .ds-sa-pin-hq { font-size: 15px; font-weight: 600; color: var(--ds-fg); }
 .ds-sa-hq-note { display: block; margin-top: 6px; font-size: 12px; }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-sa-pin { font-size: 15px; }
   .ds-sa-pin-hq { font-size: 17px; }
   .ds-sa-hq-note { font-size: 13px; }
@@ -122,7 +122,7 @@
    line beside it across the top, then its cities two across under both (with the name on
    the left and one city per row on the right, about 250px sat empty under each name). The three columns
    come in at 900. */
-@media (min-width: 768px) and (max-width: 899px) {
+@media (min-width: 744px) and (max-width: 899px) {
   .ds-sa-region { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ds-rule-strong); }
   .ds-sa-region .ds-sa-panel, .ds-sa-region .ds-sa-panel-in { display: contents; }
   .ds-sa-region-name { grid-column: 1 / span 5; grid-row: 1; padding-top: 0; border-top: 0; }
@@ -194,7 +194,7 @@
 .ds-sa-table td { color: var(--ds-fg-muted); }
 .ds-sa-table td.ds-data { color: var(--ds-fg); font-size: 18px; } /* 1.125x the 16px text in the row, capitals matched (owner, 2026-11-22) */
 .ds-sa-table td:last-child { width: 30%; }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-sa-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .ds-sa-table,
   .ds-sa-table tbody,

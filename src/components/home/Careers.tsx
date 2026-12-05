@@ -22,7 +22,7 @@ export default function Careers() {
     const mm = gsap.matchMedia();
     // Tablets from 768px (owner, 2026-12-05): the door opens from a window about 30% wide, not the
     // desktop's 3% slit, which on a tall upright screen left a thin line in a screen of black.
-    mm.add({ wide: '(min-width: 768px)', tablet: TABLET_WIDE, portrait: '(orientation: portrait)' }, (ctx) => {
+    mm.add({ wide: '(min-width: 744px)', tablet: TABLET_WIDE, portrait: '(orientation: portrait)' }, (ctx) => {
       if (!ctx.conditions?.wide) return;
       // Upright tablets (owner, 2026-12-05): the photo is a 3:2 frame with the copy under it
       // (nx-careers.css), so the stage is shorter than the screen; it holds centered under the nav.
@@ -61,7 +61,7 @@ export default function Careers() {
     // Phones (owner, 2026-10-23: some of desktop's opening, like the Services hero): no pin; as the
     // photo comes up the screen it opens from a narrow window to the full width, settling from 1.25,
     // the rust edges riding out with it and fading. Scrubbed, so scrolling back closes it.
-    mm.add('(max-width: 767px)', () => {
+    mm.add('(max-width: 743px)', () => {
       const photo = root.querySelector<HTMLElement>('.nx-cr-photo')!;
       const img = photo.querySelector('img')!;
       const edges = root.querySelectorAll<HTMLElement>('.nx-cr-edge');
@@ -85,7 +85,7 @@ export default function Careers() {
         <div className="nx-cr-photo">
           {/* The photo fills a 4:5 frame on phones and the window from 768px, so it is drawn by its
               height (measured 2026-10-22). */}
-          <img {...responsive(PHOTO, '(max-width: 767px) 240vw, (max-width: 1199px) and (orientation: portrait) 100vw, max(100vw, 192vh)')} alt="Two Ares officers seen from behind" loading="lazy" decoding="async" />
+          <img {...responsive(PHOTO, '(max-width: 743px) 240vw, (max-width: 1199px) and (orientation: portrait) 100vw, max(100vw, 192vh)')} alt="Two Ares officers seen from behind" loading="lazy" decoding="async" />
         </div>
         <span className="nx-cr-edge" aria-hidden="true" />
         <span className="nx-cr-edge" aria-hidden="true" />

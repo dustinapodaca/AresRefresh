@@ -126,7 +126,7 @@
 }
 
 /* Phones: one column of compact rows, the plate beside the title, and the link to all of them last. */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .nx-reads { padding-top: 88px; }
   .nx-reads-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 0 18px; }
   .nx-reads .nx-reads-all-top { display: none; }

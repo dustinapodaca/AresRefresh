@@ -254,7 +254,7 @@
   .svs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* Phones: one swipe row with a counter. */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .svs-grid {
     display: flex;
     gap: 12px;
@@ -285,7 +285,7 @@
    examples fill their cards (at 82vw a card ran 490 to 630px wide and the drawings set every card's
    height, leaving the lists floating in empty bands). Two across doesn't fit here: a 260px column
    can't hold the Armed rows. */
-@media (min-width: 600px) and (max-width: 767px) {
+@media (min-width: 600px) and (max-width: 743px) {
   .svs-panel { flex-basis: clamp(320px, 62vw, 400px); }
 }
 /* The smallest phones (2026-12-04): under 390px the Armed rows (244px of content) and the Access rows
@@ -326,7 +326,7 @@
 
 /* Tablets from 768 (second pass, 2026-12-05, owner decision E): the headline and the lead side by side
    as on desktop (the lead sat under the headline, the right half of the head empty). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .svs-title { grid-column: 1 / span 6; }
   .svs-lead { grid-column: 7 / span 6; }
 }
@@ -338,7 +338,7 @@
 @media (min-width: 1000px) and (max-width: 1199px) and (orientation: portrait) {
   .svs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 768px) and (max-width: 999px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 999px) and (orientation: portrait) {
   .svs-panel { aspect-ratio: auto; }
   .svs-demo { min-height: auto; }
 }

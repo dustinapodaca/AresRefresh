@@ -158,9 +158,9 @@
   .cx-hero-photo::after { background: linear-gradient(180deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.6) 75%, #000 100%); }
   .cc-stage { max-width: 560px; }
 }
-/* Tablets from 768px (2026-12-05): the card larger, nearly the column's width on an iPad mini or a Fold
+/* Tablets from 744px (2026-12-05): the card larger, nearly the column's width on a Fold
    held sideways (it stopped at 560px with the right side empty). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .cc-stage { max-width: 720px; }
 }
 /* The desktop split on tablets that have the room (pass 2, 2026-12-05): from 1024px held upright (iPad Pro
@@ -168,7 +168,7 @@
    the copy the card stopped at 720px with a 220px strip beside it); on a landscape tablet (a Fold held
    sideways) the same, the card at 400px, so it is on the first screen instead of below it. The hero keeps
    the tablet's height (its content, not the whole screen). */
-@media (min-width: 1024px) and (max-width: 1199px) and (orientation: portrait), (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 1024px) and (max-width: 1199px) and (orientation: portrait), (min-width: 744px) and (max-width: 1023px) {
   .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
   .cx-hero-photo::after {
     background:
@@ -179,7 +179,7 @@
 }
 /* Upright too, from 768px (owner, 2026-12-05: "the card is too big"; under the copy it ran 720px wide on
    an iPad Air): beside the copy, a little narrower than on a landscape tablet. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 744px) and (max-width: 1023px) {
   .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; }
   .cx-hero { padding-bottom: 56px; }
   /* At that width the badge ratio can't hold the six fields three across: the card takes its content's
@@ -191,7 +191,7 @@
   .cc-head { flex-wrap: wrap; row-gap: 10px; }
   .cc-kind { flex-basis: 100%; white-space: nowrap; }
 }
-@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px) and (orientation: portrait) {
   .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; }
 }
 .cc-tag { display: none; } /* the phone lockup's name (below) */
@@ -317,14 +317,14 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
   letter-spacing: 0.02em;
   color: var(--ds-fg-muted);
 }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .cx-caps > li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 /* Tablets from 768 to 899px (pass 2, 2026-12-05): the tags under the line in one wrapping row; beside it,
    in a column of about 300px, they stacked one per line and each row ran 200 to 230px tall. */
 /* Tablets from 768px (owner, 2026-12-05: "a 2x3 grid instead of 1x6"): the six two across, each the title,
    its line, and the tags under them. */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .cx-caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .cx-caps > li { grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
 }
@@ -360,7 +360,7 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
 }
 /* Desktop: each word group on its own line, so the first two figures are both two lines. */
 .cx-why-fig-full > span { display: block; }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .cx-why-fig-full > span { display: inline; }
 }
 .cx-why-title { margin: 0 0 10px; font-family: var(--ds-display); font-weight: 600; font-size: 21px; line-height: 1.15; letter-spacing: -0.02em; }
@@ -368,7 +368,7 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
 .cx-why-src { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--cx-edge); font-size: 13px; letter-spacing: 0.02em; color: var(--ds-fg); }
 .cx-why-src > span:first-child { color: var(--ds-fg-faint); }
 .cx-why-src a { display: inline-flex; gap: 5px; align-items: center; color: inherit; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.25); text-underline-offset: 3px; }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .cx-why { grid-template-columns: 1fr; }
   .cx-why > li { padding: 24px 20px; }
   /* Phones: a swipe row (owner, 2026-10-23), each card with its own edge, the next one peeking, and
@@ -401,7 +401,7 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
   .cx-why-seg[data-on='true'] i::after { transform: scaleX(1); background: var(--ds-rust); }
   .cx-why-hint.ds-data { position: relative; margin: -15px 0 0; text-align: right; font-size: 12px; letter-spacing: 0.04em; color: var(--ds-fg-faint); pointer-events: none; } /* just "Swipe", small at the right under the meter's last step, like a caption (owner, 2026-11-13; was a sentence at the left) */
 }
-@media (min-width: 768px) { .cx-why-ctl, .cx-why-hint { display: none; } }
+@media (min-width: 744px) { .cx-why-ctl, .cx-why-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cx-why-seg i::after { transition: none; } }
 
 /* Ledgers: hairline rows, label left, value in mono, a note where there is one. */
@@ -414,7 +414,7 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
 .cx-ledger-term { color: var(--ds-fg) !important; font-size: 13.5px !important; }
 .cx-ledger-2 .cx-ledger-row { grid-template-columns: 200px minmax(0, 1fr); }
 .cx-ledger-2 .cx-ledger-row dd { color: var(--ds-fg); }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .cx-ledger-row, .cx-ledger-2 .cx-ledger-row { grid-template-columns: 1fr; gap: 4px; }
 }
 
@@ -456,7 +456,7 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
 .cx-pp-where { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--ds-fg-muted); }
 .cx-pp-term { margin: 0; font-size: 14px; color: var(--ds-fg-muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums slashed-zero; }
 .cx-pp-value { display: block; margin-top: 4px; color: var(--ds-fg); }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .cx-pp-row { grid-template-columns: 1fr; padding: 18px 0; }
   .cx-pp-term { text-align: left; white-space: normal; }
 }
@@ -465,7 +465,7 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
 .cx-past-refs a { color: var(--ds-fg-muted); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.25); text-underline-offset: 4px; transition: color 0.18s var(--ds-ease), text-decoration-color 0.18s var(--ds-ease); }
 @media (hover: hover) and (pointer: fine) { .cx-past-refs a:hover { color: var(--ds-fg); text-decoration-color: var(--ds-fg); } }
 
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .cx-past-feature { margin-bottom: 32px; }
   .cx-past-title { font-size: clamp(26px, 7.6vw, 30px); }
   .cx-past-foot { flex-direction: column; gap: 10px; }
@@ -517,7 +517,7 @@ a.cx-path { text-decoration: underline; text-decoration-color: rgb(255 255 255 /
 .cx-mark { flex: 0 0 auto; width: 56px; display: grid; place-items: center start; }
 .cx-mark img { display: block; max-width: 56px; max-height: 46px; width: auto; height: auto; filter: grayscale(1) brightness(0) invert(1); opacity: 0.85; }
 .cx-mark img[data-color] { filter: none; opacity: 1; max-width: 40px; max-height: 40px; } /* the square GSA mark, a tad smaller (owner) */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .cx-ledger-ids .cx-ledger-row { grid-template-columns: 1fr; }
 }
 
@@ -601,7 +601,7 @@ a.cx-path { text-decoration: underline; text-decoration-color: rgb(255 255 255 /
   .cx-sec { scroll-margin-top: calc(var(--ds-header) + 92px); }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   /* Hero: tighter, the two actions side by side, so the card starts on the first screen. */
   /* Room for the photo above the headline, closer to the earlier page (owner, 2026-10-23; was 28px). */
   .cx-hero { padding: calc(var(--ds-header) + clamp(140px, 24svh, 220px)) var(--ds-edge) 56px; }
@@ -657,7 +657,7 @@ a.cx-path { text-decoration: underline; text-decoration-color: rgb(255 255 255 /
   .cx-ledger-ids .cx-ledger-row:has(.cx-mark) dd { padding-left: 88px; }
   .cx-mark { width: 56px; min-height: 30px; }
 }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   /* The code tiles hide their marks, so their values don't step in. */
   .cx-group:first-of-type .cx-ledger-row dd { padding-left: 0 !important; }
 }

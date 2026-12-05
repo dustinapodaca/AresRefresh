@@ -129,7 +129,7 @@ a.sv-close-call { font-size: 15.75px; }
   .sv-close-name { font-size: clamp(40px, 4.6vw, 48px); }
   .sv-close-actions .ds-btn { flex: 0 0 auto; }
 }
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .sv-close-photo { height: clamp(360px, 46svh, 600px); }
   .sv-close-caption { top: clamp(64px, 8svh, 104px); }
 }

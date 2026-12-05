@@ -10,7 +10,7 @@
 .nx-ct-title { font-size: clamp(48px, 8.6vw, 156px); max-width: 12em; }
 /* One line across the page from 768px (owner, 2026-11-20: two lines at up to 156px read as too much
    big type at once). The line is about 10.5em wide, so 8vw and 112px keep it inside the container. */
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .nx-contact .nx-ct-title { font-size: min(8vw, 112px); max-width: none; white-space: nowrap; }
 }
 
@@ -106,13 +106,13 @@
   box-shadow: 0 0 22px 2px rgb(232 150 98 / 0.4);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .nx-ct-quote p, .nx-ct-quote .ds-btn { grid-column: 1 / -1; justify-self: stretch; }
   .nx-ct-phone { letter-spacing: -0.06em; }
 }
 /* Fold open and small tablets (600 to 767px, 2026-12-05): the quote button at its own width under the
    line, not stretched across the page (it ran about 650px). */
-@media (min-width: 600px) and (max-width: 767px) {
+@media (min-width: 600px) and (max-width: 743px) {
   .nx-ct-quote .ds-btn { justify-self: start; }
 }
 

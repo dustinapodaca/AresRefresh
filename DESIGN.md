@@ -279,9 +279,12 @@ sizes are unchanged.
 - **Copy hand-offs:** each section ends on a line that sets up the next headline, so the
   headlines read as one argument.
 - **Layout ranges (owner, 2026-12-05; docs/tablet-plan.md, `src/lib/ranges.ts`):** phones under 600px;
-  tablets from 600px up to the desktop forms (the phone forms widened from 600 to 767, the tablet forms from
-  768; a short landscape screen such as a Fold held sideways adds short-height rules); the desktop forms on
-  landscape screens from 1024px and on everything from 1200px. A tablet held upright up to 1199px (iPad Pro
+  tablets from 600px up to the desktop forms (the phone forms widened from 600 to 743, the tablet forms from
+  744; a short landscape screen such as a Fold held sideways adds short-height rules); the desktop forms on
+  landscape screens from 1024px and on everything from 1200px. **The tablet line is 744, not 768 (owner, 2026-12-05:
+  "fix iPad mini sizes also"):** every 768/767 breakpoint on the site moved to 744/743 so the iPad mini held
+  upright (744 by 1133) gets the tablet forms; no phone is that wide. Where an entry below says "from 768px"
+  or "600 to 767", read 744 and 600 to 743. A tablet held upright up to 1199px (iPad Pro
   12.9, Surface) gets the tablet forms: every 1024 split is written as `(min-width: 1024px) and (orientation:
   landscape), (min-width: 1200px)` and its complement, and scripts use `DESKTOP` / `BELOW_DESKTOP`. Tablets
   have wider edges than phones: the gutter is clamp(32px, 4vw, 48px) from 600px to the desktop forms.
@@ -842,7 +845,7 @@ and `nx-*.css` (class prefix `nx-`).
   make it a landscape view still within a portrait viewport"): the photo is a 3:2 frame across the width,
   not the whole screen, with the headline and line under it where it fades to black. From 768px with
   motion the frame and copy hold together, centered under the nav, while the door opens inside the frame
-  (the section about 1,450 to 1,900px, was 3,000 to 3,500); from 600 to 767 (an iPad mini, a Fold) the
+  (the section about 1,450 to 1,900px, was 3,000 to 3,500); from 600 to 743 (a Fold; the iPad mini moved to the tablet forms) the
   phones' flow, opening as it comes up the screen, in the same frame (it was 4:5, about 930px tall).
 - **06 Contact:** "Request a quote, or call us." across the width on one line from 768px (owner, 2026-11-20: `min(8vw, 112px)`; it ran two lines at up to 150px on wide screens), then the phone as the largest
   object on the page (the data face, `min(11.6vw, 180px)`, a tel: link under a "Call us" node bar

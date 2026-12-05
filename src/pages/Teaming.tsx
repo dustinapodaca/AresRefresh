@@ -139,7 +139,7 @@ function Hero() {
             {/* A Space Force base from the air: its domes, a C-17 on the apron, Denver and the Front Range
                 behind (owner, 2026-10-26; was the base at golden hour zoomed on its domes). */}
             <img
-              {...responsive('/images/market/base-aerial.jpg', '(min-width: 768px) 50vw, 100vw')}
+              {...responsive('/images/market/base-aerial.jpg', '(min-width: 744px) 50vw, 100vw')}
               alt="Aerial view of a Space Force base, Denver behind"
               decoding="sync"
               {...{ fetchpriority: 'high' }}

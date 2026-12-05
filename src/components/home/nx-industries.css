@@ -67,7 +67,7 @@
 }
 /* Tablets from 768px (owner, 2026-12-05, decision E): the desktop's head, the headline on the left and
    the lead with its link beside it (the lead had run at a phone's measure under the headline). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .nx-ind-title { grid-column: 1 / span 7; }
   .nx-ind-lead { grid-column: 8 / span 5; font-size: 18px; }
   .nx-ind-head .nx-ind-all { grid-column: 8 / span 5; }

@@ -303,7 +303,7 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
    on the right, centered in the room under the meter, the figure sized by the height as well as the
    width and the diagram as large as the column and the height allow (one column left the right half and
    the foot of a tall iPad black). Each moment centers on its own, as on desktop (no evening up). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .nx-rec-head h2 { grid-column: 1 / span 10; }
   .nx-rec-lead { grid-column: 1 / span 7; font-size: 20px; }
   .nx-record[data-pin='on'] .nx-rec-stage { padding-bottom: 32px; }
@@ -332,7 +332,7 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
 /* Tall upright tablets from 768px: the held frame is shorter than the screen and holds centered under the
    nav (Record.tsx), so the black above and under the moment is shared with the sections around it, not
    added to them. */
-@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 900px) {
+@media (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 900px) {
   .nx-record[data-pin='on'] .nx-rec-stage { height: min(100svh - var(--ds-header), max(36rem, 56svh)); padding-top: 24px; }
   .nx-record[data-pin='on'] .nx-rec-head { margin-bottom: clamp(40px, 5vw, 64px); }
 }

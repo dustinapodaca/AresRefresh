@@ -41,7 +41,7 @@ export default function ServiceAreas() {
   // Phones (owner, 2026-11-22): the regions are an accordion, one open at a time, closed to start;
   // a link to a region (/locations#western-slope, from Home) opens it. Wider screens keep the
   // columns. Prerendered open, as the columns.
-  const phone = useMediaQuery('(max-width: 767px)', false);
+  const phone = useMediaQuery('(max-width: 743px)', false);
   const [open, setOpen] = useState<string | null>(null);
   const { hash } = useLocation();
   useEffect(() => {

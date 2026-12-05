@@ -258,7 +258,7 @@ export default function SvServices() {
     panels.forEach((p) => svgs(p).forEach((s) => s.pauseAnimations()));
     // A panel's piece runs only while it is in view; on phones "in view" means most of the card, so
     // the neighbours peeking at the edges wait to start until they are swiped in (owner, 2026-10-25).
-    const phone = window.matchMedia('(max-width: 767px)').matches;
+    const phone = window.matchMedia('(max-width: 743px)').matches;
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -279,7 +279,7 @@ export default function SvServices() {
   useScene(ref, (engine, root) => {
     readIn(engine, root.querySelector('.svs-title'));
     const mm = engine.gsap.matchMedia();
-    mm.add('(min-width: 768px)', () => {
+    mm.add('(min-width: 744px)', () => {
       const panels = engine.gsap.utils.toArray<HTMLElement>('.svs-panel', root);
       panels.forEach((p, i) => {
         engine.gsap.fromTo(

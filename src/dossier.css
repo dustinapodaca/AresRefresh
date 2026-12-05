@@ -276,7 +276,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-crumbs [aria-current] { color: var(--ds-fg-faint); }
 /* Phones: one line; a long current page (an article title) ends in an ellipsis instead of
    wrapping onto a second line that opens with "/" (375px check, owner 2026-10-16). */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-crumbs ol { flex-wrap: nowrap; }
   .ds-crumbs li { flex: none; white-space: nowrap; }
   .ds-crumbs li:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -342,7 +342,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
    phone, email, and profiles at the right, level with its foot (stacked, the reach block sat under the
    statement and the right half of the screen was empty). Five columns for the reach, so the email and the
    three profiles each keep one line (the statement's 24ch ends well inside its seven). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-ft-top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-ft-intro { grid-column: 1 / span 7; }
   .ds-ft-reach { grid-column: 8 / span 5; }
@@ -375,7 +375,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-footer-cols a.ds-ft-verify { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0 17px; font-size: 14px; color: var(--ds-fg-muted); }
 /* Phones (web audit, 2026-10-18): every footer link's tap area reaches 24px tall (they were 16 to
    23px). Padding grows the target; the matching negative margin keeps the layout where it was. */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-footer a { padding-block: 4px; margin-block: -4px; }
   .ds-footer-cols a.ds-ft-pdf { margin-top: 12px; margin-bottom: -4px; }
   .ds-footer-cols a.ds-ft-verify { margin-top: 8px; margin-bottom: -4px; }
@@ -819,7 +819,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-ledger-row dd.ds-note { font-size: 16px; color: var(--ds-fg); line-height: 1.5; }
 .ds-ledger-route { margin-top: 4px; }
 .ds-ledger-route .ds-small { font-size: 13px; color: var(--ds-fg-faint); }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-ledger-row {
     grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
     gap: 24px;
@@ -843,7 +843,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 }
 /* Tablets from 768px (2026-12-05): the story a step larger, so it fills most of the column instead of
    holding the phone's 440px (the timeline under it already runs the full width). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-founder-story { font-size: clamp(24px, 2.6vw, 28px); max-width: 38ch; }
 }
 /* Since 2021 (owner, 2026-10-23): in the letter under the story, a mono label and the five years as
@@ -864,14 +864,14 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-since-list li::after { content: ''; position: absolute; background: var(--ds-rust); }
 .ds-since-list li:last-child::after { box-shadow: 0 0 10px 1px rgb(188 111 64 / 0.55); }
 
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-since-list { --gap: 20px; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gap); }
   .ds-since-year { margin-bottom: 30px; }
   .ds-since-list li::after { top: 32px; left: 0; width: 2px; height: 11px; transform-origin: center 5.5px; }
   /* One rule from the first tick to the last (the fifth column starts at 80% + 0.8 of a gap). */
   .ds-since-list::before { content: ''; position: absolute; top: 37px; left: 0; width: calc(80% + 0.8 * var(--gap) + 2px); height: 1px; background: var(--ds-rule-strong); transform-origin: left center; }
 }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-since-list { row-gap: 22px; }
   .ds-since-list li { padding-left: 28px; }
   .ds-since-list li::after { top: 9px; left: 0; width: 11px; height: 2px; transform-origin: 5.5px center; }
@@ -921,7 +921,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 .ds-primes-line > span { color: var(--ds-fg); }
 .ds-primes-btn { margin-top: 24px; }
 
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-primes-panel { padding: 40px; }
 }
 /* Motion (Emil): one moment per form, tied to scroll, from an already-visible default; all
@@ -985,7 +985,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
 /* The number hangs beside its title on the baseline (never above it). */
 .ds-svc-title-row { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: baseline; gap: 0 6px; }
 .ds-svc-n { font-size: 13px; color: var(--ds-fg-faint); }
-@media (min-width: 768px) { .ds-svc-title-row { grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 8px; } }
+@media (min-width: 744px) { .ds-svc-title-row { grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 8px; } }
 .ds-svc-intro { margin-top: 20px; }
 @supports (animation-timeline: scroll()) {
   html.svc-hold .ds-svc .ds-doc-body,
@@ -1216,7 +1216,7 @@ html.svc-hold .ds-footer {
 .ds-cs-card[data-open='true'] .ds-svc-more { display: inline-block; }
 .ds-svc-proof + .ds-svc-items li:first-child { border-top: 0; }
 
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Two columns: a right-hand card opens in its own row; its left-hand row-mate moves
      down beneath it, rather than the opened card dropping to the next row. */
@@ -1320,7 +1320,7 @@ html.svc-hold .ds-footer {
   border-radius: 1px;
   background: var(--ds-rust);
 }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-svc-stage-tags { margin-left: calc(2.25rem + 8px); }
 }
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
@@ -1427,7 +1427,7 @@ html.svc-hold .ds-footer {
   }
   .ds-svc-next:active .ds-arrow { transform: translateX(3px); }
 }
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-svc-stage { flex-basis: 62%; }
 }
 /* Position indicators: tied to the swipe, so they stay on under reduced motion. */
@@ -1447,7 +1447,7 @@ html.svc-hold .ds-footer {
 .ds-svc-pano-frame { position: relative; overflow: clip; border-radius: 4px; }
 .ds-svc-pano-frame::after { content: ''; position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); pointer-events: none; }
 .ds-svc-pano img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 55%; filter: saturate(0.9) brightness(0.9); }
-@media (min-width: 768px) { .ds-svc-pano img { aspect-ratio: 21 / 9; } }
+@media (min-width: 744px) { .ds-svc-pano img { aspect-ratio: 21 / 9; } }
 .ds-svc-cities { display: grid; list-style: none; margin: 28px 0 0; padding: 0; }
 .ds-svc-cities li { border-top: 1px solid var(--ds-rule); }
 .ds-svc-cities a {
@@ -1465,7 +1465,7 @@ html.svc-hold .ds-footer {
 @media (hover: hover) and (pointer: fine) {
   .ds-svc-cities a:hover .ds-arrow { transform: translateX(4px); }
 }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-svc-cities { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
 }
 
@@ -1543,7 +1543,7 @@ html[data-cards] .ds-relief-panel {
 .ds-relief-fig[data-step='relief'] .ds-relief-slot[data-hit] { box-shadow: inset 0 0 0 1px rgb(124 184 95 / 0.7); background: rgb(124 184 95 / 0.16); }
 .ds-relief-fig[data-step='done'] .ds-relief-cell { transition-delay: 0ms; }
 
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-relief-panel { padding: 40px; }
   .ds-relief-grid { grid-template-columns: 52px repeat(7, minmax(0, 1fr)); gap: 6px; }
   .ds-relief-cell { height: 30px; }
@@ -1635,7 +1635,7 @@ html[data-cards] .ds-relief-panel {
 .ds-ab-creds .ds-small { font-size: 13px; color: var(--ds-fg-muted); }
 .ds-ab-creds .ds-data { font-size: 14.625px; color: var(--ds-fg); }
 .ds-ab-creds .ds-link { font-size: 14.625px; gap: 4px; justify-self: start; }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-ab-creds { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .ds-ab-creds img { height: 34px; }
   .ds-ab-creds img[data-tall] { height: 40px; }
@@ -1728,7 +1728,7 @@ html[data-cards] .ds-relief-panel {
 }
 /* Tablets from 768px (2026-12-05): the four cards two across, so a card's text fills it (one column
    left the right half of each card empty). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-heard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ds-heard-card { padding: 28px 26px 30px; }
 }
@@ -1777,7 +1777,7 @@ html[data-cards='glass'] .ds-heard-card {
 .ds-ab-cred-shot { position: relative; margin: 0; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
 .ds-ab-cred-shot img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; filter: saturate(0.85) brightness(0.8) contrast(1.05); }
 .ds-ab-cred-shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 34%); pointer-events: none; }
-@media (min-width: 768px) { .ds-ab-cred-shots { gap: 24px; } }
+@media (min-width: 744px) { .ds-ab-cred-shots { gap: 24px; } }
 
 /* The credential card. */
 .ds-ab-cred-card {
@@ -1875,7 +1875,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 /* Short landscape tablets (a Fold held sideways, 768 to 1023 wide and 640px or taller; 2026-12-05): the
    desktop scene (People.tsx arms it), held under the running head. In the phone form the card was taller
    than the photo and covered the officer most of the way. */
-@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) and (min-height: 640px) {
+@media (min-width: 744px) and (max-width: 1023px) and (orientation: landscape) and (min-height: 640px) {
   .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-stage { height: 260vh; }
   .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-frame { position: sticky; top: calc(var(--ds-header) + var(--ds-runhead)); display: block; height: calc(100svh - var(--ds-header) - var(--ds-runhead)); }
   .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-plate { position: absolute; left: 0; top: 50%; width: 48%; height: 90%; overflow: hidden; border-radius: 4px; transform: translateY(-50%); }
@@ -2083,7 +2083,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 .ds-cs-includes li { display: grid; gap: 3px; padding: 13px 0; border-top: 1px solid rgb(255 255 255 / 0.08); }
 .ds-cs-inc-name { font-size: 15px; font-weight: 500; color: var(--ds-fg); }
 .ds-cs-inc-detail { font-size: 15px; line-height: 1.5; color: var(--ds-fg-muted); }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .ds-cs-card { padding: 8px 24px 26px; }
   .ds-cs-card-head button { grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 8px; }
@@ -2112,11 +2112,11 @@ html[data-cards='glass'] .ds-ab-cred-card {
 /* Four-stage deployment wraps to two lines on narrow phones, like the other titles there (owner, 2026-10-15). */
 .ds-cs-why-br { display: none; }
 @media (max-width: 419px) { .ds-cs-why-br { display: inline; } }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-cs-why-row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
   .ds-cs-why-row .ds-body { max-width: 52ch; }
 }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-cs-why { timeline-scope: --ds-cs-why; }
   .ds-cs-why-row {
     display: flex;
@@ -2136,7 +2136,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
   .ds-cs-why-row li { flex: 0 0 84%; scroll-snap-align: start; }
   .ds-steps-meta.ds-cs-why-meta { display: flex; }
 }
-@media (min-width: 768px) { .ds-steps-meta.ds-cs-why-meta { display: none; } }
+@media (min-width: 744px) { .ds-steps-meta.ds-cs-why-meta { display: none; } }
 
 /* ---------- 03 How to buy ---------- */
 .ds-cs-past { padding-top: var(--ds-beat); }
@@ -2182,7 +2182,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
 .ds-cs-paths li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--ds-rule); font-size: 16px; color: var(--ds-fg); }
 .ds-cs-note { margin: 22px 0 0; font-size: 15px; line-height: 1.55; color: var(--ds-fg-muted); max-width: 46ch; }
 .ds-cs-note strong { font-weight: 600; color: var(--ds-fg); }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-cs-specs div { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 16px; align-items: baseline; }
 }
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
@@ -2549,7 +2549,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-toast-light::after { animation: none; }
 }
 @keyframes ds-toast-fade { from { opacity: 0; } to { opacity: 1; } }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-qt-send .ds-btn { width: 100%; }
 }
 
@@ -2597,7 +2597,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    then "What happens next" across the full width under both, its three steps side by side (with the
    steps under the call on the left, the map ended about 200px above them and a third of the block sat
    empty). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-qt-side { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 56px; }
   .ds-qt-talk { grid-column: 1; grid-row: 1; }
   .ds-qt-where { grid-column: 2; grid-row: 1; }
@@ -2700,7 +2700,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-cr-apply .ds-link { display: inline-flex; align-items: center; gap: 6px; }
 /* The table with its column heads from 768px (tablets, 2026-12-05; was desktop only, so on a tablet the
    rows ran full width with the text in their left half). */
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-cr-row { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 1fr); column-gap: 24px; padding: 26px 0; }
   .ds-cr-row-head { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: grid; padding: 0 0 12px; border-top: 0; font-family: var(--ds-data); font-variant-numeric: tabular-nums slashed-zero; font-size: 13px; color: var(--ds-fg-faint); }
   .ds-cr-role, .ds-cr-apply { grid-column: auto; }
@@ -2709,7 +2709,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 
 /* Tablets, 600 to 767 (the widened phone form, 2026-12-05): the role on the left, its location over
    Apply on the right. */
-@media (min-width: 600px) and (max-width: 767px) {
+@media (min-width: 600px) and (max-width: 743px) {
   .ds-cr-row { grid-template-columns: minmax(0, 1fr) minmax(9rem, auto); column-gap: 32px; }
   .ds-cr-role { grid-column: 1; grid-row: 1 / span 2; }
   .ds-cr-where { grid-column: 2; grid-row: 1; }
@@ -2796,7 +2796,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    running head, its height set by the screen (--cr-lens-h, so the crop goes upright on a tall iPad);
    the four reasons pass on the right, each about 40% of the screen. Sections.tsx reads the reason in
    view at the middle of the screen here, as on desktop. */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-cr-why-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-cr-why-intro h2 { grid-column: 1 / span 5; }
   .ds-cr-why-text { grid-column: 6 / span 7; }
@@ -2812,7 +2812,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-cr-reasons li { grid-template-columns: 2.25rem minmax(0, 1fr); min-height: 40svh; }
 }
 /* Held upright the crop is upright too: the officer framed to keep "SECURITY" across his back whole. */
-@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-cr-lens img[data-shot='officer'] { object-position: 78% 50%; }
 }
 
@@ -2916,14 +2916,14 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    page's first screen holds the headline, lead, and map and "Security in <city>" follows close
    under them (stacked, the 560px plate pushed it off the screen). The quote button stays: the
    tablet bar has none. Long text in a 62ch column. */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-loc-open-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
   .ds-loc-open-copy { grid-column: 1 / span 7; }
   .ds-loc-open .ds-loc-map { grid-column: 8 / span 5; max-width: none; }
 }
 /* Below 1024px the two take half each, so the map is wide enough for its names (the city's ran past
    the plate at 280px). */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 744px) and (max-width: 1023px) {
   .ds-loc-open-copy { grid-column: 1 / span 6; }
   .ds-loc-open .ds-loc-map { grid-column: 7 / span 6; }
   /* A phone-sized plate, so the city's name at the phone's size: at 17px it flipped onto the landmark. */
@@ -2938,7 +2938,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-loc-note { white-space: nowrap; }
 /* Phones: a linked route (Verify, Request a copy) sits on the value's line, at the right
    (owner, 2026-10-08); the label stays above. Notes (the office's) stay beneath. */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-loc-ledger .ds-ledger-row:has(.ds-ledger-route a) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; }
   .ds-loc-ledger .ds-ledger-row:has(.ds-ledger-route a) dt { grid-column: 1 / -1; }
   .ds-loc-ledger .ds-ledger-row:has(.ds-ledger-route a) .ds-ledger-route { margin-top: 0; justify-self: end; text-align: right; }
@@ -2968,7 +2968,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-loc-sector-list .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); }
 /* Two columns from tablet, each read downward, each closed by a hairline. */
 .ds-loc-sector-list li:last-child { border-bottom: 1px solid var(--ds-rule); }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-loc-sector-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); align-content: start; }
   .ds-loc-sector-list li[data-col-end] { border-bottom: 1px solid var(--ds-rule); }
 }
@@ -2990,7 +2990,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-loc-routes .ds-small { grid-column: 1; font-size: 14px; }
 .ds-loc-routes .ds-arrow { grid-column: 2; grid-row: 1 / span 2; }
 .ds-loc-also { margin: 28px 0 0; font-size: 15px; color: var(--ds-fg-muted); }
-@media (min-width: 768px) { .ds-loc-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 744px) { .ds-loc-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (hover: hover) and (pointer: fine) {
   .ds-loc-sector-list a:hover .ds-arrow,
   .ds-loc-routes a:hover .ds-arrow { transform: translateX(4px); color: var(--ds-rust); }
@@ -3080,7 +3080,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   transform: translateY(-12px);
 }
 /* Phones: 12px lower than desktop's raise (owner, 2026-10-06). */
-@media (max-width: 767px) { .ds-nf-code { transform: translateY(0); } }
+@media (max-width: 743px) { .ds-nf-code { transform: translateY(0); } }
 /* The glass card rides up over the numerals' foot, so they blur beneath it; the text starts
    below that frosted strip, never on it (as in the footer's band). */
 .ds-nf-card {
@@ -3174,7 +3174,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-lg-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 0; font-size: 14px; color: var(--ds-fg-faint); }
 .ds-lg-intro p { margin: 20px 0 0; font-size: 18px; line-height: 1.55; color: var(--ds-fg-muted); max-width: 56ch; text-wrap: pretty; }
 .ds-lg-glance { margin: 40px 0 0; border-top: 1px solid var(--ds-rule-strong); }
-@media (min-width: 768px) { .ds-lg-glance .ds-ledger-row { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); } }
+@media (min-width: 744px) { .ds-lg-glance .ds-ledger-row { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); } }
 
 .ds-lg-body { padding-bottom: var(--ds-beat-tight); }
 .ds-lg-body section { padding-top: 48px; }
@@ -3227,12 +3227,12 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    value in nine, so a row reads across instead of a short label over a short value with the right of
    the row empty. That is every sheet from 600 to 767, and the role pages' opening sheet up to the
    desktop forms (from 768 "Why Ares here" sits beside its headline, label over value as on desktop). */
-@media (min-width: 600px) and (max-width: 767px) {
+@media (min-width: 600px) and (max-width: 743px) {
   .ds-mk-sheet > div { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
   .ds-mk-sheet dt { grid-column: 1 / span 3; }
   .ds-mk-sheet dd { grid-column: 4 / span 9; }
 }
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-mk-open .ds-mk-sheet > div { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
   .ds-mk-open .ds-mk-sheet dt { grid-column: 1 / span 3; }
   .ds-mk-open .ds-mk-sheet dd { grid-column: 4 / span 9; }
@@ -3248,7 +3248,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-n { font-size: 14px; color: var(--ds-fg-faint); }
 .ds-mk-duties h3 { margin: 0; font-family: var(--ds-text); font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; color: var(--ds-fg); }
 .ds-mk-duties p { grid-column: 2; margin: 0; font-size: 16px; line-height: 1.6; color: var(--ds-fg-muted); max-width: 52ch; }
-@media (min-width: 768px) { .ds-mk-duties { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 744px) { .ds-mk-duties { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Routes out: ruled links with a title and a line, three across from tablet. */
 .ds-mk-routes { display: grid; list-style: none; margin: 0; padding: 0; column-gap: 24px; }
@@ -3257,11 +3257,11 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-route-title { font-family: var(--ds-display); font-weight: 600; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.15; letter-spacing: -0.025em; }
 .ds-mk-routes .ds-small { grid-column: 1; font-size: 14px; line-height: 1.45; }
 .ds-mk-routes .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); }
-@media (min-width: 768px) { .ds-mk-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 744px) { .ds-mk-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Tablets from 768px (pass 2, 2026-12-05; the first pass set two across up to 899, which left a fifth
    route alone on its row): the columns follow the count, so no row ends on an orphan. Three across for
    three, five (three and two), or six; two across for two or four. */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-mk-routes:has(> li:nth-child(2):last-child),
   .ds-mk-routes:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -3322,7 +3322,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    and the call link keep their one row at the right and the line takes the rest (the desktop's four
    columns would wrap them at 768); stacked, the line ran in a 300px column over buttons with the
    right half of the screen empty. */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-mk-ask { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; }
   .ds-mk-ask .ds-actions { margin: 0; flex-wrap: nowrap; justify-content: flex-end; }
 }
@@ -3333,12 +3333,12 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-prose p { margin: 0 0 16px; font-size: 17px; line-height: 1.65; color: var(--ds-fg-muted); max-width: 60ch; text-wrap: pretty; }
 /* Tablets (2026-12-05): stacked under its headline the prose ran near 85 characters a line; a 34em column
    keeps it near 70. */
-@media (min-width: 600px) and (max-width: 767px) {
+@media (min-width: 600px) and (max-width: 743px) {
   .ds-mk-prose p { max-width: 34em; }
 }
 /* From 768px (pass 2, 2026-12-05; was desktop only): the headline left, the prose or sheet right, as on
    desktop. Stacked, the prose sat under its headline in a 34em column with the right 40% empty. */
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-mk-split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
   .ds-mk-split > h2 { grid-column: 1 / span 5; }
   .ds-mk-split > :not(h2) { grid-column: 7 / span 6; }
@@ -3353,7 +3353,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-ind-lead .ds-actions { margin-top: 28px; }
 .ds-mk-ind-band { position: relative; height: clamp(16rem, 44svh, 32rem); margin-top: var(--ds-beat-tight); overflow: clip; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%); }
 .ds-mk-ind-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--mk-pos, 50% 60%); filter: saturate(0.9) brightness(0.86); }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-mk-ind-band img { object-position: var(--mk-mpos, var(--mk-pos, 50% 60%)); scale: var(--mk-mzoom, 1); transform-origin: var(--mk-morigin, 50% 50%); }
 }
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
@@ -3421,7 +3421,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-reasons h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--ds-fg); }
 .ds-mk-reasons p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--ds-fg-muted); }
 .ds-mk-indeed { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-size: 15px; }
-@media (min-width: 768px) { .ds-mk-reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 744px) { .ds-mk-reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ============================================================
    Scroll-driven motion. Static and fully visible by default, when
@@ -3468,7 +3468,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
       animation-range: entry calc(40% + var(--svc-cap, 0px)) cover calc(40% + var(--svc-cap, 0px));
     }
   }
-  @media (max-width: 767px) {
+  @media (max-width: 743px) {
     .ds-cs-why-meta .ds-steps-bar span {
       display: block;
       animation: ds-bar linear both;
@@ -3639,7 +3639,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-cs-ct-mark { display: flex; align-items: center; min-height: 28px; }
 .ds-cs-ct-mark img { display: block; max-height: 26px; max-width: 56px; width: auto; height: auto; filter: grayscale(1) brightness(0) invert(1); opacity: 0.85; }
 .ds-cs-ct-mark img[data-color] { filter: none; opacity: 1; }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-cs-credtable dl > div,
   .ds-cs-credtable dl > div:not([data-mark]) { grid-template-columns: 88px minmax(0, 4fr) minmax(0, 2fr) minmax(0, 4fr); column-gap: 24px; min-height: 60px; }
   .ds-cs-credtable dl > div:not([data-mark]) .ds-cs-ct-mark { display: flex; }
@@ -3682,7 +3682,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 /* The smaller prime panel on the Government page (design review, owner 2026-10-13): Home's
    panel with less padding, a narrower diagram, and no proof list. */
 .ds-primes-panel.ds-primes-compact { margin-top: 0; }
-@media (min-width: 768px) { .ds-primes-panel.ds-primes-compact { padding: 32px; } }
+@media (min-width: 744px) { .ds-primes-panel.ds-primes-compact { padding: 32px; } }
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* The pipeline in the compact panel (Government, owner 2026-10-15): the copy in 5 columns beside it. */
   .ds-primes-panel.ds-primes-compact[data-form='pipeline'] .ds-primes-copy { grid-column: 1 / span 5; }
@@ -4061,7 +4061,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-pipe-card, .ds-pipe-card *, .ds-pipe-post, .ds-pipe-post * { transition: none !important; }
   .ds-pipe-card::before, .ds-pipe-post::before, .ds-pipe-card::after, .ds-pipe-post::after { animation: none !important; }
 }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-pipe { gap: 40px; }
   .ds-pipe-card { width: min(100%, 290px); }
   .ds-pipe-posts { margin-top: -40px; padding-top: 40px; gap: 6px; }
@@ -4370,7 +4370,7 @@ html[data-cards='glass'] .ds-ap-card::after { display: none; }
    photo's bottom ~110px here, so the card overlaps only its foot (56px; was 96) and its glass is
    much lighter, letting the copper show above the card and glow through it; the lead stays well
    above 4.5:1. */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .ds-ap-wrap { margin-top: -56px; }
   /* More color through it (owner, 2026-10-15): a lighter wash and less blur so the copper isn't
      smeared away; no saturation boost, the copper's own color (the CSS frost: no liquid on phones). */
@@ -4380,7 +4380,7 @@ html[data-cards='glass'] .ds-ap-card::after { display: none; }
     backdrop-filter: blur(14px);
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-ap-photo { aspect-ratio: 16 / 9; max-height: none; }
   /* The card straddles the plate's top edge on the right, beside the headline's foot, so the lead
      is on the first screen and the rim bends the photo's edge. */
@@ -4431,7 +4431,7 @@ html[data-cards='glass'] .ds-ap-card::after { display: none; }
 .ds-pstrip-posts { list-style: none; margin: 0 0 0 15px; padding: 0 0 0 14px; display: grid; gap: 6px; border-left: 1px solid rgb(188 111 64 / 0.5); transition: border-color 300ms var(--ds-ease); }
 .ds-pstrip-posts li { padding: 7px 12px 7px 10px; font-size: 13px; font-weight: 500; color: var(--ds-fg); }
 .ds-pstrip-posts li::before { content: ''; position: absolute; left: -15px; top: 50%; width: 14px; height: 1px; background: rgb(188 111 64 / 0.5); }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-pstrip { padding-top: 44px; }
   .ds-pstrip-posts { margin-left: 0; }
 }
@@ -4494,7 +4494,7 @@ html[data-cards='glass'] .ds-ap-card::after { display: none; }
 .ds-pph-chips li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--ds-rust); }
 
 /* The three forms on tablets and desktop (owner, 2026-10-15: whole versions, not only phones). */
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-pstrip:not([data-form='row']) { padding-top: 32px; }
 
   /* card: side by side, joined by small rust arrows pointing right. */
@@ -4624,7 +4624,7 @@ html[data-cards] .ds-primes-panel {
 /* ---------- Phone swipe controls under a card row (SwipeControls.tsx; owner, 2026-10-25): the same
    as Home's industry deck and the Capability Statement's reasons. Phones only. */
 .ds-sw { display: none; }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   /* The 44px steps add 21px above and below their 2px line; the margins give it back. */
   .ds-sw { display: block; margin-top: 6px; }
   .ds-sw-ctl { display: flex; align-items: center; gap: 16px; }
@@ -4656,11 +4656,11 @@ html[data-cards] .ds-primes-panel {
 @media (prefers-reduced-motion: reduce) { .ds-tc-step { transition: none; } }
 /* The Government & Defense prime section: the copy left, the chain right (desktop); stacked on phones. */
 .ds-primes-plain .ds-primes-copy h2 { margin: 0; }
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   .ds-mk-split.ds-primes-plain > .ds-primes-copy { grid-column: 1 / span 5; }
   .ds-mk-split.ds-primes-plain > .ds-tc { grid-column: 7 / span 6; }
 }
-@media (max-width: 767px) { .ds-primes-plain .ds-tc { margin-top: 16px; } }
+@media (max-width: 743px) { .ds-primes-plain .ds-tc { margin-top: 16px; } }
 
 /* Phone menu, opening and closing (owner, 2026-11-29): into the line.
    - The logo bar never changes: it is the resting bar's glass, open or closed, over the page.

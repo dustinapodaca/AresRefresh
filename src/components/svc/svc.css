@@ -368,7 +368,7 @@
 /* ------------------------------------------------ Phones: the section rhythm (owner, 2026-10-23)
    Less dark space between the sections: about 88 to 112px from one section's last line to the
    next one's first (was up to 184px). */
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   main.sv .svs { padding-bottom: 40px; }
   main.sv .sv-ind { padding-top: 72px; padding-bottom: 40px; }
   main.sv .sv-pr { padding-top: 72px; }
@@ -543,7 +543,7 @@
 }
 /* From 768 the nav carries no quote button, so the hero does (as the tablet hero did), with the
    desktop's link to the industries; the lead a step larger in a wider column. */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .sv-hero-stage { padding-top: calc(var(--ds-header) + clamp(9px, 2svh, 28px)); padding-bottom: clamp(32px, 4svh, 56px); }
   .sv-hero-lead { font-size: 18px; max-width: 44ch; }
   .sv-hero-actions { margin-top: 22px; gap: 14px 28px; }
@@ -553,7 +553,7 @@
 }
 /* Wide and short (a Fold held sideways): the lead and the actions side by side, so the window keeps
    its height. */
-@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+@media (min-width: 744px) and (max-width: 1023px) and (orientation: landscape) {
   .sv-hero-panel { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
   .sv-hero-actions { margin-top: 0; flex: 0 0 auto; flex-wrap: nowrap; }
 }
@@ -564,7 +564,7 @@
    screen's height; its width about 4:3, SvHero's --wg), the lead at 18 to 20px centered under it with the
    actions, the four held as one group in the middle of the first screen. The window still opens out to
    the whole screen on scroll, and the glass mark still plays in it. */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .sv-hero { --win: clamp(220px, min(38svh, 100svh - 440px), 540px); }
   .sv-hero-stage { justify-content: center; }
   .sv-hero-copy { flex: 0 0 auto; }
@@ -576,7 +576,7 @@
 }
 /* Wide and short (a Fold held sideways): the lead over the actions, centered like the rest, in a wider
    measure, so the group stays one column (the side-by-side foot read as a separate bar). */
-@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+@media (min-width: 744px) and (max-width: 1023px) and (orientation: landscape) {
   .sv-hero { --win: clamp(200px, min(38svh, 100svh - 470px), 540px); }
   .sv-hero-panel { display: block; }
   .sv-hero-lead { max-width: 56ch; }

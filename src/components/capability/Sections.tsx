@@ -31,7 +31,7 @@ function useCols() {
   const [cols, setCols] = useState(1);
   useLayoutEffect(() => {
     const wide = window.matchMedia(DESKTOP);
-    const mid = window.matchMedia('(min-width: 768px)');
+    const mid = window.matchMedia('(min-width: 744px)');
     const sync = () => setCols(wide.matches ? 3 : mid.matches ? 2 : 1);
     sync();
     wide.addEventListener('change', sync);

@@ -7,7 +7,7 @@ import { DESKTOP } from '../../lib/ranges';
 
 // A short landscape tablet (a Fold held sideways, 830x690) takes the desktop scene too (2026-12-05): in
 // the phone form its card was taller than the photo. Phones held sideways (under 640px tall) don't.
-const SHORT_LANDSCAPE = '(min-width: 768px) and (orientation: landscape) and (min-height: 640px)';
+const SHORT_LANDSCAPE = '(min-width: 744px) and (orientation: landscape) and (min-height: 640px)';
 
 const n2 = (i: number) => String(i + 1).padStart(2, '0');
 // Desktop: the share of the stage at which each row checks (owner, 2026-10-18). Row 03 also
@@ -165,7 +165,7 @@ export default function People() {
             <div className="ds-ab-cred-shots">
               {SHOTS.map((s, i) => (
                 <figure key={s.src} className="ds-ab-cred-shot" data-shot={i + 1}>
-                  <img {...responsive(s.src, '(min-width: 1024px) 45vw, (min-width: 768px) 100vw, 124vw')} alt={s.alt} loading="lazy" decoding="async" />
+                  <img {...responsive(s.src, '(min-width: 1024px) 45vw, (min-width: 744px) 100vw, 124vw')} alt={s.alt} loading="lazy" decoding="async" />
                 </figure>
               ))}
             </div>

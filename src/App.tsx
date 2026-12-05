@@ -52,9 +52,9 @@ const LIQUID: { sel: string; opts?: LiquidOptions; media?: string }[] = [
   // blur smears the bend away; the dark tints keep the copy readable.
   // About's "What clients told us" cards (owner, 2026-10-18), at 18px.
   // CSS frost below 768px: Android Chrome tiles the filter and drew a seam across the card (owner, 2026-10-19).
-  { sel: '.ds-heard-card', opts: { blur: 18, saturate: 1.1 }, media: '(min-width: 768px)' },
+  { sel: '.ds-heard-card', opts: { blur: 18, saturate: 1.1 }, media: '(min-width: 744px)' },
   // About's credential card (owner, 2026-10-18); phones keep the CSS frost (the Android seam).
-  { sel: '.ds-ab-cred-card', opts: { blur: 12 }, media: '(min-width: 768px)' },
+  { sel: '.ds-ab-cred-card', opts: { blur: 12 }, media: '(min-width: 744px)' },
   // Not the Capability cards: they sit on plain black, so a backdrop filter showed nothing and cost
   // a phone dearly (owner, 2026-10-15, after a performance audit).
   // Full-width bands bend and light only the edges that read as glass, never their sides (they sit
@@ -74,7 +74,7 @@ const LIQUID: { sel: string; opts?: LiquidOptions; media?: string }[] = [
   // The Services opening's aperture card (owner, 2026-10-15), at 12px.
   // Not on phones (owner, 2026-10-15): Android Chrome drew a seam down the card where it tiles the
   // filter (a laptop's phone view never shows it); phones keep the CSS frost.
-  { sel: '.ds-ap-card', opts: { blur: 12 }, media: '(min-width: 768px)' },
+  { sel: '.ds-ap-card', opts: { blur: 12 }, media: '(min-width: 744px)' },
 ];
 function useLiquidCards(on: boolean) {
   useEffect(() => {

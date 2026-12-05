@@ -135,7 +135,7 @@ export default function Prime() {
     // Phones (owner, 2026-10-25; tablets too until 2026-12-05; was a rail drawing down one column): the cards sit in a
     // row on a rail, the row holds the screen and slides sideways with the scroll, and each card and
     // the note under it light as they reach the reading line. Scrubbed, so scrolling back rewinds it.
-    mm.add('(max-width: 767px)', () => {
+    mm.add('(max-width: 743px)', () => {
       const view = root.querySelector<HTMLElement>('.nx-prime-view')!;
       const frame = root.querySelector<HTMLElement>('.nx-prime-frame')!;
       frame.dataset.hpan = 'on';

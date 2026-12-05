@@ -44,7 +44,7 @@
 .nx-cr-side p { margin: 0; font-size: 18px; line-height: 1.5; color: #c4c8ce; max-width: 34ch; }
 .nx-cr-link { display: inline-flex; margin-top: 18px; gap: 8px; align-items: center; }
 
-@media (min-width: 768px) {
+@media (min-width: 744px) {
   html[data-nx-motion='on'] .nx-cr-stage { height: 100svh; min-height: 620px; }
   html[data-nx-motion='on'] .nx-cr-edge {
     display: block;
@@ -65,7 +65,7 @@
 }
 /* Tablets from 768px (owner, 2026-12-05, decision E): the desktop's foot, the headline on the left and the
    line with its link beside it (the line had run at a phone's measure under the headline). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .nx-cr-title { grid-column: 1 / span 8; font-size: clamp(44px, 7.4vw, 116px); }
   .nx-cr-side { grid-column: 9 / span 4; }
   .nx-cr-side p { font-size: 17px; }
@@ -74,7 +74,7 @@
    make it a landscape view still within a portrait viewport"): the photo a 3:2 frame across the width,
    not the whole screen, the door opening inside it, and the headline and line under it where it fades
    into the black. With motion the frame and the copy hold together, centered under the nav (Careers.tsx). */
-@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   /* Not clipped: the copy ends at the stage's foot, and its words rise into place from below it (the
      photo clips itself). */
   .nx-cr-stage, html[data-nx-motion='on'] .nx-cr-stage { display: block; height: auto; min-height: 0; overflow: visible; }
@@ -86,7 +86,7 @@
   html[data-nx-motion='on'] .nx-cr-edge { bottom: auto; height: calc(100vw * 2 / 3); }
   .nx-cr-copy { margin-top: -56px; padding-bottom: 0; }
 }
-@media (max-width: 767px) {
+@media (max-width: 743px) {
   .nx-cr-stage { display: block; min-height: 0; }
   /* The opening's rust edges, the height of the photo (motion only; owner, 2026-10-23). */
   html[data-nx-motion='on'] .nx-cr-edge {
@@ -107,10 +107,10 @@
   .nx-cr-title { font-size: clamp(40px, 11.6vw, 64px); }
 }
 
-/* Upright tablets under 768px (an iPad mini, a Fold; owner, 2026-12-05) keep the phones' flow, the photo
+/* Upright tablets under 744px (a Fold; owner, 2026-12-05) keep the phones' flow, the photo
    opening as it comes up the screen with the copy under it, but in the same 3:2 frame (4:5 there ran
    about 930px tall). */
-@media (min-width: 600px) and (max-width: 767px) and (orientation: portrait) {
+@media (min-width: 600px) and (max-width: 743px) and (orientation: portrait) {
   .nx-cr-photo { aspect-ratio: 3 / 2; }
   .nx-cr-shade { height: calc(100vw * 2 / 3 + 2px); }
   html[data-nx-motion='on'] .nx-cr-edge { height: calc(100vw * 2 / 3); }

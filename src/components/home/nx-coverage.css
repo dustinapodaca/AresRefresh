@@ -165,7 +165,7 @@
    on the left and the map beside them, centered on the column (the map had sat flush left under the
    lead, capped at 48rem, with a strip of black beside it). No pin here: the regions light as the map
    crosses the screen (Coverage.tsx). */
-@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+@media (min-width: 744px) and (max-width: 1023px), (min-width: 744px) and (max-width: 1199px) and (orientation: portrait) {
   .nx-cv-body {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
