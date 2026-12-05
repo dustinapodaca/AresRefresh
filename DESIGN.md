@@ -1474,8 +1474,9 @@ docs/contact-concepts.md.
 - **The contact column (5 columns, from column 8):** "Rather talk?" with the phone in
   mono (30 to 40px) over the rust light, the email; "What happens next" as three ruled
   steps; the Colorado coverage map from Home. On desktop the column scrolls with the form, the two one height (owner, 2026-11-27; the map block was sticky while the form scrolled, 2026-10-08). Phones: the intake first, then this column. Tablets from 768px (2026-12-05): under the
-  form in two columns, the call and the next steps on the left, the map on the right (full width it was
-  nearly a screen tall on a Fold held sideways).
+  form in two columns, "Rather talk?" on the left and the map on the right, then "What happens next"
+  across both, its three steps side by side (pass 2 the same day: under the call, the steps left the map
+  ending 200px above them; full width the map was nearly a screen tall on a Fold held sideways).
 
 ### Careers page ("The Roster", 2026-10-05)
 Recruits: the roles first, the reasons beside real Ares people. Concept and Mobbin board:

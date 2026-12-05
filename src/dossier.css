@@ -2593,11 +2593,17 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-qt-next li > .ds-data { padding-top: 2px; font-size: 14px; color: var(--ds-fg-faint); }
 .ds-qt-next-name { margin: 0 0 2px; font-size: 15px; font-weight: 500; color: var(--ds-fg); }
 .ds-qt-where .ds-qt-map { margin: 20px 0 0; }
-/* Tablets from 768px (2026-12-05): under the form, the call and the next steps on the left, the map on
-   the right (full width it was nearly a screen tall on a Fold held sideways). */
+/* Tablets from 768px (2026-12-05; pass 2 the same day): under the form, "Rather talk?" beside the map,
+   then "What happens next" across the full width under both, its three steps side by side (with the
+   steps under the call on the left, the map ended about 200px above them and a third of the block sat
+   empty). */
 @media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-qt-side { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 56px; }
-  .ds-qt-where { grid-column: 2; grid-row: 1 / span 2; }
+  .ds-qt-talk { grid-column: 1; grid-row: 1; }
+  .ds-qt-where { grid-column: 2; grid-row: 1; }
+  .ds-qt-next { grid-column: 1 / -1; grid-row: 2; }
+  .ds-qt-next ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .ds-qt-next li { padding-right: 8px; }
 }
 
 /* ============================================================
