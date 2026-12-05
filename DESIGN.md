@@ -1082,7 +1082,8 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   page's script runs (the prerender and no-JavaScript page have no row to move).
   Tablets (2026-12-05): one set of controls, the name index; the progress bar and arrows that also
   showed from 768 are gone below the desktop forms. The heading grows from the phones' 34px
-  (`clamp(34px, 5.2vw, 56px)` from 600, no step at 768), and the index keeps to a 600px column.
+  (`clamp(34px, 5.2vw, 56px)` from 600, no step at 768), and the index runs the full width, as on Home
+  (owner, 2026-12-05; it was held to a 600px column).
 - **Phone swipe controls** (both rows above; owner, 2026-10-25; `SwipeControls.tsx`): under the row,
   the same as Home's industry deck and the Capability Statement's reasons: a meter with one step per
   card (passed steps white, the current one rust; tap a step to go there), no arrows (owner, 2026-10-25:
