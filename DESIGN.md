@@ -1868,7 +1868,8 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   2026-10-15): the open card is a column whose menu part grows to fill it.
   Tablets (600px up to the desktop forms; owner decision C, 2026-12-05): the same menu opens as a side
   sheet 440px wide on the right, hung from the black bar's hairline to the foot of the screen, over the
-  page under a 56% black dim, with the same pages that slide and the strip pinned at its foot; it slides
+  page under the site's dark glass (the page blurred 22px with its color lifted under 50% black; owner,
+  2026-12-05, was a flat 56% black dim), with the same pages that slide and the strip pinned at its foot; it slides
   in from the right (440ms, the drawer curve) and out (340ms). Escape, the X, a tap on the dimmed page,
   and a page change close it; while open the page is inert, the focus goes to the first link, and it
   returns to the menu button on close. Phones keep the full-screen menu. The sheet is as tall as its

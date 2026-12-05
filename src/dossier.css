@@ -4751,7 +4751,7 @@ html[data-cards] .ds-primes-panel {
 @keyframes ds-np-strip-out { to { opacity: 0; transform: translateY(40%); } }
 /* ---------- Tablet menu: a side sheet (owner decision C, 2026-12-05) ----------
    From 600px up to the desktop forms the phone menu opens as a sheet 440px wide on the right, hung
-   from the bar's hairline down to the foot of the screen, over the page dimmed to 44%: the same pages
+   from the bar's hairline, over the page under the site's dark glass: the same pages
    that slide inside it (the main list, Services, Industries, Company) and the strip with the phone,
    the email, and Request a Quote pinned at its foot. The bar holds black while it is open, as on
    phones. It slides in from the right edge (440ms, the drawer curve) and back out (340ms) while the
@@ -4760,7 +4760,11 @@ html[data-cards] .ds-primes-panel {
 .ds-np-dim { display: none; }
 @media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
   .ds-np-dim {
-    display: block; position: fixed; inset: 0; z-index: 49; background: rgb(0 0 0 / 0.56);
+    /* The site's dark glass, not a flat dim (owner, 2026-12-05; was 56% black): the page behind blurred
+       22px with its color lifted, under a black wash, as on the 404 card and the footer's band. */
+    display: block; position: fixed; inset: 0; z-index: 49; background: rgb(0 0 0 / 0.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.65);
+    backdrop-filter: blur(22px) saturate(1.65);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
   }
