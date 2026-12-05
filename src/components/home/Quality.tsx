@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { responsive } from '../../lib/responsive';
-import { readIn, useScene, SCRUB } from './engine';
+import { readIn, useScene, useSplitWords, SCRUB } from './engine';
 import './nx-quality.css';
 import { DESKTOP } from '../../lib/ranges';
 
@@ -40,6 +40,7 @@ const CALLOUTS: { chip: [number, number]; point: [number, number] }[] = [
 
 export default function Quality() {
   const ref = useRef<HTMLElement>(null);
+  const split = useSplitWords();
 
   useScene(ref, (e, root) => {
     const { gsap } = e;
@@ -167,21 +168,23 @@ export default function Quality() {
     <section ref={ref} id="quality" className="nx-quality" aria-labelledby="nx-quality-title">
       <div className="nx-q-stage">
         <h2 id="nx-quality-title" className="nx-statement nx-q-title">
-          <span className="nx-sr">Quality over quantity</span>
-          <span className="nx-w" aria-hidden="true">
-            Quality
-          </span>{' '}
+          {/* Plain text where the engine doesn't run, so the static HTML has the words once
+              (useSplitWords); the read-in's spans after hydration. */}
+          {split ? <span className="nx-sr">Quality over quantity</span> : null}
+          {split ? <span className="nx-w" aria-hidden="true">Quality</span> : 'Quality'}{' '}
           <span className="nx-q-slot" aria-hidden="true">
             {/* 1.9em of the headline, which sets at the Statement's clamp(48px, 8.4vw, 150px)
                 (measured 2026-10-22): 92px to 285px wide. */}
             <img {...responsive(PHOTO, '(max-width: 575px) 92px, (min-width: 1786px) 285px, 16vw')} alt="Ares patrol vehicles" loading="lazy" decoding="async" />
           </span>{' '}
-          <span className="nx-w" aria-hidden="true">
-            over
-          </span>{' '}
-          <span className="nx-w" aria-hidden="true">
-            quantity
-          </span>
+          {split ? (
+            <>
+              <span className="nx-w" aria-hidden="true">over</span>{' '}
+              <span className="nx-w" aria-hidden="true">quantity</span>
+            </>
+          ) : (
+            'over quantity'
+          )}
         </h2>
 
         <figure className="nx-q-plate">

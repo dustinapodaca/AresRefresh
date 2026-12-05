@@ -54,6 +54,10 @@ export type Insight = {
   updated?: string;
   updatedLabel?: string;
   summary: string;
+  /** The short answer (owner, 2026-12-05; 40 to 60 words): the article's question answered in one
+   *  paragraph, set under the headline as the lead, before the plate and "On this page". Search and AI
+   *  answers lift it whole. Empty until the owner supplies the text; an empty one renders nothing. */
+  shortAnswer?: string;
   body: Block[];
   /** Questions under the article, with FAQPage structured data (2026-10-26). Answers repeat
    *  facts from the body or its sources only. */
@@ -130,6 +134,7 @@ export const INSIGHTS: Insight[] = [
     date: '2026-11-29',
     dateLabel: 'November 29, 2026',
     summary: 'How to change security providers without a gap in coverage: what to review in the current contract, how to plan the transition, retaining current officers, and what the first 30 days should include.',
+    shortAnswer: '',
     body: [
       { p: 'Changing security providers is mostly a matter of timing. Planned well, the post is never uncovered, and the officers on it know the site from their first shift. This guide covers what to review in your current contract, how to plan the transition, and what the first 30 days with a new provider should include.' },
       { h: 'When a change makes sense' },
@@ -203,6 +208,7 @@ export const INSIGHTS: Insight[] = [
     dateLabel: 'November 19, 2026',
     ...U4,
     summary: 'Badges and card readers set the rules for who gets in. An access control officer applies them at the door or gate, handles what the system cannot, and logs who came and went. What the post covers, and when a site needs one.',
+    shortAnswer: '',
     body: [
       { p: 'An access control officer, sometimes called an entrance control officer, decides who and what gets into a site. Badges, card readers, and visitor software set the rules; the officer is the person at the door or gate who applies them, handles everything the system cannot, and keeps a record of who came and went.' },
       { h: 'What an access control officer does' },
@@ -292,6 +298,7 @@ export const INSIGHTS: Insight[] = [
     dateLabel: 'November 9, 2026',
     ...U4,
     summary: 'Primes bring in a security subcontractor to staff posts and to meet small-business goals. What they check before naming one in a proposal: whether the work counts, whether the status can be verified, and whether the posts will be covered.',
+    shortAnswer: '',
     body: [
       { p: 'Prime contractors bring in a security subcontractor for two reasons: to staff posts they cannot cover with their own people, and to meet the small-business goals in their contract. A good subcontractor does both, and a prime checks both before it names one in a proposal.' },
       { h: 'Does the work count toward the prime’s goals?' },
@@ -390,6 +397,7 @@ export const INSIGHTS: Insight[] = [
     // cited (owner). AF Form 2586 is public. Nothing in it comes from Ares's own post orders.
     ...U5,
     summary: 'Most contractors get onto a base on their own pass. The escorts are for restricted areas inside it. Who may escort, what a restricted-area escort does on a shift, and what to line up before a crew mobilizes.',
+    shortAnswer: '',
     body: [
       { p: 'Most contractors get on and off a military base on their own: a base pass or a Common Access Card gets them through the gate. The escort is for what is inside. Restricted areas, where the flight lines, mission systems, and sensitive facilities are, admit only people authorized for unescorted entry to that area. Workers without that authorization can still do the work there if an escort official brings them in, keeps them under control the whole time, and brings them out.' },
       { p: 'Can you escort someone onto a military base? Yes. Under the Defense Department’s installation access manual, an escort must be a U.S. citizen with a DoD affiliation who has unescorted access, provided by the organization or person sponsoring the visit, and the person escorted needs an acceptable purpose for being there. But for most contractor crews, the escort that matters is the one into a restricted area.' },
@@ -489,6 +497,7 @@ export const INSIGHTS: Insight[] = [
     dateLabel: 'October 26, 2026',
     ...U3,
     summary: 'Most security companies look alike on paper. What to check before you sign: the city license, the insurance certificate, who the officers work for, and who covers the post when something goes wrong.',
+    shortAnswer: '',
     body: [
       { p: 'Most security companies look alike on paper: licensed, insured, trained, available around the clock. The differences show up after the contract starts, when an officer calls out, a post order changes, or something goes wrong on a shift. These questions find those differences before you sign.' },
       { h: 'Check the license for the city your site is in' },
@@ -565,6 +574,7 @@ export const INSIGHTS: Insight[] = [
     dateLabel: 'October 19, 2026',
     ...U3,
     summary: 'Officer pay starts at the minimum wage where the post is: $15.71 an hour in Colorado and $19.84 in Denver from January 1, 2027. What a 24/7 post takes in hours a week and a month, what else is in the rate, and what drives the price up or down.',
+    shortAnswer: '',
     body: [
       { p: 'The price of security comes down to a handful of choices: how many hours the post is staffed, whether the officer is armed, whether the site needs a fixed post or a patrol, and what the site asks of the officer. Two posts with the same title can differ on most of them, which is why we quote each site rather than publish rates.' },
       { p: 'The short answer is that officer pay starts at the minimum wage for the city where the post is. From January 1, 2027, that is $15.71 an hour across Colorado and $19.84 in Denver. The rate a security company bills is higher, because it also covers payroll taxes, insurance, training, supervision, and the relief that keeps the post covered.' },
@@ -630,6 +640,7 @@ export const INSIGHTS: Insight[] = [
     dateLabel: 'October 11, 2026',
     ...U,
     summary: 'Every security roster runs short sometimes. What to arrange before a call-out, an inspection, or a contract change leaves a post empty.',
+    shortAnswer: '',
     body: [
       { p: 'Every security roster runs short sometimes. An officer calls out, a vacation lands on a holiday week, an inspection needs extra posts, or a contract changes hands. The sites that handle it well arranged the coverage before the gap opened.' },
       { h: 'Relief, overflow, and surge are different needs' },
@@ -678,6 +689,7 @@ export const INSIGHTS: Insight[] = [
     ...D,
     ...U3,
     summary: 'Most sites need unarmed officers. Some need armed ones. The difference is what the officer may have to stop, and what the contract, the insurer, and the law require.',
+    shortAnswer: '',
     body: [
       { p: 'Most sites need unarmed officers. Some need armed ones. The difference is not how serious a site is. It is what the officer may have to stop, and what the contract, the insurer, and the law require.' },
       { h: 'The difference between armed and unarmed security officers' },
@@ -729,6 +741,7 @@ export const INSIGHTS: Insight[] = [
     ...D,
     ...U2,
     summary: 'A post order is the written instruction set for one security post. What “post” means, what a good post order covers, a sample outline with an example entry, and how to keep it current on paper or on a device.',
+    shortAnswer: '',
     body: [
       { p: 'A post order is the written instruction set for one security post. It is how a site gets the same coverage on every shift, whoever is standing the post.' },
       { h: 'What “post” means in security' },
@@ -798,6 +811,7 @@ export const INSIGHTS: Insight[] = [
     ...D,
     ...U4,
     summary: 'An active build is open in ways a finished building is not. A checklist for the gate, the perimeter, and after hours, copper and wire theft, how coverage should change as the site does, and what changes on a military installation or federal site.',
+    shortAnswer: '',
     body: [
       { p: 'An active build is open in ways a finished building is not. Fences move, gates change, and equipment and materials sit on the ground overnight. Most theft and trespass happen in the hours nobody is there.' },
       { h: 'The gate' },
@@ -866,6 +880,7 @@ export const INSIGHTS: Insight[] = [
     ...D,
     ...U6,
     summary: 'The GSA Multiple Award Schedule lets agencies order security services at pre-negotiated ceiling prices through streamlined procedures. How ordering works, what security work fits SIN 561612, including escort and access control posts, how to find schedule holders in Colorado, how wage determinations apply, and how to check a vendor.',
+    shortAnswer: '',
     body: [
       { p: 'The GSA Multiple Award Schedule (MAS) is a set of long-term, government-wide contracts with pre-negotiated ceiling prices. Security guard services sit under SIN 561612, which GSA titles Protective Service Occupations.' },
       { h: 'How ordering works' },
@@ -937,6 +952,7 @@ export const INSIGHTS: Insight[] = [
     ...D,
     ...U6,
     summary: 'Colorado has no statewide security license. What Denver, Colorado Springs, Pueblo, and seven other cities require of security companies and officers, how to get and renew a Denver license, and how to check a company’s license and insurance.',
+    shortAnswer: '',
     body: [
       { p: 'Colorado has no statewide license for security companies or security officers. Cities license them instead, so the rules that apply depend on where the post is. Denver, Colorado Springs, and Pueblo each license the individual officer, and each has its own training, background, insurance, and firearm rules. Many other cities license no security at all.' },
       { h: 'Are Colorado security companies licensed by the state?' },

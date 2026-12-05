@@ -1186,7 +1186,10 @@ docs/about-concepts.md. Rail marks (owner, 2026-10-19): 01 Why Ares exists, 02 W
   sentence, in ink; owner, 2026-10-19). Since 2026-10-23 (owner) it speaks in company voice, not as
   Deidre's own story, and has no signature: the portrait, her name and LinkedIn link, and the role
   line were removed (`founder-deidre.jpg` stays in the repo, unused; the founder Person in
-  index.html's JSON-LD stays). In its place, under the story, a "Since 2021" timeline (owner,
+  index.html's JSON-LD stays). Under the story (owner, 2026-12-05, for search: two unrelated companies
+  share the name) one quiet line in ink muted at 15px: "Ares Security LLC is a Colorado security guard
+  company headquartered in Colorado Springs. It is not affiliated with ARES Security Corporation of
+  Virginia or ARES Corporation." In its place, under the story, a "Since 2021" timeline (owner,
   2026-10-23): the label in mono 13px ink faint, then an ordered list of five years (2021 Founded in
   Colorado Springs; 2022 Longest client on post, continuously since; 2023 Registered on SAM.gov ·
   WBENC certified; 2025 Restricted-area escort and access control on a Space Force base; 2026 Denver
@@ -1444,10 +1447,13 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
 - **Article:** crumbs ending on the topic (Home / Insights / Buying security, the topic a link to the
   filtered index; the JSON-LD trail unchanged), the headline, and the byline (owner, 2026-11-27, after
   Quartz, Uxcel, Matter, and Substack on Mobbin; was one mono run of topic, dates, time, and author):
-  on a hairline, "By Dustin Apodaca ↗" (15px, the name in ink, to LinkedIn) over the post date and
+  on a hairline, "By Dustin Apodaca" (15px, the name in ink, to /about since 2026-12-05, owner; it went to
+  LinkedIn, which stays in the author's JSON-LD) over the post date and
   "Updated <date>" (14px, ink faint, a middle dot between), and "N min read" (about 230 words a
   minute) at the right, level with the dates. No labels, text face only. Phones: "<date> · N min
-  read", then "Updated <date>" on its own line. Then the
+  read", then "Updated <date>" on its own line. Then, where the article has one, the short answer (owner,
+  2026-12-05; `shortAnswer`, 40 to 60 words, empty until the owner supplies them): the article's question
+  answered in one paragraph, 20px in ink (18 on phones), under the byline. Then the
   plate wide (16:9; 16:11 on phones) on the dot grid with its caption in mono. The drawing wipes in
   once, left to right (1100ms), where motion runs. Desktop (1200px and up): the article (46rem) and
   an "On this page" column (15rem) centered together in the page (owner, 2026-11-19: they sat to the
@@ -1685,7 +1691,8 @@ ServiceAreas.tsx`, `components/locations/ColoradoMap.tsx`, `areas.css`, class pr
   cities large, with "All eight cities, the Western Slope to the San Luis Valley →" under them; the
   Services hero's post bar reads "Your post · Anywhere in Colorado"; the Services close names the
   three regions as its large links (to the hub's columns; the names alone, the city lines above them
-  removed, owner 2026-11-22); the footer's Service areas ends on "All
+  removed, owner 2026-11-22); the footer's Service areas lists Colorado Springs, Denver, Fort Collins,
+  Pueblo, and Grand Junction (owner, 2026-12-05: it read Front Range only) and ends on "All
   service areas", and the desktop Company menu's footer row holds that link alone (owner, 2026-11-22:
   the three city links there were removed; the cities live on the Service Areas page).
 
@@ -1786,8 +1793,9 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   then: the index as ruled rows (title, summary, category and date in a right column on desktop);
   articles in one 46rem reading column with Sources, Related, the questions, and more insights.
 - **Jobs by city (`/careers/<city>`):** open roles on hairlines with Apply (email with the
-  role and city), licensing handled, why people stay (two by two) with the Indeed rating,
-  other cities. Tablets (2026-12-05, second pass; class `ds-cj`): the licensing note follows the roles on
+  role and city), licensing handled, why people stay (two by two) with the Indeed rating, the shared
+  questions block (owner, 2026-12-05: "Do I need a license to work security in <city>?" and the state
+  question, from the licensing article, with FAQPage), other cities. Tablets (2026-12-05, second pass; class `ds-cj`): the licensing note follows the roles on
   the tight beat, "Why people stay" keeps the full beat, and the other cities close on the tight beat (every
   section had the same full beat, so the page read as evenly spaced boxes).
 - **Quote form:** "About the post" adds square chips (40px, 2px corners, ink when chosen;

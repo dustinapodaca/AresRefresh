@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import Arrow from './Arrow';
-import { GSA_ELIBRARY } from './home/links';
+import { GBP_URL, GSA_ELIBRARY } from './home/links';
 import { PDF_URL, SAM_ACTIVE_THROUGH, SAM_VERIFY } from './capability/data';
 import { responsive } from '../lib/responsive';
 
@@ -11,11 +11,10 @@ import { responsive } from '../lib/responsive';
 // the columns; the certification marks; then the ARES wordmark set large over a slow rust
 // light, its foot under a band of dark glass that holds the legal row.
 
-// LinkedIn and Indeed match the sameAs links in index.html. The Google Business profile
-// link is not on file yet, so this opens the Maps search for the business.
+// LinkedIn, Google (GBP_URL, home/links.ts), and Indeed match the sameAs links in index.html.
 const PROFILES = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aressecurity' },
-  { label: 'Google', href: 'https://www.google.com/maps/search/?api=1&query=Ares+Security+LLC+Colorado+Springs' },
+  { label: 'Google', href: GBP_URL },
   { label: 'Indeed', href: 'https://www.indeed.com/cmp/Ares-Security-1' },
 ];
 
@@ -86,7 +85,10 @@ export default function Footer() {
             <ul aria-labelledby="ft-areas">
               <li><Link to="/locations/colorado-springs">Colorado Springs</Link></li>
               <li><Link to="/locations/denver">Denver</Link></li>
+              {/* Fort Collins and Grand Junction (owner, 2026-12-05): the column reads statewide. */}
+              <li><Link to="/locations/fort-collins">Fort Collins</Link></li>
               <li><Link to="/locations/pueblo">Pueblo</Link></li>
+              <li><Link to="/locations/grand-junction">Grand Junction</Link></li>
               <li><Link to="/locations">All service areas</Link></li>
             </ul>
           </div>

@@ -4,7 +4,7 @@ import Crumbs from '../components/market/Crumbs';
 import Seo from '../seo/Seo';
 import Arrow from '../components/Arrow';
 import NotFound from './NotFound';
-import { HOST } from '../seo/routes';
+import { HOST, ogFor } from '../seo/routes';
 import { INSIGHTS, insightBySlug } from '../components/market/insights';
 import { AskStrip, FaqSection, JsonLd } from '../components/market/parts';
 import EscortPlanner from '../components/insights/EscortPlanner';
@@ -50,10 +50,18 @@ export default function InsightPage() {
     datePublished: a.date,
     // The last real content change (2026-10-26), so a refreshed article reads as fresh.
     dateModified: a.updated ?? a.date,
-    // The site's share image; Article results want one (2026-10-26).
-    image: `${HOST}/images/og/ares-security.jpg`,
+    // The article's own share image, its plate at 1200 by 630 (2026-12-05; was the site's).
+    image: ogFor(`/insights/${a.slug}`).url,
     // The articles' author (owner, 2026-10-19): the same Person as in index.html's JSON-LD.
-    author: { '@type': 'Person', '@id': `${HOST}/#dustin-apodaca`, name: 'Dustin Apodaca', sameAs: [AUTHOR_LINKEDIN] },
+    author: {
+      '@type': 'Person',
+      '@id': `${HOST}/#dustin-apodaca`,
+      name: 'Dustin Apodaca',
+      jobTitle: 'Business Development & Technology Manager',
+      worksFor: { '@id': `${HOST}/#organization` },
+      url: `${HOST}/about`,
+      sameAs: [AUTHOR_LINKEDIN],
+    },
     publisher: { '@id': `${HOST}/#localbusiness` },
     mainEntityOfPage: `${HOST}/insights/${a.slug}`,
     articleSection: a.category,
@@ -91,10 +99,9 @@ export default function InsightPage() {
             <div className="ds-in-byline-who">
               <p>
                 By{' '}
-                <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer" className="ds-link" aria-label="Dustin Apodaca on LinkedIn (new tab)">
-                  Dustin Apodaca
-                  <Arrow external size={12} />
-                </a>
+                {/* To the About page (owner, 2026-12-05: the author tied to the company); LinkedIn stays
+                    in the Person's sameAs. */}
+                <Link to="/about" className="ds-link">Dustin Apodaca</Link>
               </p>
               <p className="ds-in-byline-when">
                 <time dateTime={a.date}>{a.dateLabel}</time>
@@ -104,6 +111,8 @@ export default function InsightPage() {
             </div>
             <p className="ds-in-byline-time">{minutes} min read</p>
           </div>
+          {/* The short answer (owner, 2026-12-05): the first paragraph under the headline, as the lead. */}
+          {a.shortAnswer && <p className="ds-in-answer">{a.shortAnswer}</p>}
         </header>
 
         <figure className="ds-in-plate">

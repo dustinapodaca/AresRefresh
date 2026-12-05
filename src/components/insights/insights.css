@@ -233,6 +233,11 @@
   .ds-in-byline-when > .ds-in-byline-upd::before { content: none; }
 }
 
+/* The short answer (owner, 2026-12-05): the lead under the byline, the article's question answered in
+   one paragraph, in ink at lead size. */
+.ds-in-answer { margin: 32px 0 0; font-size: 20px; line-height: 1.5; color: var(--ds-fg); max-width: 40em; text-wrap: pretty; }
+@media (max-width: 599px) { .ds-in-answer { margin-top: 24px; font-size: 18px; } }
+
 .ds-in-plate { margin: 36px 0 0; }
 /* The wide plate: the drawing centered on a dot grid that runs the frame's width. */
 .ds-in-plate-frame {

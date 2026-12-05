@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { SEO, HOST, OG_IMAGE, OG_IMAGE_ALT, urlFor } from './routes';
+import { SEO, HOST, ogFor, urlFor } from './routes';
 import { responsive } from '../lib/responsive';
 
 type Props = {
@@ -23,6 +23,7 @@ export function Seo({ path, noindex = false }: Props) {
   }
 
   const url = urlFor(path);
+  const og = ogFor(path);
   const isNoindex = noindex || Boolean(meta.noindex);
 
   // BreadcrumbList: Home > [trail] > current page. Improves how the URL
@@ -57,15 +58,15 @@ export function Seo({ path, noindex = false }: Props) {
           description: meta.description,
           url,
           provider: { '@id': `${HOST}/#localbusiness` },
-          ...(meta.areaServed && meta.areaServed.length
-            ? {
-                areaServed: meta.areaServed.map((city) => ({
-                  '@type': 'City',
-                  name: city,
-                  containedInPlace: { '@type': 'State', name: 'Colorado' },
-                })),
-              }
-            : {}),
+          // The cities, then the state itself, since the pages say anywhere in Colorado (2026-12-05).
+          areaServed: [
+            ...(meta.areaServed ?? []).map((city) => ({
+              '@type': 'City',
+              name: city,
+              containedInPlace: { '@type': 'State', name: 'Colorado' },
+            })),
+            { '@type': 'State', name: 'Colorado' },
+          ],
         }
       : null;
 
@@ -98,16 +99,16 @@ export function Seo({ path, noindex = false }: Props) {
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image" content={og.url} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+      <meta property="og:image:alt" content={og.alt} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
-      <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+      <meta name="twitter:image" content={og.url} />
+      <meta name="twitter:image:alt" content={og.alt} />
 
       {breadcrumbLd && (
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>

@@ -6,6 +6,7 @@ import { ROLE_PAGES, capabilityFor } from './market/roles';
 import { INDUSTRY_PAGES } from './market/industries';
 import { responsive } from '../lib/responsive';
 import { DESKTOP, TABLET } from '../lib/ranges';
+import { GBP_URL } from './home/links';
 
 // Tablets (600px up to the desktop forms; owner decision C, 2026-12-05): the phone menu opens as a
 // side sheet from the right over the dimmed page (dossier.css, "Tablet menu"). The same range as the
@@ -121,7 +122,7 @@ const MENUS: Record<string, Menu> = {
 
 const PROFILES = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aressecurity' },
-  { label: 'Google', href: 'https://www.google.com/maps/search/?api=1&query=Ares+Security+LLC+Colorado+Springs' },
+  { label: 'Google', href: GBP_URL },
   { label: 'Indeed', href: 'https://www.indeed.com/cmp/Ares-Security-1' },
 ];
 
@@ -461,6 +462,11 @@ export default function NavPanel() {
   // snapped in a moment late). It starts on the first touch of the menu button, a beat before the
   // tap lands, and stays on. The pages are still never fetched for a reader who doesn't open the menu.
   const [phoneWarm, setPhoneWarm] = useState(false);
+  // The phone menu's pages mount after hydration (owner, 2026-12-05, the SEO / AI visibility handoff):
+  // the prerender saves the first render, so the static HTML holds the nav's links once (the bar's),
+  // not a second time in the folded phone menu. Folded shut and inert until tapped, so nothing moves.
+  const [phonePages, setPhonePages] = useState(false);
+  useEffect(() => setPhonePages(true), []);
   const cardRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   // Desktop (owner, 2026-10-13): the menus open on hover. A short delay before opening keeps a
@@ -806,7 +812,7 @@ export default function NavPanel() {
           {/* Phones: the menu's pages, sliding over one another. */}
           <div id="np-mobile" className="ds-np-mobile" data-open={mobileOpen || leaving || undefined} {...(mobileOpen ? {} : { inert: '' })}>
             <div className="ds-np-drop-inner">
-              <SlideMenu panel={mobileMenu} setPanel={setMobileMenu} backRef={backRef} warm={phoneWarm} />
+              {phonePages && <SlideMenu panel={mobileMenu} setPanel={setMobileMenu} backRef={backRef} warm={phoneWarm} />}
               {/* Phones (owner, 2026-10-13): pinned to the bottom of the open menu, so it stays on
                   screen while the list scrolls: the phone and the profiles, the email, then the main
                   button. (The PDF button was dropped from the phone menu.) */}

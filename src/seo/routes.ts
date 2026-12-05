@@ -31,6 +31,10 @@ export type RouteMeta = {
   preloadImage?: string;
   /** A preview page: built, prerendered, and checked only on the dev server and Netlify (lib/previewPages.ts). */
   preview?: boolean;
+  /** The page's own 1200 by 630 share image and its alt (2026-12-05; scripts/og-images.mjs makes them).
+   *  Without one the page shares the site's image. */
+  ogImage?: string;
+  ogImageAlt?: string;
 };
 
 export const HOST: string = data.host;
@@ -48,4 +52,10 @@ export const ALL_PATHS: string[] = Object.keys(SEO);
 /** Absolute URL for a route. No trailing slash except root. */
 export function urlFor(path: string): string {
   return path === '/' ? `${HOST}/` : HOST + path;
+}
+
+/** The share image for a route, absolute, and its alt: the page's own where it has one, else the site's. */
+export function ogFor(path: string): { url: string; alt: string } {
+  const m = SEO[path];
+  return m?.ogImage ? { url: HOST + m.ogImage, alt: m.ogImageAlt ?? OG_IMAGE_ALT } : { url: OG_IMAGE, alt: OG_IMAGE_ALT };
 }

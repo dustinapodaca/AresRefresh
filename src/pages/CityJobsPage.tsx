@@ -4,6 +4,7 @@ import Arrow from '../components/Arrow';
 import NotFound from './NotFound';
 import { CAREERS_EMAIL, INDEED_REVIEWS, REASONS, ROLES, applyHref } from '../components/careers/data';
 import { CITY_JOBS, cityJobsBySlug } from '../components/market/cityJobs';
+import { FaqSection } from '../components/market/parts';
 import { heroTitle } from '../lib/heroTitle';
 
 // City job pages (/careers/<city>): the roles open in that city, how licensing works there,
@@ -86,6 +87,9 @@ export default function CityJobsPage() {
             </a>
           </div>
         </section>
+
+        {/* Licensing questions for officers (owner, 2026-12-05), with FAQPage structured data. */}
+        <FaqSection items={c.faq} />
 
         <nav className="ds-mk-sec ds-cj-more" aria-labelledby="mk-more">
           <h2 id="mk-more" className="ds-display-md">Jobs in other cities</h2>

@@ -41,7 +41,6 @@
       "description": "Armed and unarmed officers in ten Colorado cities, from the Front Range to the Western Slope and San Luis Valley, licensed the way each city requires.",
       "serviceType": "Security guard and patrol services",
       "areaServed": [
-        "Colorado",
         "Colorado Springs",
         "Denver",
         "Fort Collins",
@@ -219,8 +218,17 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
-      ]
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
+      ],
+      "ogImage": "/images/og/services/armed-security-officers.jpg",
+      "ogImageAlt": "Ares officer at the firing range"
     },
     "/services/unarmed-security-officers": {
       "title": "Unarmed Security Officers in Colorado | Ares Security",
@@ -235,8 +243,17 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
-      ]
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
+      ],
+      "ogImage": "/images/og/services/unarmed-security-officers.jpg",
+      "ogImageAlt": "Ares officer with a badge"
     },
     "/services/access-control": {
       "title": "On-Site Access Control Officers in Colorado | Ares Security",
@@ -251,8 +268,17 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
-      ]
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
+      ],
+      "ogImage": "/images/og/services/access-control.jpg",
+      "ogImageAlt": "Smiling Ares officer in uniform"
     },
     "/services/restricted-area-escort": {
       "title": "Restricted-Area Escort Services in Colorado | Ares Security",
@@ -267,8 +293,17 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
-      ]
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
+      ],
+      "ogImage": "/images/og/services/restricted-area-escort.jpg",
+      "ogImageAlt": "Radomes on a Space Force base in Colorado"
     },
     "/services/mobile-patrol": {
       "title": "Mobile Security Patrol in Colorado | Ares Security",
@@ -283,8 +318,17 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
-      ]
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
+      ],
+      "ogImage": "/images/og/services/mobile-patrol.jpg",
+      "ogImageAlt": "Ares patrol vehicles"
     },
     "/services/relief-surge-coverage": {
       "title": "Relief & Surge Coverage in Colorado | Ares Security",
@@ -299,8 +343,17 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
-      ]
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
+      ],
+      "ogImage": "/images/og/services/relief-surge-coverage.jpg",
+      "ogImageAlt": "Ares officers at the firing range"
     },
     "/industries/government-defense": {
       "title": "Government & Defense Security in Colorado | Ares Security",
@@ -315,7 +368,14 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
       ],
       "preloadImage": "/images/market/government-military.webp"
     },
@@ -332,7 +392,14 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
       ],
       "preloadImage": "/images/market/commercial-property.webp"
     },
@@ -349,7 +416,14 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
       ],
       "preloadImage": "/images/market/data-centers.webp"
     },
@@ -366,7 +440,14 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
       ],
       "preloadImage": "/images/market/institutional-community.webp"
     },
@@ -383,7 +464,14 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
       ],
       "preloadImage": "/images/market/construction-industrial.webp"
     },
@@ -400,7 +488,14 @@
       "areaServed": [
         "Colorado Springs",
         "Denver",
-        "Pueblo"
+        "Fort Collins",
+        "Pueblo",
+        "Grand Junction",
+        "Glenwood Springs",
+        "Montrose",
+        "Durango",
+        "Alamosa",
+        "Trinidad"
       ],
       "preloadImage": "/images/market/airport-transportation.webp"
     },
@@ -416,7 +511,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/switching-security-companies.jpg",
+      "ogImageAlt": "Line drawing: The old company’s last shift ends where the new company’s first begins"
     },
     "/insights/what-does-an-access-control-officer-do": {
       "title": "What Does an Access Control Officer Do? | Ares Security",
@@ -426,7 +523,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/what-does-an-access-control-officer-do.jpg",
+      "ogImageAlt": "Line drawing: Credentials checked at the entry point, and every entry logged"
     },
     "/insights/what-primes-look-for-security-subcontractor": {
       "title": "What Primes Look For in a Security Subcontractor | Ares",
@@ -436,7 +535,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/what-primes-look-for-security-subcontractor.jpg",
+      "ogImageAlt": "Line drawing: The prime holds the contract; the subcontractor staffs the posts"
     },
     "/insights/contractor-escorts-military-bases": {
       "title": "Contractor Escorts on Military Bases: How They Work | Ares",
@@ -446,7 +547,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/contractor-escorts-military-bases.jpg",
+      "ogImageAlt": "Line drawing: Every escortee in the escort officer’s line of sight, inside the restricted area"
     },
     "/insights/how-to-choose-a-security-company-colorado": {
       "title": "How to Choose a Security Company in Colorado | Ares",
@@ -456,7 +559,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/how-to-choose-a-security-company-colorado.jpg",
+      "ogImageAlt": "Line drawing: What to check before you sign"
     },
     "/insights/security-guard-cost-colorado": {
       "title": "Security Guard Cost in Colorado, 2027: Armed & 24/7 | Ares",
@@ -466,7 +571,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/security-guard-cost-colorado.jpg",
+      "ogImageAlt": "Line drawing: A post covered around the clock is 168 hours a week"
     },
     "/insights/relief-surge-coverage": {
       "title": "Who Covers a Post When an Officer Calls Out? | Ares Security",
@@ -476,7 +583,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/relief-surge-coverage.jpg",
+      "ogImageAlt": "Line drawing: A call-out covered from the week’s on-call schedule"
     },
     "/insights/armed-or-unarmed-security": {
       "title": "Armed vs. Unarmed Security: How to Decide | Ares Security",
@@ -486,7 +595,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/armed-or-unarmed-security.jpg",
+      "ogImageAlt": "Line drawing: Unarmed or armed: decided by what the officer may have to stop"
     },
     "/insights/what-is-a-post-order": {
       "title": "Security Post Orders: What They Are, With an Example | Ares",
@@ -496,7 +607,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/what-is-a-post-order.jpg",
+      "ogImageAlt": "Line drawing: One post order for each post, every duty in the order it happens"
     },
     "/insights/construction-site-security": {
       "title": "Construction Site Security Checklist | Ares Security",
@@ -506,7 +619,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/construction-site-security.jpg",
+      "ogImageAlt": "Line drawing: The gate, the perimeter, and after hours on an active build"
     },
     "/insights/buying-security-through-gsa": {
       "title": "Buying Security Through a GSA Schedule | Ares Security",
@@ -516,7 +631,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/buying-security-through-gsa.jpg",
+      "ogImageAlt": "Line drawing: An agency orders from a schedule holder at its ceiling prices"
     },
     "/insights/colorado-security-licensing": {
       "title": "Colorado Security Guard License Requirements by City | Ares",
@@ -526,7 +643,9 @@
           "name": "Insights",
           "path": "/insights"
         }
-      ]
+      ],
+      "ogImage": "/images/og/insights/colorado-security-licensing.jpg",
+      "ogImageAlt": "Line drawing: No state license: Denver, Colorado Springs, and Pueblo each license their own"
     },
     "/careers/colorado-springs": {
       "title": "Security Jobs in Colorado Springs, CO | Ares Security",

@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 import type { gsap as GsapType } from 'gsap';
 import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
 import { isRestoring, restored } from '../../lib/restoring';
@@ -222,17 +222,40 @@ export function readIn(e: Engine, el: Element | null, start = 'top 88%', end = '
   );
 }
 
-/** Splits a headline's words into spans for the scroll-read reveal; the h2 keeps the full text. */
-export function words(text: string) {
+/** Whether a headline's words are split into spans (2026-12-05, the SEO / AI visibility handoff): only
+ * where the engine runs, and only after hydration. The prerendered page, no JavaScript, reduced motion,
+ * and automated browsers keep the headline as plain text, so the static HTML has each word once (it
+ * held the screen-reader copy and the word spans, which text extractors read twice). Set in a layout
+ * effect, so the spans are in place before paint and before any scene (which waits on the engine's
+ * import) looks for them. */
+export function useSplitWords(): boolean {
+  const [split, setSplit] = useState(false);
+  useLayoutEffect(() => {
+    if (motionAllowed()) setSplit(true);
+  }, []);
+  return split;
+}
+
+function Words({ text }: { text: string }) {
+  const split = useSplitWords();
+  if (!split) return <>{text}</>;
   const parts = text.split(' ');
-  return [
-    <span key="sr" className="nx-sr">{text}</span>,
-    ...parts.map((w, i, all) => (
-    // eslint-disable-next-line react/no-array-index-key
-    <span key={i} className="nx-w" aria-hidden="true">
-      {w}
-      {i < all.length - 1 ? ' ' : ''}
-    </span>
-    )),
-  ];
+  return (
+    <>
+      <span className="nx-sr">{text}</span>
+      {parts.map((w, i, all) => (
+        // eslint-disable-next-line react/no-array-index-key
+        <span key={i} className="nx-w" aria-hidden="true">
+          {w}
+          {i < all.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** A headline's words as spans for the scroll-read reveal (the h2 keeps the full text for screen
+ * readers); plain text until the engine can run (useSplitWords). */
+export function words(text: string) {
+  return <Words text={text} />;
 }

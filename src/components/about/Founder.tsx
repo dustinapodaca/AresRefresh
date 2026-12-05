@@ -76,6 +76,12 @@ export default function Founder() {
         <p className="ds-founder-story">
           {STORY.story} <span>{STORY.close}</span>
         </p>
+        {/* Which Ares this is (owner, 2026-12-05: a search for "Ares Security" mostly finds two unrelated
+            companies). Quiet, under the story; the same line is in llms.txt and the Organization JSON-LD. */}
+        <p className="ds-founder-entity">
+          Ares Security LLC is a Colorado security guard company headquartered in Colorado Springs. It is not
+          affiliated with ARES Security Corporation of Virginia or ARES Corporation.
+        </p>
         <Since />
       </div>
     </section>
