@@ -1392,8 +1392,8 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   the text as its preview image like a photo (4px corners, the hairline edge), a mono caption (what,
   pages, format), and the download as a quiet link with an arrow (`.ds-mk-doc`).
 - **Tablets (2026-12-05).** From 600 to 899px the featured card sets its plate beside the copy at half
-  each, and an article's "More insights" go two across, an odd last card taking the full width with its
-  plate in the left half; from 600 to 767px the phone row cards go two across, each as tall as its row
+  each; an article's "More insights" go three across from 768px (pass 2, 2026-12-05; was from 900) and
+  two across from 600 to 767, an odd last card taking the full width with its plate in the left half; from 600 to 767px the phone row cards go two across, each as tall as its row
   with its footer at the foot. On tablets the article is a 40rem column (headline, plate, and text, about
   75 characters a line); laptops below 1200 keep 46rem.
 - **Lead tools and attribution (owner, 2026-11-29: Insights should bring in leads, not just readers).**
