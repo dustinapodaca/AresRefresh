@@ -968,6 +968,13 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
     canvas draws it from a bitmap at 2x and read soft on a phone; owner, 2026-10-25), centered in the
     window (owner, 2026-10-25: back where it started), it stays over the photo while the window opens. Phones only and lazy-loaded (desktop never fetches it); reduced motion shows the component's
     still mark. (Was the towers dimmed behind a centered headline with the lead in a black glass card.)
+  - Tablets (600px up to the desktop forms; 2026-12-05): the phones' window, sized up, in place of a
+    centered headline over a 2x3 grid of the nodes (it repeated "What we staff" and the canopy never
+    showed). The headline holds 80px from the phones and grows with the width, capped by the height
+    (`min(max(80px, 10.4vw), 112px, max(52px, 14svh - 38px))`); from 768 the lead is 18px in a 44ch
+    column with Request a Quote and "See the six industries →" (the nav has no quote button there), and
+    on a wide, short screen (a Fold sideways) the lead and actions sit side by side so the window keeps
+    its height.
 - **01 What we staff.** (owner, 2026-10-24; the bundle's "Pick a service."): the headline left, the
   lead right; six tall panels (pure black with the site's glass edge and top line, no dot grid or
   corner light; owner 2026-10-25) (armed, unarmed, access, escort, patrol, relief; owner 2026-10-26: Mobile Patrol before Relief & Surge Coverage, everywhere the six services appear), each a big number (the data face; owner, 2026-10-25) and
@@ -1054,6 +1061,9 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   **Pueblo**." with the call link and Request a Quote, then Denver in front of the Front Range dissolving
   into the black with the three cities as large links over its foot (each arrow stays beside the last
   word when a name wraps). Desktop with motion: the photo opens from an inset as it scrolls in.
+  Tablets (2026-12-05): the phones' close, widened: the three regions one per row under the photo
+  (three across wrapped unevenly), the names holding 40px from 600 (they dropped to 30 at 768) up to
+  48, the line `clamp(30px, 4.4vw, 44px)` in a 17em column, the button its own width.
 - **Phones:** about 88 to 120px between one section's last line and the next one's first (owner,
   2026-10-23).
 - The resolved page (prerender, no JavaScript, reduced motion, automated browsers) shows every section

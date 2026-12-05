@@ -325,7 +325,7 @@
    The establishing shot as on desktop (the towers full bleed behind the headline, the slit opener,
    the breath), framed a little wider, with no service nodes (the services follow right below), and
    the lead with the two actions on a card of the site's black glass. */
-@media (max-width: 767px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   /* A little taller than the screen (the earlier hero ran about 1,100px; this stops well short),
      the headline at the top and the card at the foot (owner, 2026-10-23). */
   .sv-hero-stage { display: flex; flex-direction: column; align-items: stretch; min-height: clamp(780px, 108svh, 960px); padding: calc(var(--ds-header) + 48px) var(--ds-edge) 48px; }
@@ -393,7 +393,7 @@
    screen, the reverse of the desktop aperture: the headline lifts away and the towers take over
    before the page moves on. The window's top and foot are measured from the headline and the lead
    (SvHero sets --wt and --wb); the fallbacks fit a 390px phone. */
-@media (max-width: 767px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-hero { --wt: 300px; --wb: 236px; --wg: var(--ds-edge); }
   /* Less black under the nav (owner, 2026-10-25: about 59px to the letters, then 30, now about 40). */
   .sv-hero-stage { min-height: max(640px, 100svh); padding: calc(var(--ds-header) + 9px) var(--ds-edge) 32px; }
@@ -453,12 +453,12 @@
   .sv-hero[data-arm='true'][data-in='true'] .sv-hero-panel { transition-delay: 1.25s, 1.25s; }
 }
 /* The hold (phones, motion on): the stage sticks while the window opens out. */
-@media (max-width: 767px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   html[data-nx-motion='on'] .sv-hero-hold { height: 75svh; }
   html[data-nx-motion='on'] .sv-hero-stage { position: sticky; top: 0; height: max(640px, 100svh); }
 }
 /* The copper canopy's light spills onto the black under the window (light, never a fill). */
-@media (max-width: 767px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-hero .sv-hero-stage::before {
     display: block;
     top: auto;
@@ -470,7 +470,7 @@
     opacity: var(--edge-o, 1);
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   /* The light waits for the window it comes from. */
   .sv-hero[data-arm='true'] .sv-hero-stage::before { opacity: 0; }
   .sv-hero[data-arm='true'][data-in='true'] .sv-hero-stage::before { opacity: var(--edge-o, 1); transition: opacity 1s var(--ds-ease) 1.3s; }
@@ -484,7 +484,7 @@
 
 /* The glass Ares mark in the window (phones; SvGlassMark). */
 .sv-glass { display: none; }
-@media (max-width: 767px) {
+@media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-glass {
     display: block;
     position: absolute;
@@ -521,4 +521,30 @@
      is fully in. */
   .sv-glass-in[data-done='true'] .sv-glass-crisp { opacity: 1; }
   .sv-glass-in[data-done='true'] .liquid-glass-logo { opacity: 0; transition: opacity 0s linear 0.3s; }
+}
+
+/* ------------------------------------------------ Tablets (2026-12-05): the window, sized up
+   From 600px up to the desktop forms the hero is the phones' window (the rules above run through the
+   whole range): the headline at the top, the towers in their window with the glass mark, the lead and
+   the actions at the foot, held while the window opens out. The 2x3 node grid it replaced only repeated
+   "What we staff" right below it. The headline holds 80px from the phones up and grows with the width,
+   capped by the height so a short screen (a Fold held sideways) keeps its window. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .sv-hero-title { font-size: min(max(80px, 10.4vw), 112px, max(52px, 14svh - 38px)); }
+}
+/* From 768 the nav carries no quote button, so the hero does (as the tablet hero did), with the
+   desktop's link to the industries; the lead a step larger in a wider column. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .sv-hero-stage { padding-top: calc(var(--ds-header) + clamp(9px, 2svh, 28px)); padding-bottom: clamp(32px, 4svh, 56px); }
+  .sv-hero-lead { font-size: 18px; max-width: 44ch; }
+  .sv-hero-actions { margin-top: 22px; gap: 14px 28px; }
+  .sv-hero-actions .ds-btn { display: inline-flex; }
+  .sv-link-wide { display: inline-flex !important; }
+  .sv-link-phone { display: none !important; }
+}
+/* Wide and short (a Fold held sideways): the lead and the actions side by side, so the window keeps
+   its height. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .sv-hero-panel { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .sv-hero-actions { margin-top: 0; flex: 0 0 auto; flex-wrap: nowrap; }
 }
