@@ -655,6 +655,10 @@ and `nx-*.css` (class prefix `nx-`).
   sees there are more to swipe to. Everywhere else (desktop without motion, the prerender, no JavaScript; on phones
   until the deck has drawn): six stacked blocks, the photo (16:10, 4px corners, its number in mono)
   beside or above the same brief.
+  Tablets (2026-12-05): the six names, the card, and the meter with its "Swipe" are one centered column at
+  the card's width (they had run the full width around a 480px card), up to 560px upright and never more
+  than lets all three show in one screen under the nav (`IndustryDeck.tsx`); held sideways (a Fold) the
+  card lies on its side, the photo beside the brief, up to 640px.
 - **Questions buyers ask** (owner, 2026-11-20; between 02 Industries and For prime contractors; first
   placed before 05, moved up the same day: too low): a quiet way into Insights for buyers not ready to
   call, not a numbered section: no Statement headline, pin, or scene. From a Cowork handoff (owner,
