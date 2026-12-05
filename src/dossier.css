@@ -2785,6 +2785,36 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 @media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 760px) {
   .ds-cr-lens img[data-shot='officer'] { object-position: 60% 8%; } /* the officer's head in the wider crop */
 }
+/* Tablets, second pass (2026-12-05, owner decision E): a proper beat between "Jobs by city" and this
+   headline (it was the tight beat, about 70px, while the reasons sat 550px apart). */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-cr-why { padding-top: var(--ds-beat); }
+}
+/* From 768 up to the desktop forms: the desktop's two columns fitted to the screen (it held the photo
+   over the top 44% and passed one small reason at a time through the black under it). The headline
+   beside the paragraph; the photo held still on the left, centered in the room under the nav and the
+   running head, its height set by the screen (--cr-lens-h, so the crop goes upright on a tall iPad);
+   the four reasons pass on the right, each about 40% of the screen. Sections.tsx reads the reason in
+   view at the middle of the screen here, as on desktop. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-cr-why-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .ds-cr-why-intro h2 { grid-column: 1 / span 5; }
+  .ds-cr-why-text { grid-column: 6 / span 7; }
+  .ds-cr-lens-wrap { --cr-lens-h: clamp(280px, 46svh, 600px); grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .ds-cr-lens {
+    grid-column: 1 / span 7;
+    top: calc((100svh + var(--ds-header) + var(--ds-runhead) - var(--cr-lens-h) - 34px) / 2);
+    padding: 0;
+    background: none;
+  }
+  .ds-cr-lens-frame { aspect-ratio: auto; height: var(--cr-lens-h); max-height: none; }
+  .ds-cr-reasons { grid-column: 8 / span 5; }
+  .ds-cr-reasons li { grid-template-columns: 2.25rem minmax(0, 1fr); min-height: 40svh; }
+}
+/* Held upright the crop is upright too: the officer framed to keep "SECURITY" across his back whole. */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-cr-lens img[data-shot='officer'] { object-position: 78% 50%; }
+}
 
 /* ---------- 04 Apply: the close, the email over the rust light ---------- */
 .ds-cr-apply-close {
@@ -2823,6 +2853,16 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-cr-apply-close { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .ds-cr-apply-copy { grid-column: 1 / span 6; }
   .ds-cr-apply-side { grid-column: 7 / span 6; }
+}
+
+/* ---------- Jobs by city (/careers/<city>, CityJobsPage.tsx; class ds-cj) ----------
+   Tablets (second pass, 2026-12-05): the page read as evenly spaced boxes, every section after the same
+   full beat, a whole section for the three-line licensing note. Uneven, as the rhythm rule asks: the
+   licensing note follows the roles it qualifies on the tight beat, "Why people stay" keeps the full beat,
+   and the other cities close on the tight beat. Page-scoped (the shared .ds-mk-* rules are untouched). */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-cj .ds-cj-license,
+  .ds-cj .ds-cj-more { padding-top: var(--ds-beat-tight); }
 }
 
 /* ============================================================

@@ -18,7 +18,7 @@ export default function CityJobsPage() {
   const others = CITY_JOBS.filter((o) => o.slug !== c.slug);
 
   return (
-    <main id="main" tabIndex={-1} className="ds ds-page ds-mk">
+    <main id="main" tabIndex={-1} className="ds ds-page ds-mk ds-cj">
       <Seo path={`/careers/${c.slug}`} />
       <section className="ds-container ds-mk-open ds-mk-open-solo" aria-labelledby="mk-title">
         <div className="ds-mk-open-copy">
@@ -62,7 +62,7 @@ export default function CityJobsPage() {
           </p>
         </section>
 
-        <section className="ds-mk-sec ds-mk-split" aria-labelledby="mk-license">
+        <section className="ds-mk-sec ds-mk-split ds-cj-license" aria-labelledby="mk-license">
           <h2 id="mk-license" className="ds-display-md">Training for your license</h2>
           <div className="ds-mk-prose">
             <p>{c.licensing}</p>
@@ -87,7 +87,7 @@ export default function CityJobsPage() {
           </div>
         </section>
 
-        <nav className="ds-mk-sec" aria-labelledby="mk-more">
+        <nav className="ds-mk-sec ds-cj-more" aria-labelledby="mk-more">
           <h2 id="mk-more" className="ds-display-md">Jobs in other cities</h2>
           <ul className="ds-mk-routes" aria-label="Other cities">
             {others.map((o) => (

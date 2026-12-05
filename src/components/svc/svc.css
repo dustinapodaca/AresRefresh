@@ -557,3 +557,28 @@
   .sv-hero-panel { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
   .sv-hero-actions { margin-top: 0; flex: 0 0 auto; flex-wrap: nowrap; }
 }
+
+/* ------------------------------------------------ Tablets from 768, second pass (2026-12-05, owner
+   decision F: "the image on the hero in the Services page, too big"). Desktop proportions: the headline
+   about the desktop's size for the width, the towers in a capped window (--win, at most about 38% of the
+   screen's height; its width about 4:3, SvHero's --wg), the lead at 18 to 20px centered under it with the
+   actions, the four held as one group in the middle of the first screen. The window still opens out to
+   the whole screen on scroll, and the glass mark still plays in it. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .sv-hero { --win: clamp(220px, min(38svh, 100svh - 440px), 540px); }
+  .sv-hero-stage { justify-content: center; }
+  .sv-hero-copy { flex: 0 0 auto; }
+  .sv-hero-title { font-size: min(max(62px, 9vw), 104px, max(52px, 14svh - 38px)); }
+  /* 48px: the 22px and 26px the window keeps clear of the headline and the lead (SvHero). */
+  .sv-hero-panel { margin-top: calc(var(--win) + 48px); text-align: center; }
+  .sv-hero-lead { margin-inline: auto; font-size: clamp(18px, 1.95vw, 20px); max-width: 44ch; text-wrap: balance; }
+  .sv-hero-actions { justify-content: center; }
+}
+/* Wide and short (a Fold held sideways): the lead over the actions, centered like the rest, in a wider
+   measure, so the group stays one column (the side-by-side foot read as a separate bar). */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .sv-hero { --win: clamp(200px, min(38svh, 100svh - 470px), 540px); }
+  .sv-hero-panel { display: block; }
+  .sv-hero-lead { max-width: 56ch; }
+  .sv-hero-actions { margin-top: 18px; flex-wrap: wrap; }
+}

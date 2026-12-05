@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Arrow from '../Arrow';
 import { CAREERS_EMAIL, INDEED_REVIEWS, REASONS, ROLES, applyHref } from './data';
 import { responsive } from '../../lib/responsive';
-import { BELOW_DESKTOP } from '../../lib/ranges';
+import { BELOW_DESKTOP, WIDE } from '../../lib/ranges';
 
 // 01 Roles: a quiet table on hairlines (Runway and Linear's open roles on Mobbin). Each
 // Apply opens an email with the role in the subject.
@@ -71,10 +71,11 @@ export function Why() {
     const update = () => {
       frame = 0;
       // Desktop: the middle of the viewport. Below 1024px the photo sits over the top of
-      // the screen, so the line is the middle of the open area beneath it.
+      // the screen, so the line is the middle of the open area beneath it. From 768 (tablets, 2026-12-05)
+      // the photo sits beside the reasons as on desktop, so the middle of the screen again.
       let line = window.innerHeight / 2;
       const lens = document.querySelector<HTMLElement>('.ds-cr-lens');
-      if (lens && window.matchMedia(BELOW_DESKTOP).matches) {
+      if (lens && window.matchMedia(BELOW_DESKTOP).matches && !window.matchMedia(WIDE).matches) {
         // Where the photo ends once it is stuck, so the first reason waits for it too.
         const stuckBottom = parseFloat(getComputedStyle(lens).top) + lens.offsetHeight;
         line = (stuckBottom + window.innerHeight) / 2;

@@ -323,3 +323,10 @@
   .svs-q-state > span { gap: 4px; }
   .svs-v-time { width: auto; }
 }
+
+/* Tablets from 768 (second pass, 2026-12-05, owner decision E): the headline and the lead side by side
+   as on desktop (the lead sat under the headline, the right half of the head empty). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .svs-title { grid-column: 1 / span 6; }
+  .svs-lead { grid-column: 7 / span 6; }
+}
