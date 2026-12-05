@@ -1690,12 +1690,16 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   the answer opens and shuts on the site's fold motion (Motion, "Folds"; owner, 2026-11-27; was a
   260ms ease open and 200ms shut); native details without JS, a snap under reduced motion. FAQPage JSON-LD in the body.
 - **Ask strip:** one plain line (Inter Tight 500, 22 to 30px), the quote button and the
-  call link, on a hairline-strong rule.
+  call link, on a hairline-strong rule. Beside each other from 768px (pass 2, 2026-12-05; was desktop
+  only): on tablets the line takes the room the button and call link leave on their one row.
 - **Routes:** ruled links, a title (Inter Tight 600, 20 to 24px) and a line, three across
   from 768px, arrows nudge on hover.
-  Two across from 768 to 899px (2026-12-05: three left about 220px a column); three from 900. The
-  pages' prose (`.ds-mk-prose`: "What is at stake", "Security in <city>") sits in a 34em column on
-  tablets, about 70 characters a line.
+  On tablets from 768px the columns follow the count (pass 2, 2026-12-05; the first pass set two across
+  to 899, which left a fifth route alone): three across for three, five, or six, two across for two or
+  four. Headline over prose (`.ds-mk-split`: "What is at stake", "Security in <city>", "How it works at
+  your site", "Why Ares here") is side by side from 768px (pass 2, 2026-12-05; was desktop only), the
+  headline in columns 1 to 5 and the prose or sheet in 7 to 12; from 600 to 767 stacked, the prose in a
+  34em column and a full-width sheet's label beside its value.
 - **Insights:** redesigned 2026-11-19 as "The Reading Room" (Components, "Insights", above). Until
   then: the index as ruled rows (title, summary, category and date in a right column on desktop);
   articles in one 46rem reading column with Sources, Related, the questions, and more insights.
@@ -1878,7 +1882,8 @@ and each page's close carry it). Same canvas, no top rule, a `beat` above it.
   under it (Inter Tight 500, 26 to 36px, ink, balanced, about 24ch) in 7 columns; on the
   right (3 columns, bottom-aligned) the phone and email in mono at 15px (small: the close
   above carries the phone large), then the profiles as quiet external links: LinkedIn,
-  Google (Business), Indeed. These are the only social profiles. Phones: stacked.
+  Google (Business), Indeed. These are the only social profiles. Phones: stacked. Tablets from 768px
+  (pass 2, 2026-12-05; stacked before, the right half empty): the same two columns, the reach in 8 to 12.
 - **Columns** (Retool): each opens on a 1px vertical hairline (hairline strong), a mono
   uppercase label in ink faint (plain text tied to its list, not a heading; design review, owner 2026-10-13), links in Inter 18px ink (16px on phones). Company (About
   Us, Services, Insights, Capability Statement, Teaming, Careers; Insights and Careers swapped, owner

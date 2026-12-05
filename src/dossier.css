@@ -338,6 +338,15 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   .ds-ft-intro { grid-column: 1 / span 7; }
   .ds-ft-reach { grid-column: 10 / span 3; }
 }
+/* Tablets from 768px (pass 2, 2026-12-05): the desktop's two columns, the statement on the left and the
+   phone, email, and profiles at the right, level with its foot (stacked, the reach block sat under the
+   statement and the right half of the screen was empty). Five columns for the reach, so the email and the
+   three profiles each keep one line (the statement's 24ch ends well inside its seven). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-ft-top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .ds-ft-intro { grid-column: 1 / span 7; }
+  .ds-ft-reach { grid-column: 8 / span 5; }
+}
 
 /* Columns (Retool): each opens on a vertical hairline, the links set larger in ink. */
 .ds-footer-cols { display: grid; gap: 40px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3239,6 +3248,14 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-mk-ask { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
   .ds-mk-ask-line { grid-column: 1 / span 7; }
   .ds-mk-ask .ds-actions { grid-column: 9 / span 4; margin: 0; justify-content: flex-end; }
+}
+/* Tablets from 768px (pass 2, 2026-12-05): the desktop's line beside its actions, fitted. The button
+   and the call link keep their one row at the right and the line takes the rest (the desktop's four
+   columns would wrap them at 768); stacked, the line ran in a 300px column over buttons with the
+   right half of the screen empty. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-mk-ask { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; }
+  .ds-mk-ask .ds-actions { margin: 0; flex-wrap: nowrap; justify-content: flex-end; }
 }
 
 /* Headline left, content right. */
