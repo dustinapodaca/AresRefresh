@@ -137,6 +137,23 @@ for (const [src, pages] of emptyAlt) {
 }
 const emptyCount = [...emptyAlt.values()].reduce((n, p) => n + p.size, 0);
 
+// --- share images (2026-12-05): every Insights article has its title card, and the card's title is
+// the article's headline (scripts/og-images.mjs records it in src/seo/og-titles.json). Re-run
+// `node scripts/og-images.mjs <slug>` (dev server running) after renaming an article or adding one.
+{
+  const ogTitles = JSON.parse(readFileSync(join(root, 'src/seo/og-titles.json'), 'utf8'));
+  for (const [p, meta] of Object.entries(routes)) {
+    if (meta.ogImage && !existsSync(join(root, 'public', meta.ogImage))) errors.push(`${p}: ogImage ${meta.ogImage} is MISSING`);
+    if (!p.startsWith('/insights/')) continue;
+    if (!meta.ogImage) { errors.push(`${p}: no share image (ogImage in routes.json); run node scripts/og-images.mjs`); continue; }
+    const file = join(distDir, p.slice(1) + '.html');
+    if (!existsSync(file)) continue;
+    const h1 = decode((readFileSync(file, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]?.replace(/<[^>]+>/g, '') ?? '')
+      .trim().replace(/\.$/, '');
+    if (ogTitles[p] !== h1) errors.push(`${p}: share image says "${ogTitles[p] ?? '(none)'}", headline is "${h1}"; run node scripts/og-images.mjs ${p.slice(10)}`);
+  }
+}
+
 // --- sitemap + robots ---
 const sitemap = join(distDir, 'sitemap.xml');
 if (!existsSync(sitemap)) errors.push('dist/sitemap.xml: MISSING');

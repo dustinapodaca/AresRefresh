@@ -753,7 +753,8 @@ and `nx-*.css` (class prefix `nx-`).
   spec sheet (owner, 2026-10-22: about a quarter of a screen), then the photo dims and the principle
   ("We would rather staff fewer posts well...") rises, while the four facts stay in view and step back into darker glass (their
   leader lines dimmed; owner, 2026-10-25: they faded away before; Established raised to clear the
-  principle). Resolved: the headline with
+  principle). The inline photo is a background, not an `<img>` (2026-12-05: its alt read as words of the
+  headline), loaded as the section nears the screen. Resolved: the headline with
   its inline photo, the principle, the photo full width (16:10; 4:5 on phones) captioned "Ares
   patrol vehicles", and the facts as a ledger with rust ticks (four across, two on tablets, one
   on phones).
@@ -1452,7 +1453,8 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   minute) at the right, level with the dates. No labels, text face only. Phones: "<date> · N min
   read", then "Updated <date>" on its own line. Then, where the article has one, the short answer (owner,
   2026-12-05; `shortAnswer`, 40 to 60 words, empty until the owner supplies them): the article's question
-  answered in one paragraph, 20px in ink (18 on phones), under the byline. Then the
+  answered in one paragraph, 20px in ink (18 on phones), under the byline. The body doesn't open by saying it again: where an
+  article's first paragraph repeated the answer it was trimmed to what it adds, or dropped (owner, 2026-12-05). Then the
   plate wide (16:9; 16:11 on phones) on the dot grid with its caption in mono. The drawing wipes in
   once, left to right (1100ms), where motion runs. Desktop (1200px and up): the article (46rem) and
   an "On this page" column (15rem) centered together in the page (owner, 2026-11-19: they sat to the

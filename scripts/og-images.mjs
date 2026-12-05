@@ -13,6 +13,9 @@
  *                        runs behind them), so this is the photo each service carries in the menu
  *                        (SERVICE_PHOTOS in src/components/NavPanel.tsx), at the same framing.
  * routes.json names each file (`ogImage`, `ogImageAlt`); <Seo> falls back to the shared image.
+ * Each title card's title goes in src/seo/og-titles.json; check:seo fails when an article's headline
+ * no longer matches its card, or an article has no card, so a renamed or new article can't ship a
+ * stale or missing share image.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -53,6 +56,9 @@ await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 // The plate's wipe runs only where motion does; reduced motion draws it whole.
 await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 
+const titlesFile = path.join(ROOT, 'src/seo/og-titles.json');
+const ogTitles = fs.existsSync(titlesFile) ? JSON.parse(fs.readFileSync(titlesFile, 'utf8')) : {};
+
 for (const slug of insightSlugs) {
   if (only.size && !only.has(slug)) continue;
   await page.goto(`${BASE}/insights/${slug}`, { waitUntil: 'networkidle0' });
@@ -73,7 +79,8 @@ for (const slug of insightSlugs) {
     card.querySelector('.og-title').textContent = title;
     card.appendChild(frame);
     document.body.appendChild(card);
-  }, W, H);
+    return title;
+  }, W, H).then((title) => { ogTitles[`/insights/${slug}`] = title; });
   await page.addStyleTag({
     content: `
       html, body { background: #000 !important; overflow: hidden !important; }
@@ -97,6 +104,8 @@ for (const slug of insightSlugs) {
   await page.screenshot({ path: file, type: 'jpeg', quality: QUALITY, clip: { x: 0, y: 0, width: W, height: H } });
   console.log('[og]', path.relative(ROOT, file));
 }
+
+fs.writeFileSync(titlesFile, JSON.stringify(Object.fromEntries(Object.entries(ogTitles).sort()), null, 2) + '\n');
 
 // The largest optimized copy of each photo (src/lib/images.generated.ts), loaded from public/ as a
 // data URI, since the dev server answers /images/<original> with the app's HTML.

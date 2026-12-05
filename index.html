@@ -36,6 +36,8 @@
     <meta name="author" content="Dustin Apodaca" />
     <!-- Without JavaScript, moments that wait to be seen (the location maps) play on load. -->
     <noscript><style>.ds-loc-map .ds-loc-route, .ds-loc-map .ds-loc-pulse { animation-play-state: running !important; }</style></noscript>
+    <!-- Home's Quality headline photo loads as it nears the screen (Quality.tsx); without JavaScript, at once. -->
+    <noscript><style>.nx-q-slot-img { background-image: var(--slot); }</style></noscript>
 
     <!-- Image loading strategy
          ----------------------

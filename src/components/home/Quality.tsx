@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { responsive } from '../../lib/responsive';
 import { readIn, useScene, useSplitWords, SCRUB } from './engine';
 import './nx-quality.css';
@@ -48,6 +48,18 @@ const SLOT_SRC = (() => {
 export default function Quality() {
   const ref = useRef<HTMLElement>(null);
   const split = useSplitWords();
+  // The slot's photo loads only as Quality nears the screen, as the <img loading="lazy"> it replaced
+  // did: the CSS sets the background once data-near is on. Without JavaScript a <noscript> style in
+  // index.html sets it at once.
+  const slotRef = useRef<HTMLSpanElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = slotRef.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) setNear(true); }, { rootMargin: '150% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
 
   useScene(ref, (e, root) => {
     const { gsap } = e;
@@ -183,8 +195,14 @@ export default function Quality() {
             {/* 1.9em of the headline, which sets at the Statement's clamp(48px, 8.4vw, 150px)
                 (measured 2026-10-22): 92px to 285px wide. A background, not an <img> (2026-12-05): an
                 image's alt inside the h2 read as words of the headline ("Quality Ares patrol vehicles over
-                quantity"), and an empty alt is what Bing flags. The 480px copy is enough for 285px. */}
-            <span className="nx-q-slot-img" style={{ backgroundImage: `url(${SLOT_SRC})` }} />
+                quantity"), and an empty alt is what Bing flags. The 480px copy is enough for 285px; it still
+                loads only near the screen (data-near, above). */}
+            <span
+              ref={slotRef}
+              className="nx-q-slot-img"
+              data-near={near ? '' : undefined}
+              style={{ ['--slot' as string]: `url(${SLOT_SRC})` }}
+            />
           </span>{' '}
           {split ? (
             <>

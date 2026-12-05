@@ -25,7 +25,10 @@
   position: relative;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 }
-.nx-q-slot-img { position: absolute; inset: 0; background: 50% 74% / cover no-repeat; }
+.nx-q-slot-img { position: absolute; inset: 0; background-position: 50% 74%; background-size: cover; background-repeat: no-repeat; }
+/* The photo itself only once Quality nears the screen (Quality.tsx); without JavaScript a <noscript>
+   style in index.html sets it at once. */
+.nx-q-slot-img[data-near] { background-image: var(--slot); }
 
 .nx-q-para {
   margin: 36px 0 0;

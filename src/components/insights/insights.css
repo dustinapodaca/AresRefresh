@@ -281,6 +281,8 @@
 .ds-in-toc-fold ul { padding: 2px 0 16px; }
 .ds-in-toc-fold a { display: block; padding: 8px 0; font-size: 15px; line-height: 1.4; color: var(--ds-fg-muted); }
 .ds-in-toc-fold + .ds-mk-article-body { border-top: 0; padding-top: 0; margin-top: 28px; }
+/* An article whose short answer stands in for its opening paragraph starts on a heading (2026-12-05). */
+.ds-in-main .ds-mk-article-body > h2:first-child { margin-top: 0; }
 
 @media (min-width: 1200px) {
   .ds-in-article { max-width: calc(46rem + 64px + 15rem + 2 * var(--ds-gutter)); display: grid; grid-template-columns: minmax(0, 46rem) 15rem; column-gap: 64px; align-content: start; justify-content: center; }
