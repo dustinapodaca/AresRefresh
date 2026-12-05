@@ -298,6 +298,45 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   .nx-record[data-pin='on'] .nx-rec-moment { gap: clamp(32px, 4svh, 56px); }
 }
 
+/* Tablets from 768px (owner, 2026-12-05, decision E): the desktop moment, fitted to the screen. The
+   headline over a lead in a reading measure; pinned, the figure and its lines on the left and the diagram
+   on the right, centered in the room under the meter, the figure sized by the height as well as the
+   width and the diagram as large as the column and the height allow (one column left the right half and
+   the foot of a tall iPad black). Each moment centers on its own, as on desktop (no evening up). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx-rec-head h2 { grid-column: 1 / span 10; }
+  .nx-rec-lead { grid-column: 1 / span 7; font-size: 20px; }
+  .nx-record[data-pin='on'] .nx-rec-stage { padding-bottom: 32px; }
+  .nx-record[data-pin='on'] .nx-rec-moment {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+  }
+  .nx-record[data-pin='on'] .nx-rec-copy { grid-column: 1 / span 6; max-width: none; min-height: 0; }
+  .nx-record[data-pin='on'] .nx-rec-viz { grid-column: 7 / span 6; width: auto; min-height: 0; }
+  .nx-record[data-pin='on'] :is(.nx-rec-grid, .nx-rec-bars) { width: 100%; max-width: min(100%, 50svh); min-height: 0; }
+  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='criteria'] { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .nx-record[data-pin='on'] .nx-rec-grid { gap: clamp(5px, 0.7vw, 8px); }
+  .nx-record[data-pin='on'] .nx-rec-bars { gap: clamp(12px, 2svh, 20px); }
+  .nx-record[data-pin='on'] .nx-bar { height: clamp(18px, 2.6svh, 30px); }
+  .nx-record[data-pin='on'] .nx-rec-num { font-size: clamp(88px, min(20vw, 16svh), 200px); margin-top: 0; }
+  .nx-record[data-pin='on'] .nx-rec-cap { margin-top: 14px; }
+  .nx-record[data-pin='on'] .nx-rec-line { margin-top: 18px; font-size: 17px; line-height: 1.55; max-width: 40ch; }
+  .nx-record[data-pin='on'] .nx-rec-mono { margin-top: 16px; }
+  /* The section ends with its frame (centered in a full screen), so it adds no room of its own under it. */
+  .nx .nx-record[data-pin='on'] { padding-bottom: 0; }
+}
+
+/* Tall upright tablets from 768px: the held frame is shorter than the screen and holds centered under the
+   nav (Record.tsx), so the black above and under the moment is shared with the sections around it, not
+   added to them. */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 900px) {
+  .nx-record[data-pin='on'] .nx-rec-stage { height: min(100svh - var(--ds-header), max(36rem, 56svh)); padding-top: 24px; }
+  .nx-record[data-pin='on'] .nx-rec-head { margin-bottom: clamp(40px, 5vw, 64px); }
+}
+
 /* The meter's short label (owner, 2026-12-04): under 334px wide "Client rating" reads "Rating". */
 .nx-rec-tab-short { display: none; }
 @media (max-width: 333px) {

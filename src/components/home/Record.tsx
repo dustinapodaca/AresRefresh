@@ -172,7 +172,13 @@ export default function Record() {
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: stage,
-          start: 'top top',
+          // Tall upright tablets (2026-12-05): the frame is shorter than the screen (nx-record.css) and
+          // holds centered in the room under the nav, so the next section follows it without a screen of
+          // black. Elsewhere it fills the screen and holds at the top.
+          start: () => {
+            const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ds-header')) || 64;
+            return stage.offsetHeight < window.innerHeight - nav - 1 ? `center ${Math.round((nav + window.innerHeight) / 2)}px` : 'top top';
+          },
           end: '+=' + moments.length * (narrow ? 80 : 95) + '%',
           pin: true,
           scrub: SCRUB,
