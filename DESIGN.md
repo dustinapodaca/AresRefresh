@@ -240,7 +240,9 @@ sizes are unchanged.
   one step up, 14px by 13px, for Inter). Step numbers, map labels, captions, and drawing labels stay
   smaller on purpose. Inter labels are 13px or larger. Labels inside drawings show at
   about 12px on screen (owner, 2026-10-25). Exception: on phones the Services "What we staff" cards and four stages
-  keep their original mono sizes (10 to 11.5px, the drawing labels 8.5 to 9; owner, 2026-10-25).
+  keep their original mono sizes (10 to 11.5px, the drawing labels 8.5 to 9; owner, 2026-10-25). Under 390px
+  (2026-12-04) the cards' padding tightens, the Armed rows drop their avatar squares, and the drawing labels
+  go to 10 to 10.5, so every row stays on one line and the shrunken drawings stay legible.
 - **Figure:** "<1%" in the data face 400 at clamp(96px, 11vw, 160px), clamp(88px, 8.4vw, 124px) on desktop
   (owner, 2026-10-05), top-aligned with its note.
 - **Phone in the close:** the data face at 30px, 44px from 640px. The Contact headline carries
