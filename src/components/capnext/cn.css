@@ -168,7 +168,7 @@
    the copy the card stopped at 720px with a 220px strip beside it); on a landscape tablet (a Fold held
    sideways) the same, the card at 400px, so it is on the first screen instead of below it. The hero keeps
    the tablet's height (its content, not the whole screen). */
-@media (min-width: 1024px) and (max-width: 1199px) and (orientation: portrait), (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+@media (min-width: 1024px) and (max-width: 1199px) and (orientation: portrait), (min-width: 768px) and (max-width: 1023px) {
   .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
   .cx-hero-photo::after {
     background:
@@ -177,13 +177,22 @@
   }
   .cc-stage { max-width: none; }
 }
-@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+/* Upright too, from 768px (owner, 2026-12-05: "the card is too big"; under the copy it ran 720px wide on
+   an iPad Air): beside the copy, a little narrower than on a landscape tablet. */
+@media (min-width: 768px) and (max-width: 1023px) {
   .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; }
   .cx-hero { padding-bottom: 56px; }
   /* At that width the badge ratio can't hold the six fields three across: the card takes its content's
      height and the fields go two across, as on a phone. */
   .cc { aspect-ratio: auto; }
   .cc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* "Capability statement · 2026" on its own line under the lockup: beside it, it wrapped to two or
+     three lines (2026-12-05). */
+  .cc-head { flex-wrap: wrap; row-gap: 10px; }
+  .cc-kind { flex-basis: 100%; white-space: nowrap; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 32px; }
 }
 .cc-tag { display: none; } /* the phone lockup's name (below) */
 @media (max-width: 599px) {
@@ -313,8 +322,11 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
 }
 /* Tablets from 768 to 899px (pass 2, 2026-12-05): the tags under the line in one wrapping row; beside it,
    in a column of about 300px, they stacked one per line and each row ran 200 to 230px tall. */
-@media (min-width: 768px) and (max-width: 899px) {
-  .cx-caps > li { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+/* Tablets from 768px (owner, 2026-12-05: "a 2x3 grid instead of 1x6"): the six two across, each the title,
+   its line, and the tags under them. */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .cx-caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .cx-caps > li { grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
 }
 
 /* 02 Why Ares: two by two, the evidence first as a large figure. */
