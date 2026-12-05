@@ -6,7 +6,7 @@ import { GSA_ELIBRARY } from './links';
 import { responsive } from '../../lib/responsive';
 import { terrainMode } from '../../lib/terrainSupport';
 import { loadEngine, motionAllowed, useScene, SCRUB } from './engine';
-import { TABLET } from '../../lib/ranges';
+import { TABLET, TABLET_WIDE } from '../../lib/ranges';
 
 // Hero, "The ground" (home-flora, 2026-10-20). One visual, no floating images (owner): the
 // headline is cut out of the black, a window onto the rust terrain moving behind it. Scrolling
@@ -149,6 +149,19 @@ export default function Hero() {
       const four = Math.max(em('Security'), em('officers for'), em('sites across'), em('Colorado'));
       const three = Math.max(em('Security officers'), em('for sites across'), em('Colorado'));
       probe.remove();
+      // From 768px (owner, 2026-12-05, decision F): desktop proportions. The desktop's three lines at the
+      // desktop's size for the width (12.2vw, 188px at most), smaller only if the height asks; the stack
+      // (headline, lead, buttons, proof row) centered in the screen, the room left over split above and
+      // below it, with a little more between the headline and the lead on a tall screen.
+      if (window.matchMedia(TABLET_WIDE).matches) {
+        const size = Math.floor(Math.min(188, window.innerWidth * 0.122, ((width - 40) / three) * 0.98, room / (3 * 0.88)));
+        const spare = Math.max(0, room - 3 * 0.88 * size);
+        const extra = Math.min(spare * 0.2, 96);
+        root.dataset.fit = '3';
+        root.style.setProperty('--nx-hero-fs', `${Math.max(54, size)}px`);
+        root.style.setProperty('--nx-hero-pad', `${Math.floor((spare - extra) / 2)}px`);
+        return;
+      }
       // Three lines run the full width on the first line, so they keep clear of the Scroll cue at the
       // top right; four lines start on "Security", which leaves it room.
       const by4 = Math.min((width / four) * 0.98, room / (4 * 0.88));

@@ -321,6 +321,26 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
   .nx-hero-call { order: -1; }
   .nx-hero-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; max-width: none; }
 }
+/* Tablets from 768px (owner, 2026-12-05, decision F: "the text too small on the Home hero, but the main
+   text in the middle is huge"): desktop proportions. The headline at the desktop's size for the width (the
+   same clamp, three lines), the lead at the desktop's 20px beside the phone and Request a Quote, the proof
+   row three across, the whole stack centered in the screen (Hero.tsx: --nx-hero-fs, --nx-hero-pad). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx-hero-title {
+    font-size: clamp(
+      54px,
+      min(12.2vw, calc((max(100svh, 600px) - var(--ds-header) - clamp(28px, 6vh, 72px) - 266px) / 2.64)),
+      188px
+    );
+    max-width: 7em;
+  }
+  .nx-hero[data-fit] .nx-hero-title { font-size: var(--nx-hero-fs); max-width: 7em; }
+  .nx-hero-lead { grid-column: 1 / span 6; font-size: 20px; max-width: 40ch; }
+  .nx-hero-actions { grid-column: 7 / span 6; justify-content: flex-end; gap: 16px 20px; }
+  .nx-hero-call { order: -1; }
+  .nx-hero-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; max-width: none; }
+  .nx-hero-proof li { padding-top: 12px; }
+}
 /* Short phones (owner, 2026-12-04; Hero.tsx sets data-short): the proof row moves just under the first
    screen, which fits the window. */
 .nx-hero-proof-below { display: none; }
@@ -397,6 +417,17 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
   .nx .nx-coverage { padding-top: 88px; padding-bottom: 64px; }
   .nx .nx-careers { padding-top: 72px; }
   .nx .nx-contact { padding-top: 104px; }
+}
+
+/* Short tablets (a Fold held sideways, 830x690; owner, 2026-12-05): the beats between sections are capped
+   by the screen's height as well as its width, so a fixed beat never leaves a hole of a third of the
+   screen. */
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 760px) {
+  .nx {
+    --ds-beat-open: min(clamp(8rem, 16vw, 13rem), 14svh);
+    --ds-beat: min(clamp(5.5rem, 10vw, 8.5rem), 10svh);
+  }
+  .nx .nx-ind { padding-top: min(clamp(96px, 14vw, 200px), 10svh); }
 }
 
 /* The Scroll cue on the phone pans (owner, 2026-12-04): Home's For prime contractors row and the Services
