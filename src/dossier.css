@@ -4560,6 +4560,38 @@ html[data-cards] .ds-primes-panel {
 }
 @keyframes ds-np-strip-in { from { transform: translateY(100%); } }
 @keyframes ds-np-strip-out { to { opacity: 0; transform: translateY(40%); } }
+/* ---------- Tablet menu: a side sheet (owner decision C, 2026-12-05) ----------
+   From 600px up to the desktop forms the phone menu opens as a sheet 440px wide on the right, hung
+   from the bar's hairline down to the foot of the screen, over the page dimmed to 44%: the same pages
+   that slide inside it (the main list, Services, Industries, Company) and the strip with the phone,
+   the email, and Request a Quote pinned at its foot. The bar holds black while it is open, as on
+   phones. It slides in from the right edge (440ms, the drawer curve) and back out (340ms) while the
+   dim fades; Escape, the X, a tap on the dim, and a page change close it (NavPanel). Phones keep the
+   full-screen menu. */
+.ds-np-dim { display: none; }
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-np-dim {
+    display: block; position: fixed; inset: 0; z-index: 49; background: rgb(0 0 0 / 0.56);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
+  }
+  .ds-np-dim[data-state] { visibility: visible; pointer-events: auto; transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s; }
+  .ds-np-dim[data-state='open'] { opacity: 1; transition-duration: 440ms; }
+  /* The open header still covers the screen, but only the bar and the sheet take taps; the rest
+     passes through to the dim. */
+  html .ds-np[data-layout='full'][data-open='true'] .ds-np-card { pointer-events: none; }
+  .ds-np[data-open='true'] .ds-np-row { pointer-events: auto; }
+  html .ds-np[data-open='true'] .ds-np-card > .ds-np-mobile { align-self: flex-end; width: min(440px, 100%); pointer-events: auto; }
+  .ds-np[data-leaving] .ds-np-card > .ds-np-mobile { pointer-events: none; }
+  .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { box-sizing: border-box; border-left: 1px solid rgb(255 255 255 / 0.1); }
+  .ds-np[data-open='true']:not([data-leaving]) .ds-np-mobile > .ds-np-drop-inner { animation-name: ds-np-sheet-in; }
+  .ds-np[data-leaving] .ds-np-mobile > .ds-np-drop-inner { animation-name: ds-np-sheet-out; }
+}
+@keyframes ds-np-sheet-in { from { transform: translateX(100%); } }
+@keyframes ds-np-sheet-out { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-np-dim { transition: none !important; }
+}
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce), (max-width: 1199px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
   .ds-np-mobile > .ds-np-drop-inner, .ds-np-mbtns, .ds-np-row, .ds-np-row::after { animation: none !important; }
 }

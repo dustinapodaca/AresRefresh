@@ -7,6 +7,11 @@ import { INDUSTRY_PAGES } from './market/industries';
 import { responsive } from '../lib/responsive';
 import { DESKTOP } from '../lib/ranges';
 
+// Tablets (600px up to the desktop forms; owner decision C, 2026-12-05): the phone menu opens as a
+// side sheet from the right over the dimmed page (dossier.css, "Tablet menu"). The same range as the
+// CSS's tablet-only rules.
+const TABLET = '(min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait)';
+
 // The panel nav (owner, 2026-10-13; from a 21st.dev "navbar2" the owner picked, rebuilt for this
 // site: Vite and React Router instead of Next.js, CSS instead of motion, the site's own thin
 // icons instead of icon sets, 2px and 4px corners instead of pills, and our pages instead of the
@@ -301,7 +306,8 @@ function PhoneServices({ warm }: { warm: boolean }) {
 function cardSizes(src: string) {
   const r = responsive(src);
   const k = r.width && r.height ? Math.max(1, r.width / r.height / 1.6) : 1;
-  return `calc((100vw - 40px) * ${Math.round(72 * k) / 100})`;
+  // In the tablet side sheet (2026-12-05) the menu is about 360px wide.
+  return `(min-width: 600px) ${Math.round(260 * k)}px, calc((100vw - 40px) * ${Math.round(72 * k) / 100})`;
 }
 
 function PhoneIndustries({ warm }: { warm: boolean }) {
@@ -368,7 +374,7 @@ function CompanyPane({ warm }: { warm: boolean }) {
         {COMPANY_TILES.map((t) => (
           <li key={t.to}>
             <Link to={t.to} className="ds-np-tile">
-              <img {...responsive(t.src, 'calc(100vw - 40px)')} alt={t.alt} loading={warm ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: t.position }} />
+              <img {...responsive(t.src, '(min-width: 600px) 380px, calc(100vw - 40px)')} alt={t.alt} loading={warm ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: t.position }} />
               <span>{t.label}</span>
               <Arrow size={18} />
             </Link>
@@ -457,6 +463,7 @@ export default function NavPanel() {
   // tap lands, and stays on. The pages are still never fetched for a reader who doesn't open the menu.
   const [phoneWarm, setPhoneWarm] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   // Desktop (owner, 2026-10-13): the menus open on hover. A short delay before opening keeps a
   // pointer crossing the bar from flashing a menu; moving between items swaps at once; leaving
   // the card closes almost at once (the panel is part of the card, so no travel gap to bridge). Click still
@@ -540,6 +547,25 @@ export default function NavPanel() {
       setMobileMenu(null);
     }, quick ? 0 : 780);
     return () => window.clearTimeout(t);
+  }, [mobileOpen]);
+  // Tablets (2026-12-05): the side sheet leaves the page in view, dimmed, so while it is open the page
+  // is inert and the focus goes into the sheet; closed with Escape, the X, or a tap on the dimmed page,
+  // the focus comes back to the menu button. (A link out of the menu changes the page and leaves it.)
+  useEffect(() => {
+    if (!mobileOpen || !window.matchMedia(TABLET).matches) return;
+    const header = cardRef.current?.closest('header');
+    const others = header?.parentElement
+      ? [...header.parentElement.children].filter((el) => el !== header && !el.classList.contains('ds-np-dim') && !el.hasAttribute('inert'))
+      : [];
+    others.forEach((el) => el.setAttribute('inert', ''));
+    document.querySelector<HTMLElement>('#np-mobile .ds-np-mitem')?.focus({ preventScroll: true });
+    const path = window.location.pathname;
+    return () => {
+      others.forEach((el) => el.removeAttribute('inert'));
+      const a = document.activeElement;
+      const lost = !a || a === document.body || Boolean(document.getElementById('np-mobile')?.contains(a));
+      if (lost && window.location.pathname === path) burgerRef.current?.focus({ preventScroll: true });
+    };
   }, [mobileOpen]);
   // Once loading, decode them too, so a page that slides in paints its photos in its first frame.
   useEffect(() => {
@@ -646,6 +672,10 @@ export default function NavPanel() {
       {/* Desktop (owner, 2026-10-15): while a menu is open, a light glass softly mutes the whole
           page under the nav, fading in and out with the menu. Clicks pass through it. */}
       <div className="ds-np-scrim" data-open={Boolean(openMenu) || undefined} aria-hidden="true" />
+      {/* Tablets (2026-12-05): the page dimmed beside the side sheet; a tap on it closes the menu (the
+          outside-click listener below). It stays under the finger while the sheet slides away, so the
+          tap that closed it never lands on the page. */}
+      <div className="ds-np-dim" data-state={mobileOpen ? 'open' : leaving ? 'leaving' : undefined} aria-hidden="true" />
       <header
         className="ds ds-np"
         data-site-header
@@ -716,6 +746,7 @@ export default function NavPanel() {
                 <PhoneIcon />
               </a>
               <button
+                ref={burgerRef}
                 type="button"
                 className="ds-np-burger"
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}

@@ -1723,6 +1723,12 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   after another, then an X that draws in stroke by stroke; the reverse on close. The strip with the phone, email, and Request a Quote
   always sits on the bottom of the screen while the menu is open, however short the list (owner,
   2026-10-15): the open card is a column whose menu part grows to fill it.
+  Tablets (600px up to the desktop forms; owner decision C, 2026-12-05): the same menu opens as a side
+  sheet 440px wide on the right, hung from the black bar's hairline to the foot of the screen, over the
+  page dimmed to 44% black, with the same pages that slide and the strip pinned at its foot; it slides
+  in from the right (440ms, the drawer curve) and out (340ms). Escape, the X, a tap on the dimmed page,
+  and a page change close it; while open the page is inert, the focus goes to the first link, and it
+  returns to the menu button on close. Phones keep the full-screen menu.
   Home on desktop (owner, 2026-10-23): the nav's Request a Quote waits until the wordmark folds in at
   01 (the hero carries its own), or a menu opens. It comes out of a line, the mirror of the wordmark
   going into the mark: a hairline draws in at its right edge, the button opens out of it to the left,
