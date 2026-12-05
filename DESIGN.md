@@ -796,6 +796,8 @@ and `nx-*.css` (class prefix `nx-`).
   them. Each ring of dots flashes full rust as the light passes, then settles to 28% (owner, 2026-11-22, was 40%:
   the fully lit state read too orange); pointing at a region brings its dots back to full. "COLORADO" moves to the top right
   there. Pointing at a region lights it and dims the other two. Resolved: all three lit.
+  Tablets (2026-12-05): the lead keeps to 60ch, and the map to 48rem and to the screen's height under the
+  nav (it ran past a Fold held sideways and spread its labels across an upright iPad Pro), flush left.
 - **05 Careers:** "Now hiring armed and unarmed officers." over two Ares officers seen from
   behind. From 768px with motion the stage pins for 150% of a screen and the photo opens from a
   narrow vertical slit to the full screen, two rust edges riding out like a door; the headline
@@ -811,6 +813,8 @@ and `nx-*.css` (class prefix `nx-`).
   line draws in as its underline, an arrow at its end; the email and base in mono beneath. Then,
   quieter, the quote line and Request a Quote, and a low rust horizon that comes up as the page
   ends and hands over to the footer's closing light.
+  From 600 to 767px (2026-12-05) the quote button keeps its own width under the line (it stretched about
+  650px).
 - **Phones:** about 130 to 150px between one section and the next (owner, 2026-10-25, as on Services; was
   168 to 216px); the Contact foot keeps its room for the light rising into the footer.
 - **Motion and the resolved page.** The scroll engine (`components/home/engine.tsx`): GSAP
