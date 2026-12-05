@@ -1652,7 +1652,9 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   (#8b4920) accents drifting on the black at 0.38 opacity, faint (owner), rings where the pointer moves,
   running up behind the nav and masked into the canvas at its foot; loaded on its own after the page,
   not in the prerender or automated browsers, still under reduced motion; beside it a spec
-  sheet on hairlines (label 13px faint over value 16px ink; GSA routes to eLibrary). Then
+  sheet on hairlines (label 13px faint over value 16px ink; GSA routes to eLibrary; across the full width
+  below the desktop forms, from 600px the label in three columns beside its value in nine, pass 2,
+  2026-12-05). Then
   "What the post covers." (four duties two by two, the mono number on the title's line),
   "Where it is asked for." (industry routes), questions, an ask strip, "More services.".
 - **Industry pages (`/industries/<slug>`):** a long headline (up to 15em), lead and actions
