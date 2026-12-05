@@ -1378,7 +1378,8 @@ A short form page, so no rail and no scroll effects (owner). Concept and Mobbin 
 docs/contact-concepts.md.
 - **Opening:** the generated Denver towers at blue hour (`services-hero/nb-s1-towers.webp`, swapped from Services, owner 2026-10-08; generated, so no place caption; the route's SEO preload still names `contact-hero.jpg` until the SEO pass)
   as a band under the nav, shaded from the top and left and masked into the canvas, with
-  "Request a quote." and the lead low on it.
+  "Request a quote." and the lead low on it. On a tablet held upright from 900px (iPad Pro 12.9;
+  2026-12-05) the band is at most 36rem tall (the headline sat about 700px down).
 - **Shortened (owner, 2026-11-23: too long to bother with; shorter again 2026-11-27).** In view, in
   this order: What can we help with? (required; was "What needs covering?", owner 2026-11-27: it
   asked about a place, the answers are services; a dropdown, "Choose one", at every width, owner 2026-11-27: less to read and scroll;
@@ -1425,7 +1426,9 @@ docs/contact-concepts.md.
   2026-10-05).
 - **The contact column (5 columns, from column 8):** "Rather talk?" with the phone in
   mono (30 to 40px) over the rust light, the email; "What happens next" as three ruled
-  steps; the Colorado coverage map from Home. On desktop the column scrolls with the form, the two one height (owner, 2026-11-27; the map block was sticky while the form scrolled, 2026-10-08). Phones: the intake first, then this column.
+  steps; the Colorado coverage map from Home. On desktop the column scrolls with the form, the two one height (owner, 2026-11-27; the map block was sticky while the form scrolled, 2026-10-08). Phones: the intake first, then this column. Tablets from 768px (2026-12-05): under the
+  form in two columns, the call and the next steps on the left, the map on the right (full width it was
+  nearly a screen tall on a Fold held sideways).
 
 ### Careers page ("The Roster", 2026-10-05)
 Recruits: the roles first, the reasons beside real Ares people. Concept and Mobbin board:

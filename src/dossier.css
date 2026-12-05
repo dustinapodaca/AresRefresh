@@ -2245,6 +2245,11 @@ html[data-cards='glass'] .ds-ab-cred-card {
   .ds-qt-hero figcaption { top: calc(var(--ds-header) + 20px); }
   .ds-qt-open-copy { margin-top: 0; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
 }
+/* Tablets held upright from 900px (iPad Pro 12.9; 2026-12-05): the band capped, so the headline isn't
+   700px down a tall screen. */
+@media (min-width: 900px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-qt-open { min-height: min(62svh, 36rem); }
+}
 
 /* ---------- The intake (form) and the contact column ---------- */
 .ds-qt-form { display: grid; gap: 48px; min-width: 0; }
@@ -2571,6 +2576,12 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-qt-next li > .ds-data { padding-top: 2px; font-size: 14px; color: var(--ds-fg-faint); }
 .ds-qt-next-name { margin: 0 0 2px; font-size: 15px; font-weight: 500; color: var(--ds-fg); }
 .ds-qt-where .ds-qt-map { margin: 20px 0 0; }
+/* Tablets from 768px (2026-12-05): under the form, the call and the next steps on the left, the map on
+   the right (full width it was nearly a screen tall on a Fold held sideways). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-qt-side { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 56px; }
+  .ds-qt-where { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 /* ============================================================
    CAREERS ("The Roster", docs/careers-concepts.md)
