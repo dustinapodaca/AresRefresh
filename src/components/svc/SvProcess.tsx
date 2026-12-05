@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties } from 'react';
 import { STAGES } from '../services/data';
-import { SystemIcon } from '../services/Systems';
+import { SYSTEMS as SYSTEM_DEFS, SystemIcon } from '../services/Systems';
 import { readIn, useScene, words, SCRUB } from '../home/engine';
 import PanCue from '../home/PanCue';
 import { cssPanSupported, panCue, panRange, panSheet, placeCue } from '../../lib/stickyPan';
@@ -26,6 +26,10 @@ const SYSTEMS = [
   'Gate and dock controls',
   'Alarm panels',
 ];
+
+// The short names (services/Systems.tsx) on short phone screens, where the full ones push the list
+// past the window's foot (owner, 2026-12-04).
+const SHORT: Record<string, string> = Object.fromEntries(SYSTEM_DEFS.map((d) => [d.name, d.short]));
 
 // Two of the satellite names break onto two lines on the canvas (owner, 2026-10-25).
 const SAT_LINES: Record<string, [string, string]> = {
@@ -94,6 +98,8 @@ export default function SvProcess() {
       // screen: when its left edge reaches 52% across (owner, 2026-10-26: was 45%, a touch sooner), so the cascade plays in view (at the reading
       // line, 62%, only about 100px of the stage showed). data-sys on the stage; the motion is CSS.
       const sysIndex = nodes.findIndex((n) => n.querySelector('.sv-pr-syslist'));
+      // The Scroll cue's room is measured under the heading and the stages it shows over (01, 02).
+      const cueParts: Element[] = [title, ...(sysIndex > 0 ? nodes.slice(0, sysIndex) : [view])];
       const SYS_AT = 0.52;
       const setSys = (on: boolean) => {
         const n = nodes[sysIndex];
@@ -155,7 +161,9 @@ export default function SvProcess() {
             if ((n.dataset.lit === 'true') !== on) n.dataset.lit = String(on);
           });
           setSys(prog >= sysAt);
-          cue(prog > 0.001 && prog < Math.min(1, doneAt) - 0.04);
+          // The Scroll cue shows over stages 01 and 02 only and goes as Guard training comes in
+          // (owner, 2026-12-04), so it never sits by the systems falling in.
+          cue(prog > 0.001 && prog < Math.min(sysAt, doneAt) - 0.04);
           const done = prog >= doneAt;
           if ((root.dataset.done === 'true') !== done) {
             if (done) root.dataset.done = 'true';
@@ -188,13 +196,13 @@ export default function SvProcess() {
               `.sv-pr[data-pan='css'] .sv-pr-rail i { animation: sv-pr-fill linear both; animation-timeline: --svpr; animation-range: ${panRange(endS, run, 0, fullAt)}; }`,
           );
           lit();
-          placeCue(cueEl, stick, top, [title, view]);
+          placeCue(cueEl, stick, top, cueParts);
         };
         layout();
         let width = window.innerWidth;
         // Width changes only: Safari's bars sliding away change the height, and the hold shouldn't jump.
         const onResize = () => {
-          if (window.innerWidth === width) return placeCue(cueEl, stick, top, [title, view]);
+          if (window.innerWidth === width) return placeCue(cueEl, stick, top, cueParts);
           width = window.innerWidth;
           layout();
           ScrollTrigger.refresh();
@@ -242,7 +250,7 @@ export default function SvProcess() {
           if ((n.dataset.lit === 'true') !== on) n.dataset.lit = String(on);
         });
         if (sysIndex >= 0) setSys(stops[sysIndex] + tx <= viewW * SYS_AT);
-        cue(prog > 0.001 && prog < 0.96);
+        cue(prog > 0.001 && prog < 0.96 && !(sysIndex >= 0 && stops[sysIndex] + tx <= viewW * (SYS_AT + 0.06)));
         const done = p >= 0.999;
         if ((root.dataset.done === 'true') !== done) {
           if (done) root.dataset.done = 'true';
@@ -253,7 +261,7 @@ export default function SvProcess() {
       // The frame (the head and the row) sits where the pin holds the heading.
       const stickEl = root.querySelector<HTMLElement>('.sv-pr-stick')!;
       const placeGsap = () =>
-        placeCue(cueEl, stickEl, pinTop() - (title.getBoundingClientRect().top - stickEl.getBoundingClientRect().top), [title, view]);
+        placeCue(cueEl, stickEl, pinTop() - (title.getBoundingClientRect().top - stickEl.getBoundingClientRect().top), cueParts);
       // The pan; the section lets go the moment the line is full (owner, 2026-10-25: no hold).
       const tween = gsap.timeline({
         defaults: { ease: 'none' },
@@ -470,7 +478,8 @@ export default function SvProcess() {
                       {SYSTEMS.map((name, k) => (
                         <li key={name} style={{ ['--k' as string]: k } as CSSProperties}>
                           <SystemIcon name={name} />
-                          <span>{name}</span>
+                          <span className="sv-pr-sys-long">{name}</span>
+                          <span className="sv-pr-sys-short">{SHORT[name] ?? name}</span>
                         </li>
                       ))}
                     </ul>

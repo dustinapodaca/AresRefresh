@@ -578,7 +578,7 @@ and `nx-*.css` (class prefix `nx-`).
   don't have: <1% as a 10 by 10 field, 43/45 as 45 criteria with 43 lit and 2 outlined, 4.8/5 as
   five bars with the last at 80%, each under a mono line and over a low rust light. Desktop with
   motion: the section pins for about a screen per figure, with a meter across the top and the three names (Reliability, Client rating,
-  Personnel; no numbers since 2026-10-25) each set where its stretch of the meter starts, on a tick
+  Personnel; no numbers since 2026-10-25; under 334px wide "Client rating" reads "Rating", owner 2026-12-04) each set where its stretch of the meter starts, on a tick
   that drops to the line: as the rust fill reaches a tick, the tick lights with a small glowing point
   where the tick meets the line, drawn over the line so the fill passes behind it, and its name turns ink; names already passed stay ink muted (owner, 2026-10-25); the moments cross over, the diagrams
   build, and each figure's digits roll into place from nearby values (never from 0) as its
@@ -1026,9 +1026,14 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   The Scroll cue (owner, 2026-12-04): the hero's vertical "Scroll" (13px data face, capitals, ink faint)
   fixed at the screen's right edge, centered in the free band under the row's lowest text and never more
   than 48px up, so the reader keeps scrolling down rather than swiping. It fades in (240ms) the moment the
-  frame holds and out just before the row stops sliding; it stays hidden on screens too short to hold it
-  with 16px clear on each side (about 640px tall and under on Services, under 640 on Home). Phones and
-  tablets with motion only (`PanCue.tsx`, `placeCue` in `lib/stickyPan.ts`).
+  frame holds; on Services it shows over stages 01 and 02 only and goes as Guard training comes in, so it
+  never sits by the systems falling in (owner, 2026-12-04; on Home it goes just before the row stops). Hidden
+  where there isn't 16px clear on each side (Home under 640px tall; Services fits it on every phone since
+  2026-12-04). Phones and tablets with motion only (`PanCue.tsx`, `placeCue` in `lib/stickyPan.ts`).
+  Short screens (under 620px tall, or under 340px wide; owner, 2026-12-04: Guard training's systems ran past
+  the window's foot): the held frame a step tighter (the heading, the stage titles, the gaps), the stages a
+  little wider, and the systems by their short names (Card readers, CCTV, Visitor software, Radios, Gates
+  and docks, Alarms), one line each, so stage 03 shows whole.
   Reduced motion and the resolved page: the four stacked on a rust wire.
 - **04 The relief schedule.** An example week of day, swing, and night posts on a canvas card; in view
   it loops one moment: Thursday night's officer is out (red), an "On-call" cursor picks the shift up
