@@ -1872,9 +1872,10 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   in from the right (440ms, the drawer curve) and out (340ms). Escape, the X, a tap on the dimmed page,
   and a page change close it; while open the page is inert, the focus goes to the first link, and it
   returns to the menu button on close. Phones keep the full-screen menu. On tall tablets (900px and
-  taller; pass 2, 2026-12-05) the sheet is as tall as its page, the strip right under the list and the
-  dimmed page below it (hung to the foot, the five links sat over 700 to 850px of empty sheet); a Fold
-  held sideways keeps the full-height sheet.
+  taller; pass 2, 2026-12-05) the sheet is as tall as its tallest page (Services), the strip under it and
+  the dimmed page below it (hung to the foot, the five links sat over 700 to 850px of empty sheet), and
+  it holds that height on every page, so it never grows or shrinks between menus (owner, 2026-12-05); a
+  Fold held sideways keeps the full-height sheet.
   Home on desktop (owner, 2026-10-23): the nav's Request a Quote waits until the wordmark folds in at
   01 (the hero carries its own), or a menu opens. It comes out of a line, the mirror of the wordmark
   going into the mark: a hairline draws in at its right edge, the button opens out of it to the left,
