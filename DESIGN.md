@@ -1871,11 +1871,13 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   page under a 56% black dim, with the same pages that slide and the strip pinned at its foot; it slides
   in from the right (440ms, the drawer curve) and out (340ms). Escape, the X, a tap on the dimmed page,
   and a page change close it; while open the page is inert, the focus goes to the first link, and it
-  returns to the menu button on close. Phones keep the full-screen menu. On tall tablets (900px and
-  taller; pass 2, 2026-12-05) the sheet is as tall as its tallest page (Services), the strip under it and
-  the dimmed page below it (hung to the foot, the five links sat over 700 to 850px of empty sheet), and
-  it holds that height on every page, so it never grows or shrinks between menus (owner, 2026-12-05); a
-  Fold held sideways keeps the full-height sheet.
+  returns to the menu button on close. Phones keep the full-screen menu. The sheet is as tall as its
+  tallest page (Services), the strip under it and the dimmed page below it, and holds that height on every
+  page, so it never grows or shrinks between menus (owner, 2026-12-05; pass 2 had sized it to the page
+  showing on tablets 900px and taller, since hung to the foot the five links sat over 700 to 850px of
+  empty sheet). Only where that page wouldn't fit under the bar (a Fold either way, a short window;
+  measured on open and on resize) does the sheet run to the foot of the screen, each page as tall as
+  itself, so a long page scrolls and a short one doesn't scroll into empty sheet.
   Home on desktop (owner, 2026-10-23): the nav's Request a Quote waits until the wordmark folds in at
   01 (the hero carries its own), or a menu opens. It comes out of a line, the mirror of the wordmark
   going into the mark: a hairline draws in at its right edge, the button opens out of it to the left,

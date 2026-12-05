@@ -566,6 +566,29 @@ export default function NavPanel() {
       if (lost && window.location.pathname === path) burgerRef.current?.focus({ preventScroll: true });
     };
   }, [mobileOpen]);
+  // Tablets (owner, 2026-12-05): the side sheet holds one height on every page, its tallest page's
+  // (dossier.css, "One height for every page"), unless that page wouldn't fit under the bar; then it
+  // runs to the foot of the screen and each page is as tall as itself (data-sheet="fill"). Measured
+  // with the one height in place, on open, on resize, and once the fonts are in; set straight on the
+  // header in the same frame, so nothing paints in between.
+  useLayoutEffect(() => {
+    const header = cardRef.current?.closest<HTMLElement>('.ds-np');
+    const sheet = document.getElementById('np-mobile');
+    if (!mobileOpen || !header || !sheet) return;
+    const tablet = window.matchMedia(TABLET);
+    const measure = () => {
+      header.removeAttribute('data-sheet');
+      if (tablet.matches && sheet.scrollHeight > sheet.clientHeight + 1) header.setAttribute('data-sheet', 'fill');
+    };
+    measure();
+    let alive = true;
+    document.fonts?.ready.then(() => alive && measure());
+    window.addEventListener('resize', measure);
+    return () => {
+      alive = false;
+      window.removeEventListener('resize', measure);
+    };
+  }, [mobileOpen]);
   // Once loading, decode them too, so a page that slides in paints its photos in its first frame.
   useEffect(() => {
     if (!phoneWarm) return;

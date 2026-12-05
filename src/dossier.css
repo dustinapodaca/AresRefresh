@@ -4778,17 +4778,19 @@ html[data-cards] .ds-primes-panel {
 }
 @keyframes ds-np-sheet-in { from { transform: translateX(100%); } }
 @keyframes ds-np-sheet-out { to { transform: translateX(100%); } }
-/* Tall tablets (900px and taller; pass 2, 2026-12-05): the sheet is as tall as its tallest page, the strip right
-   under the list, and the dimmed page shows below it. Hung to the foot of the screen, the five main links
-   sat over 700 to 850px of empty sheet before the strip. A section's page that runs longer than the
-   screen still scrolls inside it. Short tablets (a Fold held sideways) keep the full-height sheet. */
-@media (min-width: 600px) and (max-width: 1023px) and (min-height: 900px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 900px) {
-  html .ds-np[data-open='true'] .ds-np-card > .ds-np-mobile { flex: 0 1 auto; }
-  .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { flex: 0 0 auto; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
-  /* One height for every page (owner, 2026-12-05: "it never gets bigger or smaller when you go between
-     menus"): the pages set aside keep their height in the shared grid cell (still hidden and slid out of
-     view), so the sheet is as tall as the tallest page, Services, on the main list and every section. */
-  html .ds-np .ds-np-stage .ds-np-pane { max-height: none; }
+/* One height for every page (owner, 2026-12-05: "it never gets bigger or smaller when you go between
+   menus"; pass 2 the same day had sized the sheet to the page showing on tablets 900px and taller, since
+   hung to the foot the five main links sat over 700 to 850px of empty sheet). The pages set aside keep
+   their height in the shared grid cell (still hidden and slid out of view), so the sheet is as tall as
+   the tallest page, Services, on the main list and every section, the strip under it and the dimmed
+   page below. Only where that page wouldn't fit under the bar (a Fold held sideways or upright, a short
+   window; NavPanel measures on open and on resize and sets data-sheet="fill") does the sheet run to the
+   foot of the screen as before, each page as tall as itself, so a long one scrolls and a short one
+   doesn't scroll into empty sheet. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  html .ds-np[data-open='true']:not([data-sheet='fill']) .ds-np-card > .ds-np-mobile { flex: 0 1 auto; }
+  .ds-np[data-open='true']:not([data-sheet='fill']) .ds-np-mobile > .ds-np-drop-inner { flex: 0 0 auto; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+  html .ds-np:not([data-sheet='fill']) .ds-np-stage .ds-np-pane { max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ds-np-dim { transition: none !important; }
