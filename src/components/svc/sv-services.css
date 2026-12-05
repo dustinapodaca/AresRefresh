@@ -281,6 +281,13 @@
   .svs-e-label, .svs-p-name { font-size: 8.5px; }
   .svs-p-time { font-size: 9px; }
 }
+/* 600 to 767 (2026-12-05): the swipe row with each card capped near a phone card's size, so the
+   examples fill their cards (at 82vw a card ran 490 to 630px wide and the drawings set every card's
+   height, leaving the lists floating in empty bands). Two across doesn't fit here: a 260px column
+   can't hold the Armed rows. */
+@media (min-width: 600px) and (max-width: 767px) {
+  .svs-panel { flex-basis: clamp(320px, 62vw, 400px); }
+}
 /* The smallest phones (2026-12-04): under 390px the Armed rows (244px of content) and the Access rows
    (214px) wrapped and ran past the card. Tighter card and list padding, no avatar squares on the Armed
    rows, the Access times their own width; the same words. The drawings' labels a step up, since the

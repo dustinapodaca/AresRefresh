@@ -988,6 +988,10 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   (owner, 2026-10-25) the six are one height with the text at the foot of every card and each piece
   centered between the header and the text (at least 20px and 24px clear), and each piece waits at its start until its card is
   swiped in (most of it on screen), then runs; it pauses when swiped away and picks up where it was.
+  600 to 767 (2026-12-05): the swipe row with each card capped at `clamp(320px, 62vw, 400px)` (it was 82vw,
+  up to 630px, and the drawings set every card's height, leaving the lists in empty bands); two across
+  doesn't fit there (a 260px column can't hold the Armed rows). From 768, and on upright big tablets
+  (1024x1366), two by three, every example whole.
 - **02 The sites we protect.** (`divisions`): the six industries in a row running off the right edge
   (swipe, wheel, drag, arrows, a progress bar); on desktop the row drifts left as the page passes. With a mouse or
   trackpad the row is not a native scroller (owner, 2026-11-13: scrolling the page over it caught the row and snapped
