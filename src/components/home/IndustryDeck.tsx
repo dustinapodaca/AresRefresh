@@ -35,7 +35,7 @@ function Card({ ind, i }: { ind: IndustryPageData; i: number }) {
           of it); the brief sits under it on the card. */}
       <div className="nx-sk-photo">
         <img
-          {...responsive(ind.image.src, '(min-width: 600px) 400px, 86vw')}
+          {...responsive(ind.image.src, '(min-width: 600px) and (orientation: landscape) 340px, (min-width: 600px) 92vw, 86vw')}
           alt={ind.image.alt}
           draggable={false}
           loading={i < 3 ? 'eager' : 'lazy'}
@@ -140,11 +140,22 @@ export default function IndustryDeck() {
           return h;
         }),
       );
-    // Upright, the photo over the brief; held sideways (side), the photo beside it at 4:3 or taller.
+    // Held sideways (side), the photo beside the brief at 4:3 or taller. Upright tablets (owner,
+    // 2026-12-05: "more rectangle to fill more space"; it was a 560px card about as tall as wide), the
+    // whole card 4:3 across the column, the photo taking what the longest brief leaves above it, the
+    // same on every card (--nx-sk-ph), and never shorter than 2:1.
     const size = (width: number, side: boolean) => {
       el.style.width = `${width}px`;
       sw.update();
-      const h = side ? Math.max(Math.round(((width / 2) * 3) / 4), tallestBrief(Math.round(width / 2))) : Math.round(width / 1.5 + 1 + tallestBrief());
+      el.style.removeProperty('--nx-sk-ph');
+      let h: number;
+      if (side) h = Math.max(Math.round(((width / 2) * 3) / 4), tallestBrief(Math.round(width / 2)));
+      else {
+        const brief = tallestBrief();
+        const photo = Math.max(Math.round(width / 2), Math.round((width * 3) / 4) - 1 - brief);
+        el.style.setProperty('--nx-sk-ph', `${photo}px`);
+        h = photo + 1 + brief;
+      }
       el.style.height = `${h}px`;
       sw.update();
     };
@@ -155,19 +166,21 @@ export default function IndustryDeck() {
       if (!window.matchMedia(TABLET).matches) {
         // The full column on phones.
         const width = Math.round(Math.min(window.innerWidth - 40, 480));
+        el.style.removeProperty('--nx-sk-ph');
         el.style.width = `${width}px`;
         el.style.height = `${Math.round(width / 1.5 + 1 + tallestBrief())}px`;
         sw.update();
         return;
       }
-      // Tablets (2026-12-05): the card, the six names above it, and the meter under it one width,
-      // up to 560px upright, and no larger than lets the three show in one screen under the nav. Held
-      // sideways (a Fold), the card lies on its side, the photo beside the brief, up to 640px.
+      // Tablets (2026-12-05): the card, the six names above it, and the meter under it one width, the
+      // full column upright (it was up to 560px), and no larger than lets the three show in one screen
+      // under the nav. Held sideways (a Fold), the card lies on its side, the photo beside the brief, up
+      // to 640px.
       const controls = root.querySelector<HTMLElement>('.nx-dk-controls')!;
       const edge = parseFloat(getComputedStyle(controls).paddingLeft) || 32;
       const card = el.querySelector<HTMLElement>('.nx-sk-card');
       const side = !!card && getComputedStyle(card).gridTemplateColumns.trim().split(/\s+/).length === 2;
-      let width = Math.round(Math.min(window.innerWidth - 2 * edge, side ? 640 : 560));
+      let width = Math.round(side ? Math.min(window.innerWidth - 2 * edge, 640) : window.innerWidth - 2 * edge);
       root.style.setProperty('--nx-dk-w', `${width}px`);
       size(width, side);
       const index = root.querySelector<HTMLElement>('.ds-ind-index');
@@ -184,7 +197,7 @@ export default function IndustryDeck() {
       const room = svh - header - 32 - around;
       const over = el.offsetHeight - room;
       if (over > 0) {
-        width = Math.max(360, Math.round(width - over * (side ? 2.67 : 1.5)));
+        width = Math.max(360, Math.round(width - over * (side ? 2.67 : 4 / 3)));
         root.style.setProperty('--nx-dk-w', `${width}px`);
         size(width, side);
       }

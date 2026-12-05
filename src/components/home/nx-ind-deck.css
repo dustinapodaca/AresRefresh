@@ -122,6 +122,10 @@
   pointer-events: none;
 }
 .nx-sk-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+/* Upright tablets (owner, 2026-12-05): the card 4:3 across the column, the photo as tall as the longest
+   brief leaves it (IndustryDeck sets --nx-sk-ph on tablets only), so the photos match from card to card. */
+.nx-sk-photo { width: 100%; height: var(--nx-sk-ph, auto); }
+
 .nx-sk-photo img {
   position: absolute;
   inset: 0;

@@ -672,8 +672,10 @@ and `nx-*.css` (class prefix `nx-`).
   until the deck has drawn): six stacked blocks, the photo (16:10, 4px corners, its number in mono)
   beside or above the same brief.
   Tablets (2026-12-05): the six names, the card, and the meter with its "Swipe" are one centered column at
-  the card's width (they had run the full width around a 480px card), up to 560px upright and never more
-  than lets all three show in one screen under the nav (`IndustryDeck.tsx`); held sideways (a Fold) the
+  the card's width (they had run the full width around a 480px card), never more than lets all three
+  show in one screen under the nav (`IndustryDeck.tsx`). Upright the card is 4:3 across the full column
+  (owner, 2026-12-05: "more rectangle to fill more space"; it was up to 560px wide, about as tall as wide),
+  the photo taking what the longest brief leaves above it, the same on every card; held sideways (a Fold) the
   card lies on its side, the photo beside the brief, up to 640px. From 768px (2026-12-05) the head is the
   desktop's: the headline on the left, the lead (18px) and the all-services link beside it; the deck stays.
 - **Questions buyers ask** (owner, 2026-11-20; between 02 Industries and For prime contractors; first
