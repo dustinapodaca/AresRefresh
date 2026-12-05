@@ -161,6 +161,24 @@
   .nx-cv-lead { max-width: 60ch; }
   .nx-cv-map { width: min(100%, 48rem, (100svh - var(--ds-header) - 96px) * 1.36); align-self: flex-start; }
 }
+/* Tablets from 768px (owner, 2026-12-05, decision E): the desktop's arrangement, the lead over the regions
+   on the left and the map beside them, centered on the column (the map had sat flush left under the
+   lead, capped at 48rem, with a strip of black beside it). No pin here: the regions light as the map
+   crosses the screen (Coverage.tsx). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx-cv-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    gap: 0 24px;
+    margin-top: clamp(40px, 6vw, 72px);
+  }
+  .nx-cv-lead { grid-column: 1 / span 6; grid-row: 1; max-width: none; }
+  .nx-cv-list { grid-column: 1 / span 6; grid-row: 2; align-self: end; }
+  .nx-cv-map { grid-column: 7 / span 6; grid-row: 1 / span 2; width: auto; align-self: center; margin: 0; }
+  .nx-cv-city-name { font-size: clamp(32px, 4.3vw, 48px); }
+}
 
 /* The read-in words are inline blocks, which drop their trailing space; keep it. */
 

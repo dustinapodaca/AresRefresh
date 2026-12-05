@@ -4,6 +4,7 @@ import Arrow from '../Arrow';
 import { responsive } from '../../lib/responsive';
 import { useScene, words, SCRUB } from './engine';
 import './nx-careers.css';
+import { TABLET_WIDE } from '../../lib/ranges';
 
 // 05 Careers (home-flora, 2026-10-20): the door opens. Two Ares officers seen from behind, the
 // photo opening from a narrow vertical slit to the full screen as you scroll (two rust edges
@@ -19,7 +20,11 @@ export default function Careers() {
   useScene(ref, (e, root) => {
     const { gsap } = e;
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 768px)', () => {
+    // Tablets from 768px (owner, 2026-12-05): the door opens from a window about 30% wide, not the
+    // desktop's 3% slit, which on a tall upright screen left a thin line in a screen of black.
+    mm.add({ wide: '(min-width: 768px)', tablet: TABLET_WIDE }, (ctx) => {
+      if (!ctx.conditions?.wide) return;
+      const a = ctx.conditions.tablet ? 35 : 48.5;
       const stage = root.querySelector<HTMLElement>('.nx-cr-stage')!;
       const photo = root.querySelector<HTMLElement>('.nx-cr-photo')!;
       const img = photo.querySelector('img')!;
@@ -29,10 +34,10 @@ export default function Careers() {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: stage, start: 'top top', end: '+=150%', pin: true, scrub: SCRUB },
       });
-      tl.fromTo(photo, { clipPath: 'inset(0% 48.5% 0% 48.5%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 0.5 }, 0)
+      tl.fromTo(photo, { clipPath: `inset(0% ${a}% 0% ${a}%)` }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 0.5 }, 0)
         .fromTo(img, { scale: 1.35 }, { scale: 1, ease: 'power2.inOut', duration: 0.5 }, 0)
-        .fromTo(edges[0], { left: '48.5%' }, { left: '0%', ease: 'power2.inOut', duration: 0.5 }, 0)
-        .fromTo(edges[1], { left: '51.5%' }, { left: '100%', ease: 'power2.inOut', duration: 0.5 }, 0)
+        .fromTo(edges[0], { left: `${a}%` }, { left: '0%', ease: 'power2.inOut', duration: 0.5 }, 0)
+        .fromTo(edges[1], { left: `${100 - a}%` }, { left: '100%', ease: 'power2.inOut', duration: 0.5 }, 0)
         .to(edges, { opacity: 0, duration: 0.08 }, 0.44)
         .fromTo(root.querySelector('.nx-cr-shade'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.36)
         .fromTo(ws, { opacity: 0, yPercent: 60 }, { opacity: 1, yPercent: 0, stagger: 0.035, duration: 0.12 }, 0.48)

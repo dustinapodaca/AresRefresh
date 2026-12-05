@@ -63,6 +63,13 @@
   .nx-cr-title { grid-column: 1 / -1; }
   .nx-cr-side { grid-column: 1 / -1; }
 }
+/* Tablets from 768px (owner, 2026-12-05, decision E): the desktop's foot, the headline on the left and the
+   line with its link beside it (the line had run at a phone's measure under the headline). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx-cr-title { grid-column: 1 / span 8; font-size: clamp(44px, 7.4vw, 116px); }
+  .nx-cr-side { grid-column: 9 / span 4; }
+  .nx-cr-side p { font-size: 17px; }
+}
 @media (max-width: 767px) {
   .nx-cr-stage { display: block; min-height: 0; }
   /* The opening's rust edges, the height of the photo (motion only; owner, 2026-10-23). */
