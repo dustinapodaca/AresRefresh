@@ -2632,11 +2632,22 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-cr-where { font-size: 15px; color: var(--ds-fg-muted); }
 .ds-cr-apply { grid-column: 1 / -1; }
 .ds-cr-apply .ds-link { display: inline-flex; align-items: center; gap: 6px; }
-@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
+/* The table with its column heads from 768px (tablets, 2026-12-05; was desktop only, so on a tablet the
+   rows ran full width with the text in their left half). */
+@media (min-width: 768px) {
   .ds-cr-row { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 1fr); column-gap: 24px; padding: 26px 0; }
   .ds-cr-row-head { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: grid; padding: 0 0 12px; border-top: 0; font-family: var(--ds-data); font-variant-numeric: tabular-nums slashed-zero; font-size: 13px; color: var(--ds-fg-faint); }
   .ds-cr-role, .ds-cr-apply { grid-column: auto; }
   .ds-cr-apply { justify-self: end; }
+}
+
+/* Tablets, 600 to 767 (the widened phone form, 2026-12-05): the role on the left, its location over
+   Apply on the right. */
+@media (min-width: 600px) and (max-width: 767px) {
+  .ds-cr-row { grid-template-columns: minmax(0, 1fr) minmax(9rem, auto); column-gap: 32px; }
+  .ds-cr-role { grid-column: 1; grid-row: 1 / span 2; }
+  .ds-cr-where { grid-column: 2; grid-row: 1; }
+  .ds-cr-apply { grid-column: 2; grid-row: 2; }
 }
 
 /* ---------- 02 Why people stay: one photo, switching halfway ---------- */
@@ -2699,6 +2710,14 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-cr-lens-frame { aspect-ratio: 4 / 3; }
   .ds-cr-reasons { grid-column: 9 / span 4; }
   .ds-cr-reasons li { min-height: 46svh; }
+}
+/* Tablets (2026-12-05): the held photo is capped by the screen's height, so on a short landscape screen
+   (a Fold held sideways, 830x690) a reason still has room to be read under it (it left 47px). */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-cr-lens-frame { width: 100%; max-height: 44svh; } /* a set width, so the cap crops the photo instead of narrowing it */
+}
+@media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 760px) {
+  .ds-cr-lens img[data-shot='officer'] { object-position: 60% 8%; } /* the officer's head in the wider crop */
 }
 
 /* ---------- 04 Apply: the close, the email over the rust light ---------- */

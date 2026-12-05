@@ -1434,7 +1434,8 @@ docs/careers-concepts.md. Rail marks: Roles, Why people stay, Apply.
 - **01 Roles:** a quiet table on hairlines (Runway and Linear on Mobbin): role and line,
   location, and an Apply route that opens an email with the role in the
   subject. Column heads in mono on desktop (visually hidden but announced below 1024px);
-  rows stack on phones. No type column: the title names it.
+  rows stack on phones. No type column: the title names it. Tablets (2026-12-05): the table with its
+  column heads from 768px; from 600 to 767 the role on the left and its location over Apply on the right.
 - **02 Why people stay:** the headline with the Indeed rating and the well-being paragraph
   beside it, then one photo that holds still (sticky; under the running head on phones)
   while the four reasons scroll past. Halfway down (the third reason) it crossfades from
@@ -1442,7 +1443,8 @@ docs/careers-concepts.md. Rail marks: Roles, Why people stay, Apply.
   (owner, 2026-10-05: camera moves were too much). The reason in view reads ink with a
   rust number (on phones it lights in the middle of the open area below the photo); the
   rest rest at 0.8. Roles hands straight to this section (its hand-off
-  line was removed by the owner).
+  line was removed by the owner). Tablets (2026-12-05): the held photo is at most 44% of the screen's
+  height (cropped, not narrowed), so on a Fold held sideways a reason has room under it (it left 47px).
 - **04 Apply (the close):** "Send us your résumé." with the careers email large in mono over
   the rust light.
 - **Rail (`list`):** the section names in Inter, dimmed, the current one in ink with a 6px
