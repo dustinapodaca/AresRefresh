@@ -251,7 +251,7 @@
 }
 @media (max-width: 767px) {
   /* Phones: the headline first, then the two halves stacked with the wire running down the seam. */
-  .tb-hero { padding-top: calc(var(--ds-header) + 28px); }
+  .tb-hero { padding-top: calc(var(--ds-header) + 28px); grid-template-columns: minmax(0, 1fr); }
   .tb-title { order: -1; margin: 0 0 24px; font-size: clamp(46px, 13vw, 64px); }
   .tb-pair { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: clamp(440px, 74svh, 600px); }
   .tb-half-b .tb-half-copy { text-align: left; }

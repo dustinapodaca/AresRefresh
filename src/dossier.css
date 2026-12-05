@@ -2979,7 +2979,9 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    switches documents and tracks the section in view (Stripe, Framer), an at-a-glance
    ledger, then the full text at a reading measure. Read mode: no effects.
    ============================================================ */
-.ds-lg-grid { display: grid; gap: 40px; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
+/* One column the width of the screen on phones (2026-12-04): an implicit column grew to the nowrap
+   document links, so at 320px the text ran off the right edge. */
+.ds-lg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
 .ds-lg-docs { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ds-rule); overflow-x: auto; scrollbar-width: none; }
 .ds-lg-docs a { display: block; padding: 12px 0 13px; font-size: 15px; color: var(--ds-fg-muted); white-space: nowrap; transition: color 180ms var(--ds-ease); }
 .ds-lg-docs a[aria-current='page'] { color: var(--ds-fg); box-shadow: inset 0 -1px 0 var(--ds-fg); }
@@ -3024,7 +3026,8 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    board on its own page, in the Dossier language. Spec sheets on hairlines, ruled lists,
    questions as an accordion (Linear and Dovetail on Mobbin). No rail, no cards.
    ============================================================ */
-.ds-mk-open { display: grid; gap: 48px; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
+/* minmax(0, 1fr) on phones (2026-12-04): the nowrap breadcrumb widened an implicit column past the gutter. */
+.ds-mk-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
 /* The topographic background behind a role page's hero (owner, 2026-10-26; RoleTerrain). It runs up
    behind the nav and dissolves into the canvas at its foot with a mask, never an overlay edge. The
    hero's copy lets the pointer through to it (for its rings), except its links and buttons. */
