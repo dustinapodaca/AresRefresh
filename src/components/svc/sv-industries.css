@@ -166,6 +166,16 @@
   .sv-ind-name { margin-top: 16px; font-size: 23px; }
 }
 
+/* Tablets (2026-12-05): one set of controls. From 768 the progress bar and arrows showed with the
+   six-name index above the row; the index (the owner's for phones and tablets, a tap target per
+   industry) stays and the bar and arrows go, as on phones. The heading at the tablet size from 600,
+   growing from the phones' 34px with no step at 768; the index in a column, not across a wide screen. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .sv-ind-controls { display: none; }
+  .sv-ind-title { font-size: clamp(34px, 5.2vw, 56px); }
+  .sv-ind .ds-ind-index { max-width: calc(600px + 2 * var(--ds-edge)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sv-ind-photo img, .sv-ind-bar i, .sv-ind-open .ds-arrow { transition: none; }
 }
