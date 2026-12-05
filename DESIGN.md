@@ -1161,7 +1161,7 @@ tilt and one fade-up per block (`data-rv`, once).
   on the button; the gap, the button's padding, and both labels step down from their full size at 390px
   to 12px type at 320px so the pair fits; owner, 2026-10-25; the link smaller, 13px at 390px, owner 2026-10-26), the spec line "1 page · PDF · 1.5 MB · 2026"
   (hidden on phones; on phones the headline sits lower, about 200px under the nav). Beside it (under it
-  below 1024px) **the company card**: the CR80 badge ratio on desktop, the site's black glass (wash,
+  below 1024px; up to 560px wide there, 720px from 768px on tablets, 2026-12-05) **the company card**: the CR80 badge ratio on desktop, the site's black glass (wash,
   edge, top line, 22px blur at 1.65, soft shadow; every line 4.96:1 or better over the sunset), 4px
   corners, no glow or sheen; the mark and the wordmark with a 1px rule between them like the nav's
   (from 600px larger: the mark 38px, the rule 44px, the wordmark 118px; owner, 2026-11-13) and

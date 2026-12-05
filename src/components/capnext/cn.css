@@ -158,6 +158,11 @@
   .cx-hero-photo::after { background: linear-gradient(180deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.6) 75%, #000 100%); }
   .cc-stage { max-width: 560px; }
 }
+/* Tablets from 768px (2026-12-05): the card larger, nearly the column's width on an iPad mini or a Fold
+   held sideways (it stopped at 560px with the right side empty). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .cc-stage { max-width: 720px; }
+}
 .cc-tag { display: none; } /* the phone lockup's name (below) */
 @media (max-width: 599px) {
   .cx-title { font-size: clamp(46px, 13vw, 64px); }
