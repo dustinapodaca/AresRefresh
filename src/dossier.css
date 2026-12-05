@@ -4738,6 +4738,14 @@ html[data-cards] .ds-primes-panel {
 }
 @keyframes ds-np-sheet-in { from { transform: translateX(100%); } }
 @keyframes ds-np-sheet-out { to { transform: translateX(100%); } }
+/* Tall tablets (900px and taller; pass 2, 2026-12-05): the sheet is as tall as its page, the strip right
+   under the list, and the dimmed page shows below it. Hung to the foot of the screen, the five main links
+   sat over 700 to 850px of empty sheet before the strip. A section's page that runs longer than the
+   screen still scrolls inside it. Short tablets (a Fold held sideways) keep the full-height sheet. */
+@media (min-width: 600px) and (max-width: 1023px) and (min-height: 900px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 900px) {
+  html .ds-np[data-open='true'] .ds-np-card > .ds-np-mobile { flex: 0 1 auto; }
+  .ds-np[data-open='true'] .ds-np-mobile > .ds-np-drop-inner { flex: 0 0 auto; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+}
 @media (prefers-reduced-motion: reduce) {
   .ds-np-dim { transition: none !important; }
 }
