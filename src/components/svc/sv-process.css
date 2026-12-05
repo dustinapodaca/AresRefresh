@@ -450,3 +450,33 @@
   .sv-pr[data-hpan='on'] .sv-pr-syslist { margin-top: 12px; gap: 0 14px; }
   .sv-pr[data-hpan='on'] .sv-pr-syslist li { padding: 7px 0; gap: 8px; font-size: 13.5px; white-space: nowrap; }
 }
+
+/* ------------------------------------------------ Tall tablets with motion (2026-12-05)
+   On a tall screen (600px wide and 900px tall up to the desktop forms: a Fold open upright, iPads) the
+   held frame filled only the top half, with room kept under the row for the intro card that waits for
+   the pan's end. There the intro reads under the heading from the start, as the section's lead (no card,
+   nothing waiting), the stages are a step larger, and the frame holds centered in the screen under the
+   nav (SvProcess.tsx). The Scroll cue still shows over stages 01 and 02 only. Shorter tablets (a Fold
+   held sideways, 690x830) keep the phones' frame. */
+@media (min-width: 600px) and (min-height: 900px) and (max-width: 1023px), (min-width: 600px) and (min-height: 900px) and (max-width: 1199px) and (orientation: portrait) {
+  .sv-pr[data-hpan='on'] .sv-pr-intro {
+    order: 2;
+    margin: 20px var(--ds-edge) 0;
+    padding: 0;
+    max-width: 60ch;
+    font-size: 17px;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .sv-pr[data-hpan='on'][data-arm='true'] .sv-pr-intro { opacity: 1; transform: none; transition: none; }
+  .sv-pr[data-hpan='on'] .sv-pr-view { order: 3; margin-top: 48px; }
+  /* Clear of the Scroll cue's lane at the right edge. */
+  .sv-pr[data-hpan='on'] .sv-pr-handoff { margin-top: 56px; padding-right: calc(var(--ds-edge) + 40px); }
+  .sv-pr[data-hpan='on'] .sv-pr-stages { gap: 40px; padding-top: 28px; }
+  .sv-pr[data-hpan='on'] .sv-pr-node { flex-basis: clamp(400px, 48vw, 500px); }
+  .sv-pr[data-hpan='on'] .sv-pr-bar { font-size: 13px; }
+  .sv-pr[data-hpan='on'] .sv-pr-name { font-size: clamp(28px, 3.4vw, 34px); margin-bottom: 14px; }
+  .sv-pr[data-hpan='on'] .sv-pr-body { font-size: 16.5px; line-height: 1.6; }
+  .sv-pr[data-hpan='on'] .sv-pr-syslist li { font-size: 15px; padding: 10px 0; }
+}

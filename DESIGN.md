@@ -1052,6 +1052,11 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   little wider, and the systems by their short names (Card readers, CCTV, Visitor software, Radios, Gates
   and docks, Alarms), one line each, so stage 03 shows whole.
   Reduced motion and the resolved page: the four stacked on a rust wire.
+  Tall tablets (600px wide and 900px tall up to the desktop forms; 2026-12-05): the held frame filled the
+  top half with room kept for the waiting intro card, so there the intro reads under the heading from the
+  start as the lead (no card), the stages are a step larger (400 to 500px columns, titles 28 to 34px, body
+  16.5px), and the frame holds centered in the screen under the nav; the closing line keeps clear of the
+  Scroll cue's lane. Shorter tablets (690x830, 830x690) keep the phones' frame.
 - **04 The relief schedule.** An example week of day, swing, and night posts on a canvas card; in view
   it loops one moment: Thursday night's officer is out (red), an "On-call" cursor picks the shift up
   from this week's on-call slot and it locks in green ("Covered the same shift from this week's on-call
