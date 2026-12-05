@@ -22,8 +22,12 @@ export default function Careers() {
     const mm = gsap.matchMedia();
     // Tablets from 768px (owner, 2026-12-05): the door opens from a window about 30% wide, not the
     // desktop's 3% slit, which on a tall upright screen left a thin line in a screen of black.
-    mm.add({ wide: '(min-width: 768px)', tablet: TABLET_WIDE }, (ctx) => {
+    mm.add({ wide: '(min-width: 768px)', tablet: TABLET_WIDE, portrait: '(orientation: portrait)' }, (ctx) => {
       if (!ctx.conditions?.wide) return;
+      // Upright tablets (owner, 2026-12-05): the photo is a 3:2 frame with the copy under it
+      // (nx-careers.css), so the stage is shorter than the screen; it holds centered under the nav.
+      const framed = Boolean(ctx.conditions.tablet && ctx.conditions.portrait);
+      const nav = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ds-header')) || 64;
       const a = ctx.conditions.tablet ? 35 : 48.5;
       const stage = root.querySelector<HTMLElement>('.nx-cr-stage')!;
       const photo = root.querySelector<HTMLElement>('.nx-cr-photo')!;
@@ -35,7 +39,14 @@ export default function Careers() {
         // Tablets hold for 70% of a screen, not the desktop's 150% (owner, 2026-12-05: "so long on
         // tablet portrait views"; on a tall upright iPad the hold ran 1,770 to 2,050px after a full
         // screen of photo). The same moments, over less scroll.
-        scrollTrigger: { trigger: stage, start: 'top top', end: ctx.conditions.tablet ? '+=70%' : '+=150%', pin: true, scrub: SCRUB },
+        scrollTrigger: {
+          trigger: stage,
+          start: framed ? () => `center ${Math.round((window.innerHeight + nav()) / 2)}px` : 'top top',
+          end: ctx.conditions.tablet ? '+=70%' : '+=150%',
+          pin: true,
+          scrub: SCRUB,
+          invalidateOnRefresh: true,
+        },
       });
       tl.fromTo(photo, { clipPath: `inset(0% ${a}% 0% ${a}%)` }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', duration: 0.5 }, 0)
         .fromTo(img, { scale: 1.35 }, { scale: 1, ease: 'power2.inOut', duration: 0.5 }, 0)
@@ -74,7 +85,7 @@ export default function Careers() {
         <div className="nx-cr-photo">
           {/* The photo fills a 4:5 frame on phones and the window from 768px, so it is drawn by its
               height (measured 2026-10-22). */}
-          <img {...responsive(PHOTO, '(max-width: 767px) 240vw, max(100vw, 192vh)')} alt="Two Ares officers seen from behind" loading="lazy" decoding="async" />
+          <img {...responsive(PHOTO, '(max-width: 767px) 240vw, (max-width: 1199px) and (orientation: portrait) 100vw, max(100vw, 192vh)')} alt="Two Ares officers seen from behind" loading="lazy" decoding="async" />
         </div>
         <span className="nx-cr-edge" aria-hidden="true" />
         <span className="nx-cr-edge" aria-hidden="true" />

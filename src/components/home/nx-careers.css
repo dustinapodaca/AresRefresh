@@ -70,6 +70,22 @@
   .nx-cr-side { grid-column: 9 / span 4; }
   .nx-cr-side p { font-size: 17px; }
 }
+/* Upright tablets (owner, 2026-12-05: "it still takes up the entire screen and you see that long strip ...
+   make it a landscape view still within a portrait viewport"): the photo a 3:2 frame across the width,
+   not the whole screen, the door opening inside it, and the headline and line under it where it fades
+   into the black. With motion the frame and the copy hold together, centered under the nav (Careers.tsx). */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  /* Not clipped: the copy ends at the stage's foot, and its words rise into place from below it (the
+     photo clips itself). */
+  .nx-cr-stage, html[data-nx-motion='on'] .nx-cr-stage { display: block; height: auto; min-height: 0; overflow: visible; }
+  .nx-cr-photo { position: relative; inset: auto; aspect-ratio: 3 / 2; }
+  .nx-cr-shade {
+    bottom: auto; height: calc(100vw * 2 / 3 + 2px); /* 2px past the photo, so no sliver of it shows under the black */
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.4) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 50%, rgb(0 0 0 / 0.75) 82%, rgb(0 0 0 / 1) 100%);
+  }
+  html[data-nx-motion='on'] .nx-cr-edge { bottom: auto; height: calc(100vw * 2 / 3); }
+  .nx-cr-copy { margin-top: -56px; padding-bottom: 0; }
+}
 @media (max-width: 767px) {
   .nx-cr-stage { display: block; min-height: 0; }
   /* The opening's rust edges, the height of the photo (motion only; owner, 2026-10-23). */
@@ -89,6 +105,15 @@
   .nx-cr-shade { background: linear-gradient(180deg, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 1) 100%); bottom: auto; height: calc(100vw * 1.25); }
   .nx-cr-copy { margin-top: -88px; padding-bottom: 8px; }
   .nx-cr-title { font-size: clamp(40px, 11.6vw, 64px); }
+}
+
+/* Upright tablets under 768px (an iPad mini, a Fold; owner, 2026-12-05) keep the phones' flow, the photo
+   opening as it comes up the screen with the copy under it, but in the same 3:2 frame (4:5 there ran
+   about 930px tall). */
+@media (min-width: 600px) and (max-width: 767px) and (orientation: portrait) {
+  .nx-cr-photo { aspect-ratio: 3 / 2; }
+  .nx-cr-shade { height: calc(100vw * 2 / 3 + 2px); }
+  html[data-nx-motion='on'] .nx-cr-edge { height: calc(100vw * 2 / 3); }
 }
 
 /* The read-in words are inline blocks, which drop their trailing space; keep it. */
