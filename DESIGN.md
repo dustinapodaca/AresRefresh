@@ -1082,7 +1082,8 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   page's script runs (the prerender and no-JavaScript page have no row to move).
   Tablets (2026-12-05): one set of controls, the name index; the progress bar and arrows that also
   showed from 768 are gone below the desktop forms. The heading grows from the phones' 34px
-  (`clamp(34px, 5.2vw, 56px)` from 600, no step at 768), and the index runs the full width, as on Home
+  (`clamp(34px, 5.8vw, 96px)` from 600, no step at 768; the page's section-head size since 2026-12-05, was 5.2vw
+  up to 56px), and the index runs the full width, as on Home
   (owner, 2026-12-05; it was held to a 600px column).
 - **Phone swipe controls** (both rows above; owner, 2026-10-25; `SwipeControls.tsx`): under the row,
   the same as Home's industry deck and the Capability Statement's reasons: a meter with one step per
@@ -1136,7 +1137,8 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   Scroll cue's lane. Shorter tablets (690x830, 830x690) keep the phones' frame.
   Second pass (2026-12-05): from 640px tall (so a Fold upright, 690x830, and sideways, 830x690, too; their
   frames left 330px of black for the waiting card) the same frame, fitted to the screen: the heading
-  `clamp(36px, min(7.6vw, 6.3svh), 88px)`, the stages `clamp(360px, 46vw, 520px)` (two in view on a tall
+  `clamp(36px, min(5.8vw, 6.3svh), 88px)` (the page's section-head size, as What we staff; owner, 2026-12-05: it
+  was 7.6vw, half again the industries' heading above it), the stages `clamp(360px, 46vw, 520px)` (two in view on a tall
   iPad), titles, paragraphs (16 to 21px), the systems, and the gaps growing with the screen's height, so the
   frame fills about 65 to 75% of a tall screen. Under 760px tall the systems take their short names.
 - **04 The relief schedule.** An example week of day, swing, and night posts on a canvas card; in view
@@ -1144,6 +1146,9 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   from this week's on-call slot and it locks in green ("Covered the same shift from this week's on-call
   schedule"), then the On-call cursor fades out where it is, so it never sits on the status line (owner,
   2026-11-13); a quieter "Supervisor" cursor drifting over the week. Finished and still by default.
+  Tablets from 768px (owner, 2026-12-05: "too much black space to the right"): the heading on the left and
+  the paragraph with its proof line beside it, the card under both across the width (stacked, the
+  paragraph's 46ch left the right 40% of the screen black).
 - **The close** (`areas`): "Armed and unarmed officers in **Colorado Springs**, **Denver**, and
   **Pueblo**." with the call link and Request a Quote, then Denver in front of the Front Range dissolving
   into the black with the three cities as large links over its foot (each arrow stays beside the last

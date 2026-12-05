@@ -199,6 +199,15 @@
 @media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   .sv-rl-copy, .sv-rl-card { grid-column: 1 / -1; }
 }
+/* Tablets from 768px (owner, 2026-12-05: "too much black space to the right"): the heading on the left
+   and the paragraph with its proof line beside it, as the other heads on tablets; the card under both
+   across the width. (Stacked, the paragraph's 46ch left the right 40% of the screen empty.) */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .sv-rl-copy { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .sv-rl-title { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+  .sv-rl-body { grid-column: 6 / -1; margin-top: 0; max-width: none; }
+  .sv-rl-proof { grid-column: 6 / -1; }
+}
 @media (max-width: 599px) {
   .sv-rl-card { padding: 14px 12px; }
   .sv-rl-week { grid-template-columns: 62px repeat(7, minmax(0, 1fr)); gap: 5px; }

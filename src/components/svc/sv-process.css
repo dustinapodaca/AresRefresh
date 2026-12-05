@@ -461,7 +461,9 @@
    70% of a tall screen and still fits a short one. It holds centered under the nav (SvProcess.tsx). The
    Scroll cue still shows over stages 01 and 02 only. Phones keep their frame. */
 @media (min-width: 600px) and (min-height: 640px) and (max-width: 1023px), (min-width: 600px) and (min-height: 640px) and (max-width: 1199px) and (orientation: portrait) {
-  .sv-pr[data-hpan='on'] .sv-pr-title { font-size: clamp(36px, min(7.6vw, 6.3svh), 88px); }
+  /* The page's section-head size (5.8vw, as What we staff and The relief schedule; owner, 2026-12-05: it
+     was 7.6vw, about half again The sites we protect above it), still capped by the screen's height. */
+  .sv-pr[data-hpan='on'] .sv-pr-title { font-size: clamp(36px, min(5.8vw, 6.3svh), 88px); }
   .sv-pr[data-hpan='on'] .sv-pr-intro {
     order: 2;
     margin: clamp(16px, 2svh, 28px) var(--ds-edge) 0;
