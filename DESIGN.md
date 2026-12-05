@@ -1324,7 +1324,8 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   once, left to right (1100ms), where motion runs. Desktop (1200px and up): the article (46rem) and
   an "On this page" column (15rem) centered together in the page (owner, 2026-11-19: they sat to the
   left), the list beside the headline, plate, and text, sticky, on a hairline-strong track,
-  the section in view in ink with a rust tick (the policies' list); below 1200px the same list
+  the section in view in ink with a rust tick (the policies' list); below 1200px the article is one 46rem
+  column, centered (2026-12-05: the text had run the full page from 900 to 1199), and the same list
   folds under the plate (a details row with the count). A 1px rust line under the nav shows how
   far through the page the reader is (scroll-driven CSS; none where unsupported). Then Sources,
   Related, the questions, the ask strip ("Have a post to cover in Colorado?"), and "More

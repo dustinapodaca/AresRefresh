@@ -182,6 +182,12 @@
 /* ---- Article ---- */
 .ds-in-article { max-width: calc(46rem + 2 * var(--ds-gutter)); padding-top: calc(var(--ds-header) + var(--ds-beat)); }
 .ds-in-head, .ds-in-plate { max-width: 46rem; }
+/* Below 1200px the article is the one 46rem column, centered (2026-12-05: .ds-container's own max-width,
+   same weight and loaded later, won, so from 900 to 1199 the text ran the full page, about 130 characters a
+   line on a 1180 laptop, wider than the headline above it). 1200 and up keep their two-column grid. */
+@media (max-width: 1199px) {
+  .ds-container.ds-in-article { max-width: calc(46rem + 2 * var(--ds-gutter)); }
+}
 
 /* The byline under the headline (owner, 2026-11-27, after Quartz, Uxcel, Matter, and Substack on
    Mobbin): the topic is the breadcrumb's last step; here, on a hairline, "By <author>" over the dates
