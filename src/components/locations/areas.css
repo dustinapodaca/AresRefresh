@@ -118,6 +118,18 @@
 @media (min-width: 900px) {
   .ds-sa-region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
 }
+/* Tablets from 768 to 899px (2026-12-05): each region a band, its name and line on the left and its
+   cities on the right, one rule across both (one column of full-width rows left the text in the
+   left half). The three columns come in at 900. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .ds-sa-region { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 24px; align-items: start; }
+  .ds-sa-region .ds-sa-panel, .ds-sa-region .ds-sa-panel-in { display: contents; }
+  .ds-sa-region-name { grid-column: 1 / span 5; grid-row: 1; }
+  .ds-sa-region-line { grid-column: 1 / span 5; grid-row: 2; }
+  .ds-sa-city-list { grid-column: 6 / span 7; grid-row: 1 / span 2; margin-top: 0; }
+  .ds-sa-city-list li:first-child { border-top-color: var(--ds-rule-strong); }
+  .ds-sa-city-list li:first-child a { padding-top: 18px; }
+}
 
 /* Phones: the regions as an accordion (owner, 2026-11-22; ServiceAreas.tsx sets data-accordion), one
    open at a time, on the questions block's look: hairline rows, the + folding into a minus. The
@@ -198,6 +210,11 @@
 
 .ds-sa .ds-mk-faq,
 .ds-sa .ds-mk-ask { margin-top: var(--ds-beat); }
+/* Tablets (2026-12-05): the questions open on their own beat (.ds-mk-faq's padding); the margin on
+   top of it left about 200px of black under the licensing table. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-sa .ds-mk-faq { margin-top: 0; }
+}
 
 @media (hover: hover) and (pointer: fine) {
   .ds-sa-city-list a:hover .ds-arrow { transform: translateX(4px); color: var(--ds-rust); }
