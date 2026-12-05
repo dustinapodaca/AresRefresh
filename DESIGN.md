@@ -590,7 +590,10 @@ and `nx-*.css` (class prefix `nx-`).
   the width (12.2vw, so about 94px at 768 and 125px at 1024; smaller only if the height asks), the lead at
   20px beside the phone link and Request a Quote, the proof row three across, and the whole stack centered
   in the screen (a little more room between the headline and the lead on a tall screen). 600 to 767 keep
-  the stack above.
+  the stack above. On tall upright tablets (iPad Air and both iPad Pros, about 1060px of screen and
+  taller; owner, 2026-12-05: "make the home hero fill the iPad Pro screen better") the headline is four lines
+  ("Security / officers for / sites across / Colorado"), as large as the width allows up to 16.1vw (164px on
+  the 12.9-inch iPad Pro, 134 on the 11-inch), and the lead steps up to `clamp(20px, 2.35vw, 24px)`.
 - **01 Record:** "The record so far." with one lead line ("Federal agencies and commercial
   clients hold us to the same record."). Each proof gets its own moment: the figure in the data face
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
@@ -1046,8 +1049,9 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   swiped in (most of it on screen), then runs; it pauses when swiped away and picks up where it was.
   600 to 767 (2026-12-05): the swipe row with each card capped at `clamp(320px, 62vw, 400px)` (it was 82vw,
   up to 630px, and the drawings set every card's height, leaving the lists in empty bands); two across
-  doesn't fit there (a 260px column can't hold the Armed rows). From 768, and on upright big tablets
-  (1024x1366), two by three, every example whole.
+  doesn't fit there (a 260px column can't hold the Armed rows). From 768, two by three, every example whole, each row only as
+  tall as its tallest example (no 4:5 floor; owner, 2026-12-05: the 4:5 panels on an iPad Pro were too
+  big); from 1000px held upright (the 12.9-inch iPad Pro) three by two, as on the 1024 laptop.
 - **02 The sites we protect.** (`divisions`): the six industries in a row running off the right edge
   (swipe, wheel, drag, arrows, a progress bar); on desktop the row drifts left as the page passes. With a mouse or
   trackpad the row is not a native scroller (owner, 2026-11-13: scrolling the page over it caught the row and snapped

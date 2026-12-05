@@ -340,6 +340,10 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
   .nx-hero-call { order: -1; }
   .nx-hero-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; max-width: none; }
   .nx-hero-proof li { padding-top: 12px; }
+  /* Tall upright tablets (owner, 2026-12-05: fill the iPad Pro; Hero.tsx sets data-tall): four lines and
+     a larger lead, so the stack fills the screen. */
+  .nx-hero[data-fit='4'] .nx-hero-title { max-width: 5em; }
+  .nx-hero[data-tall] .nx-hero-lead { font-size: clamp(20px, 2.35vw, 24px); }
 }
 /* Short phones (owner, 2026-12-04; Hero.tsx sets data-short): the proof row moves just under the first
    screen, which fits the window. */

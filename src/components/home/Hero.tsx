@@ -113,6 +113,7 @@ export default function Hero() {
     const fit = () => {
       delete root.dataset.short;
       delete root.dataset.fit;
+      delete root.dataset.tall;
       root.style.removeProperty('--nx-hero-fs');
       root.style.removeProperty('--nx-hero-pad');
       const stage = root.querySelector<HTMLElement>('.nx-hero-stage')!;
@@ -131,6 +132,11 @@ export default function Hero() {
     };
     const fitTablet = (stage: HTMLElement, mask: HTMLElement, title: HTMLElement, copy: HTMLElement) => {
       const svh = svhNow();
+      // Tall upright tablets from 768px (owner, 2026-12-05: "make the home hero fill the iPad Pro screen
+      // better"; iPad Air and both iPad Pros upright): four lines, the lead a step larger (home.css).
+      // Set before measuring, since the larger lead makes the foot taller.
+      const tall = window.matchMedia(TABLET_WIDE).matches && svh >= 1060 && svh > window.innerWidth * 1.2;
+      if (tall) root.dataset.tall = 'true';
       const ms = getComputedStyle(mask);
       const top = parseFloat(ms.paddingTop);
       const width = mask.clientWidth - parseFloat(ms.paddingLeft) - parseFloat(ms.paddingRight);
@@ -153,6 +159,17 @@ export default function Hero() {
       // desktop's size for the width (12.2vw, 188px at most), smaller only if the height asks; the stack
       // (headline, lead, buttons, proof row) centered in the screen, the room left over split above and
       // below it, with a little more between the headline and the lead on a tall screen.
+      if (tall) {
+        // Four lines, as large as the width allows up to 16.1vw (165px on a 12.9-inch iPad Pro), so the
+        // stack fills the tall screen without the headline taking it over.
+        const size = Math.floor(Math.min(window.innerWidth * 0.161, (width / four) * 0.98, room / (4 * 0.88)));
+        const spare = Math.max(0, room - 4 * 0.88 * size);
+        const extra = Math.min(spare * 0.2, 96);
+        root.dataset.fit = '4';
+        root.style.setProperty('--nx-hero-fs', `${Math.max(54, size)}px`);
+        root.style.setProperty('--nx-hero-pad', `${Math.floor((spare - extra) / 2)}px`);
+        return;
+      }
       if (window.matchMedia(TABLET_WIDE).matches) {
         const size = Math.floor(Math.min(188, window.innerWidth * 0.122, ((width - 40) / three) * 0.98, room / (3 * 0.88)));
         const spare = Math.max(0, room - 3 * 0.88 * size);

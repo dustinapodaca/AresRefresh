@@ -309,13 +309,13 @@
    cut the visitor log's last row and the keys at the foot. From 1024 to 1199 the 4:5 is a floor, not a limit: a panel grows to
    hold its example (a row of panels keeps one height). Below 1100 the Armed and Access rows take the
    small phones' compact form, since the panel is as narrow as a phone's card. 1200 and up unchanged. */
-@media (min-width: 1024px) and (orientation: landscape) and (max-width: 1199px) {
+@media (min-width: 1024px) and (orientation: landscape) and (max-width: 1199px), (min-width: 1000px) and (max-width: 1199px) and (orientation: portrait) {
   /* The 4:5 height as a floor, from the grid's width (a clipped box won't grow past aspect-ratio). */
   .svs-grid { container-type: inline-size; }
   .svs-panel { aspect-ratio: auto; min-height: calc((100cqi - 32px) * 5 / 12); }
   .svs-demo { min-height: auto; }
 }
-@media (min-width: 1024px) and (orientation: landscape) and (max-width: 1099px) {
+@media (min-width: 1024px) and (orientation: landscape) and (max-width: 1099px), (min-width: 1000px) and (max-width: 1099px) and (orientation: portrait) {
   .svs-q, .svs-r, .svs-v { padding-left: 8px; padding-right: 8px; }
   .svs-q li, .svs-v li { gap: 6px; }
   .svs-q-who i { display: none; }
@@ -329,4 +329,16 @@
 @media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
   .svs-title { grid-column: 1 / span 6; }
   .svs-lead { grid-column: 7 / span 6; }
+}
+
+/* Upright tablets (owner, 2026-12-05: "the cards under What we staff are also still too big in an iPad Pro
+   layout"). From 1000px wide (the 12.9-inch iPad Pro held upright) the three-across grid of the 1024
+   laptop above; below it, two across with each row only as tall as its tallest example (the 4:5 panels,
+   about 380 by 470, held their examples in bands of black). */
+@media (min-width: 1000px) and (max-width: 1199px) and (orientation: portrait) {
+  .svs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) and (max-width: 999px) and (orientation: portrait) {
+  .svs-panel { aspect-ratio: auto; }
+  .svs-demo { min-height: auto; }
 }
