@@ -163,6 +163,28 @@
 @media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
   .cc-stage { max-width: 720px; }
 }
+/* The desktop split on tablets that have the room (pass 2, 2026-12-05): from 1024px held upright (iPad Pro
+   12.9) the copy on the left and the card at the desktop's 560px on the right, as at 1024 by 768 (under
+   the copy the card stopped at 720px with a 220px strip beside it); on a landscape tablet (a Fold held
+   sideways) the same, the card at 400px, so it is on the first screen instead of below it. The hero keeps
+   the tablet's height (its content, not the whole screen). */
+@media (min-width: 1024px) and (max-width: 1199px) and (orientation: portrait), (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+  .cx-hero-photo::after {
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.86) 0%, rgb(0 0 0 / 0.55) 38%, rgb(0 0 0 / 0.1) 70%, rgb(0 0 0 / 0.25) 100%),
+      linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 62%, #000 100%);
+  }
+  .cc-stage { max-width: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+  .cx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; }
+  .cx-hero { padding-bottom: 56px; }
+  /* At that width the badge ratio can't hold the six fields three across: the card takes its content's
+     height and the fields go two across, as on a phone. */
+  .cc { aspect-ratio: auto; }
+  .cc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .cc-tag { display: none; } /* the phone lockup's name (below) */
 @media (max-width: 599px) {
   .cx-title { font-size: clamp(46px, 13vw, 64px); }
@@ -288,6 +310,11 @@ main.cx { padding-bottom: clamp(96px, 12vw, 168px); } /* padding, not a margin o
 }
 @media (max-width: 767px) {
   .cx-caps > li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+/* Tablets from 768 to 899px (pass 2, 2026-12-05): the tags under the line in one wrapping row; beside it,
+   in a column of about 300px, they stacked one per line and each row ran 200 to 230px tall. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .cx-caps > li { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 
 /* 02 Why Ares: two by two, the evidence first as a large figure. */

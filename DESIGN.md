@@ -1202,7 +1202,9 @@ tilt and one fade-up per block (`data-rv`, once).
   on the button; the gap, the button's padding, and both labels step down from their full size at 390px
   to 12px type at 320px so the pair fits; owner, 2026-10-25; the link smaller, 13px at 390px, owner 2026-10-26), the spec line "1 page · PDF · 1.5 MB · 2026"
   (hidden on phones; on phones the headline sits lower, about 200px under the nav). Beside it (under it
-  below 1024px; up to 560px wide there, 720px from 768px on tablets, 2026-12-05) **the company card**: the CR80 badge ratio on desktop, the site's black glass (wash,
+  below 1024px; up to 560px wide there, 720px from 768px on tablets, 2026-12-05; beside it again, as on
+  desktop, from 1024px held upright and on landscape tablets, 420px wide there with its height and the
+  fields two across, pass 2, 2026-12-05) **the company card**: the CR80 badge ratio on desktop, the site's black glass (wash,
   edge, top line, 22px blur at 1.65, soft shadow; every line 4.96:1 or better over the sunset), 4px
   corners, no glow or sheen; the mark and the wordmark with a 1px rule between them like the nav's
   (from 600px larger: the mark 38px, the rule 44px, the wordmark 118px; owner, 2026-11-13) and
@@ -1239,10 +1241,12 @@ tilt and one fade-up per block (`data-rv`, once).
   current one lit), and Download the PDF; it lets go when its foot meets the end of the last section.
   Below 1100px the rail is replaced by a slim bar that slides down under the nav once the hero card has
   scrolled away: the current section (opens the index), a PDF button, and a row of the identifiers that
-  copy with a tap (a 6px strip tucked under the nav so no seam shows). Five sections, "01 / 05" to
+  copy with a tap (a 6px strip tucked under the nav so no seam shows); from 600px it lets go once the
+  footer comes up the screen (pass 2, 2026-12-05: it stayed over the whole footer). Five sections, "01 / 05" to
   "05 / 05"; no closing Download section (owner, 2026-10-23: the hero, rail, and bar carry the PDF).
 - **01 Core competencies.** The six as a ruled list: mono number, the title as a link to its service
-  page, one line, and what it includes as small tags (dropped on phones).
+  page, one line, and what it includes as small tags (dropped on phones; under the line from 768 to
+  899px, pass 2, 2026-12-05, where beside it they stacked one per line).
 - **02 Why Ares.** Four cards in a 2x2 grid on hairlines, each led by a large mono figure: "Restricted
   areas", "4-stage deployment" (both two lines at every width), "43 / 45", "4.8 / 5", then the title
   (the second reads "Ready before the first shift"; owner), the body, and a mono source line (the
