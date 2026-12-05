@@ -824,6 +824,11 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   .ds-founder[data-form='letter'] h2 { grid-column: 1 / span 4; }
   .ds-founder-letter { grid-column: 6 / span 7; }
 }
+/* Tablets from 768px (2026-12-05): the story a step larger, so it fills most of the column instead of
+   holding the phone's 440px (the timeline under it already runs the full width). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-founder-story { font-size: clamp(24px, 2.6vw, 28px); max-width: 38ch; }
+}
 /* Since 2021 (owner, 2026-10-23): in the letter under the story, a mono label and the five years as
    ticks on a hairline, each year in mono above its tick and its line beneath. Horizontal from
    768px, vertical with the rule on the left below. The rule and ticks are pseudo-elements
@@ -1704,6 +1709,12 @@ html[data-cards] .ds-relief-panel {
   .ds-heard-list { gap: 24vh; padding: 6vh 0 18vh; }
   .ds-heard-card { padding: 32px 32px 34px; }
 }
+/* Tablets from 768px (2026-12-05): the four cards two across, so a card's text fills it (one column
+   left the right half of each card empty). */
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-heard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-heard-card { padding: 28px 26px 30px; }
+}
 
 /* Glass (the default): the site's glass card, frosted in CSS; Chromium adds the liquid rim from
    768px (App.tsx LIQUID). Softer than the other glass (owner, 2026-10-19): more blur (30px, the liquid
@@ -1823,6 +1834,13 @@ html[data-cards='glass'] .ds-ab-cred-card {
   .ds-ab-cred[data-anim='phone'] .ds-ab-cred-shot img { height: 100%; aspect-ratio: auto; }
   .ds-ab-cred[data-anim='phone'] .ds-ab-cred-card { margin: calc(-96px - var(--after-h, 0px)) 12px 0; }
 }
+/* Tablets held upright (2026-12-05): the photo fills the screen under the running head down to the
+   closing line, which ends 40px above the screen's foot (at 58svh, half a tall screen stayed empty under
+   the line), and the card is capped at 36rem, centered, so the officer shows on both sides of it. */
+@media (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .ds-ab-cred[data-anim='phone'] { --plate-h: max(58svh, calc(100svh - var(--ds-header) - var(--ds-runhead) - 12px - 24px - var(--after-h, 0px) - 40px)); }
+  .ds-ab-cred[data-anim='phone'] .ds-ab-cred-card { max-width: 36rem; margin-inline: auto; }
+}
 
 /* Desktop, armed: a 260vh stage with a sticky frame; the plate (55%) at the left, the card over
    its right edge by about 15% of its width, so the glass bends the photo. */
@@ -1836,6 +1854,20 @@ html[data-cards='glass'] .ds-ab-cred-card {
   /* The photo eases from 1.06 to 1 across the stage; the caption stays put. */
   .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-shot img { height: 100%; aspect-ratio: auto; transform: scale(calc(1.06 - 0.06 * var(--p, 1))); transform-origin: 50% 40%; }
   .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-card { position: absolute; left: 46.75%; width: 48%; top: 50%; transform: translateY(-50%); }
+}
+/* Short landscape tablets (a Fold held sideways, 768 to 1023 wide and 640px or taller; 2026-12-05): the
+   desktop scene (People.tsx arms it), held under the running head. In the phone form the card was taller
+   than the photo and covered the officer most of the way. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) and (min-height: 640px) {
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-stage { height: 260vh; }
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-frame { position: sticky; top: calc(var(--ds-header) + var(--ds-runhead)); display: block; height: calc(100svh - var(--ds-header) - var(--ds-runhead)); }
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-plate { position: absolute; left: 0; top: 50%; width: 48%; height: 90%; overflow: hidden; border-radius: 4px; transform: translateY(-50%); }
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-shots,
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-shot { height: 100%; }
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-shot img { height: 100%; aspect-ratio: auto; transform: scale(calc(1.06 - 0.06 * var(--p, 1))); transform-origin: 50% 40%; }
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-card { position: absolute; right: 0; width: 58%; top: 50%; transform: translateY(-50%); padding: 18px 22px 12px; }
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-row { padding: 11px 0; }
+  .ds-ab-cred[data-anim='desktop'] .ds-ab-cred-line { font-size: 14px; }
 }
 
 /* The closing line, two-toned like the founder letter, then the Indeed proof in small mono. */

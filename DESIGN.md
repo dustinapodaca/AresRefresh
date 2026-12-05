@@ -1093,7 +1093,9 @@ docs/about-concepts.md. Rail marks (owner, 2026-10-19): 01 Why Ares exists, 02 W
   tick to the last at an even speed, 90ms a step (on phones one segment per step), and as it reaches
   each year its tick draws in and turns rust (240ms) while the year and its line rise 10px from 0.62
   opacity (360ms, a strong ease-out); the 2026 tick then keeps a soft rust glow. Drawn and rust by default (prerender, no JavaScript, reduced motion); the
-  waiting state is armed only after mount. The rule and ticks are decorative.
+  waiting state is armed only after mount. The rule and ticks are decorative. Tablets from 768px
+  (2026-12-05): the story at 24 to 28px in a 38ch column (it held the phone's 440px), the timeline across
+  the full width under it.
 - **02 What we do differently.** (owner, 2026-10-28: Deidre found "What clients told us." corny; owner, 2026-10-18; replaced "How we work.", whose process lives on
   Services): the page's signature section, `Heard.tsx`. Four things clients said about their last
   guard company (paraphrased, not testimonials: no quotation marks, no names) and what Ares does
@@ -1110,7 +1112,8 @@ docs/about-concepts.md. Rail marks (owner, 2026-10-19): 01 Why Ares exists, 02 W
   faint, and the answer rises 12px from 0.8 to full; passed cards stay resolved (Heard's own observer). Phones and tablets: one column, the same moment. The
   resolved state is the default (prerender, no JavaScript, reduced motion); the waiting state applies
   only once armed after mount. Then "Those details are what clients thank us for most." and "Tell us
-  about your site →".
+  about your site →". Tablets from 768px (2026-12-05): the four cards two across (one column left the
+  right half of each card empty).
 - **03 Who stands your post.** (owner, 2026-10-18; replaced "What we commit to our officers." and
   the five traits): an officer credential (`People.tsx`). Two real officers share one plate
   (`officer-portrait.jpg` first, `backbone-officer.jpg` second; same 4:5 crop and dark grade, a soft
@@ -1137,7 +1140,10 @@ docs/about-concepts.md. Rail marks (owner, 2026-10-19): 01 Why Ares exists, 02 W
   observer, once). Without JavaScript, in the prerender, and under reduced
   motion: both officers side by side above the card, every row checked; the motion is armed only after
   mount. Then the closing line two-toned like the founder letter, and the Indeed proof as a small mono
-  link with the external arrow.
+  link with the external arrow. Tablets (2026-12-05): held upright, the photo fills the screen down to the
+  closing line (40px above the foot; at 58% half a tall screen sat empty) and the card is capped at 36rem,
+  centered; a short landscape tablet (768 to 1023 wide, 640px or taller: a Fold held sideways) takes the
+  desktop scene under the running head, the photo 48% wide and the card 58% at the right, its lines 14px.
 - **No close** (owner, 2026-10-06): the page ends on 03 Who stands your post and hands straight to the
   footer. (04 Statement, the capability statement plate with its links, was removed; the
   Capability Statement page carries it.)
