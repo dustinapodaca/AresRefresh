@@ -107,3 +107,11 @@ marked block, so the merges stay clean.
   full-screen phone menu with its content capped and centered.
 - **D. Home hero on tablets:** the headline sized to fill the screen above the lead as one centered stack
   (Gladia, Apple), or held to a fixed size with the hero ending around 75% and 01 peeking (Stripe).
+
+## Owner's decisions (2026-12-05)
+
+- A: 1024-1199 portrait gets the **tablet form**.
+- B: 600-767 gets the **widened phone form** (wider edges, capped widths, two across where cards fit).
+- C: the tablet menu is a **right-hand side sheet** about 440px wide over the dimmed page.
+- D: Home's tablet hero is a **one-screen stack**: the headline sized to fill the room above the lead,
+  buttons, and proof row, no black band.
