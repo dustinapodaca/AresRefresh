@@ -1537,7 +1537,8 @@ per city. No rail, no close, no photo, no section numbers.
   already on the site and "ready to staff" wording, never current clients. Two questions
   per city (the city's license, and starting a post or the area covered) sit after the
   sites list as the shared questions block, with FAQPage JSON-LD. Pueblo's "where our CEO
-  started" line waits for Deidre.
+  started" line waits for Deidre. From 768px (pass 2, 2026-12-05) the headline and paragraph sit side by
+  side as on desktop (the market pages' `.ds-mk-split`).
 - **Licensed in <city>:** Colorado has no statewide license; the city licenses security
   companies itself. The city's license as Home's ledger row (label, mono value, route):
   license number with "Verify ↗" (on its line at the right at every width; owner, 2026-10-08) (the city's public record; Colorado Springs: Accela;
@@ -1583,8 +1584,9 @@ ServiceAreas.tsx`, `components/locations/ColoradoMap.tsx`, `areas.css`, class pr
   was a 260ms and 200ms grid-rows ease);
   closed panels leave the tab order; a link to a region (`/locations#western-slope`) opens it. Each column carries the region's id (`#front-range`, `#western-slope`,
   `#san-luis-valley`). After Shopify's "Where we hire" and Slack's "Explore by region".
-  From 768 to 899px (2026-12-05) each region is a band: its name and line on the left, its cities on
-  the right, one rule across both; the three columns come in at 900.
+  From 768 to 899px (2026-12-05; pass 2 the same day) each region is a band under one rule: its name
+  with its line beside it, then its cities two across under both (on the right of the name, about 250px
+  sat empty under it); the three columns come in at 900.
 - **Licensing, city by city.** One ruled table, City / What the city requires / What Ares holds
   (numbers in the data face); phones stack each row.
 - Then the questions (FAQPage JSON-LD) and the ask strip.
