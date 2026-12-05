@@ -115,3 +115,20 @@ marked block, so the merges stay clean.
 - C: the tablet menu is a **right-hand side sheet** about 440px wide over the dimmed page.
 - D: Home's tablet hero is a **one-screen stack**: the headline sized to fill the room above the lead,
   buttons, and proof row, no black band.
+
+## Second pass (owner, 2026-12-05, after a screen-by-screen layout review)
+
+The first pass gave 768-1199 the phone forms widened: content parked in the left half, phone-sized type and
+diagrams, held scenes filling ~45% of a tall screen, gaps stacking into 500-720px holes, and the two heroes
+out of proportion (Home's headline 141-199px over a 16-18px lead; the Services towers window taking over the
+screen). Owner: "a lot of black space and empty space", "components and layouts just way too big".
+
+- E: from **768px** (iPad mini/Air/Pro upright, Fold sideways) the tablet pages use the **desktop
+  compositions, fitted to the screen's width and height** (figure beside diagram, photo beside reasons,
+  headline beside prose, ask line beside its actions, footer in two columns). 600-767 keeps the widened phone
+  form. Phones and desktops unchanged.
+- F: the heroes take **desktop proportions**: Home's headline around laptop size with a 20px lead, the stack
+  centered; Services' towers in a capped window (~60% of the screen's height) between headline and lead.
+
+Evidence: /private/tmp/claude-501/s/649060801901/scratchpad/layout-a1 and layout-a2 (frames per page and
+size), the empty-space measure .playwright-mcp/tablet/empty.js.
