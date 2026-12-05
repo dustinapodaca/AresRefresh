@@ -273,6 +273,54 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
   .nx-hero-proof { grid-template-columns: 1fr; gap: 10px; }
   .nx-hero-proof li { padding-top: 8px; font-size: 14px; }
 }
+/* Tablets (owner, 2026-12-05, decision D): one screen, one stack. The headline is as large as the room
+   above the lead, buttons, and proof row allows, and the width: the phones' four lines ("Security /
+   officers for / sites across / Colorado") or the desktop's three, whichever sets it larger, measured in
+   Hero.tsx (data-fit, --nx-hero-fs); the room left over goes half above the headline and half under the
+   proof row (--nx-hero-pad), so a tall iPad has no black band and a Fold held sideways no overlap. Without
+   the script: four lines upright, three sideways, sized by the same sums with the foot estimated. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
+  .nx-hero-title {
+    font-size: clamp(
+      54px,
+      min(
+        (100vw - 2 * var(--ds-edge)) / 4.71,
+        (max(100svh, 600px) - var(--ds-header) - clamp(28px, 6vh, 72px) - 300px - clamp(24px, 4.5vh, 48px) - clamp(32px, 5svh, 64px)) / 3.52
+      ),
+      220px
+    );
+    max-width: 5em;
+  }
+  .nx-hero[data-fit] .nx-hero-title { font-size: var(--nx-hero-fs); }
+  .nx-hero[data-fit='4'] .nx-hero-title { max-width: 5em; }
+  .nx-hero[data-fit='3'] .nx-hero-title { max-width: 7em; }
+  .nx-hero[data-fit] .nx-hero-mask { padding-top: calc(var(--ds-header) + clamp(28px, 6vh, 72px) + var(--nx-hero-pad, 0px)); }
+  .nx-hero[data-fit] .nx-hero-copy { bottom: calc(clamp(24px, 4.5vh, 48px) + var(--nx-hero-pad, 0px)); }
+  .nx-hero[data-fit] .nx-hero-cue { top: calc(var(--ds-header) + clamp(28px, 6vh, 72px) + var(--nx-hero-pad, 0px)); }
+  /* The lead without a lone last word (it ended on "shift."), and the proof row in the lead's column, not
+     ruled across a whole iPad. */
+  .nx-hero-lead { text-wrap: pretty; }
+  .nx-hero-proof { max-width: 40rem; }
+}
+/* Tablets held sideways (Fold, small Android tablets; all short): the foot takes the desktop's rows, the
+   lead beside the buttons and the proof row three across, so the headline keeps its room. */
+@media (min-width: 600px) and (max-width: 1023px) and (orientation: landscape) {
+  .nx-hero-title {
+    font-size: clamp(
+      54px,
+      min(
+        (100vw - 2 * var(--ds-edge) - 40px) / 6.45,
+        (max(100svh, 600px) - var(--ds-header) - clamp(28px, 6vh, 72px) - 150px - clamp(24px, 4.5vh, 48px) - clamp(32px, 5svh, 64px)) / 2.64
+      ),
+      220px
+    );
+    max-width: 7em;
+  }
+  .nx-hero-lead { grid-column: 1 / span 6; }
+  .nx-hero-actions { grid-column: 7 / span 6; justify-content: flex-end; gap: 18px; }
+  .nx-hero-call { order: -1; }
+  .nx-hero-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; max-width: none; }
+}
 /* Short phones (owner, 2026-12-04; Hero.tsx sets data-short): the proof row moves just under the first
    screen, which fits the window. */
 .nx-hero-proof-below { display: none; }

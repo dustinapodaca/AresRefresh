@@ -578,6 +578,13 @@ and `nx-*.css` (class prefix `nx-`).
   dims to 22% as it leaves and a shade rises from its foot, so it melts into the black above 01. The layer carries no `will-change`:
   with it, Chrome on a Mac kept its zoomed tiles and drew only "Fro" on the way back up
   (2026-10-20).
+  Tablets (owner, 2026-12-05, decision D; 600px up to the desktop forms): the first screen is one stack.
+  `Hero.tsx` sizes the headline to the room above the lead, buttons, and proof row and to the width, in
+  the phones' four lines or the desktop's three, whichever sets it larger (four on every upright tablet
+  checked, three on a Fold held sideways), and splits what room is left above the headline and under the
+  proof row, so no black band on a tall iPad and no overlap on a short landscape screen. Sideways, the
+  lead sits beside the phone link and button and the proof row runs three across; upright, the proof row
+  keeps to 40rem, and the lead no longer ends on a lone "shift.".
 - **01 Record:** "The record so far." with one lead line ("Federal agencies and commercial
   clients hold us to the same record."). Each proof gets its own moment: the figure in the data face
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
