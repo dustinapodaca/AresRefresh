@@ -1508,12 +1508,15 @@ docs/contact-concepts.md.
   (`nb-s1-towers.webp`, from 2026-10-08).
   A band under the nav with "Request a quote." and the lead low on it. It runs up behind the nav like the
   other heroes, full width and centered, framed at `50% 35%` so the snowfields sit under the nav and the dune
-  crests above the headline on desktop, with a light top shade (black 50% to none by about a quarter of the
-  way down) and masked into the canvas at its foot. From 900px the band is 72svh (was 62svh) and its foot
-  fades over 26% (was 45%); the left shade behind the copy as before. A real place, so it carries the caption
-  "Great Sand Dunes, Colorado" top right in full ink over a soft shade of its own at every width (the snow put
-  it at 2 to 3.5:1 without): 4.9:1 or better on phones, 7.8:1 or better from 900px. The lead holds 6.2:1 or
-  better over the dunes. The route preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
+  crests above the headline on desktop, masked into the canvas at its foot. From 900px the band is 72svh (was
+  62svh) and its foot fades over 26% (was 45%); the left shade behind the copy as before. A real place, so it
+  carries the caption "Great Sand Dunes, Colorado" top right in full ink with no shade of its own (owner,
+  2026-12-05: a soft patch behind it was tried and dropped; set like the Capability Statement's). Like that
+  hero it reads on even bands across the photo: a top band a step deeper than Capability's for the snow
+  (black 80% to 55% at 14% to none by 30% from 900px; 78% to 55% at 30% to none by 52% on phones) and a light
+  edge at the right (30%). The caption holds 4.6:1 or better on the brightest pixel behind it (1024 by 768;
+  6:1 or better from 1280, 5.4:1 or better on phones); the lead 6.2:1 or better over the dunes. The route
+  preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
   2026-12-05) the band is at most 36rem tall (the headline sat about 700px down).
 - **Shortened (owner, 2026-11-23: too long to bother with; shorter again 2026-11-27).** In view, in
   this order: What can we help with? (required; was "What needs covering?", owner 2026-11-27: it
