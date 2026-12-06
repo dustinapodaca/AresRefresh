@@ -146,7 +146,7 @@ const PICKS = [
   // blur (20px) and color lift (1.5). P1c's glass is more see-through (owner, 2026-12-05: on the dark terrain
   // the blur alone made it a dark slab), then less saturated, a little more blur, a little less bright.
   // P1c, P2a, P3a, P4b, P5a, P6 (the new dunes), P7b, P8 (as P1b), P9a
-  { route: '/', file: 'pages/home', src: SRC + 'hero-topo/terrain-desktop.png', pos: '50% 78%', treat: 'glass', wash: 0.04, lift: 2.0, blur: 26, sat: 1.05, alt: 'Ares Security logo on glass over rust contour lines' },
+  { route: '/', file: 'pages/home', src: SRC + 'hero-topo/terrain-desktop.png', pos: '50% 78%', treat: 'glass', wash: 0.04, lift: 1.0, blur: 26, sat: 1.05, alt: 'Ares Security logo on glass over rust contour lines' },
   { route: '/about', file: 'pages/about', src: SRC + 'about-hero.jpg', pos: '50% 64%', treat: 'glass', alt: 'Ares Security logo on glass over Pikes Peak and Garden of the Gods' },
   { route: '/services', file: 'pages/services', src: SRC + 'hero6.jpg', pos: '50% 30%', treat: 'glass', alt: 'Ares Security logo on glass over copper-glass towers' },
   { route: '/capability-statement', file: 'pages/capability-statement', src: 'assets/images-unused/denver-sunset.webp', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over downtown Denver at sunset' },
