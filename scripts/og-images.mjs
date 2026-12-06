@@ -142,10 +142,11 @@ for (const [slug, ph] of picksOnly ? [] : Object.entries(SERVICES)) {
 // nav left off and the lockup in its place; `card` for a city, its headline and map as a title card.
 const SRC = 'assets/images-src/';
 const PICKS = [
-  // `wash`: the glass's black tint (default 0.36); `lift` brightens what shows through it. P1c's glass is more
-  // see-through, the blur the same (owner, 2026-12-05): on the dark terrain the blur alone made it a dark slab.
+  // `wash`: the glass's black tint (default 0.36); `lift` brightens what shows through it; `blur` and `sat` its
+  // blur (20px) and color lift (1.5). P1c's glass is more see-through (owner, 2026-12-05: on the dark terrain
+  // the blur alone made it a dark slab), then less saturated, a little more blur, a little less bright.
   // P1c, P2a, P3a, P4b, P5a, P6 (the new dunes), P7b, P8 (as P1b), P9a
-  { route: '/', file: 'pages/home', src: SRC + 'hero-topo/terrain-desktop.png', pos: '50% 78%', treat: 'glass', wash: 0.04, lift: 2.2, alt: 'Ares Security logo on glass over rust contour lines' },
+  { route: '/', file: 'pages/home', src: SRC + 'hero-topo/terrain-desktop.png', pos: '50% 78%', treat: 'glass', wash: 0.04, lift: 2.0, blur: 26, sat: 1.05, alt: 'Ares Security logo on glass over rust contour lines' },
   { route: '/about', file: 'pages/about', src: SRC + 'about-hero.jpg', pos: '50% 64%', treat: 'glass', alt: 'Ares Security logo on glass over Pikes Peak and Garden of the Gods' },
   { route: '/services', file: 'pages/services', src: SRC + 'hero6.jpg', pos: '50% 30%', treat: 'glass', alt: 'Ares Security logo on glass over copper-glass towers' },
   { route: '/capability-statement', file: 'pages/capability-statement', src: 'assets/images-unused/denver-sunset.webp', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over downtown Denver at sunset' },
@@ -217,7 +218,7 @@ for (const pk of PICKS) {
       .glass + .og-lk { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.5); }
       .shade + .og-lk { left: 64px; bottom: 60px; transform: scale(1.3); transform-origin: 0 100%; }
     </style></head><body><div class="st"><img src="${fileUri(pk.src)}" style="object-position:${pk.pos}">
-      <div class="${pk.treat === 'glass' ? 'glass' : 'shade'}"${pk.wash != null ? ` style="background: rgb(0 0 0 / ${pk.wash});${pk.lift ? ` backdrop-filter: blur(20px) saturate(1.5) brightness(${pk.lift});` : ''}"` : ''}></div>${LOCKUP}</div></body></html>`, { waitUntil: 'load' });
+      <div class="${pk.treat === 'glass' ? 'glass' : 'shade'}"${pk.wash != null ? ` style="background: rgb(0 0 0 / ${pk.wash});${pk.lift ? ` backdrop-filter: blur(${pk.blur ?? 20}px) saturate(${pk.sat ?? 1.5}) brightness(${pk.lift});` : ''}"` : ''}></div>${LOCKUP}</div></body></html>`, { waitUntil: 'load' });
     await page.evaluate(() => document.images[0].decode());
     await new Promise((r) => setTimeout(r, 150));
   }
