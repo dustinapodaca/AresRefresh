@@ -56,6 +56,9 @@ PHOTOS = [
     # 17th Street, a crop of the owner's original (union-station-day-original.jpg), 5378x3780 from 1900px down,
     # saved at 2400 wide.
     {'key': '/images/services-hero/union-station-day.webp', 'source': 'assets/images-src/services-hero/union-station-day.jpg', 'q': 80},
+    # Tried next for the Request a Quote hero (owner, 2026-12-05): Great Sand Dunes under the Sangre de Cristos,
+    # wide (Unsplash, Colin Lloyd); the whole frame of the original (great-sand-dunes-wide-original.jpg) at 2400 wide.
+    {'key': '/images/services-hero/great-sand-dunes-wide.webp', 'source': 'assets/images-src/services-hero/great-sand-dunes-wide.jpg', 'q': 80},
     # Two more Services opening options for the owner to compare (2026-10-12, Unsplash: Jakob
     # Rosen, Kevin Bree): /services?photo=skyline|capitol.
     {'key': '/images/services-hero/denver-skyline-dusk.webp', 'source': 'assets/images-src/services-hero/denver-skyline-dusk.jpg', 'q': 80},

@@ -74,6 +74,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2400,
     "height": 1687
   },
+  "/images/services-hero/great-sand-dunes-wide.webp": {
+    "src": "/images/opt/services-hero-great-sand-dunes-wide-1200.48d08fd8.webp",
+    "srcSet": "/images/opt/services-hero-great-sand-dunes-wide-480.0d9644fc.webp 480w, /images/opt/services-hero-great-sand-dunes-wide-800.39760aac.webp 800w, /images/opt/services-hero-great-sand-dunes-wide-1200.48d08fd8.webp 1200w, /images/opt/services-hero-great-sand-dunes-wide-1600.7c1ed77c.webp 1600w, /images/opt/services-hero-great-sand-dunes-wide-2000.48704c0d.webp 2000w, /images/opt/services-hero-great-sand-dunes-wide-2400.b7628ce4.webp 2400w",
+    "width": 2400,
+    "height": 1597
+  },
   "/images/services-hero/denver-skyline-dusk.webp": {
     "src": "/images/opt/services-hero-denver-skyline-dusk-1200.0d4a241e.webp",
     "srcSet": "/images/opt/services-hero-denver-skyline-dusk-480.e7925f7a.webp 480w, /images/opt/services-hero-denver-skyline-dusk-800.56623a8b.webp 800w, /images/opt/services-hero-denver-skyline-dusk-1200.0d4a241e.webp 1200w, /images/opt/services-hero-denver-skyline-dusk-1600.2436f95c.webp 1600w, /images/opt/services-hero-denver-skyline-dusk-2000.9bdffb9b.webp 2000w, /images/opt/services-hero-denver-skyline-dusk-2400.dea30466.webp 2400w",

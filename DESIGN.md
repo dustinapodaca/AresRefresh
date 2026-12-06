@@ -1499,25 +1499,25 @@ setup (`src/lib/previewPages.ts`, `VITE_PREVIEW_PAGES`) stays for future test pa
 ### Request a Quote page ("The Intake", 2026-10-05)
 A short form page, so no rail and no scroll effects (owner). Concept and Mobbin board:
 docs/contact-concepts.md.
-- **Opening:** Denver's Union Station in late-afternoon light, seen down 17th Street past Market and Blake
-  (`services-hero/union-station-day.webp`, owner 2026-12-05; the owner's file, credit to confirm). The original
-  is nearly square (`union-station-day-original.jpg`), so the pipeline's source is a wide crop of it (5378 by
-  3780 from 1900px down, saved at 2400 wide): clouds, the sign about 40% down, the arches, and the street at
-  the foot. Tried the same day: Colorado Springs with alpenglow on Pikes Peak (`colorado-springs.webp`), Union
-  Station at dusk (`union-station.webp`), and Great Sand Dunes (`great-sand-dunes.webp`, framed 50% 35%; kept
-  whole as git tag `quote-hero-dunes-option`), all still in the pipeline; before them the generated Denver
-  towers at blue hour (`nb-s1-towers.webp`, from 2026-10-08).
+- **Opening:** Great Sand Dunes under the Sangre de Cristo Mountains, wide, storm clouds above
+  (`services-hero/great-sand-dunes-wide.webp`, owner 2026-12-05; Unsplash, Colin Lloyd). The whole 3:2 frame
+  of the original (`great-sand-dunes-wide-original.jpg`) at 2400 wide; the hero frames it. Tried the same day:
+  Colorado Springs with alpenglow on Pikes Peak (`colorado-springs.webp`), Union Station at dusk
+  (`union-station.webp`) and in late-afternoon light down 17th Street (`union-station-day.webp`, the owner's
+  file), and a taller Great Sand Dunes (`great-sand-dunes.webp`, kept whole as git tag
+  `quote-hero-dunes-option`), all still in the pipeline; before them the generated Denver towers at blue hour
+  (`nb-s1-towers.webp`, from 2026-10-08).
   A band under the nav with "Request a quote." and the lead low on it. It runs up behind the nav like the
-  other heroes, full width and centered, framed at `50% 35%` so the sign and clock sit under the nav and the
-  arches above the headline, masked into the canvas at its foot. From 900px the band is 72svh (was 62svh)
-  and its foot fades over 26% (was 45%). A real place, so it carries the caption "Union Station, Denver" top
-  right in full ink with no shade of its own (owner, 2026-12-05: a soft patch behind it was tried and dropped;
-  set like the Capability Statement's). Like that hero it reads on even bands across the photo: a top band a
-  step deeper than Capability's (black 80% to 55% at 14% to none by 30% from 900px, with the left shade
-  behind the copy; 78% to 55% at 30% to none by 52% on phones) and a light edge at the right (30%). The
-  caption holds 5:1 or better on the brightest pixel behind it; the headline and lead 6.8:1 or better over
-  99% of what is behind them (lower only on a street lamp or lit window at 1024 to 1440 wide). The route
-  preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
+  other heroes, full width and centered, framed at `50% 55%` so the clouds and the snowy range sit under the
+  nav, the dunes just above the headline, and the grass behind the copy, masked into the canvas at its foot.
+  From 900px the band is 72svh (was 62svh) and its foot fades over 26% (was 45%). A real place, so it carries
+  the caption "Great Sand Dunes, Colorado" top right in full ink with no shade of its own (owner, 2026-12-05:
+  a soft patch behind it was tried and dropped; set like the Capability Statement's). Like that hero it reads
+  on even bands across the photo: a top band a step deeper than Capability's (black 80% to 55% at 14% to none
+  by 30% from 900px, with the left shade behind the copy; 78% to 55% at 30% to none by 52% on phones) and a
+  light edge at the right (30%). On the brightest pixel behind it the caption holds 6.2:1 or better, the
+  headline 3.6:1 or better (large text), and the lead 7.4:1 or better on phones and tablets and 5.2:1 or
+  better from 1280; at 1024 wide it touches 4.4:1 on the lit dunes. The route preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
   2026-12-05) the band is at most 36rem tall (the headline sat about 700px down).
 - **Shortened (owner, 2026-11-23: too long to bother with; shorter again 2026-11-27).** In view, in
   this order: What can we help with? (required; was "What needs covering?", owner 2026-11-27: it
