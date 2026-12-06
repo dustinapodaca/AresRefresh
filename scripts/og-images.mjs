@@ -162,9 +162,9 @@ const PICKS = [
   // P16 to P25, the title cards
   ...['colorado-springs', 'denver', 'fort-collins', 'pueblo', 'grand-junction', 'glenwood-springs', 'montrose', 'durango', 'alamosa', 'trinidad']
     .map((c) => ({ route: `/locations/${c}`, file: `locations/${c}`, page: true, card: true })),
-  // P26a, P27a, P28b, on glass
-  { route: '/careers/colorado-springs', file: 'careers/colorado-springs', src: SRC + 'careers-hero.jpg', pos: '50% 40%', treat: 'glass', alt: 'Ares Security logo on glass over the Cadet Chapel' },
-  { route: '/careers/denver', file: 'careers/denver', src: 'assets/careers-hero-options/1-denver-foothills.jpg', pos: '50% 60%', treat: 'glass', alt: 'Ares Security logo on glass over Denver from the foothills' },
+  // P26 as P16b, P27 as P17b (owner, 2026-12-05), P28b, on glass
+  { route: '/careers/colorado-springs', file: 'careers/colorado-springs', src: 'assets/careers-hero-options/8-colorado-springs-sunset.jpg', pos: '50% 40%', treat: 'glass', alt: 'Ares Security logo on glass over downtown Colorado Springs at sunset' },
+  { route: '/careers/denver', file: 'careers/denver', src: SRC + 'services-hero/denver-capitol-night.jpg', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over Denver at night' },
   { route: '/careers/pueblo', file: 'careers/pueblo', src: SRC + 'careers-team.jpg', pos: '55% 40%', treat: 'glass', alt: 'Ares Security logo on glass over an Ares officer at the range' },
 ];
 
