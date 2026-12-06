@@ -1507,7 +1507,9 @@ docs/contact-concepts.md.
   (`union-station-day.webp`), and in falling snow (`union-station-snow.webp`), Great Sand Dunes tall
   (`great-sand-dunes.webp`, kept whole as git tag `quote-hero-dunes-option`) and wide, zoomed in a little
   (`great-sand-dunes-wide.webp`, a 4750 by 3100 crop; the hero at commit `228af6d`), all still in the
-  pipeline; before them the generated Denver towers at blue hour (`nb-s1-towers.webp`, from 2026-10-08).
+  pipeline; before them the generated Denver towers at blue hour (`nb-s1-towers.webp`, from 2026-10-08). Both dunes
+  are in the owner's color edit (2026-12-05), same crops. All eight show side by side on the real page at
+  `/quote-heroes.html` (dev server only).
   A band under the nav with "Request a quote." and the lead low on it. It runs up behind the nav like the
   other heroes, full width, masked into the canvas at its foot. The crop is wider than the band, so it is
   drawn by the band's height and framed toward the right: `85% 50%` from 600px (the sign and the station's

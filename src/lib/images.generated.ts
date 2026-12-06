@@ -63,8 +63,8 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 1324
   },
   "/images/services-hero/great-sand-dunes.webp": {
-    "src": "/images/opt/services-hero-great-sand-dunes-1200.f15dfdbf.webp",
-    "srcSet": "/images/opt/services-hero-great-sand-dunes-480.34dd87e9.webp 480w, /images/opt/services-hero-great-sand-dunes-800.32492223.webp 800w, /images/opt/services-hero-great-sand-dunes-1200.f15dfdbf.webp 1200w, /images/opt/services-hero-great-sand-dunes-1600.538eeacb.webp 1600w, /images/opt/services-hero-great-sand-dunes-2000.2ee13f5f.webp 2000w, /images/opt/services-hero-great-sand-dunes-2400.3810685f.webp 2400w",
+    "src": "/images/opt/services-hero-great-sand-dunes-1200.9cf1131a.webp",
+    "srcSet": "/images/opt/services-hero-great-sand-dunes-480.779fad9d.webp 480w, /images/opt/services-hero-great-sand-dunes-800.ee5a7d07.webp 800w, /images/opt/services-hero-great-sand-dunes-1200.9cf1131a.webp 1200w, /images/opt/services-hero-great-sand-dunes-1600.b6a2044b.webp 1600w, /images/opt/services-hero-great-sand-dunes-2000.e3743288.webp 2000w, /images/opt/services-hero-great-sand-dunes-2400.f4b7d4fd.webp 2400w",
     "width": 2400,
     "height": 1764
   },
@@ -75,8 +75,8 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 1687
   },
   "/images/services-hero/great-sand-dunes-wide.webp": {
-    "src": "/images/opt/services-hero-great-sand-dunes-wide-1200.4fda1f03.webp",
-    "srcSet": "/images/opt/services-hero-great-sand-dunes-wide-480.7d1199bb.webp 480w, /images/opt/services-hero-great-sand-dunes-wide-800.ecd377fa.webp 800w, /images/opt/services-hero-great-sand-dunes-wide-1200.4fda1f03.webp 1200w, /images/opt/services-hero-great-sand-dunes-wide-1600.abf4484d.webp 1600w, /images/opt/services-hero-great-sand-dunes-wide-2000.a1c467c1.webp 2000w, /images/opt/services-hero-great-sand-dunes-wide-2400.b5049e93.webp 2400w",
+    "src": "/images/opt/services-hero-great-sand-dunes-wide-1200.e9df9171.webp",
+    "srcSet": "/images/opt/services-hero-great-sand-dunes-wide-480.f174e02e.webp 480w, /images/opt/services-hero-great-sand-dunes-wide-800.edba3f25.webp 800w, /images/opt/services-hero-great-sand-dunes-wide-1200.e9df9171.webp 1200w, /images/opt/services-hero-great-sand-dunes-wide-1600.1f80b501.webp 1600w, /images/opt/services-hero-great-sand-dunes-wide-2000.4bcdc1fe.webp 2000w, /images/opt/services-hero-great-sand-dunes-wide-2400.0658c69a.webp 2400w",
     "width": 2400,
     "height": 1566
   },
