@@ -1502,13 +1502,15 @@ docs/contact-concepts.md.
 - **Opening:** Colorado Springs at dusk with alpenglow on Pikes Peak (`services-hero/colorado-springs.webp`,
   from `colorado-springs-pikes-peak.jpg`; owner, 2026-12-05, a trial; was the generated Denver towers at blue
   hour, `nb-s1-towers.webp`, from 2026-10-08, still in the pipeline) as a band under the nav, with
-  "Request a quote." and the lead low on it. The summit sits at the photo's top edge, so the photo starts
-  under the nav rather than behind it, framed from its top (`50% 0%`), with a light top shade (black 35%
-  to none by 30%; on desktop the left shade behind the copy as before) and masked into the canvas at
-  its foot. A real place, so it carries the caption "Colorado Springs, Colorado" top right in full ink
-  (5.4:1 or better on the brightest sky behind it); on phones (below 600px) the caption sits on the black
-  in a 36px strip above the photo, since over it the caption landed on the lit ridge (3.5:1). The route
-  preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
+  "Request a quote." and the lead low on it. It runs up behind the nav like the other heroes (owner,
+  2026-12-05), framed from its top (`50% 0%`) so the lit ridge shows under the nav, with a light top shade
+  (black 50% to none by about a quarter of the way down) and masked into the canvas at its foot. From
+  900px the whole photo shows, not cropped to the screen's width (owner: "not so zoomed in", the downtown
+  buildings showing): as tall as the band, set at the right, fading in from its left edge behind the copy,
+  the left shade as before, and the band's foot fading over 22% (was 45%) so the towers stay. A real place,
+  so it carries the caption "Colorado Springs, Colorado" top right in full ink over a soft shade of its own
+  (7.4:1 or better on the brightest pixel behind it at every width; without it the caption crossed the lit
+  ridge at 3.4:1). The route preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
   2026-12-05) the band is at most 36rem tall (the headline sat about 700px down).
 - **Shortened (owner, 2026-11-23: too long to bother with; shorter again 2026-11-27).** In view, in
   this order: What can we help with? (required; was "What needs covering?", owner 2026-11-27: it
