@@ -2248,8 +2248,8 @@ html[data-cards='glass'] .ds-ab-cred-card {
 }
 /* Colorado Springs at dusk, alpenglow on Pikes Peak (owner, 2026-12-05). It runs up behind the nav like
    the other heroes, framed from its top so the lit ridge shows under the nav; the top shade is light so
-   the alpenglow keeps its color, and a soft shade sits just behind the caption (7.4:1 or better on the
-   brightest pixel behind it, at every width; without it the caption crossed the lit ridge at 3.4:1). */
+   the alpenglow keeps its color, and below 900px a soft shade sits just behind the caption (7.4:1 or
+   better on the brightest pixel behind it; without it the caption crossed the lit ridge at 3.7 to 4.1:1). */
 .ds-qt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; filter: saturate(0.9) brightness(0.8); }
 .ds-qt-hero::after {
   content: ''; position: absolute; inset: 0;
@@ -2261,18 +2261,14 @@ html[data-cards='glass'] .ds-ab-cred-card {
 .ds-qt-open-copy { position: relative; margin-top: -4.5rem; }
 .ds-qt-open-copy .ds-lead { margin-top: 20px; }
 @media (min-width: 900px) {
-  .ds-qt-open { display: flex; flex-direction: column; justify-content: flex-end; min-height: 62svh; }
-  /* The whole photo, not cropped to the screen's width (owner, 2026-12-05: "not so zoomed in", the
-     buildings showing): as tall as the band, set at the right and fading in from its left edge behind
-     the copy; the band's foot fades over less of it so the downtown towers stay. */
-  .ds-qt-hero { position: absolute; inset: 0; height: auto; -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%); mask-image: linear-gradient(to top, transparent 0%, #000 22%); }
-  .ds-qt-hero img {
-    left: auto; right: 0; width: auto; max-width: none; aspect-ratio: 2527 / 1322;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28%); mask-image: linear-gradient(to right, transparent 0%, #000 28%);
-  }
+  /* Taller than the old band (62svh) so the full-width photo shows the mountain and the downtown
+     buildings both (owner, 2026-12-05: centered, across the page, more mountain); the foot fades over
+     26% (was 45%) so the buildings stay. */
+  .ds-qt-open { display: flex; flex-direction: column; justify-content: flex-end; min-height: 72svh; }
+  .ds-qt-hero { position: absolute; inset: 0; height: auto; -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 26%); mask-image: linear-gradient(to top, transparent 0%, #000 26%); }
+  /* The caption needs no shade of its own here (4.85:1 or better over the sky, 1024 to 2560 wide). */
   .ds-qt-hero::after {
     background:
-      radial-gradient(ellipse 300px 64px at calc(100% - var(--ds-gutter) - 105px) calc(var(--ds-header) + 30px), rgb(0 0 0 / 0.6), rgb(0 0 0 / 0) 100%),
       linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0%, rgb(0 0 0 / 0) 24%),
       linear-gradient(to right, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.3) 45%, rgb(0 0 0 / 0) 70%);
   }
