@@ -1500,7 +1500,7 @@ setup (`src/lib/previewPages.ts`, `VITE_PREVIEW_PAGES`) stays for future test pa
 A short form page, so no rail and no scroll effects (owner). Concept and Mobbin board:
 docs/contact-concepts.md.
 - **Opening:** Great Sand Dunes under the Sangre de Cristo Mountains, wide, storm clouds above
-  (`services-hero/great-sand-dunes-wide.webp`, owner 2026-12-05, chosen back after all eight were compared;
+  (`services-hero/great-sand-dunes-wide.webp`, owner 2026-12-05, final: chosen back after all eight were compared;
   Unsplash, Colin Lloyd, in the owner's color edit). Zoomed in a little (owner: more dunes and mountains, less of the flat prairie): the
   source is a 4750 by 3100 crop of the 5460 by 3633 original (`great-sand-dunes-wide-original.jpg`), 355px in
   and 300px down, saved at 2400 wide. Tried the same day: Colorado Springs with alpenglow on Pikes Peak
