@@ -1499,9 +1499,16 @@ setup (`src/lib/previewPages.ts`, `VITE_PREVIEW_PAGES`) stays for future test pa
 ### Request a Quote page ("The Intake", 2026-10-05)
 A short form page, so no rail and no scroll effects (owner). Concept and Mobbin board:
 docs/contact-concepts.md.
-- **Opening:** the generated Denver towers at blue hour (`services-hero/nb-s1-towers.webp`, swapped from Services, owner 2026-10-08; generated, so no place caption; the route's SEO preload still names `contact-hero.jpg` until the SEO pass)
-  as a band under the nav, shaded from the top and left and masked into the canvas, with
-  "Request a quote." and the lead low on it. On a tablet held upright from 900px (iPad Pro 12.9;
+- **Opening:** Colorado Springs at dusk with alpenglow on Pikes Peak (`services-hero/colorado-springs.webp`,
+  from `colorado-springs-pikes-peak.jpg`; owner, 2026-12-05, a trial; was the generated Denver towers at blue
+  hour, `nb-s1-towers.webp`, from 2026-10-08, still in the pipeline) as a band under the nav, with
+  "Request a quote." and the lead low on it. The summit sits at the photo's top edge, so the photo starts
+  under the nav rather than behind it, framed from its top (`50% 0%`), with a light top shade (black 35%
+  to none by 30%; on desktop the left shade behind the copy as before) and masked into the canvas at
+  its foot. A real place, so it carries the caption "Colorado Springs, Colorado" top right in full ink
+  (5.4:1 or better on the brightest sky behind it); on phones (below 600px) the caption sits on the black
+  in a 36px strip above the photo, since over it the caption landed on the lit ridge (3.5:1). The route
+  preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
   2026-12-05) the band is at most 36rem tall (the headline sat about 700px down).
 - **Shortened (owner, 2026-11-23: too long to bother with; shorter again 2026-11-27).** In view, in
   this order: What can we help with? (required; was "What needs covering?", owner 2026-11-27: it
