@@ -42,37 +42,14 @@ PHOTOS = [
     {'key': '/images/nav/insights.png', 'source': 'assets/images-src/nav/insights-linkedin-banner.png', 'q': 82},
     {'key': '/images/about-banner.jpg', 'source': 'assets/images-src/about-banner.jpg', 'q': 80},
     # A noisy sunset under glass: q76 looks the same as q82 at a third less.
-    # Services opening (owner, 2026-10-12): downtown Colorado Springs at dusk, Pikes Peak in
-    # alpenglow (a stormy-day view of downtown was tried first, kept in images-unused).
-    {'key': '/images/services-hero/colorado-springs.webp', 'source': 'assets/images-src/services-hero/colorado-springs-pikes-peak.jpg', 'q': 80},
-    # The Request a Quote hero (owner, 2026-12-05): Denver's Union Station at dusk (Unsplash, Colin Lloyd),
-    # a crop of the portrait original (union-station-denver-original.jpg), 3263x1800 from 2400px down, saved at 2400 wide.
-    {'key': '/images/services-hero/union-station.webp', 'source': 'assets/images-src/services-hero/union-station-denver.jpg', 'q': 80},
-    # Tried next for the Request a Quote hero (owner, 2026-12-05): Great Sand Dunes and the Sangre de Cristos
-    # (Unsplash, Colin Lloyd; the owner's color edit, 2026-12-05), a crop of the portrait original (great-sand-dunes-original.jpg), 3536x2600
-    # from 2150px down (peaks, dunes, and the grass under them), saved at 2400 wide.
-    {'key': '/images/services-hero/great-sand-dunes.webp', 'source': 'assets/images-src/services-hero/great-sand-dunes.jpg', 'q': 80},
-    # Tried next for the Request a Quote hero (owner, 2026-12-05): Union Station in late-afternoon light down
-    # 17th Street, a crop of the owner's original (union-station-day-original.jpg), 5378x3780 from 1900px down,
-    # saved at 2400 wide.
-    {'key': '/images/services-hero/union-station-day.webp', 'source': 'assets/images-src/services-hero/union-station-day.jpg', 'q': 80},
-    # Tried next for the Request a Quote hero (owner, 2026-12-05): Great Sand Dunes under the Sangre de Cristos,
+    # The Request a Quote hero (owner, 2026-12-05, final): Great Sand Dunes under the Sangre de Cristos,
     # wide (Unsplash, Colin Lloyd; the owner's color edit, 2026-12-05); zoomed in a little (owner, 2026-12-05): a 4750x3100 crop of the original
     # (great-sand-dunes-wide-original.jpg) from 355px in and 300px down, less sky and prairie, saved at 2400 wide.
     {'key': '/images/services-hero/great-sand-dunes-wide.webp', 'source': 'assets/images-src/services-hero/great-sand-dunes-wide.jpg', 'q': 80},
-    # Tried next for the Request a Quote hero (owner, 2026-12-05): Union Station in falling snow (Unsplash, Colin
-    # Lloyd), a crop of the portrait original (union-station-snow-original.jpg), 3715x3950 from 300px down, saved at 2400 wide; q 76 for the falling snow (noisy).
-    {'key': '/images/services-hero/union-station-snow.webp', 'source': 'assets/images-src/services-hero/union-station-snow.jpg', 'q': 76},
-    # Tried next for the Request a Quote hero (owner, 2026-12-05): Union Station at dusk down 17th Street from Blake
-    # (Unsplash, Josh Hild), the top half of the original (union-station-17th-original.jpg), 4240x1560, saved at 2400 wide.
-    {'key': '/images/services-hero/union-station-17th.webp', 'source': 'assets/images-src/services-hero/union-station-17th.jpg', 'q': 80},
-    # Two more Services opening options for the owner to compare (2026-10-12, Unsplash: Jakob
-    # Rosen, Kevin Bree): /services?photo=skyline|capitol.
-    {'key': '/images/services-hero/denver-skyline-dusk.webp', 'source': 'assets/images-src/services-hero/denver-skyline-dusk.jpg', 'q': 80},
-    {'key': '/images/services-hero/denver-capitol-night.webp', 'source': 'assets/images-src/services-hero/denver-capitol-night.jpg', 'q': 80},
+    # The other photos tried for the Request a Quote hero (2026-12-05), the Services opening options of
+    # 2026-10-12, and the generated towers it had before are in assets/images-unused/services-hero/.
     # Denver at sunset: the Services opening until 2026-10-12, now the Capability Statement hero.
     {'key': '/images/services-hero/denver-sunset.webp', 'source': 'assets/images-src/hero1.jpg', 'q': 76},
-    {'key': '/images/services-hero/nb-s1-towers.webp', 'source': 'MASTERS/services-hero/s1-towers.jpg', 'q': 82, 'fallback': 'assets/images-src/services-hero/nb-s1-towers.webp'},
     # Careers, Why people stay, first photo: the team at the range, replaced 2026-10-09 (owner).
     {'key': '/images/careers-philosophy.jpg', 'source': 'assets/images-src/careers-philosophy.png', 'q': 82},
     {'key': '/images/careers-team.jpg', 'source': 'assets/images-src/careers-team.jpg', 'q': 80},

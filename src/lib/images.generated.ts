@@ -50,71 +50,17 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2000,
     "height": 1391
   },
-  "/images/services-hero/colorado-springs.webp": {
-    "src": "/images/opt/services-hero-colorado-springs-1200.f5d2edd4.webp",
-    "srcSet": "/images/opt/services-hero-colorado-springs-480.0f655ed9.webp 480w, /images/opt/services-hero-colorado-springs-800.b1e953f9.webp 800w, /images/opt/services-hero-colorado-springs-1200.f5d2edd4.webp 1200w, /images/opt/services-hero-colorado-springs-1600.7d057445.webp 1600w, /images/opt/services-hero-colorado-springs-2000.29fa6d45.webp 2000w, /images/opt/services-hero-colorado-springs-2400.ae5f43ea.webp 2400w, /images/opt/services-hero-colorado-springs-2527.3f336e9c.webp 2527w",
-    "width": 2527,
-    "height": 1322
-  },
-  "/images/services-hero/union-station.webp": {
-    "src": "/images/opt/services-hero-union-station-1200.5ce7521c.webp",
-    "srcSet": "/images/opt/services-hero-union-station-480.d235e3ff.webp 480w, /images/opt/services-hero-union-station-800.52033f1c.webp 800w, /images/opt/services-hero-union-station-1200.5ce7521c.webp 1200w, /images/opt/services-hero-union-station-1600.960b914c.webp 1600w, /images/opt/services-hero-union-station-2000.4264800a.webp 2000w, /images/opt/services-hero-union-station-2400.f4280eed.webp 2400w",
-    "width": 2400,
-    "height": 1324
-  },
-  "/images/services-hero/great-sand-dunes.webp": {
-    "src": "/images/opt/services-hero-great-sand-dunes-1200.9cf1131a.webp",
-    "srcSet": "/images/opt/services-hero-great-sand-dunes-480.779fad9d.webp 480w, /images/opt/services-hero-great-sand-dunes-800.ee5a7d07.webp 800w, /images/opt/services-hero-great-sand-dunes-1200.9cf1131a.webp 1200w, /images/opt/services-hero-great-sand-dunes-1600.b6a2044b.webp 1600w, /images/opt/services-hero-great-sand-dunes-2000.e3743288.webp 2000w, /images/opt/services-hero-great-sand-dunes-2400.f4b7d4fd.webp 2400w",
-    "width": 2400,
-    "height": 1764
-  },
-  "/images/services-hero/union-station-day.webp": {
-    "src": "/images/opt/services-hero-union-station-day-1200.cbb30358.webp",
-    "srcSet": "/images/opt/services-hero-union-station-day-480.1ca35388.webp 480w, /images/opt/services-hero-union-station-day-800.385acfed.webp 800w, /images/opt/services-hero-union-station-day-1200.cbb30358.webp 1200w, /images/opt/services-hero-union-station-day-1600.0d8d5182.webp 1600w, /images/opt/services-hero-union-station-day-2000.34eea0a7.webp 2000w, /images/opt/services-hero-union-station-day-2400.9e1d05b5.webp 2400w",
-    "width": 2400,
-    "height": 1687
-  },
   "/images/services-hero/great-sand-dunes-wide.webp": {
     "src": "/images/opt/services-hero-great-sand-dunes-wide-1200.e9df9171.webp",
     "srcSet": "/images/opt/services-hero-great-sand-dunes-wide-480.f174e02e.webp 480w, /images/opt/services-hero-great-sand-dunes-wide-800.edba3f25.webp 800w, /images/opt/services-hero-great-sand-dunes-wide-1200.e9df9171.webp 1200w, /images/opt/services-hero-great-sand-dunes-wide-1600.1f80b501.webp 1600w, /images/opt/services-hero-great-sand-dunes-wide-2000.4bcdc1fe.webp 2000w, /images/opt/services-hero-great-sand-dunes-wide-2400.0658c69a.webp 2400w",
     "width": 2400,
     "height": 1566
   },
-  "/images/services-hero/union-station-snow.webp": {
-    "src": "/images/opt/services-hero-union-station-snow-1200.5c4da84a.webp",
-    "srcSet": "/images/opt/services-hero-union-station-snow-480.7d81417a.webp 480w, /images/opt/services-hero-union-station-snow-800.c3c1ce05.webp 800w, /images/opt/services-hero-union-station-snow-1200.5c4da84a.webp 1200w, /images/opt/services-hero-union-station-snow-1600.510255f1.webp 1600w, /images/opt/services-hero-union-station-snow-2000.5b579fd6.webp 2000w, /images/opt/services-hero-union-station-snow-2400.8d32840a.webp 2400w",
-    "width": 2400,
-    "height": 2552
-  },
-  "/images/services-hero/union-station-17th.webp": {
-    "src": "/images/opt/services-hero-union-station-17th-1200.0b82513f.webp",
-    "srcSet": "/images/opt/services-hero-union-station-17th-480.3112f8bc.webp 480w, /images/opt/services-hero-union-station-17th-800.c07cde21.webp 800w, /images/opt/services-hero-union-station-17th-1200.0b82513f.webp 1200w, /images/opt/services-hero-union-station-17th-1600.aaa76ca8.webp 1600w, /images/opt/services-hero-union-station-17th-2000.6ea5ec36.webp 2000w, /images/opt/services-hero-union-station-17th-2400.62183f24.webp 2400w",
-    "width": 2400,
-    "height": 883
-  },
-  "/images/services-hero/denver-skyline-dusk.webp": {
-    "src": "/images/opt/services-hero-denver-skyline-dusk-1200.0d4a241e.webp",
-    "srcSet": "/images/opt/services-hero-denver-skyline-dusk-480.e7925f7a.webp 480w, /images/opt/services-hero-denver-skyline-dusk-800.56623a8b.webp 800w, /images/opt/services-hero-denver-skyline-dusk-1200.0d4a241e.webp 1200w, /images/opt/services-hero-denver-skyline-dusk-1600.2436f95c.webp 1600w, /images/opt/services-hero-denver-skyline-dusk-2000.9bdffb9b.webp 2000w, /images/opt/services-hero-denver-skyline-dusk-2400.dea30466.webp 2400w",
-    "width": 2400,
-    "height": 3600
-  },
-  "/images/services-hero/denver-capitol-night.webp": {
-    "src": "/images/opt/services-hero-denver-capitol-night-1200.2934436a.webp",
-    "srcSet": "/images/opt/services-hero-denver-capitol-night-480.970f2341.webp 480w, /images/opt/services-hero-denver-capitol-night-800.b796380a.webp 800w, /images/opt/services-hero-denver-capitol-night-1200.2934436a.webp 1200w, /images/opt/services-hero-denver-capitol-night-1600.b80b3e8f.webp 1600w, /images/opt/services-hero-denver-capitol-night-2000.ae35dbc2.webp 2000w, /images/opt/services-hero-denver-capitol-night-2400.b2e2d9eb.webp 2400w",
-    "width": 2400,
-    "height": 1799
-  },
   "/images/services-hero/denver-sunset.webp": {
     "src": "/images/opt/services-hero-denver-sunset-1200.c99340a6.webp",
     "srcSet": "/images/opt/services-hero-denver-sunset-480.9177106f.webp 480w, /images/opt/services-hero-denver-sunset-800.baee1774.webp 800w, /images/opt/services-hero-denver-sunset-1200.c99340a6.webp 1200w, /images/opt/services-hero-denver-sunset-1600.be1d11e6.webp 1600w, /images/opt/services-hero-denver-sunset-2000.333130c0.webp 2000w, /images/opt/services-hero-denver-sunset-2400.a699c3b9.webp 2400w",
     "width": 2400,
     "height": 1380
-  },
-  "/images/services-hero/nb-s1-towers.webp": {
-    "src": "/images/opt/services-hero-nb-s1-towers-1200.e62eacd9.webp",
-    "srcSet": "/images/opt/services-hero-nb-s1-towers-480.62065ede.webp 480w, /images/opt/services-hero-nb-s1-towers-800.cd7b8a65.webp 800w, /images/opt/services-hero-nb-s1-towers-1200.e62eacd9.webp 1200w, /images/opt/services-hero-nb-s1-towers-1600.a72d9cdc.webp 1600w, /images/opt/services-hero-nb-s1-towers-2000.66a06f2d.webp 2000w, /images/opt/services-hero-nb-s1-towers-2400.028930ca.webp 2400w, /images/opt/services-hero-nb-s1-towers-2752.49a09958.webp 2752w",
-    "width": 2752,
-    "height": 1536
   },
   "/images/careers-philosophy.jpg": {
     "src": "/images/opt/careers-philosophy-1200.0fd9bb02.webp",

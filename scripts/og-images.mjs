@@ -153,7 +153,7 @@ const PICKS = [
   { route: '/careers', file: 'pages/careers', src: SRC + 'careers-hero.jpg', pos: '50% 40%', treat: 'glass', alt: 'Ares Security logo on glass over the Cadet Chapel' },
   { route: '/contact', file: 'pages/contact', src: SRC + 'services-hero/great-sand-dunes-wide.jpg', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over Great Sand Dunes' },
   { route: '/teaming', file: 'pages/teaming', src: SRC + 'market/base-aerial-denver.jpg', pos: '50% 52%', treat: 'glass', alt: 'Ares Security logo on glass over a Space Force base from the air' },
-  { route: '/locations', file: 'pages/locations', src: SRC + 'services-hero/colorado-springs-pikes-peak.jpg', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over Colorado Springs and Pikes Peak' },
+  { route: '/locations', file: 'pages/locations', src: 'assets/images-unused/services-hero/colorado-springs-pikes-peak.jpg', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over Colorado Springs and Pikes Peak' },
   { route: '/insights', file: 'pages/insights', page: true, alt: 'The Insights page: its headline and topics' },
   // P10a to P15a, the logo in the corner; P11 the Services page's commercial photo
   { route: '/industries/government-defense', file: 'industries/government-defense', src: SRC + 'market/government-radomes.jpg', pos: '50% 78%', treat: 'corner', alt: 'Radomes behind a fence on a Space Force base' },
@@ -167,7 +167,7 @@ const PICKS = [
     .map((c) => ({ route: `/locations/${c}`, file: `locations/${c}`, page: true, card: true })),
   // P26 as P16b, P27 as P17b (owner, 2026-12-05), P28b, on glass
   { route: '/careers/colorado-springs', file: 'careers/colorado-springs', src: 'assets/careers-hero-options/8-colorado-springs-sunset.jpg', pos: '50% 40%', treat: 'glass', alt: 'Ares Security logo on glass over downtown Colorado Springs at sunset' },
-  { route: '/careers/denver', file: 'careers/denver', src: SRC + 'services-hero/denver-capitol-night.jpg', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over Denver at night' },
+  { route: '/careers/denver', file: 'careers/denver', src: 'assets/images-unused/services-hero/denver-capitol-night.jpg', pos: '50% 55%', treat: 'glass', alt: 'Ares Security logo on glass over Denver at night' },
   { route: '/careers/pueblo', file: 'careers/pueblo', src: SRC + 'careers-team.jpg', pos: '55% 40%', treat: 'glass', alt: 'Ares Security logo on glass over an Ares officer at the range' },
 ];
 

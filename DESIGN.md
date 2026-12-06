@@ -1503,14 +1503,12 @@ docs/contact-concepts.md.
   (`services-hero/great-sand-dunes-wide.webp`, owner 2026-12-05, final: chosen back after all eight were compared;
   Unsplash, Colin Lloyd, in the owner's color edit). Zoomed in a little (owner: more dunes and mountains, less of the flat prairie): the
   source is a 4750 by 3100 crop of the 5460 by 3633 original (`great-sand-dunes-wide-original.jpg`), 355px in
-  and 300px down, saved at 2400 wide. Tried the same day: Colorado Springs with alpenglow on Pikes Peak
-  (`colorado-springs.webp`), Union Station at dusk (`union-station.webp`), by day (`union-station-day.webp`),
-  in falling snow (`union-station-snow.webp`), and at dusk down 17th Street (`union-station-17th.webp`, Unsplash,
-  Josh Hild; the hero at `478f3ad`), and a taller Great Sand Dunes (`great-sand-dunes.webp`, kept
-  whole as git tag `quote-hero-dunes-option`), all still in the pipeline; before them the generated Denver
-  towers at blue hour (`nb-s1-towers.webp`, from 2026-10-08). Both dunes are in the owner's color edit
-  (2026-12-05), same crops. All eight show side by side on the real page at `/quote-heroes.html` (dev server
-  only).
+  and 300px down, saved at 2400 wide. Tried the same day: Colorado Springs with alpenglow on Pikes Peak,
+  Union Station at dusk, by day, in falling snow, and at dusk down 17th Street (Unsplash, Josh Hild; the hero
+  at `478f3ad`), and a taller Great Sand Dunes in the owner's color edit (git tag `quote-hero-dunes-option`);
+  before them the generated Denver towers at blue hour (from 2026-10-08). Their originals and crops moved to
+  `assets/images-unused/services-hero/` on 2026-12-06 (out of the pipeline); the side-by-side preview of all
+  eight, `/quote-heroes.html`, is at commit `1445cec`.
   A band under the nav with "Request a quote." and the lead low on it. It runs up behind the nav like the
   other heroes, full width and centered, framed at `50% 55%` so the clouds and the snowy range sit under the
   nav, the dunes just above the headline, and a strip of prairie behind the copy, masked into the canvas at
