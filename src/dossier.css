@@ -2234,7 +2234,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
    A short form page: no rail, no scroll effects.
    ============================================================ */
 
-/* ---------- Opening: Union Station down 17th Street, the headline low on it ---------- */
+/* ---------- Opening: Great Sand Dunes, the headline low on it ---------- */
 .ds-qt-open { position: relative; isolation: isolate; }
 .ds-qt-hero {
   position: relative;
@@ -2246,16 +2246,14 @@ html[data-cards='glass'] .ds-ab-cred-card {
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%);
   mask-image: linear-gradient(to top, transparent 0%, #000 45%);
 }
-/* Union Station at dusk down 17th Street from Blake (owner, 2026-12-05; Unsplash, Josh Hild), the top half
-   of the photo. Pikes Peak, Union Station at dusk, by day, and in snow, and Great Sand Dunes tall and wide
-   were tried the same day (the tall dunes kept in tag quote-hero-dunes-option, the wide dunes at 228af6d).
-   It runs up behind the nav like the other heroes, framed toward the right so the lit sign and the
-   station's arches sit right of the copy (on phones further right, so the sign stays whole). The caption
-   has no shade of its own (owner, 2026-12-05): like the Capability Statement's, it reads on even bands
-   across the photo, a darker top band (a step deeper than Capability's) and a light edge at the right. */
-.ds-qt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 92% 50%; filter: saturate(0.9) brightness(0.8); }
-/* From 600px the band shows more of the street, so the sign can sit a little in from the right edge. */
-@media (min-width: 600px) { .ds-qt-hero img { object-position: 85% 50%; } }
+/* Great Sand Dunes under the Sangre de Cristos, wide (owner, 2026-12-05; Pikes Peak, Union Station at dusk,
+   by day, and in snow, and a taller Great Sand Dunes were tried the same day, the taller dunes kept in tag
+   quote-hero-dunes-option). Zoomed in a little in its crop (owner: more dunes and mountains, less prairie).
+   It runs up behind the nav like the other heroes, framed so the clouds and the snowy range sit under the
+   nav and the dunes just above the headline. The caption has no shade of its own (owner, 2026-12-05): like
+   the Capability Statement's, it reads on even bands across the photo, a darker top band (a step deeper
+   than Capability's) and a light edge at the right. */
+.ds-qt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: saturate(0.9) brightness(0.8); }
 .ds-qt-hero::after {
   content: ''; position: absolute; inset: 0;
   background:
@@ -2281,15 +2279,6 @@ html[data-cards='glass'] .ds-ab-cred-card {
   }
   .ds-qt-hero figcaption { top: calc(var(--ds-header) + 20px); }
   .ds-qt-open-copy { margin-top: 0; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
-}
-/* 900 to 1199px the lead sits further into the lit street, so the left of the band is a step deeper
-   there (the lead 4.5:1 or better). */
-@media (min-width: 900px) and (max-width: 1199px) {
-  .ds-qt-hero::after {
-    background:
-      linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.55) 14%, rgb(0 0 0 / 0) 30%),
-      linear-gradient(to right, rgb(0 0 0 / 0.86) 0%, rgb(0 0 0 / 0.6) 45%, rgb(0 0 0 / 0.1) 70%, rgb(0 0 0 / 0.3) 100%);
-  }
 }
 /* Tablets held upright from 900px (iPad Pro 12.9; 2026-12-05): the band capped, so the headline isn't
    700px down a tall screen. */

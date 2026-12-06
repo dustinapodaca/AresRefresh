@@ -181,18 +181,18 @@ export default function Contact() {
       <Seo path="/contact" />
 
       <section className="ds-qt-open" aria-labelledby="qt-title">
-        {/* Union Station at dusk down 17th Street from Blake (owner, 2026-12-05; Pikes Peak, Union Station at
-            dusk, by day, and in snow, and Great Sand Dunes tall and wide were tried the same day, the tall
-            dunes kept in tag quote-hero-dunes-option; before them the generated Denver towers). A real place,
-            so it carries a place caption. */}
+        {/* Great Sand Dunes under the Sangre de Cristo Mountains, wide (owner, 2026-12-05; Pikes Peak, Union
+            Station at dusk, by day, and in snow, and a taller Great Sand Dunes were tried the same day, the
+            taller dunes kept in tag quote-hero-dunes-option; before them the generated Denver towers). A real
+            place, so it carries a place caption. */}
         <figure className="ds-qt-hero">
           <img
-            {...responsive('/images/services-hero/union-station-17th.webp')}
-            alt="Union Station's sign at dusk down 17th Street in Denver"
+            {...responsive('/images/services-hero/great-sand-dunes-wide.webp')}
+            alt="Great Sand Dunes below snow-capped mountains"
             decoding="sync"
             {...{ fetchpriority: 'high' }}
           />
-          <figcaption className="ds-caption">Union Station, Denver</figcaption>
+          <figcaption className="ds-caption">Great Sand Dunes, Colorado</figcaption>
         </figure>
         <div className="ds-container ds-qt-open-copy">
           <h1 id="qt-title" className="ds-display-xl">

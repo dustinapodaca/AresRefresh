@@ -80,8 +80,8 @@
 
   // pos: phones; posWide: from 600px (omit for the same).
   const OPTIONS = [
-    { key: 'union-station-17th', name: 'Union Station down 17th Street', tag: 'live', pos: '92% 50%', posWide: '85% 50%', caption: 'Union Station, Denver', note: 'Unsplash, Josh Hild. The top half of the photo. Live now (478f3ad).' },
-    { key: 'great-sand-dunes-wide', name: 'Great Sand Dunes, wide', tag: 'edit', pos: '50% 55%', caption: 'Great Sand Dunes, Colorado', note: 'Unsplash, Colin Lloyd, with your color edit. Zoomed in a little (4750 by 3100 of the original). Was the hero at 228af6d.' },
+    { key: 'great-sand-dunes-wide', name: 'Great Sand Dunes, wide', tag: 'live', pos: '50% 55%', caption: 'Great Sand Dunes, Colorado', note: 'Unsplash, Colin Lloyd, with your color edit. Zoomed in a little (4750 by 3100 of the original). Live now.' },
+    { key: 'union-station-17th', name: 'Union Station down 17th Street', pos: '92% 50%', posWide: '85% 50%', caption: 'Union Station, Denver', note: 'Unsplash, Josh Hild. The top half of the photo. The hero at 478f3ad.' },
     { key: 'great-sand-dunes', name: 'Great Sand Dunes, tall', tag: 'edit', pos: '50% 35%', caption: 'Great Sand Dunes, Colorado', note: 'Unsplash, Colin Lloyd, with your color edit. The lower part of the portrait photo (3536 by 2600 from 2150px down), so the rust clouds at its top are outside the crop. Tag quote-hero-dunes-option.' },
     { key: 'union-station-snow', name: 'Union Station in falling snow', pos: '50% 0%', posWide: '50% 34%', caption: 'Union Station, Denver', note: 'Unsplash, Colin Lloyd. f9e6081.' },
     { key: 'union-station-day', name: 'Union Station by day', pos: '50% 35%', caption: 'Union Station, Denver', note: 'Your photo (Untitled.jpg). e9c25f7.' },
@@ -145,7 +145,7 @@
     const [dw, dh] = state.desk.split('x').map(Number);
     for (const o of OPTIONS) {
       const sec = document.createElement('section');
-      sec.innerHTML = `<div class="head"><h2></h2>${o.tag === 'live' ? '<span class="tag live">Live now</span>' : o.tag === 'edit' ? '<span class="tag edit">Your color edit</span>' : ''}</div><p class="note"><span class="mono"></span> · </p>`;
+      sec.innerHTML = `<div class="head"><h2></h2>${o.tag === 'live' ? (o.key === 'great-sand-dunes-wide' ? '<span class="tag live">Live now</span> <span class="tag edit">Your color edit</span>' : '<span class="tag live">Live now</span>') : o.tag === 'edit' ? '<span class="tag edit">Your color edit</span>' : ''}</div><p class="note"><span class="mono"></span> · </p>`;
       sec.querySelector('h2').textContent = o.name;
       sec.querySelector('.note .mono').textContent = `${o.key}.webp`;
       sec.querySelector('.note').append(o.note);
