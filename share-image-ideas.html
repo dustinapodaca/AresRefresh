@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Share image ideas · Ares Security</title>
+<!--
+  Dev server only (http://localhost:5173/share-image-ideas.html); the build bundles index.html alone.
+  Candidate share images for the pages that still use the site image (the logo on glass over towers),
+  drawn at the share size (1200 by 630) from the photos in assets/ and from the pages themselves.
+  Nothing here changes the site: pick by ID (D3, P12b) and the chosen ones get made by
+  scripts/og-images.mjs. See also /share-previews.html.
+-->
+<link rel="stylesheet" href="/src/fonts.css" />
+<style>
+  :root {
+    --canvas: #000; --ink: #eef0f2; --muted: #9aa0a8; --faint: #7d838c;
+    --hair: #1d2025; --hair-strong: #2c3037; --rust: #bc6f40;
+    --display: 'Die Grotesk D Ares Display', system-ui, sans-serif;
+    --text: 'Die Grotesk D Ares Text', system-ui, sans-serif;
+    --mono: 'PP Fraktion Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.5 var(--text); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px, 3vw, 32px) 120px; }
+  h1 { font: 600 clamp(40px, 5vw, 64px)/0.98 var(--display); letter-spacing: -0.04em; margin: 0 0 16px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 64ch; margin: 0 0 32px; }
+  .lead b { color: var(--ink); font-weight: 500; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums slashed-zero; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: end; padding: 20px 0; border-top: 1px solid var(--hair-strong); border-bottom: 1px solid var(--hair); position: sticky; top: 0; background: var(--canvas); z-index: 5; }
+  .group { display: flex; flex-direction: column; gap: 8px; }
+  .group > span { font-size: 13px; color: var(--faint); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button, .seg a { font: 500 14px/40px var(--text); color: var(--muted); background: none; border: 1px solid var(--hair-strong); border-radius: 2px; padding: 0 14px; height: 40px; cursor: pointer; text-decoration: none; }
+  .seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .seg a:hover { color: var(--ink); }
+
+  section.part { margin-top: 80px; }
+  section.part > h2 { font: 600 clamp(32px, 3.4vw, 44px)/1 var(--display); letter-spacing: -0.03em; margin: 0 0 12px; }
+  section.part > p { color: var(--muted); max-width: 64ch; margin: 0 0 32px; }
+
+  .page { padding: 32px 0 40px; border-top: 1px solid var(--hair); }
+  .page-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-bottom: 16px; }
+  .page-head .id { font-family: var(--mono); font-size: 15.75px; color: var(--rust); }
+  .page-head h3 { margin: 0; font: 600 24px/1.15 var(--display); letter-spacing: -0.02em; }
+  .page-head a { font-family: var(--mono); font-size: 14.625px; color: var(--faint); text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 4px; }
+  .page-head .why { flex-basis: 100%; color: var(--faint); font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 32px 28px; }
+  .cand-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .cand-top .id { font-family: var(--mono); font-size: 15.75px; color: var(--ink); }
+  .pick { font-size: 13px; color: var(--rust); }
+  .cand h4 { margin: 12px 0 4px; font: 500 16px/1.35 var(--text); }
+  .cand p { margin: 0; color: var(--muted); font-size: 14px; }
+  .cand .src { margin-top: 6px; color: var(--faint); font-size: 13px; font-family: var(--mono); word-break: break-all; }
+  .flag { color: #f2b84b; }
+
+  /* Every candidate is drawn at the share size, 1200 by 630, and scaled to the card's width. */
+  .frame { position: relative; width: 100%; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 4px; background: #0d0e11; box-shadow: 0 0 0 1px var(--hair); }
+  .stage { position: absolute; left: 0; top: 0; width: 1200px; height: 630px; transform-origin: 0 0; transform: scale(var(--s, 0.3)); overflow: hidden; background: #000; }
+  .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stage > iframe { position: absolute; inset: 0; width: 1200px; height: 630px; border: 0; pointer-events: none; background: #000; }
+
+  .lockup { position: absolute; display: flex; align-items: center; gap: 18px; z-index: 2; }
+  .lockup .m { width: 38px; height: 40px; background: #fff; -webkit-mask: url(/ares-logo.svg) center / contain no-repeat; mask: url(/ares-logo.svg) center / contain no-repeat; }
+  .lockup .r { width: 1px; height: 44px; background: rgb(238 240 242 / 0.5); }
+  .lockup .w { width: 112px; height: 34px; background: #fff; -webkit-mask: url(/images/ares-text.svg) center / contain no-repeat; mask: url(/images/ares-text.svg) center / contain no-repeat; }
+  .lockup.tl { left: 32px; top: 22px; }
+  .lockup.bl { left: 64px; bottom: 60px; }
+
+  /* Photo treatments */
+  .shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(20deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.28) 38%, transparent 62%); }
+  .glass { position: absolute; z-index: 1; left: 50%; top: 50%; width: 620px; height: 156px; transform: translate(-50%, -50%); border-radius: 4px;
+    background: rgb(0 0 0 / 0.36); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.16), 0 12px 36px rgb(0 0 0 / 0.28); }
+  .glass + .lockup { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(1.5); }
+  body[data-t="none"] .shade, body[data-t="none"] .glass, body[data-t="none"] .photo-lockup { display: none; }
+  body[data-t="corner"] .glass { display: none; }
+  body[data-t="corner"] .glass + .lockup { left: 64px; top: auto; bottom: 60px; transform: scale(1.3); transform-origin: 0 100%; }
+  body[data-t="glass"] .shade { display: none; }
+</style>
+</head>
+<body data-t="corner">
+<div class="wrap">
+  <h1>Share image ideas</h1>
+  <p class="lead" id="lead"></p>
+  <div class="bar">
+    <div class="group"><span>Logo on the photos</span>
+      <div class="seg" id="treat">
+        <button data-v="corner" aria-pressed="true">Logo in the corner</button>
+        <button data-v="glass" aria-pressed="false">Logo on glass (today's style)</button>
+        <button data-v="none" aria-pressed="false">Photo only</button>
+      </div>
+    </div>
+    <div class="group"><span>Jump to</span>
+      <div class="seg">
+        <a href="#default">New site image</a>
+        <a href="#pages">Page by page</a>
+        <a href="/share-previews.html">Current previews</a>
+      </div>
+    </div>
+  </div>
+  <div id="out"></div>
+</div>
+
+<script type="module">
+  import data from '/src/seo/routes.json';
+
+  const A = '/assets/images-src/';
+  const PH = {
+    aboutHero:   { src: A + 'about-hero.jpg', pos: '50% 64%', name: 'Pikes Peak over Garden of the Gods', used: 'About hero' },
+    cosPeak:     { src: A + 'services-hero/colorado-springs-pikes-peak.jpg', pos: '50% 55%', name: 'Colorado Springs, alpenglow on Pikes Peak', used: 'not on the site now' },
+    cosSunset:   { src: '/assets/careers-hero-options/8-colorado-springs-sunset.jpg', pos: '50% 40%', name: 'Downtown Colorado Springs at sunset', used: 'a Careers hero option' },
+    cosStorm:    { src: '/assets/images-unused/services-hero-colorado-springs-storm.jpg', pos: '50% 50%', name: 'Colorado Springs under the Front Range', used: 'unused' },
+    terrain:     { src: A + 'hero-topo/terrain-desktop.png', pos: '50% 78%', name: 'The Home hero’s rust terrain', used: 'Home hero still' },
+    officers:    { src: A + 'about-security.jpg', pos: '50% 40%', name: 'Two Ares officers, seen from behind', used: 'already the Access Control share image' },
+    towers:      { src: A + 'hero6.jpg', pos: '50% 30%', name: 'Copper-glass towers', used: 'Services hero' },
+    denverSunset:{ src: '/assets/images-unused/denver-sunset.webp', pos: '50% 55%', name: 'Downtown Denver at sunset', used: 'Capability Statement hero' },
+    denverNight: { src: A + 'services-hero/denver-capitol-night.jpg', pos: '50% 55%', name: 'Denver at night from above the Capitol', used: 'not on the site now' },
+    denverPlains:{ src: A + 'about-banner.jpg', pos: '50% 50%', name: 'Denver’s skyline across the plains', used: 'not on the site now' },
+    denverHills: { src: '/assets/careers-hero-options/1-denver-foothills.jpg', pos: '50% 60%', name: 'Denver seen from the foothills', used: 'a Careers hero option' },
+    baseAerial:  { src: A + 'market/base-aerial-denver.jpg', pos: '50% 52%', name: 'Space Force base from the air, Denver behind', used: 'Teaming hero' },
+    radomes:     { src: A + 'market/government-radomes.jpg', pos: '50% 78%', name: 'Radomes behind the fence on a Space Force base', used: 'Government & Defense page; Restricted-Area Escort share image' },
+    schriever:   { src: A + 'market/government-schriever-clean.jpg', pos: '50% 62%', name: 'Space Force base at golden hour', used: 'Teaming, Who we team with' },
+    pavilions:   { src: A + 'market/commercial-denver-pavilions-clean.png', pos: '50% 50%', name: 'The Denver Pavilions sign on 16th Street', used: 'Commercial & Retail page' },
+    dataCenter:  { src: A + 'market/data-center-campus.webp', pos: '50% 72%', name: 'A data center in view of the Rockies', used: 'Critical & High-Liability page' },
+    apartments:  { src: A + 'market/community-apartments-dusk.jpg', pos: '50% 66%', name: 'Apartments at blue hour', used: 'Institutional & Community page' },
+    construction:{ src: A + 'market/construction-colorado-springs-clean.png', pos: '50% 35%', name: 'Steel-frame build in downtown Colorado Springs', used: 'Construction page' },
+    airport:     { src: A + 'market/airport-denver-sunset.jpg', pos: '50% 86%', name: 'Denver International at sunset, a jet climbing out', used: 'Airport & Transportation page' },
+    roadway:     { src: '/assets/images-unused/market/airport-denver-roadway-graded.jpg', pos: '50% 60%', name: 'Denver International’s roadway at blue hour', used: 'unused (tried for the airport page)' },
+    officePeak:  { src: A + 'market/office-pikes-peak-clean.png', pos: '50% 50%', name: 'Offices in Colorado Springs under Pikes Peak', used: 'Teaming, Who we team with' },
+    chapel:      { src: A + 'careers-hero.jpg', pos: '50% 40%', name: 'Cadet Chapel, Air Force Academy', used: 'Careers hero' },
+    range:       { src: A + 'careers-philosophy.png', pos: '50% 55%', name: 'The Ares team at the range', used: 'already the Relief & Surge share image' },
+    rangeOne:    { src: A + 'careers-team.jpg', pos: '55% 40%', name: 'An Ares officer at the range', used: 'already the Armed Officers share image' },
+    contactTowers:{ src: A + 'services-hero/nb-s1-towers.webp', pos: '50% 50%', name: 'Denver towers at blue hour (generated)', used: 'Request a Quote hero', flag: 'Generated, not a real photo' },
+    horsetooth:  { src: '/assets/careers-hero-options/2-horsetooth-sunset.jpg', pos: '50% 50%', name: 'Horsetooth Reservoir at sunset, west of Fort Collins', used: 'a Careers hero option' },
+  };
+
+  const photo = (k, note, extra = {}) => ({ kind: 'photo', ...PH[k], note, ...extra });
+  // A card made from the page's own opening: the page at 1200 by 630 with the nav left off and the
+  // Ares lockup in its place. `css` is added inside the page.
+  const page = (path, note, extra = {}) => ({ kind: 'page', path, note, name: 'The page’s own opening', ...extra });
+  // City pages: the headline and the city's map, set like the Insights cards.
+  const CITY_CSS = `
+    .ds-crumbs, .ds-loc-actions, .ds-loc-open .ds-lead { display: none !important; }
+    .ds-loc-open { height: 630px !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+    .ds-loc-open-grid { height: 630px; align-items: center !important; padding-top: 0 !important; }
+    .ds-loc-open-copy { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; padding: 64px 0 60px; }
+    .ds-loc-open h1 { font-size: 76px !important; }
+    .ds-loc-open .ds-loc-map { align-self: center; max-height: 540px; }`;
+  const city = (path, note) => ({ kind: 'page', path, css: CITY_CSS, lockup: 'bl', name: 'Title card: the headline and the city’s map', note });
+
+  const DEFAULTS = [
+    photo('aboutHero', 'A real Colorado place, and the red rock sits with the site’s rust. Reads as Colorado at thumbnail size, which the towers don’t.', { pick: true }),
+    photo('cosPeak', 'Headquarters city with the mountain lit the color of the site’s rust. Already the right shape (1.91:1), so nothing is lost to the crop.'),
+    page('/', 'The cut-out headline over the terrain: the site’s signature, and it says what Ares does before anyone clicks.', { name: 'Home’s opening' }),
+    photo('terrain', 'The Home terrain alone: unmistakably this site, no photo needed. Quiet at small sizes.'),
+    photo('officers', 'Real Ares people. Strong, but it is already the Access Control image, so it would repeat.'),
+    photo('cosSunset', 'Downtown Colorado Springs with the sun going down behind the range.'),
+    photo('denverSunset', 'Denver at sunset, the Capability Statement’s hero. Good if you want the default to feel more metro.'),
+    photo('baseAerial', 'Leans federal: a base from the air with Denver behind. Better as Teaming’s own image than as the default.'),
+    photo('towers', 'The closest to today’s image (glass towers, warmer). A small change if you like the current feel.'),
+  ];
+
+  // Pages without their own image, each with 1 to 4 options; the first is the recommendation.
+  const PAGES = [
+    ['/', [page('/', 'The cut-out headline over the terrain.', { name: 'Home’s opening' }), photo('cosPeak', 'Headquarters, Pikes Peak lit up.'), photo('terrain', 'The terrain alone.')]],
+    ['/about', [photo('aboutHero', 'Its own hero photo.'), photo('officers', 'Real officers (repeats Access Control).')]],
+    ['/services', [photo('towers', 'Its own hero photo.'), photo('range', 'The team at the range (repeats Relief & Surge).')]],
+    ['/capability-statement', [page('/capability-statement', 'Denver at sunset with the company card: UEI, CAGE, and GSA on the image itself, which is what a contracting officer wants to see.'), photo('denverSunset', 'Its hero photo alone.')]],
+    ['/careers', [photo('chapel', 'Its own hero photo, the Cadet Chapel.'), photo('rangeOne', 'An officer at the range (repeats Armed Officers).'), photo('range', 'The team at the range (repeats Relief & Surge).')]],
+    ['/contact', [photo('cosPeak', 'Home base, warm and local.'), photo('contactTowers', 'Its own hero, but generated.')]],
+    ['/teaming', [page('/teaming', 'The two-panel hero: Your contract, Our officers, joined by the Teaming wire. Explains teaming in one picture.'), photo('baseAerial', 'The base from the air.'), photo('schriever', 'The base at golden hour.')]],
+    ['/locations', [page('/locations', 'The hub’s Colorado map with all ten cities.'), photo('aboutHero', 'Pikes Peak over Garden of the Gods.')]],
+    ['/insights', [page('/insights', 'The headline and the topics with their counts.')]],
+    ['/industries/government-defense', [photo('radomes', 'Its own page photo (repeats Restricted-Area Escort).'), photo('schriever', 'The base at golden hour.'), photo('baseAerial', 'The base from the air.')]],
+    ['/industries/commercial-property', [photo('pavilions', 'Its own page photo.')]],
+    ['/industries/critical-infrastructure', [photo('dataCenter', 'Its own page photo.')]],
+    ['/industries/institutional-community', [photo('apartments', 'Its own page photo.')]],
+    ['/industries/construction-industrial', [photo('construction', 'Its own page photo.')]],
+    ['/industries/airport-transportation', [photo('airport', 'Its own page photo.'), photo('roadway', 'The roadway at blue hour.')]],
+    ['/locations/colorado-springs', [photo('cosPeak', 'The city with Pikes Peak lit.'), photo('cosSunset', 'Downtown at sunset.'), photo('cosStorm', 'The city under the Front Range.'), city('/locations/colorado-springs', 'The headline and the map.')]],
+    ['/locations/denver', [photo('denverSunset', 'Downtown at sunset.'), photo('denverNight', 'Downtown at night.'), photo('denverPlains', 'The skyline across the plains.'), city('/locations/denver', 'The headline and the map.')]],
+    ['/locations/fort-collins', [photo('horsetooth', 'Horsetooth Reservoir, at Fort Collins’ west edge.'), city('/locations/fort-collins', 'The headline and the map.')]],
+    ['/locations/pueblo', [city('/locations/pueblo', 'No Pueblo photo in the library, so the headline and the map.')]],
+    ['/locations/grand-junction', [city('/locations/grand-junction', 'No Grand Junction photo in the library.')]],
+    ['/locations/glenwood-springs', [city('/locations/glenwood-springs', 'No Glenwood Springs photo in the library.')]],
+    ['/locations/montrose', [city('/locations/montrose', 'No Montrose photo in the library.')]],
+    ['/locations/durango', [city('/locations/durango', 'No Durango photo in the library.')]],
+    ['/locations/alamosa', [city('/locations/alamosa', 'No Alamosa photo in the library.')]],
+    ['/locations/trinidad', [city('/locations/trinidad', 'No Trinidad photo in the library.')]],
+    ['/careers/colorado-springs', [photo('chapel', 'The Cadet Chapel is in Colorado Springs.'), photo('range', 'The team at the range.')]],
+    ['/careers/denver', [photo('denverHills', 'Denver from the foothills.'), photo('range', 'The team at the range.')]],
+    ['/careers/pueblo', [photo('range', 'The team at the range.'), photo('rangeOne', 'An officer at the range.')]],
+  ];
+
+  const routes = data.routes;
+  const shared = Object.entries(routes).filter(([, m]) => !m.noindex && !m.preview && !m.ogImage).map(([p]) => p);
+  const covered = new Set(PAGES.map(([p]) => p));
+  const leftOver = shared.filter((p) => !covered.has(p));
+
+  document.getElementById('lead').innerHTML =
+    `${shared.length} pages still share the towers image. Below are <b>new defaults</b> for every page, then <b>picks for each page</b> from our own photos, best first. Each card is drawn at the share size. Reply with the IDs you like (for example “D1 as the default, P16a for Colorado Springs”).`;
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const lockup = (pos, extra = '') => `<div class="lockup ${pos} ${extra}"><span class="m"></span><span class="r"></span><span class="w"></span></div>`;
+
+  function stage(c) {
+    if (c.kind === 'photo') {
+      return `<img src="${c.src}" alt="" loading="lazy" style="object-position:${c.pos}"><div class="shade"></div><div class="glass"></div>${lockup('', 'photo-lockup')}`;
+    }
+    return `<iframe data-src="${c.path}" data-css="${esc(c.css || '')}" title="" tabindex="-1" aria-hidden="true"></iframe>${lockup(c.lockup || 'tl')}`;
+  }
+
+  function cand(id, c, first) {
+    return `<div class="cand">
+      <div class="cand-top"><span class="id">${id}</span>${first ? '<span class="pick">Recommended</span>' : ''}</div>
+      <div class="frame"><div class="stage">${stage(c)}</div></div>
+      <h4>${esc(c.name)}</h4>
+      <p>${esc(c.note)}${c.flag ? ` <span class="flag">${esc(c.flag)}.</span>` : ''}</p>
+      <div class="src">${c.kind === 'photo' ? esc(c.src.replace(/^\//, '')) + (c.used ? ` · ${esc(c.used)}` : '') : 'made from ' + esc(c.path)}</div>
+    </div>`;
+  }
+
+  let html = `<section class="part" id="default"><h2>A new site image</h2><p>One image for every page that doesn’t get its own (the policies at least, and any page you skip below).</p><div class="grid">`;
+  html += DEFAULTS.map((c, i) => cand(`D${i + 1}`, c, c.pick)).join('');
+  html += `</div></section><section class="part" id="pages"><h2>Page by page</h2><p>Each page that shares the towers image today, with its best options from our own photos. Industry pages already have strong photos on the page, so those are near-automatic. Seven cities have no photo of their own, so they get a title card like the Insights articles.</p>`;
+  PAGES.forEach(([path, list], i) => {
+    const m = routes[path];
+    if (!m) return;
+    html += `<div class="page"><div class="page-head"><span class="id">P${i + 1}</span><h3>${esc(m.title.replace(/ \| Ares( Security)?$/, ''))}</h3><a href="${path}" target="_blank" rel="noopener">${path}</a></div><div class="grid">`;
+    html += list.map((c, j) => cand(`P${i + 1}${'abcd'[j]}`, c, j === 0 && list.length > 1)).join('');
+    html += `</div></div>`;
+  });
+  if (leftOver.length) {
+    html += `<div class="page"><div class="page-head"><h3>Keep the site image</h3><span class="why">${leftOver.map((p) => `<a href="${p}" target="_blank" rel="noopener">${p}</a>`).join(' · ')}: nothing to show beyond the title, so these take whichever default you choose above.</span></div></div>`;
+  }
+  html += `</section>`;
+  document.getElementById('out').innerHTML = html;
+
+  // Scale each 1200 by 630 stage to its card.
+  const ro = new ResizeObserver((entries) => {
+    for (const e of entries) e.target.style.setProperty('--s', e.contentRect.width / 1200);
+  });
+  document.querySelectorAll('.frame').forEach((f) => ro.observe(f));
+
+  // Load the page captures as they come near the screen; leave the nav off and add any card CSS.
+  const BASE_CSS = `header.ds-np { display: none !important; } html, body { overflow: hidden !important; scrollbar-width: none; }`;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const f = e.target;
+      io.unobserve(f);
+      f.addEventListener('load', () => {
+        try {
+          const st = f.contentDocument.createElement('style');
+          st.textContent = BASE_CSS + (f.dataset.css || '');
+          f.contentDocument.head.appendChild(st);
+        } catch {}
+      });
+      f.src = f.dataset.src;
+    }
+  }, { rootMargin: '600px 0px' });
+  document.querySelectorAll('iframe[data-src]').forEach((f) => io.observe(f));
+
+  document.getElementById('treat').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    document.body.dataset.t = b.dataset.v;
+    document.querySelectorAll('#treat button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
+</script>
+</body>
+</html>
