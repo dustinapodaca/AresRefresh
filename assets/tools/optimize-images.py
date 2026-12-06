@@ -48,6 +48,10 @@ PHOTOS = [
     # The Request a Quote hero (owner, 2026-12-05): Denver's Union Station at dusk (Unsplash, Colin Lloyd),
     # a crop of the portrait original (union-station-denver-original.jpg), 3263x1800 from 2400px down, saved at 2400 wide.
     {'key': '/images/services-hero/union-station.webp', 'source': 'assets/images-src/services-hero/union-station-denver.jpg', 'q': 80},
+    # Tried next for the Request a Quote hero (owner, 2026-12-05): Great Sand Dunes and the Sangre de Cristos
+    # (Unsplash, Colin Lloyd), a crop of the portrait original (great-sand-dunes-original.jpg), 3536x2600
+    # from 2150px down (peaks, dunes, and the grass under them), saved at 2400 wide.
+    {'key': '/images/services-hero/great-sand-dunes.webp', 'source': 'assets/images-src/services-hero/great-sand-dunes.jpg', 'q': 80},
     # Two more Services opening options for the owner to compare (2026-10-12, Unsplash: Jakob
     # Rosen, Kevin Bree): /services?photo=skyline|capitol.
     {'key': '/images/services-hero/denver-skyline-dusk.webp', 'source': 'assets/images-src/services-hero/denver-skyline-dusk.jpg', 'q': 80},
