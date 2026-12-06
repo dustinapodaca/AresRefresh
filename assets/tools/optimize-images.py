@@ -45,6 +45,9 @@ PHOTOS = [
     # Services opening (owner, 2026-10-12): downtown Colorado Springs at dusk, Pikes Peak in
     # alpenglow (a stormy-day view of downtown was tried first, kept in images-unused).
     {'key': '/images/services-hero/colorado-springs.webp', 'source': 'assets/images-src/services-hero/colorado-springs-pikes-peak.jpg', 'q': 80},
+    # The Request a Quote hero (owner, 2026-12-05): Denver's Union Station at dusk (Unsplash, Colin Lloyd),
+    # a crop of the portrait original (union-station-denver-original.jpg), 3263x1800 from 2400px down, saved at 2400 wide.
+    {'key': '/images/services-hero/union-station.webp', 'source': 'assets/images-src/services-hero/union-station-denver.jpg', 'q': 80},
     # Two more Services opening options for the owner to compare (2026-10-12, Unsplash: Jakob
     # Rosen, Kevin Bree): /services?photo=skyline|capitol.
     {'key': '/images/services-hero/denver-skyline-dusk.webp', 'source': 'assets/images-src/services-hero/denver-skyline-dusk.jpg', 'q': 80},

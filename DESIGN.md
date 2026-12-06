@@ -1499,18 +1499,20 @@ setup (`src/lib/previewPages.ts`, `VITE_PREVIEW_PAGES`) stays for future test pa
 ### Request a Quote page ("The Intake", 2026-10-05)
 A short form page, so no rail and no scroll effects (owner). Concept and Mobbin board:
 docs/contact-concepts.md.
-- **Opening:** Colorado Springs at dusk with alpenglow on Pikes Peak (`services-hero/colorado-springs.webp`,
-  from `colorado-springs-pikes-peak.jpg`; owner, 2026-12-05, a trial; was the generated Denver towers at blue
-  hour, `nb-s1-towers.webp`, from 2026-10-08, still in the pipeline) as a band under the nav, with
-  "Request a quote." and the lead low on it. It runs up behind the nav like the other heroes (owner,
-  2026-12-05), framed from its top (`50% 0%`) so the lit ridge shows under the nav, with a light top shade
-  (black 50% to none by about a quarter of the way down) and masked into the canvas at its foot. Full width and centered at every size (owner, 2026-12-05;
-  fitting the whole photo at the right was tried the same day and dropped). From 900px the band is
-  taller, 72svh (was 62svh), so the photo shows the mountain and the downtown buildings both, and its foot
-  fades over 26% (was 45%); the left shade behind the copy as before. A real place, so it carries the
-  caption "Colorado Springs, Colorado" top right in full ink: 4.85:1 or better on the brightest sky behind
-  it from 900px; below 900px over a soft shade of its own (7.4:1 or better; without it the caption crossed
-  the lit ridge at 3.7 to 4.1:1). The route preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
+- **Opening:** Denver's Union Station at dusk, its neon sign over 17th Street (`services-hero/union-station.webp`,
+  owner 2026-12-05; Unsplash, Colin Lloyd). The original is portrait (`union-station-denver-original.jpg`), so
+  the pipeline's source is a wide crop of it (3263 by 1800 from 2400px down, saved at 2400 wide): the sign
+  about a third of the way down, the arches, and the street with its headlights at the foot. Tried the same
+  day and replaced: Colorado Springs with alpenglow on Pikes Peak (`colorado-springs.webp`, still in the
+  pipeline); before that the generated Denver towers at blue hour (`nb-s1-towers.webp`, from 2026-10-08).
+  A band under the nav with "Request a quote." and the lead low on it. It runs up behind the nav like the
+  other heroes, full width and centered, framed a little above center (`50% 30%`) so the sign and arches sit
+  above the headline on desktop, with a light top shade (black 50% to none by about a quarter of the way
+  down) and masked into the canvas at its foot. From 900px the band is 72svh (was 62svh; set for the Pikes
+  Peak photo, kept: it holds the station whole) and its foot fades over 26% (was 45%); the left shade behind
+  the copy as before. A real place, so it carries the caption "Union Station, Denver" top right in full ink:
+  4.6:1 or better on the brightest pixel behind it from 900px; below 900px over a soft shade of its own
+  (5:1 or better; without it the caption fell to 4.1:1 on a 360px phone). The route preloads it. On a tablet held upright from 900px (iPad Pro 12.9;
   2026-12-05) the band is at most 36rem tall (the headline sat about 700px down).
 - **Shortened (owner, 2026-11-23: too long to bother with; shorter again 2026-11-27).** In view, in
   this order: What can we help with? (required; was "What needs covering?", owner 2026-11-27: it

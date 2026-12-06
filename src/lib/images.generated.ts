@@ -56,6 +56,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2527,
     "height": 1322
   },
+  "/images/services-hero/union-station.webp": {
+    "src": "/images/opt/services-hero-union-station-1200.5ce7521c.webp",
+    "srcSet": "/images/opt/services-hero-union-station-480.d235e3ff.webp 480w, /images/opt/services-hero-union-station-800.52033f1c.webp 800w, /images/opt/services-hero-union-station-1200.5ce7521c.webp 1200w, /images/opt/services-hero-union-station-1600.960b914c.webp 1600w, /images/opt/services-hero-union-station-2000.4264800a.webp 2000w, /images/opt/services-hero-union-station-2400.f4280eed.webp 2400w",
+    "width": 2400,
+    "height": 1324
+  },
   "/images/services-hero/denver-skyline-dusk.webp": {
     "src": "/images/opt/services-hero-denver-skyline-dusk-1200.0d4a241e.webp",
     "srcSet": "/images/opt/services-hero-denver-skyline-dusk-480.e7925f7a.webp 480w, /images/opt/services-hero-denver-skyline-dusk-800.56623a8b.webp 800w, /images/opt/services-hero-denver-skyline-dusk-1200.0d4a241e.webp 1200w, /images/opt/services-hero-denver-skyline-dusk-1600.2436f95c.webp 1600w, /images/opt/services-hero-denver-skyline-dusk-2000.9bdffb9b.webp 2000w, /images/opt/services-hero-denver-skyline-dusk-2400.dea30466.webp 2400w",

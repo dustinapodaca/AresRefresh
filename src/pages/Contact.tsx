@@ -181,16 +181,17 @@ export default function Contact() {
       <Seo path="/contact" />
 
       <section className="ds-qt-open" aria-labelledby="qt-title">
-        {/* Colorado Springs at dusk, alpenglow on Pikes Peak (owner, 2026-12-05; was the generated
-            Denver towers at blue hour). A real place, so it carries a place caption. */}
+        {/* Denver's Union Station at dusk (owner, 2026-12-05; Colorado Springs and Pikes Peak was tried
+            the same day; before that the generated Denver towers). A real place, so it carries a place
+            caption. */}
         <figure className="ds-qt-hero">
           <img
-            {...responsive('/images/services-hero/colorado-springs.webp')}
-            alt="Pikes Peak at dusk over Colorado Springs"
+            {...responsive('/images/services-hero/union-station.webp')}
+            alt="Denver's Union Station at dusk"
             decoding="sync"
             {...{ fetchpriority: 'high' }}
           />
-          <figcaption className="ds-caption">Colorado Springs, Colorado</figcaption>
+          <figcaption className="ds-caption">Union Station, Denver</figcaption>
         </figure>
         <div className="ds-container ds-qt-open-copy">
           <h1 id="qt-title" className="ds-display-xl">
