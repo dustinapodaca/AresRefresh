@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Share image picks · Ares Security</title>
+<!--
+  Dev server only (http://localhost:5173/share-picks.html); the build bundles index.html alone.
+  The owner's picks from share-image-ideas.html (2026-12-05), as the finished files that
+  scripts/og-images.mjs --picks made, read through routes.json, so it shows exactly what each page shares.
+-->
+<link rel="stylesheet" href="/src/fonts.css" />
+<style>
+  :root {
+    --canvas: #000; --ink: #eef0f2; --muted: #9aa0a8; --faint: #7d838c;
+    --hair: #1d2025; --hair-strong: #2c3037; --rust: #bc6f40;
+    --display: 'Die Grotesk D Ares Display', system-ui, sans-serif;
+    --text: 'Die Grotesk D Ares Text', system-ui, sans-serif;
+    --mono: 'PP Fraktion Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.5 var(--text); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px, 3vw, 32px) 120px; }
+  h1 { font: 600 clamp(40px, 5vw, 64px)/0.98 var(--display); letter-spacing: -0.04em; margin: 0 0 16px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 64ch; margin: 0 0 32px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: end; padding: 20px 0; border-top: 1px solid var(--hair-strong); border-bottom: 1px solid var(--hair); position: sticky; top: 0; background: var(--canvas); z-index: 5; }
+  .group { display: flex; flex-direction: column; gap: 8px; }
+  .group > span { font-size: 13px; color: var(--faint); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button, .seg a { font: 500 14px/40px var(--text); color: var(--muted); background: none; border: 1px solid var(--hair-strong); border-radius: 2px; padding: 0 14px; height: 40px; cursor: pointer; text-decoration: none; }
+  .seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .seg a:hover { color: var(--ink); }
+
+  section { margin-top: 72px; }
+  section h2 { font: 600 28px/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 6px; }
+  section h2 + p { color: var(--faint); font-size: 14px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 40px 32px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin-bottom: 10px; font-size: 14px; }
+  .meta .id { font-family: var(--mono); font-size: 15.75px; color: var(--rust); flex: none; }
+  .meta b { font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta a { flex-basis: 100%; font-family: var(--mono); font-size: 14.625px; color: var(--faint); text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 4px; }
+  .alt { margin-top: 10px; font-size: 13px; color: var(--faint); }
+
+  .raw img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--hair); background: #0d0e11; }
+  .li { background: #fff; border-radius: 8px; overflow: hidden; color: #000; font-family: -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; }
+  .li .post { padding: 12px 16px 10px; display: flex; gap: 8px; align-items: center; }
+  .li .av { width: 32px; height: 32px; border-radius: 50%; background: #d9dce0; flex: none; }
+  .li .who b { display: block; font-size: 14px; font-weight: 600; }
+  .li .who span { font-size: 12px; color: rgba(0,0,0,.6); }
+  .li img { display: block; width: 100%; aspect-ratio: 1200 / 627; object-fit: cover; }
+  .li .strip { background: #eef3f8; padding: 8px 12px 10px; }
+  .li .t { font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .li .d { font-size: 12px; color: rgba(0,0,0,.6); margin-top: 2px; }
+  .sms { background: #f2f2f7; border-radius: 12px; padding: 20px 16px; display: flex; justify-content: flex-end; font-family: -apple-system, system-ui, sans-serif; }
+  .sms .bubble { width: 78%; border-radius: 18px; overflow: hidden; background: #e9e9eb; }
+  .sms img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+  .sms .cap { padding: 8px 12px 10px; }
+  .sms .t { font-size: 14px; font-weight: 600; color: #000; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sms .d { font-size: 12px; color: #8a8a8e; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Your share image picks</h1>
+  <p class="lead" id="lead"></p>
+  <div class="bar">
+    <div class="group"><span>Show as</span>
+      <div class="seg" data-key="view">
+        <button data-v="raw" aria-pressed="true">Image only</button>
+        <button data-v="linkedin" aria-pressed="false">LinkedIn post</button>
+        <button data-v="sms" aria-pressed="false">Text message</button>
+      </div>
+    </div>
+    <div class="group"><span>See also</span>
+      <div class="seg"><a href="/share-image-ideas.html">All the ideas</a><a href="/share-previews.html">Every page's preview</a></div>
+    </div>
+  </div>
+  <div id="out"></div>
+</div>
+
+<script type="module">
+  import data from '/src/seo/routes.json';
+
+  const HOST = new URL(data.host).host;
+  const bust = `?v=${Date.now()}`;
+  const P = (n) => `P${n}`;
+  const GROUPS = [
+    ['Main pages', 'Logo on glass, except Insights, which is its own opening.', [
+      ['/', 'P1c'], ['/about', 'P2a'], ['/services', 'P3a'], ['/capability-statement', 'P4b'], ['/careers', 'P5a'],
+      ['/contact', 'P6, the new dunes'], ['/teaming', 'P7b'], ['/locations', 'P8, as P1b'], ['/insights', 'P9a'],
+    ]],
+    ['Industries', 'Logo in the corner. Commercial & Retail uses the Services page’s commercial photo.', [
+      ['/industries/government-defense', 'P10a'], ['/industries/commercial-property', 'P11, the Services photo'], ['/industries/critical-infrastructure', 'P12a'],
+      ['/industries/institutional-community', 'P13a'], ['/industries/construction-industrial', 'P14a'], ['/industries/airport-transportation', 'P15a'],
+    ]],
+    ['Service areas', 'Title cards: each city page’s headline and map.', [
+      'colorado-springs', 'denver', 'fort-collins', 'pueblo', 'grand-junction', 'glenwood-springs', 'montrose', 'durango', 'alamosa', 'trinidad',
+    ].map((c, i) => [`/locations/${c}`, P(16 + i)])],
+    ['Jobs by city', 'Logo on glass.', [['/careers/colorado-springs', 'P26a'], ['/careers/denver', 'P27a'], ['/careers/pueblo', 'P28b']]],
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const card = {
+    raw: (p) => `<div class="raw"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"></div>`,
+    linkedin: (p) => `<div class="li"><div class="post"><span class="av"></span><span class="who"><b>Ares Security</b><span>Just now</span></span></div><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="strip"><div class="t">${esc(p.title)}</div><div class="d">${HOST}</div></div></div>`,
+    sms: (p) => `<div class="sms"><div class="bubble"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="cap"><div class="t">${esc(p.title)}</div><div class="d">${HOST}</div></div></div></div>`,
+  };
+  const state = { view: 'raw' };
+  const total = GROUPS.reduce((n, g) => n + g[2].length, 0);
+  document.getElementById('lead').textContent = `${total} pages, each with the image you picked. The rest (the six services and the Insights articles already have their own; the policies and other small pages) keep the site image, the logo on glass over towers.`;
+
+  function render() {
+    document.getElementById('out').innerHTML = GROUPS.map(([name, note, list]) => {
+      const items = list.map(([path, id]) => {
+        const m = data.routes[path];
+        if (!m) return '';
+        const p = { title: m.title, img: (m.ogImage || data.ogImage) + bust, alt: m.ogImage ? m.ogImageAlt : `${data.ogImageAlt} (no image of its own yet)` };
+        return `<div><div class="meta"><span class="id">${esc(id)}</span><b>${esc(m.title.replace(/ \| Ares( Security)?$/, ''))}</b><a href="${path}" target="_blank" rel="noopener">${path}</a></div>${card[state.view](p)}<div class="alt">Alt: ${esc(p.alt)}</div></div>`;
+      }).join('');
+      return `<section><h2>${name}</h2><p>${esc(note)}</p><div class="grid">${items}</div></section>`;
+    }).join('');
+  }
+  document.querySelectorAll('.seg[data-key]').forEach((seg) => seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    state[seg.dataset.key] = b.dataset.v;
+    seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  render();
+</script>
+</body>
+</html>

@@ -46,7 +46,9 @@ text strip were tried the same day and dropped): `public/images/og/ares-security
 1200x630, the owner's LinkedIn banner (`assets/images-src/og/ares-linkedin-banner.png`)
 cropped by `node assets/tools/make-og-card.mjs`. Set as `ogImage` in `src/seo/routes.json`
 and as the LocalBusiness `image` in `index.html`. It stays a plain JPEG outside the pipeline
-on purpose; keep its name. Apps cache a link's preview when it is first shared, so a new card
+on purpose; keep its name. Pages with their own image (owner, 2026-12-05) are made by
+`node scripts/og-images.mjs` (dev server running; `--picks` for the main, industry, city, and job pages
+only), which writes `ogImage` and `ogImageAlt` into routes.json; see them all at `/share-picks.html`. Apps cache a link's preview when it is first shared, so a new card
 can take a while to show on old links, and it only shows once this build is live on
 aressecurity.co (the tags name that domain).
 

@@ -5,36 +5,50 @@
   "routes": {
     "/": {
       "title": "Colorado Security Guard Services | Ares Security",
-      "description": "Armed and unarmed security officers, access control, and restricted-area escorts across Colorado. Minority woman-owned, WOSB and WBENC certified."
+      "description": "Armed and unarmed security officers, access control, and restricted-area escorts across Colorado. Minority woman-owned, WOSB and WBENC certified.",
+      "ogImage": "/images/og/pages/home.jpg",
+      "ogImageAlt": "Ares Security logo on glass over rust contour lines"
     },
     "/about": {
       "title": "About Ares Security | Minority Woman-Owned Since 2021",
       "description": "Ares Security is a minority woman-owned security firm founded in Colorado Springs in 2021: why we started, and the standard every officer meets.",
-      "preloadImage": "/images/about-hero.jpg"
+      "preloadImage": "/images/about-hero.jpg",
+      "ogImage": "/images/og/pages/about.jpg",
+      "ogImageAlt": "Ares Security logo on glass over Pikes Peak and Garden of the Gods"
     },
     "/services": {
       "title": "Armed & Unarmed Security Services in Colorado | Ares",
       "description": "Armed and unarmed officers, access control, restricted-area escort, and relief coverage for federal, commercial, and industrial sites across Colorado.",
-      "preloadImage": "/images/hero6.jpg"
+      "preloadImage": "/images/hero6.jpg",
+      "ogImage": "/images/og/pages/services.jpg",
+      "ogImageAlt": "Ares Security logo on glass over copper-glass towers"
     },
     "/capability-statement": {
       "title": "Capability Statement | GSA MAS, WOSB, WBENC | Ares Security",
       "description": "Ares Security LLC capability statement: GSA MAS 47QSMS25D009Q, NAICS 561612, UEI XQXDN6E33SF4, CAGE 9KL18, WOSB and WBENC certified. Download the PDF.",
-      "preloadImage": "/images/services-hero/denver-sunset.webp"
+      "preloadImage": "/images/services-hero/denver-sunset.webp",
+      "ogImage": "/images/og/pages/capability-statement.jpg",
+      "ogImageAlt": "Ares Security logo on glass over downtown Denver at sunset"
     },
     "/careers": {
       "title": "Security Officer Jobs in Colorado | Ares Security",
       "description": "Armed and unarmed security officer jobs across Colorado. Training for your city license, posted schedules, and veteran supervisors.",
-      "preloadImage": "/images/careers-hero.jpg"
+      "preloadImage": "/images/careers-hero.jpg",
+      "ogImage": "/images/og/pages/careers.jpg",
+      "ogImageAlt": "Ares Security logo on glass over the Cadet Chapel"
     },
     "/contact": {
       "title": "Request a Security Quote in Colorado | Ares Security",
       "description": "Request a security quote anywhere in Colorado. Send the site, the shift pattern, and a start date, and leadership will reply.",
-      "preloadImage": "/images/services-hero/great-sand-dunes-wide.webp"
+      "preloadImage": "/images/services-hero/great-sand-dunes-wide.webp",
+      "ogImage": "/images/og/pages/contact.jpg",
+      "ogImageAlt": "Ares Security logo on glass over Great Sand Dunes"
     },
     "/teaming": {
       "title": "Teaming & Subcontracting in Colorado | Ares Security",
-      "description": "Minority woman-owned security subcontractor for primes, guard companies, and builders: restricted-area escorts, access control, and relief coverage."
+      "description": "Minority woman-owned security subcontractor for primes, guard companies, and builders: restricted-area escorts, access control, and relief coverage.",
+      "ogImage": "/images/og/pages/teaming.jpg",
+      "ogImageAlt": "Ares Security logo on glass over a Space Force base from the air"
     },
     "/locations": {
       "title": "Service Areas Across Colorado | Ares Security",
@@ -51,7 +65,9 @@
         "Durango",
         "Alamosa",
         "Trinidad"
-      ]
+      ],
+      "ogImage": "/images/og/pages/locations.jpg",
+      "ogImageAlt": "Ares Security logo on glass over Colorado Springs and Pikes Peak"
     },
     "/locations/colorado-springs": {
       "title": "Security Guards in Colorado Springs, CO | Ares Security",
@@ -65,7 +81,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Colorado Springs"
-      ]
+      ],
+      "ogImage": "/images/og/locations/colorado-springs.jpg",
+      "ogImageAlt": "Security guards in Colorado Springs, with a map"
     },
     "/locations/denver": {
       "title": "Security Guard Services in Denver, CO | Ares Security",
@@ -79,7 +97,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Denver"
-      ]
+      ],
+      "ogImage": "/images/og/locations/denver.jpg",
+      "ogImageAlt": "Security guards in Denver, with a map"
     },
     "/locations/pueblo": {
       "title": "Security Guard Services in Pueblo, CO | Ares Security",
@@ -93,7 +113,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Pueblo"
-      ]
+      ],
+      "ogImage": "/images/og/locations/pueblo.jpg",
+      "ogImageAlt": "Security guards in Pueblo, with a map"
     },
     "/locations/grand-junction": {
       "title": "Security Guards in Grand Junction, CO | Ares Security",
@@ -107,7 +129,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Grand Junction"
-      ]
+      ],
+      "ogImage": "/images/og/locations/grand-junction.jpg",
+      "ogImageAlt": "Security guards in Grand Junction, with a map"
     },
     "/locations/glenwood-springs": {
       "title": "Security Guards in Glenwood Springs, CO | Ares Security",
@@ -121,7 +145,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Glenwood Springs"
-      ]
+      ],
+      "ogImage": "/images/og/locations/glenwood-springs.jpg",
+      "ogImageAlt": "Security guards in Glenwood Springs, with a map"
     },
     "/locations/montrose": {
       "title": "Security Guards in Montrose, CO | Ares Security",
@@ -135,7 +161,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Montrose"
-      ]
+      ],
+      "ogImage": "/images/og/locations/montrose.jpg",
+      "ogImageAlt": "Security guards in Montrose, with a map"
     },
     "/locations/durango": {
       "title": "Security Guards in Durango, CO | Ares Security",
@@ -149,7 +177,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Durango"
-      ]
+      ],
+      "ogImage": "/images/og/locations/durango.jpg",
+      "ogImageAlt": "Security guards in Durango, with a map"
     },
     "/locations/alamosa": {
       "title": "Security Guards in Alamosa, CO | Ares Security",
@@ -163,7 +193,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Alamosa"
-      ]
+      ],
+      "ogImage": "/images/og/locations/alamosa.jpg",
+      "ogImageAlt": "Security guards in Alamosa, with a map"
     },
     "/locations/fort-collins": {
       "title": "Security Guards in Fort Collins, CO | Ares Security",
@@ -177,7 +209,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Fort Collins"
-      ]
+      ],
+      "ogImage": "/images/og/locations/fort-collins.jpg",
+      "ogImageAlt": "Security guards in Fort Collins, with a map"
     },
     "/locations/trinidad": {
       "title": "Security Guards in Trinidad, CO | Ares Security",
@@ -191,7 +225,9 @@
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Trinidad"
-      ]
+      ],
+      "ogImage": "/images/og/locations/trinidad.jpg",
+      "ogImageAlt": "Security guards in Trinidad, with a map"
     },
     "/privacy": {
       "title": "Privacy Policy | Ares Security",
@@ -377,7 +413,9 @@
         "Alamosa",
         "Trinidad"
       ],
-      "preloadImage": "/images/market/government-military.webp"
+      "preloadImage": "/images/market/government-military.webp",
+      "ogImage": "/images/og/industries/government-defense.jpg",
+      "ogImageAlt": "Radomes behind a fence on a Space Force base"
     },
     "/industries/commercial-property": {
       "title": "Commercial & Retail Security in Colorado | Ares Security",
@@ -401,7 +439,9 @@
         "Alamosa",
         "Trinidad"
       ],
-      "preloadImage": "/images/market/commercial-property.webp"
+      "preloadImage": "/images/market/commercial-property.webp",
+      "ogImage": "/images/og/industries/commercial-property.jpg",
+      "ogImageAlt": "Shoppers passing a retail storefront"
     },
     "/industries/critical-infrastructure": {
       "title": "Critical Site Security in Colorado | Ares Security",
@@ -425,7 +465,9 @@
         "Alamosa",
         "Trinidad"
       ],
-      "preloadImage": "/images/market/data-centers.webp"
+      "preloadImage": "/images/market/data-centers.webp",
+      "ogImage": "/images/og/industries/critical-infrastructure.jpg",
+      "ogImageAlt": "A data center in view of the Rockies"
     },
     "/industries/institutional-community": {
       "title": "School, Clinic & Apartment Security in CO | Ares Security",
@@ -449,7 +491,9 @@
         "Alamosa",
         "Trinidad"
       ],
-      "preloadImage": "/images/market/institutional-community.webp"
+      "preloadImage": "/images/market/institutional-community.webp",
+      "ogImage": "/images/og/industries/institutional-community.jpg",
+      "ogImageAlt": "Apartment buildings at blue hour"
     },
     "/industries/construction-industrial": {
       "title": "Construction Site Security in Colorado | Ares Security",
@@ -473,7 +517,9 @@
         "Alamosa",
         "Trinidad"
       ],
-      "preloadImage": "/images/market/construction-industrial.webp"
+      "preloadImage": "/images/market/construction-industrial.webp",
+      "ogImage": "/images/og/industries/construction-industrial.jpg",
+      "ogImageAlt": "A steel-frame build in downtown Colorado Springs"
     },
     "/industries/airport-transportation": {
       "title": "Airport & Transit Security in Colorado | Ares Security",
@@ -497,11 +543,15 @@
         "Alamosa",
         "Trinidad"
       ],
-      "preloadImage": "/images/market/airport-transportation.webp"
+      "preloadImage": "/images/market/airport-transportation.webp",
+      "ogImage": "/images/og/industries/airport-transportation.jpg",
+      "ogImageAlt": "Denver International at sunset, a jet climbing out"
     },
     "/insights": {
       "title": "Insights: Buying Security in Colorado | Ares Security",
-      "description": "Plain answers for people buying security in Colorado: choosing coverage, contracting through GSA, city licensing, and what to expect on post."
+      "description": "Plain answers for people buying security in Colorado: choosing coverage, contracting through GSA, city licensing, and what to expect on post.",
+      "ogImage": "/images/og/pages/insights.jpg",
+      "ogImageAlt": "The Insights page: its headline and topics"
     },
     "/insights/switching-security-companies": {
       "title": "Switching Security Companies: The First 30 Days | Ares",
@@ -655,7 +705,9 @@
           "name": "Careers",
           "path": "/careers"
         }
-      ]
+      ],
+      "ogImage": "/images/og/careers/colorado-springs.jpg",
+      "ogImageAlt": "Ares Security logo on glass over the Cadet Chapel"
     },
     "/careers/denver": {
       "title": "Security Jobs in Denver, CO | Ares Security",
@@ -665,7 +717,9 @@
           "name": "Careers",
           "path": "/careers"
         }
-      ]
+      ],
+      "ogImage": "/images/og/careers/denver.jpg",
+      "ogImageAlt": "Ares Security logo on glass over Denver from the foothills"
     },
     "/careers/pueblo": {
       "title": "Security Jobs in Pueblo, CO | Ares Security",
@@ -675,7 +729,9 @@
           "name": "Careers",
           "path": "/careers"
         }
-      ]
+      ],
+      "ogImage": "/images/og/careers/pueblo.jpg",
+      "ogImageAlt": "Ares Security logo on glass over an Ares officer at the range"
     },
     "/404": {
       "title": "Page Not Found | Ares Security",
