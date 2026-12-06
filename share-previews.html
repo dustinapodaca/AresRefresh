@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Share previews · Ares Security</title>
+<!--
+  Dev server only (http://localhost:5173/share-previews.html). The build bundles index.html alone,
+  so this page never ships. It reads src/seo/routes.json, the same data <Seo> uses for og:image,
+  og:title, and og:description, so it always shows what each page will share.
+-->
+<link rel="stylesheet" href="/src/fonts.css" />
+<style>
+  :root {
+    --canvas: #000; --ink: #eef0f2; --muted: #9aa0a8; --faint: #7d838c;
+    --hair: #1d2025; --hair-strong: #2c3037; --rust: #bc6f40;
+    --display: 'Die Grotesk D Ares Display', system-ui, sans-serif;
+    --text: 'Die Grotesk D Ares Text', system-ui, sans-serif;
+    --mono: 'PP Fraktion Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.5 var(--text); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px, 3vw, 32px) 120px; }
+  h1 { font: 600 clamp(40px, 5vw, 64px)/0.98 var(--display); letter-spacing: -0.04em; margin: 0 0 16px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 60ch; margin: 0 0 32px; }
+  .lead b { color: var(--ink); font-weight: 500; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums slashed-zero; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: end; padding: 20px 0; border-top: 1px solid var(--hair-strong); border-bottom: 1px solid var(--hair); position: sticky; top: 0; background: var(--canvas); z-index: 5; }
+  .group { display: flex; flex-direction: column; gap: 8px; }
+  .group > span { font-size: 13px; color: var(--faint); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { font: 500 14px/1 var(--text); color: var(--muted); background: none; border: 1px solid var(--hair-strong); border-radius: 2px; padding: 0 14px; height: 40px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .seg button:active { transform: scale(0.98); }
+
+  section { margin-top: 72px; }
+  section h2 { font: 600 28px/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 6px; }
+  section h2 + p { color: var(--faint); font-size: 14px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 40px 32px; }
+  .item[hidden] { display: none; }
+
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 14px; }
+  .meta a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hair-strong); text-underline-offset: 4px; font-family: var(--mono); font-size: 14.625px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta a:hover { text-decoration-color: var(--ink); }
+  .tag { flex: none; font-size: 13px; color: var(--faint); }
+  .tag.own { color: var(--rust); }
+  .alt { margin-top: 10px; font-size: 13px; color: var(--faint); }
+  .alt b { color: var(--muted); font-weight: 500; }
+
+  /* Image only */
+  .raw img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--hair); background: #0d0e11; }
+
+  /* A LinkedIn-style link post: the image edge to edge, then title and domain on a grey strip. */
+  .li { background: #fff; border-radius: 8px; overflow: hidden; color: #000; font-family: -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; }
+  .li .post { padding: 12px 16px 10px; font-size: 14px; color: rgba(0,0,0,.9); display: flex; gap: 8px; align-items: center; }
+  .li .av { width: 32px; height: 32px; border-radius: 50%; background: #d9dce0; flex: none; }
+  .li .who b { display: block; font-size: 14px; font-weight: 600; }
+  .li .who span { font-size: 12px; color: rgba(0,0,0,.6); }
+  .li img { display: block; width: 100%; aspect-ratio: 1200 / 627; object-fit: cover; }
+  .li .strip { background: #eef3f8; padding: 8px 12px 10px; }
+  .li .t { font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .li .d { font-size: 12px; color: rgba(0,0,0,.6); margin-top: 2px; }
+
+  /* A text-message link bubble: rounded, the image on top, title and domain under it. */
+  .sms { background: #f2f2f7; border-radius: 12px; padding: 20px 16px; display: flex; justify-content: flex-end; font-family: -apple-system, system-ui, sans-serif; }
+  .sms .bubble { width: 78%; border-radius: 18px; overflow: hidden; background: #e9e9eb; }
+  .sms img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+  .sms .cap { padding: 8px 12px 10px; }
+  .sms .t { font-size: 14px; font-weight: 600; color: #000; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sms .d { font-size: 12px; color: #8a8a8e; margin-top: 2px; }
+
+  .empty { color: var(--faint); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Share previews</h1>
+  <p class="lead" id="lead"></p>
+  <div class="bar">
+    <div class="group"><span>Show as</span>
+      <div class="seg" data-key="view">
+        <button data-v="linkedin" aria-pressed="true">LinkedIn post</button>
+        <button data-v="sms" aria-pressed="false">Text message</button>
+        <button data-v="raw" aria-pressed="false">Image only</button>
+      </div>
+    </div>
+    <div class="group"><span>Pages</span>
+      <div class="seg" data-key="filter">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="own" aria-pressed="false">Own image</button>
+        <button data-v="site" aria-pressed="false">Site image</button>
+      </div>
+    </div>
+  </div>
+  <div id="out"></div>
+</div>
+
+<script type="module">
+  import data from '/src/seo/routes.json';
+
+  const HOST = new URL(data.host).host;
+  const bust = `?v=${Date.now()}`; // so a re-run of og-images.mjs shows without a hard reload
+  const pages = Object.entries(data.routes)
+    .filter(([, m]) => !m.noindex && !m.preview)
+    .map(([path, m]) => ({
+      path,
+      title: m.title,
+      own: Boolean(m.ogImage),
+      img: (m.ogImage || data.ogImage) + bust,
+      alt: m.ogImage ? (m.ogImageAlt || data.ogImageAlt) : data.ogImageAlt,
+    }));
+
+  const GROUPS = [
+    ['Main pages', (p) => !/^\/(services|industries|locations|insights|careers)\//.test(p) && !['/privacy', '/terms', '/accessibility'].includes(p)],
+    ['Services', (p) => p.startsWith('/services/')],
+    ['Industries', (p) => p.startsWith('/industries/')],
+    ['Insights articles', (p) => p.startsWith('/insights/')],
+    ['Service areas', (p) => p.startsWith('/locations/')],
+    ['Jobs by city', (p) => p.startsWith('/careers/')],
+    ['Policies', (p) => ['/privacy', '/terms', '/accessibility'].includes(p)],
+  ];
+
+  const own = pages.filter((p) => p.own).length;
+  document.getElementById('lead').innerHTML =
+    `What each page shows when its link is pasted into LinkedIn or a text. <b>${own} of ${pages.length}</b> pages have their own image; the other ${pages.length - own} share the site image. The cards are mockups: each app crops and sets the title a little differently.`;
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  const card = {
+    raw: (p) => `<div class="raw"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"></div>`,
+    linkedin: (p) => `<div class="li"><div class="post"><span class="av"></span><span class="who"><b>Ares Security</b><span>Just now</span></span></div><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="strip"><div class="t">${esc(p.title)}</div><div class="d">${HOST}</div></div></div>`,
+    sms: (p) => `<div class="sms"><div class="bubble"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><div class="cap"><div class="t">${esc(p.title)}</div><div class="d">${HOST}</div></div></div></div>`,
+  };
+
+  const state = { view: 'linkedin', filter: 'all' };
+
+  function render() {
+    const out = document.getElementById('out');
+    out.innerHTML = GROUPS.map(([name, test]) => {
+      const list = pages.filter((p) => test(p.path));
+      if (!list.length) return '';
+      const n = list.filter((p) => p.own).length;
+      const items = list.map((p) => {
+        const hide = (state.filter === 'own' && !p.own) || (state.filter === 'site' && p.own);
+        return `<div class="item"${hide ? ' hidden' : ''}>
+          <div class="meta"><a href="${p.path}" target="_blank" rel="noopener">${p.path}</a><span class="tag${p.own ? ' own' : ''}">${p.own ? 'Own image' : 'Site image'}</span></div>
+          ${card[state.view](p)}
+          <div class="alt"><b>Alt:</b> ${esc(p.alt)}</div>
+        </div>`;
+      }).join('');
+      const shown = list.filter((p) => !((state.filter === 'own' && !p.own) || (state.filter === 'site' && p.own))).length;
+      return `<section><h2>${name}</h2><p class="mono">${list.length} pages · ${n} own image${n === 1 ? '' : 's'}</p>${shown ? `<div class="grid">${items}</div>` : '<p class="empty">None in this filter.</p>'}</section>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.seg').forEach((seg) => {
+    seg.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      state[seg.dataset.key] = b.dataset.v;
+      seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
