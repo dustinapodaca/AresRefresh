@@ -63,6 +63,9 @@ PHOTOS = [
     # Tried next for the Request a Quote hero (owner, 2026-12-05): Union Station in falling snow (Unsplash, Colin
     # Lloyd), a crop of the portrait original (union-station-snow-original.jpg), 3715x3950 from 300px down, saved at 2400 wide; q 76 for the falling snow (noisy).
     {'key': '/images/services-hero/union-station-snow.webp', 'source': 'assets/images-src/services-hero/union-station-snow.jpg', 'q': 76},
+    # Tried next for the Request a Quote hero (owner, 2026-12-05): Union Station at dusk down 17th Street from Blake
+    # (Unsplash, Josh Hild), the top half of the original (union-station-17th-original.jpg), 4240x1560, saved at 2400 wide.
+    {'key': '/images/services-hero/union-station-17th.webp', 'source': 'assets/images-src/services-hero/union-station-17th.jpg', 'q': 80},
     # Two more Services opening options for the owner to compare (2026-10-12, Unsplash: Jakob
     # Rosen, Kevin Bree): /services?photo=skyline|capitol.
     {'key': '/images/services-hero/denver-skyline-dusk.webp', 'source': 'assets/images-src/services-hero/denver-skyline-dusk.jpg', 'q': 80},
