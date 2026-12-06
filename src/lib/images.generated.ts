@@ -75,10 +75,10 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 1687
   },
   "/images/services-hero/great-sand-dunes-wide.webp": {
-    "src": "/images/opt/services-hero-great-sand-dunes-wide-1200.48d08fd8.webp",
-    "srcSet": "/images/opt/services-hero-great-sand-dunes-wide-480.0d9644fc.webp 480w, /images/opt/services-hero-great-sand-dunes-wide-800.39760aac.webp 800w, /images/opt/services-hero-great-sand-dunes-wide-1200.48d08fd8.webp 1200w, /images/opt/services-hero-great-sand-dunes-wide-1600.7c1ed77c.webp 1600w, /images/opt/services-hero-great-sand-dunes-wide-2000.48704c0d.webp 2000w, /images/opt/services-hero-great-sand-dunes-wide-2400.b7628ce4.webp 2400w",
+    "src": "/images/opt/services-hero-great-sand-dunes-wide-1200.4fda1f03.webp",
+    "srcSet": "/images/opt/services-hero-great-sand-dunes-wide-480.7d1199bb.webp 480w, /images/opt/services-hero-great-sand-dunes-wide-800.ecd377fa.webp 800w, /images/opt/services-hero-great-sand-dunes-wide-1200.4fda1f03.webp 1200w, /images/opt/services-hero-great-sand-dunes-wide-1600.abf4484d.webp 1600w, /images/opt/services-hero-great-sand-dunes-wide-2000.a1c467c1.webp 2000w, /images/opt/services-hero-great-sand-dunes-wide-2400.b5049e93.webp 2400w",
     "width": 2400,
-    "height": 1597
+    "height": 1566
   },
   "/images/services-hero/union-station-snow.webp": {
     "src": "/images/opt/services-hero-union-station-snow-1200.5c4da84a.webp",

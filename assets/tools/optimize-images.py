@@ -57,7 +57,8 @@ PHOTOS = [
     # saved at 2400 wide.
     {'key': '/images/services-hero/union-station-day.webp', 'source': 'assets/images-src/services-hero/union-station-day.jpg', 'q': 80},
     # Tried next for the Request a Quote hero (owner, 2026-12-05): Great Sand Dunes under the Sangre de Cristos,
-    # wide (Unsplash, Colin Lloyd); the whole frame of the original (great-sand-dunes-wide-original.jpg) at 2400 wide.
+    # wide (Unsplash, Colin Lloyd); zoomed in a little (owner, 2026-12-05): a 4750x3100 crop of the original
+    # (great-sand-dunes-wide-original.jpg) from 355px in and 300px down, less sky and prairie, saved at 2400 wide.
     {'key': '/images/services-hero/great-sand-dunes-wide.webp', 'source': 'assets/images-src/services-hero/great-sand-dunes-wide.jpg', 'q': 80},
     # Tried next for the Request a Quote hero (owner, 2026-12-05): Union Station in falling snow (Unsplash, Colin
     # Lloyd), a crop of the portrait original (union-station-snow-original.jpg), 3715x3950 from 300px down, saved at 2400 wide; q 76 for the falling snow (noisy).
