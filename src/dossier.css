@@ -2234,7 +2234,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
    A short form page: no rail, no scroll effects.
    ============================================================ */
 
-/* ---------- Opening: Great Sand Dunes, the headline low on it ---------- */
+/* ---------- Opening: Union Station, the headline low on it ---------- */
 .ds-qt-open { position: relative; isolation: isolate; }
 .ds-qt-hero {
   position: relative;
@@ -2246,11 +2246,12 @@ html[data-cards='glass'] .ds-ab-cred-card {
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%);
   mask-image: linear-gradient(to top, transparent 0%, #000 45%);
 }
-/* Great Sand Dunes under the Sangre de Cristos (owner, 2026-12-05; Pikes Peak and Union Station were tried
-   the same day). It runs up behind the nav like the other heroes, framed at 50% 35% so the snowfields sit
-   under the nav and the dune crests above the headline; the caption has no shade of its own (owner,
-   2026-12-05): like the Capability Statement's, it reads on even bands across the photo, a darker top
-   band (a step deeper than Capability's, for the snow) and a light edge at the right. */
+/* Union Station in late-afternoon light down 17th Street (owner, 2026-12-05; Pikes Peak, Union Station at
+   dusk, and Great Sand Dunes were tried the same day, the dunes kept in tag quote-hero-dunes-option). It runs
+   up behind the nav like the other heroes, framed at 50% 35% so the sign and clock sit under the nav and
+   the arches above the headline. The caption has no shade of its own (owner, 2026-12-05): like the
+   Capability Statement's, it reads on even bands across the photo, a darker top band (a step deeper than
+   Capability's; set for the dunes' snow, kept for the lit windows here) and a light edge at the right. */
 .ds-qt-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: saturate(0.9) brightness(0.8); }
 .ds-qt-hero::after {
   content: ''; position: absolute; inset: 0;
@@ -2269,7 +2270,7 @@ html[data-cards='glass'] .ds-ab-cred-card {
   .ds-qt-open { display: flex; flex-direction: column; justify-content: flex-end; min-height: 72svh; }
   .ds-qt-hero { position: absolute; inset: 0; height: auto; -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 26%); mask-image: linear-gradient(to top, transparent 0%, #000 26%); }
   /* No patch behind the caption (owner, 2026-12-05): even bands across the photo as on the Capability
-     Statement's hero, its top band a step deeper for the snow, and a light edge at the right. */
+     Statement's hero, its top band a step deeper for the bright sky and windows, and a light edge at the right. */
   .ds-qt-hero::after {
     background:
       linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.55) 14%, rgb(0 0 0 / 0) 30%),

@@ -52,6 +52,10 @@ PHOTOS = [
     # (Unsplash, Colin Lloyd), a crop of the portrait original (great-sand-dunes-original.jpg), 3536x2600
     # from 2150px down (peaks, dunes, and the grass under them), saved at 2400 wide.
     {'key': '/images/services-hero/great-sand-dunes.webp', 'source': 'assets/images-src/services-hero/great-sand-dunes.jpg', 'q': 80},
+    # Tried next for the Request a Quote hero (owner, 2026-12-05): Union Station in late-afternoon light down
+    # 17th Street, a crop of the owner's original (union-station-day-original.jpg), 5378x3780 from 1900px down,
+    # saved at 2400 wide.
+    {'key': '/images/services-hero/union-station-day.webp', 'source': 'assets/images-src/services-hero/union-station-day.jpg', 'q': 80},
     # Two more Services opening options for the owner to compare (2026-10-12, Unsplash: Jakob
     # Rosen, Kevin Bree): /services?photo=skyline|capitol.
     {'key': '/images/services-hero/denver-skyline-dusk.webp', 'source': 'assets/images-src/services-hero/denver-skyline-dusk.jpg', 'q': 80},
