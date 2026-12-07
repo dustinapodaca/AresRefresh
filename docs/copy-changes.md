@@ -1730,3 +1730,21 @@ article), but it never named escort or access control.
   office requirement; what it requires is licensing; other City rules outside the chapter can still
   apply, so confirm with the City. Source added: the chapter on Municode.
 - Updated December 4, 2026. Title, description, and llms.txt unchanged.
+
+## 2026-12-07: data center article, fact check before release
+
+The Cowork patch (thirteenth article, `data-center-security-officers`) was checked against its cited
+sources before release. Corrections:
+
+| Was | Now | Why |
+|---|---|---|
+| Google says "a guard must be present when a shipment is received or sent." | Google says "guard presence is required when a shipment is received or sent." | F: the quote was a paraphrase; Google's post reads "guard presence is required" |
+| NetSPI's finding was that no one broke a written rule: the site had no procedure for confirming a vendor visit. | NetSPI's finding was that the site's procedures for scheduling and confirming vendor visits were poorly defined. | F: NetSPI says "poorly defined", not absent |
+| Microsoft has two of its datacenter operations staff accompany media until it is destroyed, in line with NIST SP 800-88. | Two staff supervise media moved out of the secured space, and authorized staff accompany it until it is destroyed, using methods consistent with NIST SP 800-88. | F: "two" applies to transport out of the secured space (Microsoft Learn, Datacenter asset management, now cited) |
+| Equinix bars firearms for visitors. | Equinix bars firearms from its sites. | F: the ban covers everyone entering an IBX |
+| (none) | Sources: Microsoft Learn, Datacenter asset management; Newsweek on Aurora's partial moratorium | Support for the media and Aurora lines (CPR and Axios refuse automated fetches) |
+
+Not changed, owner to know: "most of Colorado's data centers are in metro Denver, with a smaller group in
+Colorado Springs" is not stated in the cited sources; the QTS building count was confirmed only from
+search-result quotes of the CPR article (403 to fetchers). New offer in the Ares section: "Send us your
+current post orders and we will mark them up against the evidence map above before anything is signed."
