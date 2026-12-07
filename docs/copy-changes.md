@@ -1755,3 +1755,6 @@ Owner, 2026-12-07:
   anything is signed, so the records your auditor samples are part of the plan from the first shift."
 - QTS kept: the owner read the CPR article ("One of three massive data centers is already complete," "a
   second appears nearly finished," "at least 160 megawatts").
+- Reworded (no source counts Colorado's data centers): "most of Colorado's data centers are in metro
+  Denver, with a smaller group in Colorado Springs" is now "Colorado's largest data center campuses are
+  in metro Denver, and Colorado Springs has a smaller group of its own" (QTS and CoreSite, both cited).
