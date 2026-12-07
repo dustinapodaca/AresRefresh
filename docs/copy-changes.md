@@ -1748,3 +1748,10 @@ Not changed, owner to know: "most of Colorado's data centers are in metro Denver
 Colorado Springs" is not stated in the cited sources; the QTS building count was confirmed only from
 search-result quotes of the CPR article (403 to fetchers). New offer in the Ares section: "Send us your
 current post orders and we will mark them up against the evidence map above before anything is signed."
+
+Owner, 2026-12-07:
+- The post order review offer is replaced with a promise Ares already makes (the quote form's "We walk
+  your site, before anything is signed"): "We walk your site and write the post orders with you before
+  anything is signed, so the records your auditor samples are part of the plan from the first shift."
+- QTS kept: the owner read the CPR article ("One of three massive data centers is already complete," "a
+  second appears nearly finished," "at least 160 megawatts").
