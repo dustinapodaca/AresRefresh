@@ -1191,7 +1191,7 @@ docs/about-concepts.md. Rail marks (owner, 2026-10-19): 01 Why Ares exists, 02 W
   share the name) one quiet line in ink faint at 12px, the floor for ink faint (owner, 2026-12-06: smaller again; 13px on 2026-12-05, ink muted at 15px before): "Ares Security LLC is a Colorado security guard
   company headquartered in Colorado Springs. It is not affiliated with ARES Security Corporation of
   Virginia or ARES Corporation." In its place, under the story, a "Since 2021" timeline (owner,
-  2026-10-23): the label in mono 13px in ink (owner, 2026-12-06; was ink faint), then an ordered list of five years (2021 Founded in
+  2026-10-23): the label in mono 13px ink faint (ink was tried 2026-12-06 and reverted the same day), then an ordered list of five years (2021 Founded in
   Colorado Springs; 2022 Longest client on post, continuously since; 2023 Registered on SAM.gov ·
   WBENC certified; 2025 Restricted-area escort and access control on a Space Force base; 2026 Denver
   M/WBE and SBE · Colorado Verified) as 2px ticks on a hairline-strong

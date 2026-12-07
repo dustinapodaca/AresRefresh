@@ -856,7 +856,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
    each tick on the beat (--i x --since-step); the tick draws in and turns rust, and the year and
    its line rise into place. */
 .ds-since { --since-step: 90ms; --since-ease: cubic-bezier(0.23, 1, 0.32, 1); margin-top: 44px; }
-.ds-since-label { margin: 0 0 18px; font-size: 14px; color: var(--ds-fg); }
+.ds-since-label { margin: 0 0 18px; font-size: 14px; color: var(--ds-fg-faint); }
 .ds-since-list { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
 .ds-since-list li { position: relative; }
 .ds-since-year { display: block; font-size: 14px; line-height: 20px; color: var(--ds-rust); }
