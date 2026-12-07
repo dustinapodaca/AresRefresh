@@ -1187,7 +1187,7 @@ docs/about-concepts.md. Rail marks (owner, 2026-10-19): 01 Why Ares exists, 02 W
   sentence, in ink; owner, 2026-10-19). Since 2026-10-23 (owner) it speaks in company voice, not as
   Deidre's own story, and has no signature: the portrait, her name and LinkedIn link, and the role
   line were removed (`founder-deidre.jpg` stays in the repo, unused; the founder Person in
-  index.html's JSON-LD stays). Under the story (owner, 2026-12-05, for search: two unrelated companies
+  index.html's JSON-LD stays). Under the timeline, a footnote 48px below it (owner, 2026-12-06; it sat between the story and the timeline; added 2026-12-05 for search: two unrelated companies
   share the name) one quiet line in ink faint at 12px, the floor for ink faint (owner, 2026-12-06: smaller again; 13px on 2026-12-05, ink muted at 15px before): "Ares Security LLC is a Colorado security guard
   company headquartered in Colorado Springs. It is not affiliated with ARES Security Corporation of
   Virginia or ARES Corporation." In its place, under the story, a "Since 2021" timeline (owner,
