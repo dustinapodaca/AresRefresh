@@ -238,6 +238,23 @@
 .ds-in-answer { margin: 32px 0 0; font-size: 20px; line-height: 1.5; color: var(--ds-fg); max-width: 40em; text-wrap: pretty; }
 @media (max-width: 599px) { .ds-in-answer { margin-top: 24px; font-size: 18px; } }
 
+/* A table of facts in an article (2026-12-07; the data center article's evidence map and retention
+   floors): the ledger's hairline rows, heads in ink faint, the row's name in ink, the rest ink muted.
+   Wider than the column on phones, it scrolls sideways inside its frame; the caption sits under it. */
+/* The article column is a grid item; without this a wide table pushes it past the screen instead of
+   scrolling inside its frame. */
+.ds-in-main { min-width: 0; }
+.ds-in-table { margin: 24px 0 32px; }
+.ds-in-table-scroll { overflow-x: auto; border-top: 1px solid var(--ds-rule-strong); -webkit-overflow-scrolling: touch; }
+.ds-in-table-scroll:focus-visible { outline: 2px solid var(--ds-rust); outline-offset: 2px; }
+.ds-in-table table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.ds-in-table th, .ds-in-table td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--ds-rule); text-align: left; vertical-align: top; }
+.ds-in-table thead th { padding-top: 12px; padding-bottom: 10px; font-size: 13px; font-weight: 500; color: var(--ds-fg-faint); vertical-align: bottom; }
+.ds-in-table tbody th { font-weight: 500; color: var(--ds-fg); min-width: 11rem; }
+.ds-in-table td { color: var(--ds-fg-muted); }
+.ds-in-table tr > :last-child { padding-right: 0; }
+.ds-in-table figcaption { margin-top: 10px; }
+
 .ds-in-plate { margin: 36px 0 0; }
 /* The wide plate: the drawing centered on a dot grid that runs the frame's width. */
 .ds-in-plate-frame {

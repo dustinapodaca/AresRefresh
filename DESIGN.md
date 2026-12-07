@@ -1405,7 +1405,7 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   a target (armed or unarmed), a post order with one duty marked (post orders), a frame, crane,
   and gate (construction), agency to schedule to order (GSA), Colorado with I-25 and the three
   cities (licensing), the old company's line ending at a rust handover where the new company's line
-  begins, its work before day one dashed and a check at day 30 (switching companies, 2026-11-29). Drawn at 320 by 200: 1.25px ink hairlines (non-scaling), fainter 1px lines,
+  begins, its work before day one dashed and a check at day 30 (switching companies, 2026-11-29)), the layers of a data center from the fence and gate to the cage, the officer at the lobby window and the escort's path in rust to the cage, a log by the window (data center officers, 2026-12-07). Drawn at 320 by 200: 1.25px ink hairlines (non-scaling), fainter 1px lines,
   one rust accent with a soft rust light behind it (the light, not paint), labels in the data face
   at about 12px on screen (dropped on the small plates), on the dot grid faded at the edges, the
   card surface, 4px corners, the hairline photo edge. A new article without a drawing gets a plain
@@ -1465,7 +1465,7 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   far through the page the reader is (scroll-driven CSS; none where unsupported). Then Sources,
   Related, the questions, the ask strip ("Have a post to cover in Colorado?"), and "More
   insights." as three cards (the plate on top, topic and reading time, title, arrow), same topic
-  first, with "All N articles →". A sample document (the escort post order PDF, 2026-11-19) sits in
+  first, with "All N articles →". A table of facts (`{ table: ... }`, 2026-12-07; the data center article's evidence map and retention floors) sits in the text on the ledger's hairline rows: heads in ink faint, the row's name in ink, the rest ink muted, a mono caption under it; wider than a phone's column, it scrolls sideways inside its frame (`.ds-in-table`; the article column takes `min-width: 0` so it never pushes past the screen). Use one only where the comparison is the point. A sample document (the escort post order PDF, 2026-11-19) sits in
   the text as its preview image like a photo (4px corners, the hairline edge), a mono caption (what,
   pages, format), and the download as a quiet link with an arrow (`.ds-mk-doc`).
 - **Tablets (2026-12-05).** From 600 to 899px the featured card sets its plate beside the copy at half

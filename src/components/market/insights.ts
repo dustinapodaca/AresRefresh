@@ -10,7 +10,11 @@ export type Block =
   | { h: string }
   | { doc: DocLink }
   /** An interactive tool inside the article (2026-11-29): the escort staffing planner. */
-  | { tool: 'escort-planner' };
+  | { tool: 'escort-planner' }
+  /** A table of facts (2026-12-07): a caption, column heads, and rows of plain text. The first
+   *  column reads as the row's name. Search and AI answers lift tables whole, so use one only where
+   *  the comparison is the point (the data center article's evidence map and retention floors). */
+  | { table: { caption: string; head: string[]; rows: string[][] } };
 
 /** A downloadable document shown in the article as a preview image (2026-11-19): a sample the
  *  reader can open, such as the escort post order in public/files. */
@@ -115,7 +119,204 @@ const SRC = {
 
 const D = { date: '2026-10-08', dateLabel: 'October 8, 2026' };
 
+/** The data center evidence checklist and visitor and escort log (2026-12-07), built in the Ares
+ *  Proposals design: page 1 maps each officer task to its record and the control it supports, page 2
+ *  is a blank log a site can print or copy. Ungated: the article's tables carry the same facts. */
+const DATA_CENTER_KIT: DocLink = {
+  href: '/files/Ares-Security-Data-Center-Evidence-Checklist-and-Escort-Log.pdf',
+  image: '/images/insights/data-center-kit-preview.webp',
+  width: 1472,
+  height: 607,
+  alt: 'The two pages of the Ares data center kit: the physical access evidence checklist and a blank visitor and escort log',
+  label: 'Download the evidence checklist and visitor and escort log (PDF)',
+  meta: 'Evidence checklist and visitor and escort log · 2 pages · PDF',
+};
+
 export const INSIGHTS: Insight[] = [
+  {
+    // Thirteenth article (owner, 2026-12-06; dated for its deploy, 2026-12-07): data center security
+    // officers, from the deep research in reports/Data center security officers.md. The angle no other
+    // page takes: no audit framework requires officers, but every one samples the records they keep,
+    // so each officer task is mapped to its record and the control it supports. Facts and their checks:
+    // PCI DSS v4.0.1 Requirement 9 (9.2.1.1, 9.3.1.1, 9.3.2 to 9.3.4, 9.4.3, 9.4.4, 9.4.6, 9.4.7; "at
+    // least three months"; data centers named as sensitive areas; the "guard desk" example) read in the
+    // standard; NIST SP 800-53 Rev. 5 PE-2, PE-3 ("guards" one option), PE-3(3) in no baseline, PE-6,
+    // PE-8, PE-16, MP-6 from NIST's OSCAL catalog and baselines; FedRAMP's 2026 rules set no values for
+    // the PE controls; CJIS v6.1 from the FBI's companion document (escort in all physically secure
+    // locations, quarterly log review, visitor records one year); NERC CIP-006-6, in force in 2026 (FERC
+    // Order No. 919 approved CIP-006-7.1 to take effect from 2028), R2 escort and logging, 90 days; HIPAA
+    // 164.310 on eCFR; SOC 2 CC6.4 and CC6.5 through audit-firm reproductions (AICPA's PDF sits behind
+    // a download wall; CC7.2's wording unchecked, so not cited); ISO/IEC 27001:2022 Annex A 7 paraphrased
+    // (paywalled), its 2013 certificates expired after 31 October 2025. Operator practice is quoted from
+    // Microsoft, AWS, and Google's own pages; the six layers are our synthesis, not any operator's list;
+    // no escort ratio is given (none is published). Colorado: CPR, the Colorado Sun, Axios, and Colorado
+    // Politics, dated; framed neutrally (no side taken on moratoriums). Ares facts as elsewhere on the
+    // site; Ares has no data center clients and nothing here implies any (owner); the base stays unnamed.
+    slug: 'data-center-security-officers',
+    service: 'access-control',
+    title: 'Data center security officers: what they do, and the records auditors check.',
+    category: 'Operations',
+    date: '2026-12-07',
+    dateLabel: 'December 7, 2026',
+    summary: 'What security officers do at a data center, from the gate to the cage, and the records SOC 2, ISO 27001, PCI DSS, and NIST auditors check. With retention floors, staffing math, construction-phase security, and Colorado licensing.',
+    shortAnswer: 'Data center security officers control who and what enters the facility. They check ID against approved tickets, escort visitors and vendors, issue and recover badges, answer door alarms, patrol, and log deliveries and media. No major audit framework requires officers, but SOC 2, ISO 27001, PCI DSS, and NIST all test the records officers keep.',
+    body: [
+      { p: 'A data center is built in layers, from the fence line to the cage, and every layer has a point where a person, a vehicle, or a box is accepted or turned away. Most of a security officer’s work happens at those points, and most of what an auditor later asks to see is the record the officer left there. This guide covers what officers do at each layer, what the audit frameworks require, the records auditors sample, staffing a post around the clock, security during construction, and what applies in Colorado.' },
+      { h: 'What does a data center security officer do?' },
+      { list: [
+        'Controls the gate: matches each vehicle and driver to an approved ticket before it enters, one vehicle at a time.',
+        'Checks government ID at the lobby or security window against the approved visit, and confirms an unfamiliar vendor’s visit with the requester through a channel the site already knows before letting them in.',
+        'Issues visitor badges that look different from employee badges and expire, and collects them at exit.',
+        'Escorts visitors and vendors for the whole visit, into the data hall and to the cage.',
+        'Watches for tailgating at the portals, and answers door-forced and door-held alarms with the camera view.',
+        'Monitors cameras, alarms, and the access control system from the security operations center (SOC).',
+        'Patrols the perimeter and the building on a set route, checking fences, lighting, doors, and environmental alarms.',
+        'Issues and recovers keys, and counts badges and keys at each shift change.',
+        'Checks deliveries and shipments against tickets, records seal numbers, and holds anything unscheduled.',
+        'Logs media and equipment leaving the floor, and witnesses destruction where the operator’s procedure gives that job to security.',
+      ] },
+      { h: 'How officers work at each layer, from fence line to cage' },
+      { p: 'Operators describe their layers differently, but the large operators’ own public descriptions share the same shape. Microsoft describes perimeter fencing, “camera-monitored entrance gates and security guard patrols,” and a building entrance “staffed with professional security officers.” AWS says “physical access is controlled at building ingress points by professional security staff,” with alarms going to 24/7 security operations centers. Google says “a guard must be present when a shipment is received or sent.” From those, six layers and a control room:' },
+      { list: [
+        'Perimeter: patrols and fence, lighting, and camera checks. The record is the patrol tour and the daily activity report.',
+        'Gate: each vehicle and driver matched to an approved ticket. The record is the gate log, including who was turned away.',
+        'Lobby or security window: ID checked against the visit, the requester called back for unfamiliar vendors, a badge issued, and an escort assigned. The records are the visitor log and the badge log.',
+        'Portal: the turnstile or two-door vestibule that admits one person at a time. Officers answer its tailgating and held-door alarms, and each one gets a written disposition.',
+        'Data hall: escorts enforced and, where the site requires it, people and devices screened in and out.',
+        'Cage or rack: keys issued and returned, the escort kept with the visitor, and the work observed.',
+        'Security operations center: door alarms checked against live video, officers dispatched, and badges and keys counted at each shift change. It runs across every layer, and so does the shipping dock, where deliveries are checked against tickets and held if unscheduled.',
+      ] },
+      { p: 'The gate, the security window, and the loading dock matter most, because those are the places where something new is accepted into the building. Cameras and badge readers record what happens there. An officer decides it.' },
+      { h: 'Does SOC 2 require security guards?' },
+      { p: 'No. SOC 2’s physical access criterion, CC6.4, requires that the organization restrict physical access to facilities and protected information assets, such as data center facilities, backup media storage, and other sensitive locations, to authorized personnel. The organization chooses how. Officers are one way, alongside locks, badges, biometrics, and cameras. What the auditor tests is whether the control worked, and on a staffed site that evidence is largely the officers’ records: badge and visitor logs, camera reviews, and incident reports. A colocation customer cannot rely on the provider’s SOC report alone; auditors also look for the customer’s own review of it.' },
+      { p: 'The other frameworks follow the same pattern, with more or less detail:' },
+      { list: [
+        'PCI DSS v4.0.1, Requirement 9: names data centers and server rooms as sensitive areas. Visitors must be escorted at all times, their badges must look different from employees’ and expire, and the visitor log must be kept at least three months. Its one mention of officers is an example: “a guard desk that identifies, badges, and logs visitors.”',
+        'NIST SP 800-53 Rev. 5: the only control set that names guards directly. Control PE-3 lets an organization control entry with physical access control systems or devices, or guards. Its Continuous Guards enhancement, PE-3(3), is in none of NIST’s Low, Moderate, or High baselines. FedRAMP’s 2026 rules include the physical controls and require PE-3 to be assessed every year, but leave retention periods and review schedules to the organization.',
+        'ISO/IEC 27001:2022: fourteen physical controls in Annex A section 7, including physical entry (7.2), physical security monitoring (7.4), working in secure areas (7.6), storage media (7.10), and secure disposal (7.14). Certificates to the 2013 edition expired after October 31, 2025.',
+        'HIPAA, 45 CFR 164.310: facility access controls, including access control and validation procedures with visitor control, and device and media controls for receipt, removal, and disposal. A proposed overhaul of the Security Rule from January 2025 is not final.',
+        'CJIS Security Policy v6.1, for sites holding criminal justice information: visitors escorted in all physically secure locations, physical access logs reviewed every quarter, visitor records kept one year, and role-based training for everyone with unescorted access, officers included.',
+        'NERC CIP-006-6, for utilities with grid control systems: continuous escort of visitors in the physical security perimeter, a log of each visitor’s entry and exit with a point of contact, logs kept at least 90 calendar days, and “security personnel” listed as an acceptable way to control access.',
+      ] },
+      { h: 'The officer evidence map: task, record, and control' },
+      { p: 'This is the bridge most guides skip: what the officer does, the record it leaves, and the control that record helps prove. The clause numbers are where to look, not a promise that one record satisfies a control by itself. Your auditor decides that.' },
+      { table: {
+        caption: 'Officer tasks, the records they produce, and the controls those records support.',
+        head: ['Officer task', 'Record it leaves', 'SOC 2', 'ISO 27001:2022', 'PCI DSS v4.0.1', 'NIST 800-53'],
+        rows: [
+          ['Sign in visitors against an approved ticket', 'Visitor log: name, company, date, time in and out, who authorized the visit', 'CC6.4', '7.2', '9.3.4', 'PE-8'],
+          ['Escort visitors for the whole visit', 'Escort assignment and sign-off', 'CC6.4', '7.6', '9.3.2', 'PE-3'],
+          ['Issue expiring visitor badges, collect them at exit, count them each shift', 'Badge issue and return log, shift count', 'CC6.4', '7.2', '9.3.2, 9.3.3', 'PE-3'],
+          ['Enforce the authorized access list and report exceptions', 'Exception and incident reports', 'CC6.4', '7.2', '9.3.1.1', 'PE-2, PE-6'],
+          ['Answer door-forced and door-held alarms with video', 'Alarm log with what was found', 'Not named', '7.4', '9.2.1.1', 'PE-6'],
+          ['Patrol the perimeter and the building', 'Patrol tour data and daily activity report', 'Not named', '7.4', 'Not named', 'PE-6'],
+          ['Issue, recover, and count keys', 'Key register and key audits', 'CC6.4', '7.2', 'Not named', 'PE-3'],
+          ['Check deliveries, record seals, hold unscheduled shipments', 'Receiving and shipping log, property pass', 'Not named', '7.10', '9.4.3, 9.4.4 (media)', 'PE-16'],
+          ['Log media removal, and witness destruction where assigned', 'Chain-of-custody form, destruction certificate', 'CC6.5', '7.10, 7.14', '9.4.6, 9.4.7', 'MP-6'],
+        ],
+      } },
+      { h: 'How long do the logs have to be kept?' },
+      { p: 'Loose numbers are the most common mistake here: not every framework says 90 days. Officers produce the records, and the operator’s policy sets how long they are kept, above these floors:' },
+      { table: {
+        caption: 'Minimum retention and review for visitor and access records, by framework.',
+        head: ['Framework', 'How long records are kept', 'How often they are reviewed'],
+        rows: [
+          ['PCI DSS v4.0.1', 'At least three months, for the visitor log and for access monitoring data', 'Not set'],
+          ['NERC CIP-006-6', 'At least 90 calendar days', 'Not set'],
+          ['CJIS Security Policy v6.1', 'Visitor records one year', 'Physical access logs every quarter'],
+          ['NIST SP 800-53 and FedRAMP 2026', 'Set by the organization', 'Set by the organization'],
+          ['SOC 2, ISO 27001, HIPAA', 'Not set', 'Not set'],
+        ],
+      } },
+      { doc: DATA_CENTER_KIT },
+      { h: 'Visitor and vendor escorts: where most failures start' },
+      { p: 'The most useful lesson in data center security comes from a penetration test. Testers from NetSPI posed as a pest-control vendor, sent a spoofed email announcing the visit, and spent under $150 on logo shirts and vehicle decals. The officer at the gate let them in because the visit had been announced. NetSPI’s finding was that no one broke a written rule: the site had no procedure for confirming a vendor visit.' },
+      { p: 'So the post orders, not the officer’s instincts, have to carry the check. Before a badge is issued:' },
+      { list: [
+        'The visit exists as a ticket or approved request in the operator’s own system, not only in an email.',
+        'The visitor’s government ID matches the name on the ticket.',
+        'For a vendor the site does not know, someone confirms the visit through a phone number or channel the site already holds, not one in the request.',
+        'An escort is assigned, and the visitor badge shows it, as with Microsoft’s “Escort Only” badges, which carry no access of their own.',
+      ] },
+      { p: 'How many visitors one escort may take is set by the operator’s policy. No operator publishes a standard number, so ask for it and write it into the post orders.' },
+      { h: 'Shipping, receiving, and media' },
+      { p: 'The loading dock is the second place a site accepts something new. Officers check each delivery against its ticket, record seal numbers, hold anything that was not scheduled until someone approves it, and keep the shipping and receiving log. Equipment and media leave the floor only with a property pass or a ticket, and the officer logs what left and who took it.' },
+      { p: 'Media destruction is often witnessed by the operator’s own staff. Microsoft, for example, has two of its datacenter operations staff accompany media until it is destroyed, in line with NIST SP 800-88. Where the operator’s procedure gives that role to security, the officer witnesses it and signs the destruction record. Where it does not, the officer still logs the media leaving the floor.' },
+      { h: 'Armed or unarmed officers at data centers' },
+      { p: 'Public operator pages and job postings describe unarmed officers as the usual commercial practice. Microsoft, AWS, and Google describe professional security officers without mentioning weapons, and Equinix bars firearms for visitors. Armed posts appear where a government contract, a classified workload, or the site’s threat assessment calls for them. No survey counts the split, so treat this as practice, not a statistic. In Colorado, an armed officer also needs the city’s firearm endorsement where the city licenses officers, as Denver and Colorado Springs do.' },
+      { h: 'How many officers does a 24/7 post need?' },
+      { p: 'One post staffed around the clock is 24 hours times 365 days, or 8,760 hours a year. At 2,080 hours for a full-time officer, that is about 4.2 officers for one post before anyone covers vacations, sick days, and training. Planning usually lands near 4.5 to 5 officers per post. A single building with a combined lobby and control room post and a roving patrol needs roughly 9 to 10 officers, plus supervision.' },
+      { p: 'When you measure a security vendor, measure outcomes, not activity: whether alarms were answered within the standard you set, whether the logs are complete and accurate when sampled, how inspections went, and how often officers turn over. Patrol counts and hours alone do not show whether the post worked.' },
+      { h: 'Securing a data center while it is built' },
+      { p: 'A campus under construction is open in ways a finished building is not, and many campuses now build in phases, with live data halls beside active construction. Copper, cable, switchgear, and generators sit on site, and thefts of data center equipment and copper made national news in 2026. Construction-phase security usually means:' },
+      { list: [
+        'Every person and vehicle through staffed gates, with contractors and delivery drivers checked against the day’s list.',
+        'Badges that are visible and zoned, so a trade working one area stands out in another.',
+        'Copper, cable, and generators in caged or watched laydown areas, with patrols after hours.',
+        'Temporary cameras that someone actually monitors.',
+        'A clear line, physical and procedural, between live halls and active construction.',
+        'At handover, the installed equipment checked against purchase orders, and the space swept for wireless or network devices no one approved.',
+      ] },
+      { h: 'Data center security in Colorado' },
+      { p: 'As of December 2026, most of Colorado’s data centers are in metro Denver, with a smaller group in Colorado Springs. The largest is QTS’s campus in Aurora, planned for at least 160 megawatts; in June 2026, one of its three buildings was finished and a second was nearly done. CoreSite finished the first phase of its DE3 campus in north Denver, about 18 megawatts, in June 2026, and Flexential was building in Parker as of August 2026.' },
+      { p: 'New projects slowed in 2026. Denver paused new data center approvals until May 2027, Aurora adopted a partial pause through September 2027, and several counties and towns adopted their own. Colorado Springs City Council moved its decision on Project Taurus, a proposed 50 megawatt data center, to April 2027. Two statewide data center bills failed in 2026, so Colorado has no statewide data center law. For security, that puts the work at sites already operating or under construction. At a contested site, the gate is also where the public meets the project, so the post orders should say how officers handle demonstrators and the press.' },
+      { p: 'Metal theft is a Colorado problem too. Lumen reported 99 copper theft incidents in Colorado in the first months of 2026, more than in all of 2025, and the Governor signed HB26-1101, restricting the sale of metal taken from critical infrastructure.' },
+      { p: 'Colorado has no statewide security license, so licensing depends on the city where the site is. Denver requires an individual license for every officer, with 16 hours of training for a new license and an 8-hour refresher at renewal, a separate employer license for the company, and a firearm endorsement for armed officers. Colorado Springs licenses both the agency and each officer, with insurance minimums for the agency and endorsements for firearms. Some cities license no security at all. Check the city where your site is, and ask any security company for its license there.' },
+      { h: 'How to evaluate a security company for a data center' },
+      { list: [
+        'Its license for the city where the site is, and each officer’s license and firearm endorsement where the city requires them.',
+        'A certificate of insurance that meets your contract and the city’s minimums.',
+        'How officers are screened, and how they are trained on your entry points and your own systems before their first shift.',
+        'Post orders written with you, around your access rules and your auditor’s evidence list.',
+        'Logs you can hand to an auditor: complete, dated, and kept as long as your policy requires.',
+        'Who covers the post when an officer calls out, and who answers at night.',
+      ] },
+      { h: 'How Ares approaches a post like this' },
+      { p: 'Ares is a Colorado security company, licensed and bonded for armed and unarmed security in Denver, Colorado Springs, and Pueblo. Since 2025, our officers have provided restricted-area escort and access control on a Space Force base in Colorado, where every person is verified at entry, kept in the escort’s sight, and logged in and out. Those are the disciplines this guide describes.' },
+      { p: 'We write post orders with you around your access rules and your auditor’s evidence list, and a member of our leadership trains each officer on the post before the first shift. Every contract has on-call coverage behind it, and since 2021 we have missed fewer than 1% of shifts. Send us your current post orders and we will mark them up against the evidence map above before anything is signed. Federal buyers can order through our GSA Multiple Award Schedule contract, 47QSMS25D009Q, and as an SBA-certified woman-owned small business and a WBENC Women’s Business Enterprise, our work counts toward a prime contractor’s small-business goals.' },
+    ],
+    faq: [
+      { q: 'Does SOC 2 require security guards?', a: 'No. SOC 2’s criterion CC6.4 requires restricting physical access to authorized personnel, and the organization chooses how. Officers are one way. Auditors test whether the control worked, often through badge logs, visitor logs, camera reviews, and incident reports.' },
+      { q: 'Do data center visitors have to be escorted?', a: 'Under PCI DSS v4.0.1, yes: visitors to sensitive areas, which include data centers and server rooms, must be escorted at all times, with badges that look different from employees’ and expire. CJIS and NERC CIP-006 also require escorts in their secure areas. SOC 2 and ISO 27001 leave it to the organization’s own controls.' },
+      { q: 'What should a data center visitor log include?', a: 'At least the visitor’s name, the organization they represent, the date and time in and out, and the person who authorized the visit, as PCI DSS 9.3.4 requires. Many sites add the escort’s name, the badge number, the areas visited, and items brought in or taken out.' },
+      { q: 'How long must data center visitor logs be kept?', a: 'It depends on the framework: at least three months under PCI DSS, at least 90 calendar days under NERC CIP-006-6, and one year for visitor records under the CJIS Security Policy. NIST SP 800-53, FedRAMP, SOC 2, ISO 27001, and HIPAA leave it to the organization.' },
+      { q: 'Are data center security officers armed?', a: 'Usually not. Public operator pages and job postings describe unarmed officers as the common commercial practice, with armed posts where a government contract, a classified workload, or the threat assessment calls for them. In Denver and Colorado Springs, an armed officer needs the city’s firearm endorsement.' },
+      { q: 'How many security officers does a 24/7 data center post need?', a: 'One post staffed around the clock is 8,760 hours a year, about 4.2 full-time officers before covering vacations, sick days, and training. Planning usually lands near 4.5 to 5 officers per post.' },
+      { q: 'How do data centers prevent tailgating?', a: 'With portals or two-door vestibules that admit one person at a time after a badge and often a biometric check, alarms when a door is held open, and officers who answer those alarms with the camera view and record what they found.' },
+      { q: 'Do security officers need a license to work at a data center in Colorado?', a: 'Colorado has no statewide license, so it depends on the city. Denver and Colorado Springs license each officer, and armed officers need the city’s firearm endorsement. Some cities license no security at all, so check the city where the site is.' },
+    ],
+    sources: [
+      { label: 'PCI DSS v4.0.1, Requirement 9 (PCI Security Standards Council document library)', url: 'https://www.pcisecuritystandards.org/document_library/' },
+      { label: 'NIST SP 800-53 Rev. 5, Security and Privacy Controls, PE family (NIST)', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
+      { label: 'Physical and Environmental Protection controls, FedRAMP 2026 rules (FedRAMP)', url: 'https://fedramp.gov/2026/reference/controls/physical-and-environmental-protection/' },
+      { label: '45 CFR 164.310, Physical safeguards (eCFR)', url: 'https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.310' },
+      { label: 'CJIS Security Policy Resource Center (FBI)', url: 'https://le.fbi.gov/cjis-division/cjis-security-policy-resource-center' },
+      { label: 'CIP-006-6, Physical Security of BES Cyber Systems (NERC)', url: 'https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-006-6.pdf' },
+      { label: 'SOC 2 physical security controls (KirkpatrickPrice)', url: 'https://kirkpatrickprice.com/video/soc-2-academy-physical-security-controls/' },
+      { label: 'SOC 2 physical security and remote considerations (Linford & Co.)', url: 'https://linfordco.com/blog/soc-2-physical-security-remote-considerations/' },
+      { label: 'Datacenter physical access security (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/compliance/assurance/assurance-datacenter-physical-access-security' },
+      { label: 'Data center controls (AWS)', url: 'https://aws.amazon.com/compliance/data-center/controls/' },
+      { label: 'How data center security works (Google)', url: 'https://blog.google/inside-google/infrastructure/how-data-center-security-works/' },
+      { label: 'Entering and exiting an IBX (Equinix)', url: 'https://docs.equinix.com/visiting-an-ibx/ecp-entering-exiting-ibxs' },
+      { label: 'Not your average bug bounty: a data center social engineering test (NetSPI)', url: 'https://www.netspi.com/blog/technical-blog/social-engineering/not-your-average-bug-bounty-datacenter/' },
+      { label: 'How to secure data centers during the construction phase (Data Center Knowledge)', url: 'https://datacenterknowledge.com/physical-security/how-to-secure-data-centers-during-the-construction-phase' },
+      { label: 'QTS Aurora data center diesel generators (CPR News, July 8, 2026)', url: 'https://www.cpr.org/2026/07/08/qts-aurora-data-center-diesel-generators/' },
+      { label: 'Colorado data center update (Colorado Sun, June 18, 2026)', url: 'https://coloradosun.com/2026/06/18/colorado-data-center-update-pollution-protests-moratoriums/' },
+      { label: 'Colorado communities set data center rules (Axios Denver, August 19, 2026)', url: 'https://www.axios.com/local/denver/2026/08/19/colorado-communities-data-centers-rules' },
+      { label: 'Colorado Springs City Council delays Project Taurus decision to April 2027 (Colorado Politics, September 18, 2026)', url: 'https://www.coloradopolitics.com/2026/09/18/colorado-springs-city-council-punts-decision-on-project-taurus-data-center-to-april-2027-after-raucous-meeting-2/' },
+      { label: 'Colorado copper wire theft disrupts 9-1-1 service, prompts new law (Officer.com)', url: 'https://www.officer.com/command-hq/technology/communications/dispatch-technology/news/55380434/colorado-copper-wire-theft-disrupts-9-1-1-service-prompts-new-law' },
+      SRC.denverGuards,
+      SRC.cosAgency,
+    ],
+    related: [
+      { label: 'On-site access control officers', to: '/services/access-control' },
+      { label: 'Restricted-area escort services', to: '/services/restricted-area-escort' },
+      { label: 'Critical & High-Liability Sites', to: '/industries/critical-infrastructure' },
+      { label: 'What an access control officer does, and when a site needs one', to: '/insights/what-does-an-access-control-officer-do' },
+      { label: 'What a security post order is, with an example', to: '/insights/what-is-a-post-order' },
+      { label: 'Construction site security: a checklist for every phase of a build', to: '/insights/construction-site-security' },
+    ],
+  },
   {
     // Twelfth article (owner, 2026-11-29): switching security companies, picked from the buyer-demand
     // research as the next lead piece: the reader already has a security company and is planning a

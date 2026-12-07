@@ -17,6 +17,49 @@ const Glow = ({ k, x, y, r = 46 }: { k: Keys; x: number; y: number; r?: number }
 const tick = (x: number, y: number) => <path className="ia-l" d={`M${x + 3} ${y} l3.5 3.5 l6 -7.5`} />;
 
 const ARTS: Record<string, Art> = {
+  'data-center-security-officers': {
+    // Data center security officers (2026-12-07): the layers from the outside in (the fence with its
+    // gate, the building, the lobby and its portal, the data hall's racks, the cage) and the officer at
+    // the security window, where a visitor is accepted. The rust is the officer and the escort's path
+    // from the lobby to the cage, where the escort (rust) stays beside the visitor; the log by the
+    // window is the record the auditor samples.
+    caption: 'Each visitor accepted at the lobby, then escorted through the data hall to the cage.',
+    draw: (k) => (
+      <>
+        <Glow k={k} x={92} y={100} r={50} />
+        {/* the fence and its gate */}
+        <path className="ia-f ia-dash" d="M20 86V24H300V176H20V114" />
+        <path className="ia-l" d="M14 86h12M14 114h12" />
+        {/* the building, its door, and the lobby's portal */}
+        <path className="ia-l" d="M64 92V44H290V156H64V108" />
+        <path className="ia-f" d="M120 44V92M120 108V156" />
+        <rect className="ia-l" x="116" y="92" width="8" height="16" rx="1" />
+        {/* the data hall and its rows of racks */}
+        <rect className="ia-f" x="148" y="58" width="132" height="84" rx="1" />
+        <path className="ia-f" d="M162 68v24M176 68v24M190 68v24M162 108v24M176 108v24M190 108v24" />
+        {/* the cage */}
+        <rect className="ia-l ia-dash" x="222" y="78" width="46" height="44" rx="1" />
+        <path className="ia-f" d="M234 88v24M246 88v24M258 88v24" />
+        {/* the log at the security window */}
+        <rect className="ia-f" x="72" y="122" width="34" height="26" rx="1" />
+        <path className="ia-f" d="M78 130h22M78 136h16" />
+        <path className="ia-r" d="M78 142h18" />
+        {/* the path in from the gate, then the escort from the lobby to the cage */}
+        <path className="ia-f ia-dash" d="M26 100H80" />
+        <path className="ia-r ia-dash" d="M102 100H214" />
+        {/* the officer at the window, and at the cage the escort beside the visitor */}
+        <circle className="ia-rf" cx="92" cy="100" r="4.5" />
+        <circle className="ia-r" cx="92" cy="100" r="10" />
+        <circle className="ia-rf" cx="214" cy="93" r="3" />
+        <circle className="ia-d" cx="214" cy="107" r="3" />
+        {T(20, 16, 'Perimeter')}
+        {T(30, 132, 'Gate', 'start', 'ia-t ia-tf')}
+        {T(92, 168, 'Lobby', 'middle', 'ia-t ia-tr')}
+        {T(152, 54, 'Data hall')}
+        {T(245, 134, 'Cage', 'middle')}
+      </>
+    ),
+  },
   'what-does-an-access-control-officer-do': {
     caption: 'Credentials checked at the entry point, and every entry logged.',
     draw: (k) => (

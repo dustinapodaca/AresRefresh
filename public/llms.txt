@@ -59,6 +59,7 @@ Key facts, each checkable on the linked pages:
 ## Guides for buyers
 
 - [Insights](https://aressecurity.co/insights): Plain answers for people buying security in Colorado: choosing coverage, contracting through GSA, city licensing, and what to expect on post.
+- [Data center security officers: what they do, and the records auditors check](https://aressecurity.co/insights/data-center-security-officers): What data center security officers do from the gate to the cage, the records SOC 2, ISO 27001, PCI DSS, NIST, CJIS, and NERC CIP-006 auditors sample, log retention floors by framework, staffing a 24/7 post, construction-phase security, and Colorado licensing.
 - [What an access control officer does, and when a site needs one](https://aressecurity.co/insights/what-does-an-access-control-officer-do): What an access control officer does, why badges and card readers are not enough, when a site needs a staffed post, and the REAL ID rules at federal sites.
 - [What prime contractors look for in a small-business security subcontractor](https://aressecurity.co/insights/what-primes-look-for-security-subcontractor): What primes check before naming a small-business security subcontractor: subcontracting goals, set-aside limits, verifiable status, wages, and staffing.
 - [Escorts for contractors on military bases: how they work](https://aressecurity.co/insights/contractor-escorts-military-bases): Escorted access to restricted areas on military bases: why contractors need escorts, who may escort, what escorts do on a shift, and what to line up.

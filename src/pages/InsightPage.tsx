@@ -150,6 +150,26 @@ export default function InsightPage() {
                   <h2 key={i} id={headingId(b.h)}>{b.h}</h2>
                 ) : 'list' in b ? (
                   <ul key={i}>{b.list.map((li) => <li key={li}>{li}</li>)}</ul>
+                ) : 'table' in b ? (
+                  // A table of facts (2026-12-07): hairline rows like the site's ledgers, the first
+                  // column as the row's name; on narrow screens it scrolls sideways inside its frame.
+                  <figure key={i} className="ds-in-table">
+                    <div className="ds-in-table-scroll" tabIndex={0} role="region" aria-label={b.table.caption}>
+                      <table>
+                        <thead>
+                          <tr>{b.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                        </thead>
+                        <tbody>
+                          {b.table.rows.map((row) => (
+                            <tr key={row[0]}>
+                              {row.map((cell, c) => (c === 0 ? <th key={c} scope="row">{cell}</th> : <td key={c}>{cell}</td>))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <figcaption className="ds-caption">{b.table.caption}</figcaption>
+                  </figure>
                 ) : 'tool' in b ? (
                   <EscortPlanner key={i} from={a.slug} />
                 ) : 'doc' in b ? (

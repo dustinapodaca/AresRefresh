@@ -6,7 +6,9 @@ import type { Insight } from '../market/insights';
 /** Minutes to read at about 230 words a minute, counting the body and the questions. */
 export function readingMinutes(a: Insight): number {
   const text = [
-    ...a.body.map((b) => ('p' in b ? b.p : 'h' in b ? b.h : 'list' in b ? b.list.join(' ') : '')),
+    ...a.body.map((b) =>
+      'p' in b ? b.p : 'h' in b ? b.h : 'list' in b ? b.list.join(' ') : 'table' in b ? b.table.rows.flat().join(' ') : '',
+    ),
     ...(a.faq ?? []).map((f) => `${f.q} ${f.a}`),
   ].join(' ');
   const words = text.split(/\s+/).filter(Boolean).length;
