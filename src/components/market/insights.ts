@@ -468,6 +468,8 @@ export const INSIGHTS: Insight[] = [
       { q: 'What is tailgating in security?', a: 'Tailgating is when someone follows an authorized person through a controlled door or gate without using their own credential. A card reader cannot stop it; an officer at the entry point can.' },
       { q: 'Do I need a REAL ID to enter a federal building or military base?', a: 'Since May 7, 2025, a state driver’s license or ID card used to enter a federal facility that checks identification must be REAL ID compliant. A passport or another acceptable document works instead. Check the facility’s or installation’s own list before you go.' },
       { q: 'Do access control officers issue badges?', a: 'That depends on the site. Many sites keep badging with their own security or facilities team, and the officers check badges and enforce the rules. Ares officers enforce the site’s badges; issuing them stays with the site.' },
+      // From Search Console (owner, 2026-12-10): the article showed for this question at about position 10.
+      { q: 'Who maintains the list of people authorized to access a secure area?', a: 'The organization that runs the site, not the officer. Someone it names, such as its security or facilities manager, approves the list and keeps it current, and the access control officer enforces it at the entry point and reports exceptions. Federal standards spell this out: NIST SP 800-53 control PE-2 has the organization develop, approve, and maintain the list, review it on a set schedule, and remove people when they no longer need access.' },
     ],
     sources: [
       { label: 'TSA publishes final rule on REAL ID enforcement beginning May 7, 2025 (TSA)', url: 'https://tsa.gov/news/press/releases/2025/01/13/tsa-publishes-final-rule-real-id-enforcement-beginning-may-7-2025' },
@@ -475,6 +477,7 @@ export const INSIGHTS: Insight[] = [
       { label: 'DoDM 5200.08, Volume 3: Physical Security Program: Access to DoD Installations', url: 'https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/520008_vol3.pdf' },
       { label: 'FIPS 201-3, Personal Identity Verification (PIV) of Federal Employees and Contractors (NIST)', url: 'https://pages.nist.gov/FIPS201/FIPS201.html' },
       { label: 'ISC Standard: Risk Management Process (CISA)', url: 'https://www.cisa.gov/publication/risk-management-process' },
+      { label: 'NIST SP 800-53 Rev. 5, Security and Privacy Controls, control PE-2 (NIST)', url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final' },
     ],
     related: [
       { label: 'On-site access control officers', to: '/services/access-control' },
@@ -990,6 +993,8 @@ export const INSIGHTS: Insight[] = [
       { q: 'What is the difference between general orders and post orders?', a: 'General orders apply to every officer at every post, such as conduct, uniforms, and emergency reporting. Post orders add what is specific to one post: its hours, duties, access rules, and contacts.' },
       { q: 'Who writes post orders?', a: 'The security company writes them with the client. The client knows the site and its rules; the security company turns them into instructions an officer can follow on any shift.' },
       { q: 'How often should post orders be updated?', a: 'Whenever gates, hours, tenants, or contacts change, with the officers who stand the post retrained on the change. Each version should show when it was revised and who approved it.' },
+      // From Search Console (owner, 2026-12-10): "what is the purpose of post orders" and its variants.
+      { q: 'What is the main purpose of post orders?', a: 'To give the officer on a post site-specific instructions: the duties for each shift, who may enter, and what to do and whom to call in an emergency. Post orders are not the schedule or the incident log; the schedule and the daily reports do those jobs.' },
     ],
     related: [
       { label: 'Unarmed Security Officers', to: '/services/unarmed-security-officers' },
