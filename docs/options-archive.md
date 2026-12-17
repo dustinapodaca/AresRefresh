@@ -1,10 +1,14 @@
 # Options archive
 
-**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper`**, the Home hero's ground, seen through
+**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper|ascii`**, the Home hero's ground, seen through
 the cut-out headline. `terrain` (the Topography contours over the rust light) is the default and what ships;
 `copper` is Vanta Supply's "Fall · Copper" WebGL2 gradient (`src/components/home/VantaGradient.tsx`), retuned
 to the site's rust with more fluid movement (owner: "more of our rust color, plenty of movement ... less
 white"). Vanta's original settings are in the comment above `RECIPE`.
+Also on the switch (owner, 2026-12-16): `ascii`, React Bits' GradientASCII (`src/components/home/GradientASCII.tsx`)
+in the site's rust (deep rust to copper), its `pinch` shape at scale 1.8 so every line is lit, the characters
+` .:+*#%@` in PP Fraktion Mono (20px cells, 14 on phones), over a deep umber floor; the cursor scrambles the
+characters and a click sends a wave through them.
 Removed the same day (owner): `ribbon`, `drift`, and `rays`, our own WebGL2 shader after browsing Vanta's
 vault (`src/components/home/RustField.tsx`: the site's rust ramp over a rust floor, a cursor swirl, click
 rings). In tag `home-ground-rustfield-option` (c54d7a7).

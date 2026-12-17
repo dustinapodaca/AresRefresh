@@ -19,19 +19,25 @@ import { TABLET, TABLET_WIDE } from '../../lib/ranges';
 
 const Topography = lazy(() => import('./Topography'));
 const VantaGradient = lazy(() => import('./VantaGradient'));
+const GradientASCII = lazy(() => import('./GradientASCII'));
 // The ground behind the letters (Deidre, via the owner, 2026-12-16: try a moving gradient in place of the
-// terrain), for the owner to compare at /?ground=terrain|copper. `terrain` (the Topography contours over
-// the rust light) is the default; `copper` is Vanta Supply's "Fall · Copper" gradient (VantaGradient.tsx),
-// retuned, seen through the cut-out letters like the terrain (owner, 2026-12-16: not full bleed behind white
+// terrain), for the owner to compare at /?ground=terrain|copper|ascii. `terrain` (the Topography contours
+// over the rust light) is the default; `copper` is Vanta Supply's "Fall · Copper" gradient (VantaGradient.tsx),
+// retuned; `ascii` is React Bits' GradientASCII in the site's rust (owner, 2026-12-16). Each is seen through
+// the cut-out letters like the terrain (owner, 2026-12-16: not full bleed behind white
 // type). Our own ribbon, drift, and rays shader was tried the same day and removed (owner); it is in tag
 // home-ground-rustfield-option.
-const GROUNDS = ['terrain', 'copper'] as const;
+const GROUNDS = ['terrain', 'copper', 'ascii'] as const;
 type Ground = (typeof GROUNDS)[number];
 const STILL = responsive('/images/hero-topo/terrain-desktop.webp');
 const TEL = 'tel:+17196963966';
 // The most the headline layer is ever scaled on the fly-in (see measure()).
 const MAX_ZOOM = 40;
 // Tablets: 600px up to the desktop forms (the layout ranges in dossier.css and lib/ranges.ts).
+
+// The ascii ground's light, from the edge of the shadow to the brightest: deep rust to copper, no pale clay
+// (tuned in the letters, 2026-12-16: starting at umber left "Colorado" too dark to read).
+const ASCII_COLORS = ['#8b4920', '#bc6f40', '#e0884f', '#ec955c'];
 
 type Control = { current: Record<string, unknown> & { wake?: () => void } };
 
@@ -89,6 +95,7 @@ export default function Hero() {
     terrainWanted.current = html.dataset.terrain === 'live';
     // Fetch the terrain's code now, alongside the engine, so mounting it after the scenes waits on nothing.
     if (groundRef.current === 'copper') void import('./VantaGradient');
+    else if (groundRef.current === 'ascii') void import('./GradientASCII');
     else if (terrainWanted.current) void import('./Topography');
     setWide(window.matchMedia('(min-width: 900px)').matches);
     // Arm the load-in before the first paint, only where motion runs; the prerender and reduced
@@ -400,7 +407,28 @@ export default function Hero() {
           <div className="nx-hero-light">
             {copper && live && (
               <Suspense fallback={null}>
-                <VantaGradient onReady={begin} />
+                {ground === 'copper' ? (
+                  <VantaGradient onReady={begin} />
+                ) : (
+                  <GradientASCII
+                    className="nx-hero-gradient"
+                    colors={ASCII_COLORS}
+                    shape="pinch"
+                    characters={' .:+*#%@'}
+                    fontFamily={"'PP Fraktion Mono', ui-monospace, Menlo, monospace"}
+                    cellSize={wide ? 20 : 14}
+                    density={0.95}
+                    glyphOpacity={1}
+                    gradientOpacity={1}
+                    glow={0.7}
+                    flicker={0.25}
+                    flow={1.2}
+                    scale={1.8}
+                    grain={0.06}
+                    control={control}
+                    onReady={begin}
+                  />
+                )}
               </Suspense>
             )}
           </div>
