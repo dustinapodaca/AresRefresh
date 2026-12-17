@@ -134,6 +134,11 @@ html[data-terrain='live'] .nx-hero-still { display: none; }
 /* ?ground=ascii: React Bits' GradientASCII leaves its dark parts clear, so a deep umber floor under it
    instead of the bright rust light (it would wash out the characters). */
 .nx-hero[data-ground='ascii'] .nx-hero-light { background: #1f0d05; }
+/* ?ground=pillar: React Bits' LightPillar screens its light over a deep rust floor, so a letter the pillar
+   misses still reads. */
+.nx-hero[data-ground='pillar'] .nx-hero-light { background: #3a1a0a; }
+.light-pillar-container { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.light-pillar-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .gradient-ascii-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .gradient-ascii-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 

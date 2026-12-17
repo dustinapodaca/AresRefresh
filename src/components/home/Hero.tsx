@@ -20,14 +20,16 @@ import { TABLET, TABLET_WIDE } from '../../lib/ranges';
 const Topography = lazy(() => import('./Topography'));
 const VantaGradient = lazy(() => import('./VantaGradient'));
 const GradientASCII = lazy(() => import('./GradientASCII'));
+const LightPillar = lazy(() => import('./LightPillar'));
 // The ground behind the letters (Deidre, via the owner, 2026-12-16: try a moving gradient in place of the
-// terrain), for the owner to compare at /?ground=terrain|copper|ascii. `terrain` (the Topography contours
+// terrain), for the owner to compare at /?ground=terrain|copper|ascii|pillar. `terrain` (the Topography contours
 // over the rust light) is the default; `copper` is Vanta Supply's "Fall · Copper" gradient (VantaGradient.tsx),
-// retuned; `ascii` is React Bits' GradientASCII in the site's rust (owner, 2026-12-16). Each is seen through
+// retuned; `ascii` is React Bits' GradientASCII and `pillar` React Bits' LightPillar, both in the site's rust
+// (owner, 2026-12-16). Each is seen through
 // the cut-out letters like the terrain (owner, 2026-12-16: not full bleed behind white
 // type). Our own ribbon, drift, and rays shader was tried the same day and removed (owner); it is in tag
 // home-ground-rustfield-option.
-const GROUNDS = ['terrain', 'copper', 'ascii'] as const;
+const GROUNDS = ['terrain', 'copper', 'ascii', 'pillar'] as const;
 type Ground = (typeof GROUNDS)[number];
 const STILL = responsive('/images/hero-topo/terrain-desktop.webp');
 const TEL = 'tel:+17196963966';
@@ -96,6 +98,7 @@ export default function Hero() {
     // Fetch the terrain's code now, alongside the engine, so mounting it after the scenes waits on nothing.
     if (groundRef.current === 'copper') void import('./VantaGradient');
     else if (groundRef.current === 'ascii') void import('./GradientASCII');
+    else if (groundRef.current === 'pillar') void import('./LightPillar');
     else if (terrainWanted.current) void import('./Topography');
     setWide(window.matchMedia('(min-width: 900px)').matches);
     // Arm the load-in before the first paint, only where motion runs; the prerender and reduced
@@ -409,6 +412,24 @@ export default function Hero() {
               <Suspense fallback={null}>
                 {ground === 'copper' ? (
                   <VantaGradient onReady={begin} />
+                ) : ground === 'pillar' ? (
+                  <LightPillar
+                    topColor="#7a3a16"
+                    bottomColor="#c8683a"
+                    intensity={1}
+                    glowAmount={0.0022}
+                    bloom={0.35}
+                    pillarWidth={8}
+                    pillarHeight={0.55}
+                    pillarRotation={18}
+                    rotationSpeed={0.15}
+                    flow={1.6}
+                    noiseIntensity={0.3}
+                    quality="high"
+                    mixBlendMode="screen"
+                    control={control}
+                    onReady={begin}
+                  />
                 ) : (
                   <GradientASCII
                     className="nx-hero-gradient"
