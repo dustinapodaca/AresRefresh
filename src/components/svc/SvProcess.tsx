@@ -173,9 +173,10 @@ export default function SvProcess() {
             if ((n.dataset.lit === 'true') !== on) n.dataset.lit = String(on);
           });
           setSys(prog >= sysAt);
-          // The Scroll cue shows over stages 01 and 02 only and goes as Guard training comes in
-          // (owner, 2026-12-04), so it never sits by the systems falling in.
-          cue(prog > 0.001 && prog < Math.min(sysAt, doneAt) - 0.04);
+          // The Scroll cue shows over stages 01 and 02 and goes as Guard training's systems start to fall
+          // in (owner, 2026-12-04; held to that moment, not just before it, since it moved to the left
+          // edge, away from them, owner 2026-12-17).
+          cue(prog > 0.001 && prog < Math.min(sysAt, doneAt));
           const done = prog >= doneAt;
           if ((root.dataset.done === 'true') !== done) {
             if (done) root.dataset.done = 'true';
@@ -262,7 +263,7 @@ export default function SvProcess() {
           if ((n.dataset.lit === 'true') !== on) n.dataset.lit = String(on);
         });
         if (sysIndex >= 0) setSys(stops[sysIndex] + tx <= viewW * SYS_AT);
-        cue(prog > 0.001 && prog < 0.96 && !(sysIndex >= 0 && stops[sysIndex] + tx <= viewW * (SYS_AT + 0.06)));
+        cue(prog > 0.001 && prog < 0.96 && !(sysIndex >= 0 && stops[sysIndex] + tx <= viewW * SYS_AT));
         const done = p >= 0.999;
         if ((root.dataset.done === 'true') !== done) {
           if (done) root.dataset.done = 'true';

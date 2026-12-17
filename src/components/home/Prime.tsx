@@ -191,7 +191,9 @@ export default function Prime() {
       // stops sliding, so the reader keeps scrolling down rather than trying to swipe.
       const cueEl = cueRef.current;
       const cue = panCue(cueEl);
-      const cueOn = (prog: number) => prog > 0.001 && prog < PAN - 0.04;
+      // Until the row stops sliding (owner, 2026-12-17: a little longer than before, it went just before,
+      // now that it sits at the left edge).
+      const cueOn = (prog: number) => prog > 0.001 && prog < PAN;
 
       // Where scroll-driven animations run (owner, 2026-10-25: the scripted pan was choppy on an
       // iPhone): the frame holds with position: sticky over a runway as long as the pan, and the row's
