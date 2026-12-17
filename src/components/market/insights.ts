@@ -1203,7 +1203,7 @@ export const INSIGHTS: Insight[] = [
       { p: 'Most Colorado cities license no security, though many require a business license of any company working there. What the other nine cities where Ares works require, from each city’s code, its own licensing pages, and its written answers to Ares:' },
       { list: [
         'Aurora: no security license; a general business license, on a two-year term, for any business with employees working in the city.',
-        'Lakewood: no security license; the City’s sales and use tax license, which serves as its business license, on a two-year term, for a business that keeps employees on duty in the city.',
+        'Lakewood: no security license; the City’s sales and use tax license, which serves as its business license, on a two-year term.',
         'Fort Collins: the City’s sales and use tax license, which it calls its business license, for a company that sends employees to work in the city.',
         'Grand Junction: no city license for security companies.',
         'Glenwood Springs: a city business license, on a two-year term.',

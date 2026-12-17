@@ -975,7 +975,7 @@ export const LAKEWOOD: LocationFile = {
   lead: 'Armed and unarmed security officers for sites across Lakewood and Jefferson County, on the west side of the Denver metro area.',
   licenseTitle: 'Licensed in Lakewood',
   licenseIntro:
-    'Colorado has no statewide security license, and Lakewood has no security license of its own. The city requires its sales and use tax license, which serves as its business license, of any business that keeps employees on duty in Lakewood, and Ares holds one.',
+    'Colorado has no statewide security license, and Lakewood has no security license of its own. Its business license is its sales and use tax license, and Ares holds one.',
   license: [
     { label: 'City of Lakewood sales and use tax license', value: 'Active', route: { note: 'The city\u2019s business license' } },
     { label: 'Status', value: 'Armed and unarmed security' },
@@ -983,12 +983,12 @@ export const LAKEWOOD: LocationFile = {
     { label: 'Office', value: 'Colorado Springs, CO 80906', mono: true, route: { note: 'Headquarters, about an hour by road' } },
   ],
   local:
-    'Lakewood is the largest city in Jefferson County, on the west side of the Denver metro area where the plains meet the foothills. It has no security license of its own; the city requires its sales and use tax license, which serves as its business license, of any business that keeps employees on duty there, and Ares holds one. Here we are ready to staff public-sector and federal facilities, hospitals and clinics, campuses, office parks, construction sites, and commercial property and retail. Every officer is screened before hire and trained on the post before the first shift, and armed officers are qualified by our NRA-certified firearms instructor. Our headquarters is about an hour south in Colorado Springs, and a member of our leadership walks every new site before anything is signed.',
+    'Lakewood is the largest city in Jefferson County, on the west side of the Denver metro area where the plains meet the foothills. It has no security license of its own. Its business license is its sales and use tax license, and Ares holds one. Here we are ready to staff public-sector and federal facilities, hospitals and clinics, campuses, office parks, construction sites, and commercial property and retail. Every officer is screened before hire and trained on the post before the first shift, and armed officers are qualified by our NRA-certified firearms instructor. Our headquarters is about an hour south in Colorado Springs, and a member of our leadership walks every new site before anything is signed.',
   sectorsTitle: 'Sites we are ready to staff here',
   faq: [
     {
       q: 'Does a security company need a Lakewood license?',
-      a: 'Lakewood has no license for security companies or officers, and Colorado has no statewide one. The city does require its sales and use tax license, which serves as its business license, of any business that keeps employees on duty at a location in Lakewood, renewed every two years. Ares holds one.',
+      a: 'Lakewood has no license for security companies or officers, and Colorado has no statewide one. The city\u2019s business license is its sales and use tax license, on a two-year term. Ares holds one.',
     },
     {
       q: 'Do you provide armed security in Lakewood?',

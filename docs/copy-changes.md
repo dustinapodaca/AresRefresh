@@ -1758,3 +1758,25 @@ Owner, 2026-12-07:
 - Reworded (no source counts Colorado's data centers): "most of Colorado's data centers are in metro
   Denver, with a smaller group in Colorado Springs" is now "Colorado's largest data center campuses are
   in metro Denver, and Colorado Springs has a smaller group of its own" (QTS and CoreSite, both cited).
+
+## Aurora and Lakewood pages (Cowork patch, 2026-12-17)
+
+Fact-checked against each City's code and pages before release. Owner, 2026-12-17: Lakewood's rule
+was overstated. The patch said Lakewood requires its sales and use tax license "of any business that
+keeps employees on duty" in the city. The City's "License My Business" page says so, but the code
+exempts a business that sells only non-taxable services and controls no property in the city (LMC
+3.01.310(F)(2)), and the code counts guard patrol as non-taxable (3.01.230, "Security System
+Services"). Ares holds the license, so the copy now says what the license is and that Ares holds it,
+not who must have one.
+
+| Was | Now |
+|---|---|
+| "The city requires its sales and use tax license, which serves as its business license, of any business that keeps employees on duty in Lakewood, and Ares holds one." (license intro; the same in "Security in Lakewood") | "Its business license is its sales and use tax license, and Ares holds one." |
+| FAQ: "The city does require its sales and use tax license, which serves as its business license, of any business that keeps employees on duty at a location in Lakewood, renewed every two years. Ares holds one." | "The city's business license is its sales and use tax license, on a two-year term. Ares holds one." |
+| Licensing article: "...on a two-year term, for a business that keeps employees on duty in the city." | "...on a two-year term." |
+
+Also from the check, not on the site: the handoff's "LMC ch. 9.13, alarms only" is Lakewood,
+Washington's code (Lakewood, Colorado has no chapter 9.13; its business licenses are Title 5, none
+for security). Aurora's "employees working in the city" quote is from auroragov.org/bl, not Sec.
+86-87 (which requires the license; 86-90 sets the two-year term). The Aurora lookup shows S20111703-0001,
+first licensed 1/1/2023, business type 561612 Security Guards and Patrol Services.
