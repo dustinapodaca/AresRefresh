@@ -17,6 +17,38 @@ const Glow = ({ k, x, y, r = 46 }: { k: Keys; x: number; y: number; r?: number }
 const tick = (x: number, y: number) => <path className="ia-l" d={`M${x + 3} ${y} l3.5 3.5 l6 -7.5`} />;
 
 const ARTS: Record<string, Art> = {
+  // The armed guide (2026-12-17): a qualification target beside the four checks before an armed post,
+  // insurance the one in rust (the one most often missed).
+  'hiring-armed-security-colorado': {
+    caption: 'Four checks before an armed officer stands your post.',
+    draw: (k) => (
+      <>
+        <Glow k={k} x={196} y={126} r={40} />
+        <circle className="ia-f" cx="84" cy="94" r="48" />
+        <circle className="ia-l" cx="84" cy="94" r="34" />
+        <circle className="ia-f" cx="84" cy="94" r="20" />
+        <circle className="ia-l" cx="84" cy="94" r="7" />
+        <path className="ia-f" d="M84 40V148M30 94H138" />
+        <circle className="ia-d" cx="87" cy="91" r="2.5" />
+        <circle className="ia-d" cx="80" cy="99" r="2.5" />
+        <circle className="ia-d" cx="91" cy="100" r="2.5" />
+        {T(84, 172, 'Qualified', 'middle')}
+        <rect className="ia-card ia-l" x="164" y="30" width="128" height="140" rx="2" />
+        <path className="ia-l" d="M176 50h52" />
+        {['Licensed', 'Qualified', 'Insured', 'Post orders'].map((label, i) => {
+          const y = 76 + i * 25;
+          const hot = i === 2;
+          return (
+            <g key={label}>
+              <rect className={hot ? 'ia-r' : 'ia-l'} x="176" y={y - 9} width="12" height="12" rx="1.5" />
+              {hot ? <path className="ia-r" d={`M179 ${y - 3} l3.5 3.5 l6 -7.5`} /> : tick(176, y - 3)}
+              {T(198, y + 1, label, 'start', hot ? 'ia-t ia-tr' : 'ia-t')}
+            </g>
+          );
+        })}
+      </>
+    ),
+  },
   'data-center-security-officers': {
     // Data center security officers (2026-12-07): the layers from the outside in (the fence with its
     // gate, the building, the lobby and its portal, the data hall's racks, the cage) and the officer at

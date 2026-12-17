@@ -1413,7 +1413,7 @@ and Attio's articles ("On this page" beside the text) on Mobbin. No photographs,
   a target (armed or unarmed), a post order with one duty marked (post orders), a frame, crane,
   and gate (construction), agency to schedule to order (GSA), Colorado with I-25 and the three
   cities (licensing), the old company's line ending at a rust handover where the new company's line
-  begins, its work before day one dashed and a check at day 30 (switching companies, 2026-11-29)), the layers of a data center from the fence and gate to the cage, the officer at the lobby window and the escort's path in rust to the cage, a log by the window (data center officers, 2026-12-07). Drawn at 320 by 200: 1.25px ink hairlines (non-scaling), fainter 1px lines,
+  begins, its work before day one dashed and a check at day 30 (switching companies, 2026-11-29)), the layers of a data center from the fence and gate to the cage, the officer at the lobby window and the escort's path in rust to the cage, a log by the window (data center officers, 2026-12-07), a qualification target beside a card of four checks, Licensed, Qualified, Insured, and Post orders, Insured in rust (the armed guide, 2026-12-17). Drawn at 320 by 200: 1.25px ink hairlines (non-scaling), fainter 1px lines,
   one rust accent with a soft rust light behind it (the light, not paint), labels in the data face
   at about 12px on screen (dropped on the small plates), on the dot grid faded at the edges, the
   card surface, 4px corners, the hairline photo edge. A new article without a drawing gets a plain

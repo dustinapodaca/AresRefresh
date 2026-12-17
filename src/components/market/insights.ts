@@ -136,6 +136,121 @@ const DATA_CENTER_KIT: DocLink = {
 
 export const INSIGHTS: Insight[] = [
   {
+    // Fourteenth article (owner, 2026-12-17): the armed buyer's guide. Search Console's largest group of
+    // buyer searches we rank weakly for is armed security (about 700 impressions a month at 39 to 60:
+    // "armed security guards denver", "armed security guards colorado", "construction site armed
+    // security"; the data center article draws "data center armed security"). The armed-or-unarmed
+    // article helps a reader decide; this one is for the reader who has decided. Facts and their checks
+    // (2026-12-17): Denver's firearm endorsement from the City's guard licensing FAQ; Denver Revised
+    // Municipal Code Sec. 38-118 (open and concealed carry, exceptions (c)(3) acting with valid
+    // authorization from the city, (d) permit holders "including ... a firearms endorsement on a
+    // person's security guard license") and Sec. 38-131(c)(3) (city buildings: a city-licensed security
+    // guard with a firearms endorsement, on duty), read on Municode; Colorado Springs and Pueblo as in the
+    // armed-or-unarmed and licensing articles; Alamosa's permit rule as on its city page; Aurora and
+    // Lakewood have no security license (their City pages and codes, as on the Service Areas page). SB24-131
+    // (signed act; in force July 1, 2024): C.R.S. 18-12-105.3 government buildings, 18-12-105.5 schools,
+    // child care centers, and colleges, 1-13-724 polling places, with the security personnel exemptions
+    // quoted in the body. SB21-256 (signed June 19, 2021) lets local governments regulate firearms more
+    // strictly. C.R.S. 18-1-704 and 18-1-705 (2025 code, on Justia) for force. Insurance: brokers' notes
+    // that general liability often excludes assault and battery and may need a firearms endorsement; the
+    // article states no Ares coverage. Not legal advice, said once.
+    slug: 'hiring-armed-security-colorado',
+    service: 'armed-security-officers',
+    title: 'Armed security guards in Colorado: what to require before they carry.',
+    category: 'Buying security',
+    date: '2026-12-17',
+    dateLabel: 'December 17, 2026',
+    summary: 'What each Colorado city requires of an armed security officer, where armed officers may and may not carry, what the law lets them do, and the insurance, post orders, and questions to settle before an armed post starts.',
+    shortAnswer: 'Before an armed officer stands a post in Colorado, check four things: the firearm license or endorsement the city requires, each officer’s current qualification, insurance that covers firearms and assault and battery claims, and written post orders on weapons and force. Denver, Colorado Springs, Pueblo, and Alamosa license armed officers; Aurora and Lakewood do not.',
+    body: [
+      { p: 'This guide is for a site that has already decided it needs armed officers. If you are still deciding, start with what the officer may have to stop; our guide to armed or unarmed security covers that. What follows is what to require once the answer is armed.' },
+      { h: 'What each Colorado city requires of armed officers' },
+      { p: 'Colorado has no statewide security license, so the rules for an armed officer come from the city where the post is. Four cities we staff license armed officers themselves. In the rest, no city rule sets a firearms standard, so the contract, the site, and the insurer have to.' },
+      { table: {
+        caption: 'What an armed security officer needs, city by city, in the cities Ares staffs.',
+        head: ['City', 'What an armed officer needs', 'Renewal'],
+        rows: [
+          ['Denver', 'A firearm endorsement on the officer’s Denver security guard license: at least five hours of classroom instruction and three hours of live fire from a POST- or NRA-certified instructor, a range score of at least 80% within the last six months, and a letter from the employer showing a legitimate need to carry', 'Every year'],
+          ['Colorado Springs', 'A firearm endorsement on the officer’s Private Security Officer license, backed by a firearm safety and familiarization course; concealed carry takes its own endorsement, and any discharge must be reported by the end of the next business day', 'With the license, every year'],
+          ['Pueblo', 'An armed license from the Pueblo Police Department, which adds a firearms training certificate to the basic security guard training', 'Expires December 31'],
+          ['Alamosa', 'A city license for each officer, and a Colorado concealed handgun permit for each armed officer', 'With the city license'],
+          ['Aurora, Lakewood, Fort Collins', 'No city security license, so no city firearms standard; the contract, the site, and the insurer set it', 'Set by the contract'],
+          ['Grand Junction, Glenwood Springs, Montrose, Durango, Trinidad', 'No city security license, so no city firearms standard; the contract, the site, and the insurer set it', 'Set by the contract'],
+        ],
+      } },
+      { p: 'Where a city has no standard, write one into the contract: the qualification course, how often officers requalify, the passing score, and who keeps the records. Ask to see the records before the first armed shift.' },
+      { h: 'Where armed officers can and cannot carry' },
+      { p: 'Since July 1, 2024, Colorado law (SB24-131) has barred carrying a firearm in certain sensitive places, even with a concealed handgun permit. Each rule has an exception for security, but only for security working for the place itself:' },
+      { list: [
+        'Government buildings: the state legislature’s buildings, the chambers and elected officials’ offices of a local government, and courthouses. Security personnel employed or retained by the entity that controls or operates the place are exempt (C.R.S. 18-12-105.3).',
+        'Schools, licensed child care centers, and colleges and universities. A person employed or retained as security personnel by the school or center, while on duty, is exempt (C.R.S. 18-12-105.5).',
+        'Polling places, drop boxes, and central count facilities during an election, where open carry is barred. A uniformed guard of a contract security agency, working under a contract with the owner or controller of the facility, is exempt (C.R.S. 1-13-724).',
+      ] },
+      { p: 'So an armed officer hired by the school, the court, or the building’s operator may carry there on duty. An armed officer posted at a business next door may not walk in armed. If your site is one of these, the security contract should run between the security company and the entity that controls the place.' },
+      { p: 'Cities and counties may also set stricter rules than the state since 2021 (SB21-256), and Denver does. Denver’s code bans carrying a weapon openly or concealed, with exceptions that include acting with the city’s authorization and, for concealed carry, a permit holder carrying lawfully, including under a firearms endorsement on a security guard license (Sec. 38-118). Its ban on firearms in city-owned and leased buildings names a city-licensed security guard with a firearms endorsement, on duty, as an exception (Sec. 38-131). In Denver, the endorsement is what lets an armed officer carry. Check the local code wherever your site is, and remember that a property owner can bar firearms on their own property.' },
+      { h: 'What an armed officer may do' },
+      { p: 'Colorado’s use-of-force law gives a private security officer no special powers. The same rules apply to everyone: physical force to defend a person from unlawful force, and deadly force only when a lesser degree of force is not enough and the officer reasonably believes it is needed, for example against an imminent threat of death or great bodily injury (C.R.S. 18-1-704). Force against a trespasser has to be reasonable, and deadly force is allowed only in defense of a person or to stop an attempted first-degree arson (C.R.S. 18-1-705). Property alone never justifies deadly force.' },
+      { p: 'An armed officer is there to protect people, not to recover merchandise. The post orders should say when the officer steps in, when the officer watches, reports, and calls police, and what the officer does after any use of force. This is a plain summary of the statutes, not legal advice; have your counsel review the use-of-force policy for your site.' },
+      { h: 'Insurance for an armed post' },
+      { p: 'Ask for a certificate of insurance before the first shift, and do not stop at the general liability limit. Many general liability policies for security companies exclude assault and battery claims, and some cover armed officers only with a firearms endorsement. Either gap can leave a claim from an armed post uncovered.' },
+      { list: [
+        'Ask the company to confirm in writing that its policy covers armed officers and does not exclude assault and battery, or that a separate policy covers it.',
+        'Ask to be named as an additional insured where your contract requires it, and for the limits per occurrence and in total.',
+        'Compare the limits with what your lease, lender, or contract requires, and with the city’s own minimum where there is one. Denver and Colorado Springs set minimums for licensed security companies; our licensing guide lists them.',
+        'Ask what makes coverage lapse. Insurers can exclude claims involving an officer whose license, endorsement, or qualification had expired.',
+      ] },
+      { h: 'What to put in the contract and the post orders' },
+      { p: 'An armed post needs more written down than an unarmed one. Settle these before the first shift:' },
+      { list: [
+        'What the officer carries: the firearm, the ammunition, the holster and its retention level, and any less-lethal tools.',
+        'How it is carried: openly in uniform or concealed, and whether the firearm ever leaves the officer, with where it is stored if it does.',
+        'Qualification: the course, how often officers requalify, the passing score, and who keeps the records you can ask to see.',
+        'Use of force: the company’s written policy, de-escalation first, and when the officer calls police.',
+        'Reporting: how soon you hear about any draw, discharge, or use of force, and what the written report covers.',
+        'Lapses: an officer whose license, endorsement, or qualification expires comes off the armed post until it is renewed.',
+        'Relief: every officer who covers the post, including relief for call-outs and vacations, meets the same armed standard.',
+      ] },
+      { h: 'Questions to ask an armed security company' },
+      { list: [
+        'Which license do you hold in the city where my site is, and may I see it in the city’s record?',
+        'Does every armed officer you would post hold the city’s firearm endorsement or armed license, and when does each expire?',
+        'Who qualifies your officers, how often, and to what score? May I see the records?',
+        'Does your insurance cover armed officers and assault and battery claims? Please confirm in writing.',
+        'What is your use-of-force policy, and who trained the officers on it?',
+        'Who covers the post when an armed officer calls out, and is that officer qualified to the same standard?',
+        'Will you walk the site before anything is signed?',
+      ] },
+      { h: 'How Ares staffs armed posts' },
+      { p: 'Ares is licensed and bonded for armed and unarmed security in Denver, Colorado Springs, and Pueblo, and is an approved training provider for armed and unarmed officers in all three cities. Our NRA-certified firearms instructor, a veteran, qualifies every armed officer before the first shift. A member of our leadership walks each site before anything is signed, writes the post orders with you, and trains each officer on the post, and on-call scheduling stands behind every armed post. Ask for our licenses and certificate of insurance with your quote.' },
+    ],
+    faq: [
+      { q: 'Do armed security guards need a license in Colorado?', a: 'Not from the state: Colorado has no statewide security license. Cities set the rules. Denver and Colorado Springs require a firearm endorsement on the officer’s city security license, Pueblo issues a separate armed license, and Alamosa requires a city license and a Colorado concealed handgun permit for each armed officer. Aurora, Lakewood, Fort Collins, and many other cities have no security license, so the contract sets the standard.' },
+      { q: 'Can an armed security guard carry a gun in Denver?', a: 'Yes, with the city’s firearm endorsement on the officer’s Denver security guard license. Denver’s code bans carrying a weapon openly or concealed outside listed exceptions, and the endorsement is how an armed security officer carries on duty. Denver’s ban on firearms in city-owned and leased buildings also exempts a city-licensed security guard with a firearms endorsement, on duty.' },
+      { q: 'Can armed security guards carry in schools or government buildings in Colorado?', a: 'Only if the school, court, or government entity that runs the place employs or retains them. Since July 1, 2024, Colorado bars carrying firearms in government buildings such as courthouses, in schools, child care centers, and colleges, and at polling places, with exceptions for security personnel working for the place itself.' },
+      { q: 'Can a security guard use deadly force to protect property in Colorado?', a: 'No. Colorado law allows deadly force only in defense of a person, for example against an imminent threat of death or great bodily injury, or to stop an attempted first-degree arson, and only when a lesser degree of force is not enough. Security officers have no special powers under that law.' },
+      { q: 'What insurance should an armed security company have?', a: 'General liability that covers armed officers and does not exclude assault and battery claims, or a separate policy that covers them, plus workers’ compensation and auto. Ask for a certificate of insurance and written confirmation of the armed and assault and battery coverage, and compare the limits with your contract and the city’s minimum.' },
+      { q: 'Do armed security guards need a concealed carry permit in Colorado?', a: 'Only to carry concealed, as a rule. Colorado requires a permit to carry a concealed handgun; open carry needs no state permit, though Denver bans it outside its exceptions. Most uniformed armed officers carry openly under their city’s armed endorsement or license where the city has one. Alamosa also requires every armed officer to hold a concealed handgun permit, and Colorado Springs requires its own endorsement to carry concealed on duty.' },
+    ],
+    sources: [
+      SRC.denverGuards,
+      { label: 'Revised Municipal Code, Chapter 38, Secs. 38-118 and 38-131 (City and County of Denver, Municode)', url: 'https://library.municode.com/co/denver/codes/code_of_ordinances?nodeId=TITIIREMUCO_CH38OFMIPR_ARTIVOFAGPUORSA_DIV2WEOF_S38-117UNPODAWE' },
+      SRC.cosAgency,
+      SRC.puebloGuard,
+      { label: 'SB24-131, Prohibiting Carrying Firearms in Sensitive Spaces, signed act (Colorado General Assembly)', url: 'https://content.leg.colorado.gov/sites/default/files/2024a_131_signed.pdf' },
+      { label: 'SB21-256, Local Regulation of Firearms (Colorado General Assembly)', url: 'https://leg.colorado.gov/bills/sb21-256' },
+      { label: 'C.R.S. 18-1-704, Use of physical force in defense of a person (Justia)', url: 'https://law.justia.com/codes/colorado/title-18/article-1/part-7/section-18-1-704/' },
+      { label: 'C.R.S. 18-1-705, Use of physical force in defense of premises (Justia)', url: 'https://law.justia.com/codes/colorado/title-18/article-1/part-7/section-18-1-705/' },
+      { label: 'Why assault and battery coverage is critical for security guard companies (Leavitt Group)', url: 'https://www.leavitt.com/northwest/blog/why-assault-and-battery-coverage-is-critical-for-security-guard-companies' },
+    ],
+    related: [
+      { label: 'Armed Security Officers', to: '/services/armed-security-officers' },
+      { label: 'Armed or unarmed security: how to decide', to: '/insights/armed-or-unarmed-security' },
+      { label: 'Security guard licensing in Colorado: what each city requires', to: '/insights/colorado-security-licensing' },
+      { label: 'What a security post order is, with an example', to: '/insights/what-is-a-post-order' },
+      { label: 'Service areas across Colorado', to: '/locations' },
+    ],
+  },
+  {
     // Thirteenth article (owner, 2026-12-06; dated for its deploy, 2026-12-07): data center security
     // officers, from the deep research in reports/Data center security officers.md. The angle no other
     // page takes: no audit framework requires officers, but every one samples the records they keep,
@@ -483,7 +598,7 @@ export const INSIGHTS: Insight[] = [
     ],
     related: [
       { label: 'On-site access control officers', to: '/services/access-control' },
-      { label: 'Escorts for contractors on military bases: how they work', to: '/insights/contractor-escorts-military-bases' },
+      { label: 'Escorted access on military bases: how escorts work', to: '/insights/contractor-escorts-military-bases' },
       { label: 'What a security post order is, with an example', to: '/insights/what-is-a-post-order' },
       { label: 'Armed or unarmed security: how to decide', to: '/insights/armed-or-unarmed-security' },
       { label: 'Critical & High-Liability Sites', to: '/industries/critical-infrastructure' },
@@ -573,7 +688,7 @@ export const INSIGHTS: Insight[] = [
     related: [
       { label: 'Teaming & subcontracting', to: '/teaming' },
       { label: 'Restricted-Area Escort', to: '/services/restricted-area-escort' },
-      { label: 'Escorts for contractors on military bases: how they work', to: '/insights/contractor-escorts-military-bases' },
+      { label: 'Escorted access on military bases: how escorts work', to: '/insights/contractor-escorts-military-bases' },
       { label: 'Capability Statement', to: '/capability-statement' },
     ],
   },
@@ -586,7 +701,11 @@ export const INSIGHTS: Insight[] = [
     // levels and no "cleared officers" (DESIGN.md, Clearances).
     slug: 'contractor-escorts-military-bases',
     service: 'restricted-area-escort',
-    title: 'Escorts for contractors on military bases: how they work.',
+    // Headline matched to the search title (owner, 2026-12-17): from Dec 6 the title read "Escorted Access
+    // on Military Bases: How Escorts Work", but Google kept showing the old headline, "Escorts for
+    // contractors on military bases: how they work", in its place. With the two the same it has
+    // nothing to swap in. "Escort access" is the article's top search (568 a month at about 6).
+    title: 'Escorted access on military bases: how escorts work.',
     category: 'Federal & teaming',
     date: '2026-10-26',
     dateLabel: 'October 26, 2026',
@@ -934,6 +1053,7 @@ export const INSIGHTS: Insight[] = [
     related: [
       { label: 'Armed Security Officers', to: '/services/armed-security-officers' },
       { label: 'Unarmed Security Officers', to: '/services/unarmed-security-officers' },
+      { label: 'Armed security guards in Colorado: what to require before they carry', to: '/insights/hiring-armed-security-colorado' },
       { label: 'Security guard licensing in Colorado', to: '/insights/colorado-security-licensing' },
       { label: 'How much do security guards cost in Colorado in 2027?', to: '/insights/security-guard-cost-colorado' },
     ],
@@ -1068,7 +1188,7 @@ export const INSIGHTS: Insight[] = [
       { label: 'Construction, Industrial & Logistics', to: '/industries/construction-industrial' },
       { label: 'Mobile Patrol', to: '/services/mobile-patrol' },
       { label: 'What a security post order is, with an example', to: '/insights/what-is-a-post-order' },
-      { label: 'Escorts for contractors on military bases: how they work', to: '/insights/contractor-escorts-military-bases' },
+      { label: 'Escorted access on military bases: how escorts work', to: '/insights/contractor-escorts-military-bases' },
       { label: 'What prime contractors look for in a small-business security subcontractor', to: '/insights/what-primes-look-for-security-subcontractor' },
     ],
   },
