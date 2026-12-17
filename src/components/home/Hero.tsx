@@ -418,7 +418,7 @@ export default function Hero() {
                   <Grainient
                     className="nx-hero-gradient"
                     colors={['#3a1a0a', '#5a2a10', '#8b4920', '#bc6f40', '#e0884f']}
-                    angle={160}
+                    angle={340}
                     flow={1.25}
                     scale={0.7}
                     speed={2.6}
