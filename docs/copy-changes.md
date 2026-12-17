@@ -1810,3 +1810,6 @@ Live pages fixed the same day from the same check:
   permit or the equivalent training and background check.
 - Armed-or-unarmed article (Updated Dec 17) and the licensing article: Colorado Springs' license name,
   16-hour course, concealed carry permit, and the 24-hour discharge notice; Ord. 26-53 added to sources.
+- Pre-ship note: the check flags "within 24 hours" on the armed guide, the armed-or-unarmed article, and the
+  licensing article as a response time. It is Colorado Springs' legal deadline for reporting a discharge
+  (Ord. 26-53), not an Ares reply or response time, so it stays.
