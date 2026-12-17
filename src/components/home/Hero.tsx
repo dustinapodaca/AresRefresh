@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Arrow from '../Arrow';
 import PhoneIcon from '../PhoneIcon';
 import { GSA_ELIBRARY } from './links';
@@ -18,6 +18,13 @@ import { TABLET, TABLET_WIDE } from '../../lib/ranges';
 // ground is black; white times the ground is the ground. The h1 is real text throughout.
 
 const Topography = lazy(() => import('./Topography'));
+const VantaGradient = lazy(() => import('./VantaGradient'));
+// The ground behind the letters (Deidre, via the owner, 2026-12-16: try a moving gradient in place of the
+// terrain), for the owner to compare at /?ground=terrain|copper. `terrain` (the Topography contours over
+// the rust light) is the default; `copper` is Vanta Supply's "Fall · Copper" gradient (VantaGradient.tsx),
+// seen through the cut-out letters like the terrain (owner, 2026-12-16: not full bleed behind white type).
+const GROUNDS = ['terrain', 'copper'] as const;
+type Ground = (typeof GROUNDS)[number];
 const STILL = responsive('/images/hero-topo/terrain-desktop.webp');
 const TEL = 'tel:+17196963966';
 // The most the headline layer is ever scaled on the fly-in (see measure()).
@@ -66,6 +73,12 @@ export default function Hero() {
   const [live, setLive] = useState(false);
   const [wide, setWide] = useState(false);
   const control = useRef<Control>({ current: {} }).current;
+  const [params] = useSearchParams();
+  const asked = params.get('ground');
+  const ground: Ground = GROUNDS.includes(asked as Ground) ? (asked as Ground) : 'terrain';
+  const copper = ground !== 'terrain';
+  const groundRef = useRef(ground);
+  groundRef.current = ground;
 
   const terrainWanted = useRef(false);
   useLayoutEffect(() => {
@@ -73,7 +86,8 @@ export default function Hero() {
     if (!html.dataset.terrain) html.dataset.terrain = terrainMode();
     terrainWanted.current = html.dataset.terrain === 'live';
     // Fetch the terrain's code now, alongside the engine, so mounting it after the scenes waits on nothing.
-    if (terrainWanted.current) void import('./Topography');
+    if (groundRef.current !== 'terrain') void import('./VantaGradient');
+    else if (terrainWanted.current) void import('./Topography');
     setWide(window.matchMedia('(min-width: 900px)').matches);
     // Arm the load-in before the first paint, only where motion runs; the prerender and reduced
     // motion keep the lit headline from the start.
@@ -240,7 +254,8 @@ export default function Hero() {
     loadEngine().then(() =>
       window.setTimeout(() => {
         if (cancelled) return;
-        setLive(terrainWanted.current);
+        // The gradient runs wherever WebGL2 does, reduced motion included (it holds still there).
+        setLive(groundRef.current !== 'terrain' || terrainWanted.current);
         setMounted(true);
       }, 0),
     );
@@ -377,15 +392,21 @@ export default function Hero() {
   });
 
   return (
-    <section ref={ref} className="nx-hero" aria-labelledby="nx-hero-title">
+    <section ref={ref} className="nx-hero" data-ground={ground} aria-labelledby="nx-hero-title">
       <div className="nx-hero-stage">
         <div className="nx-hero-ground" aria-hidden="true">
-          <div className="nx-hero-light" />
+          <div className="nx-hero-light">
+            {copper && live && (
+              <Suspense fallback={null}>
+                <VantaGradient onReady={begin} />
+              </Suspense>
+            )}
+          </div>
           <picture className="nx-hero-still">
             <source media="(min-width: 900px)" srcSet={STILL.srcSet} sizes="100vw" />
             <img {...responsive('/images/hero-topo/terrain-phone.webp', '100vw')} alt="Rust contour lines of rolling terrain" decoding="async" />
           </picture>
-          {live && (
+          {live && !copper && (
             <Suspense fallback={null}>
               <Topography
                 color="#9c4f22"

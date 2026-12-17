@@ -1,5 +1,11 @@
 # Options archive
 
+**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper`**, the Home hero's ground, seen through
+the cut-out headline. `terrain` (the Topography contours over the rust light) is the default and what ships;
+`copper` is Vanta Supply's "Fall · Copper" WebGL2 gradient (`src/components/home/VantaGradient.tsx`), retuned
+to the site's rust with more fluid movement (owner: "more of our rust color, plenty of movement ... less
+white"). Vanta's original settings are in the comment above `RECIPE`.
+
 **Removed (owner, 2026-12-02): `?brief=`**, the Home post brief's body. `lines` was chosen and is the only
 form (the services as a ruled list of links in the text face, each line under it, an arrow). The others
 tried over four rounds, after Mobbin: `lean`, `columns`, `rail`, `sentence`, `file`, `fold`, `keys`,
