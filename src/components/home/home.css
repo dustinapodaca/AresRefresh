@@ -482,13 +482,14 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
    screen's lower right (the black under the row is empty there in both), shown from the moment the frame
    holds until just before the slide ends (lib/stickyPan.ts panCue). Centered in the free band under the
    row's lowest text, never more than 48px up, and hidden where that band is too short (placeCue).
-   Phones and tablets, motion only. */
+   Phones and tablets, motion only. At the left edge, reading upward (owner, 2026-12-17; was at the right,
+   reading down like the hero's). */
 .nx-pan-cue { display: none; }
 @media (max-width: 1023px), (max-width: 1199px) and (orientation: portrait) {
   html[data-nx-motion='on'] .nx-pan-cue {
     display: block;
     position: fixed;
-    right: var(--ds-edge);
+    left: var(--ds-edge);
     bottom: var(--cue-b, 48px);
     margin: 0;
     font-size: 13px;
@@ -496,6 +497,7 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
     text-transform: uppercase;
     color: var(--ds-fg-faint);
     writing-mode: vertical-rl;
+    transform: rotate(180deg);
     pointer-events: none;
     z-index: 5;
     opacity: 0;

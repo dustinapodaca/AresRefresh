@@ -737,7 +737,7 @@ and `nx-*.css` (class prefix `nx-`).
   only measures on load and resize and flips the lit states (`lib/stickyPan.ts`). Other browsers keep the
   GSAP pin.
   The Scroll cue (owner, 2026-12-04): the hero's vertical "Scroll" (13px data face, capitals, ink faint)
-  fixed at the screen's right edge, centered in the free band under the row's lowest text and never more
+  fixed at the screen's left edge, reading upward (owner, 2026-12-17; was the right edge, reading down), centered in the free band under the row's lowest text and never more
   than 48px up, so the reader keeps scrolling down rather than swiping. It fades in (240ms) the moment the
   frame holds and out just before the row stops sliding; it stays hidden on screens too short to hold it
   with 16px clear on each side (about 640px tall and under on Services, under 640 on Home). Phones and
@@ -1131,7 +1131,7 @@ head: the page reads as one scene like Home. Section ids `sv-services`, `divisio
   only measures on load and resize and flips the lit states (`lib/stickyPan.ts`). Other browsers keep the
   GSAP pin.
   The Scroll cue (owner, 2026-12-04): the hero's vertical "Scroll" (13px data face, capitals, ink faint)
-  fixed at the screen's right edge, centered in the free band under the row's lowest text and never more
+  fixed at the screen's left edge, reading upward (owner, 2026-12-17; was the right edge, reading down), centered in the free band under the row's lowest text and never more
   than 48px up, so the reader keeps scrolling down rather than swiping. It fades in (240ms) the moment the
   frame holds; on Services it shows over stages 01 and 02 only and goes as Guard training comes in, so it
   never sits by the systems falling in (owner, 2026-12-04; on Home it goes just before the row stops). Hidden
