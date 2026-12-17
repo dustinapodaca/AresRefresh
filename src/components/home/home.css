@@ -157,6 +157,10 @@ html[data-terrain='live'] .nx-hero-still { display: none; }
 /* ?ground=pillar: React Bits' LightPillar screens its light over a deep rust floor, so a letter the pillar
    misses still reads. */
 .nx-hero[data-ground='pillar'] .nx-hero-light { background: #3a1a0a; }
+/* ?ground=rays (owner, 2026-12-17): React Bits' ParticleRays, its rust light over a deep rust floor, so a letter
+   the rays miss still reads as rust, not black. */
+.nx-hero[data-ground='rays'] .nx-hero-light { background: #2a1207; }
+.particle-rays { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .light-pillar-container { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .light-pillar-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .grainient-container { position: relative; width: 100%; height: 100%; overflow: hidden; }

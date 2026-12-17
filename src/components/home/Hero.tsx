@@ -22,15 +22,17 @@ const VantaGradient = lazy(() => import('./VantaGradient'));
 const GradientASCII = lazy(() => import('./GradientASCII'));
 const LightPillar = lazy(() => import('./LightPillar'));
 const Grainient = lazy(() => import('./Grainient'));
+// ?ground=rays (owner, 2026-12-17): React Bits' ParticleRays in the site's rust, light shafts and drifting motes.
+const ParticleRays = lazy(() => import('./ParticleRays'));
 // The ground behind the letters (Deidre, via the owner, 2026-12-16: try a moving gradient in place of the
-// terrain), to compare at /?ground=grain|terrain|copper|ascii|pillar. `grain` is the default (owner,
+// terrain), to compare at /?ground=grain|terrain|copper|ascii|pillar|rays. `grain` is the default (owner,
 // 2026-12-16): React Bits' Grainient, a smooth sweep of the site's rust with a slow grain. `terrain` is the
 // Topography contours over the rust light (the default until then); `copper` is Vanta Supply's "Fall ·
 // Copper" gradient (VantaGradient.tsx), retuned; `ascii` and `pillar` are React Bits' GradientASCII and
 // LightPillar in the site's rust. Each is seen through the cut-out letters (owner, 2026-12-16: not full
 // bleed behind white type). Our own ribbon, drift, and rays shader was tried the same day and removed (owner); it is in tag
 // home-ground-rustfield-option.
-const GROUNDS = ['terrain', 'copper', 'ascii', 'pillar', 'grain'] as const;
+const GROUNDS = ['terrain', 'copper', 'ascii', 'pillar', 'grain', 'rays'] as const;
 type Ground = (typeof GROUNDS)[number];
 const STILL = responsive('/images/hero-topo/terrain-desktop.webp');
 const TEL = 'tel:+17196963966';
@@ -104,6 +106,7 @@ export default function Hero() {
     if (groundRef.current === 'copper') void import('./VantaGradient');
     else if (groundRef.current === 'ascii') void import('./GradientASCII');
     else if (groundRef.current === 'pillar') void import('./LightPillar');
+    else if (groundRef.current === 'rays') void import('./ParticleRays');
     else if (groundRef.current === 'grain') {
       if (terrainWanted.current || forcedMotion()) void import('./Grainient');
     }
@@ -437,6 +440,23 @@ export default function Hero() {
                     grainAmount={0.07}
                     grainSpeed={1.5}
                     grainSize={1.2}
+                    control={control}
+                    onReady={begin}
+                  />
+                ) : ground === 'rays' ? (
+                  <ParticleRays
+                    color="#bc6f40"
+                    particleColor="#e0884f"
+                    intensity={1.5}
+                    spread={2.5}
+                    length={1.4}
+                    originX={0.39}
+                    angle={10}
+                    rayCount={13}
+                    particleCount={wide ? 30000 : 16000}
+                    sparkle={1.25}
+                    hoverRadius={0.43}
+                    rippleStrength={1.45}
                     control={control}
                     onReady={begin}
                   />
