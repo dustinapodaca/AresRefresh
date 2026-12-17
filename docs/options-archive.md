@@ -1,6 +1,6 @@
 # Options archive
 
-**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper|ascii|pillar`**, the Home hero's ground, seen through
+**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper|ascii|pillar|grain`**, the Home hero's ground, seen through
 the cut-out headline. `terrain` (the Topography contours over the rust light) is the default and what ships;
 `copper` is Vanta Supply's "Fall · Copper" WebGL2 gradient (`src/components/home/VantaGradient.tsx`), retuned
 to the site's rust with more fluid movement (owner: "more of our rust color, plenty of movement ... less
@@ -13,6 +13,10 @@ Also on the switch (owner, 2026-12-16): `pillar`, React Bits' LightPillar (`src/
 8 wide so its strands fill the hero, in rust (#7a3a16 low, #c8683a high; glow 0.0022, bloom 0.35, screened over
 a deep rust floor #3a1a0a); the cursor leans and turns it, a click sends a surge up it, it ignites from the foot
 on load.
+Also on the switch (owner, 2026-12-16): `grain`, React Bits' Grainient (`src/components/home/Grainient.tsx`): one
+smooth sweep of the site's rust (#3a1a0a to #e0884f, angle 20) with film grain and a gentle drift (flow 1, scale
+0.8, speed 1.6, silk 0.35); the cursor drags the colors and a click twists a swirl. Repeating the ramp (bands 3)
+was tried and dropped the same day: the owner preferred it subtle, not rippled.
 Removed the same day (owner): `ribbon`, `drift`, and `rays`, our own WebGL2 shader after browsing Vanta's
 vault (`src/components/home/RustField.tsx`: the site's rust ramp over a rust floor, a cursor swirl, click
 rings). In tag `home-ground-rustfield-option` (c54d7a7).

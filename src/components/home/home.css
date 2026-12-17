@@ -139,6 +139,8 @@ html[data-terrain='live'] .nx-hero-still { display: none; }
 .nx-hero[data-ground='pillar'] .nx-hero-light { background: #3a1a0a; }
 .light-pillar-container { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .light-pillar-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.grainient-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.grainient-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .gradient-ascii-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .gradient-ascii-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
