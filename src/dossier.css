@@ -2990,6 +2990,11 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-loc-sector-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); align-content: start; }
   .ds-loc-sector-list li[data-col-end] { border-bottom: 1px solid var(--ds-rule); }
 }
+/* Elsewhere in the Denver metro (owner, 2026-12-17): the cities around this one with pages of their
+   own, under "Security in <city>"'s paragraph, as the sites list's rows in one column. */
+.ds-loc-nearby { margin-top: 40px; }
+.ds-loc-nearby .ds-title { margin: 0; }
+.ds-loc-nearby .ds-loc-nearby-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; margin-top: 16px; }
 
 /* Where to next: the hand-off into the site, then the other two cities. The three large
    routes are the page's ending; their heading is for screen readers. */

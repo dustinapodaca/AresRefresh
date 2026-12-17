@@ -56,7 +56,27 @@ export default function LocationPage({ file }: { file: LocationFile }) {
         {/* Only this city's page says this (copy audit, 2026-10-10). */}
         <section className="ds-loc-local ds-mk-split" aria-labelledby="loc-local-title">
           <h2 id="loc-local-title" className="ds-display-lg">Security in {file.city.name}</h2>
-          <div className="ds-mk-prose"><p>{file.local}</p></div>
+          <div className="ds-mk-prose">
+            <p>{file.local}</p>
+            {/* The cities around this one that have pages of their own (Denver: Aurora, Lakewood), as
+                ruled rows like the sites list, under a sub-head (owner, 2026-12-17). */}
+            {file.nearby && (
+              <div className="ds-loc-nearby">
+                <h3 id="loc-nearby-title" className="ds-title">{file.nearby.title}</h3>
+                <ul className="ds-loc-sector-list ds-loc-nearby-list" aria-labelledby="loc-nearby-title">
+                  {file.nearby.slugs.map((slug) => CITIES.find((c) => c.slug === slug)).filter((c) => c !== undefined).map((c) => (
+                    <li key={c.slug}>
+                      <Link to={c.path}>
+                        <span className="ds-loc-sector">Security in {c.name}</span>
+                        <span className="ds-small">{c.counties}</span>
+                        <Arrow size={16} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </section>
 
         <section className="ds-loc-license" aria-labelledby="loc-license-title">

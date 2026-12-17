@@ -175,6 +175,9 @@ export type LocationFile = {
   /** "Security in <city>." (copy audit, 2026-10-10): 120 to 180 words only this city's page
    *  says, from facts already on the site, in "ready to staff" terms. */
   local: string;
+  /** Cities with pages of their own around this one, linked under "Security in <city>" (owner,
+   *  2026-12-17: Denver to Aurora and Lakewood). */
+  nearby?: { title: string; slugs: string[] };
   sectorsTitle: string;
   sectors: Sector[];
   /** Two questions only this city's page asks (copy audit). */
@@ -427,6 +430,7 @@ export const DENVER: LocationFile = {
     { label: 'Office', value: 'Colorado Springs, CO 80906', mono: true, route: { note: 'Headquarters, an hour south on I-25' } },
   ],
   local: 'Greater Denver runs from Aurora and Commerce City to Lakewood, Douglas County, and the DIA corridor, and Ares is licensed to staff all of it. Denver licenses private security employers itself, and we hold Denver license 2021-BFN-0001984 for armed and unarmed security, as an eligible training provider in the city. Here we are ready to staff data centers and their builds, warehouses and logistics, airport-area sites, hospitals, parking and transportation, public-sector facilities, and commercial property. Our headquarters is an hour south on I-25 in Colorado Springs, and a member of our leadership still trains each officer on the post before the first shift and works the first shift on every new post. Ares is also Denver M/WBE and SBE certified, for city work that sets participation goals.',
+  nearby: { title: 'Elsewhere in the Denver metro', slugs: ['aurora', 'lakewood'] },
   sectorsTitle: 'Sites we are ready to staff here',
   faq: [
     {

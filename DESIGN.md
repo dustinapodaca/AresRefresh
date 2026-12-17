@@ -1683,6 +1683,9 @@ name shows only where its spot is on the plate (I-25's region spot fell below th
 over the next heading on a phone). **Where we staff** went from three columns to two from 900px (owner,
 2026-12-17: six Front Range cities ran one column long): the Front Range on the left, the Western Slope
 over the San Luis Valley on the right; tablets keep the bands, phones the accordion.
+The Denver page links to both under its "Security in Denver" paragraph (owner, 2026-12-17): a sub-head,
+"Elsewhere in the Denver metro" (`ds-title`), over two rows in the sites list's style, "Security in
+Aurora" and "Security in Lakewood" with their counties beneath (`LocationFile.nearby`).
 
 Ares goes Colorado-wide: ten cities in three regions (Front Range: Colorado Springs, Denver, Fort
 Collins (added by the owner, 2026-11-22), Pueblo;
