@@ -23,12 +23,12 @@ const GradientASCII = lazy(() => import('./GradientASCII'));
 const LightPillar = lazy(() => import('./LightPillar'));
 const Grainient = lazy(() => import('./Grainient'));
 // The ground behind the letters (Deidre, via the owner, 2026-12-16: try a moving gradient in place of the
-// terrain), for the owner to compare at /?ground=terrain|copper|ascii|pillar|grain. `terrain` (the Topography contours
-// over the rust light) is the default; `copper` is Vanta Supply's "Fall · Copper" gradient (VantaGradient.tsx),
-// retuned; `ascii`, `pillar`, and `grain` are React Bits' GradientASCII, LightPillar, and Grainient, all in the
-// site's rust (owner, 2026-12-16). Each is seen through
-// the cut-out letters like the terrain (owner, 2026-12-16: not full bleed behind white
-// type). Our own ribbon, drift, and rays shader was tried the same day and removed (owner); it is in tag
+// terrain), to compare at /?ground=grain|terrain|copper|ascii|pillar. `grain` is the default (owner,
+// 2026-12-16): React Bits' Grainient, a smooth sweep of the site's rust with a slow grain. `terrain` is the
+// Topography contours over the rust light (the default until then); `copper` is Vanta Supply's "Fall ·
+// Copper" gradient (VantaGradient.tsx), retuned; `ascii` and `pillar` are React Bits' GradientASCII and
+// LightPillar in the site's rust. Each is seen through the cut-out letters (owner, 2026-12-16: not full
+// bleed behind white type). Our own ribbon, drift, and rays shader was tried the same day and removed (owner); it is in tag
 // home-ground-rustfield-option.
 const GROUNDS = ['terrain', 'copper', 'ascii', 'pillar', 'grain'] as const;
 type Ground = (typeof GROUNDS)[number];
@@ -41,6 +41,10 @@ const MAX_ZOOM = 40;
 // The ascii ground's light, from the edge of the shadow to the brightest: deep rust to copper, no pale clay
 // (tuned in the letters, 2026-12-16: starting at umber left "Colorado" too dark to read).
 const ASCII_COLORS = ['#8b4920', '#bc6f40', '#e0884f', '#ec955c'];
+
+// ?motion forces the engine on in an automated browser for checks (engine.tsx); the grain follows it.
+const forcedMotion = () =>
+  typeof window !== 'undefined' && !!navigator.webdriver && new URLSearchParams(window.location.search).has('motion');
 
 type Control = { current: Record<string, unknown> & { wake?: () => void } };
 
@@ -86,7 +90,7 @@ export default function Hero() {
   const control = useRef<Control>({ current: {} }).current;
   const [params] = useSearchParams();
   const asked = params.get('ground');
-  const ground: Ground = GROUNDS.includes(asked as Ground) ? (asked as Ground) : 'terrain';
+  const ground: Ground = GROUNDS.includes(asked as Ground) ? (asked as Ground) : 'grain';
   const copper = ground !== 'terrain';
   const groundRef = useRef(ground);
   groundRef.current = ground;
@@ -100,7 +104,9 @@ export default function Hero() {
     if (groundRef.current === 'copper') void import('./VantaGradient');
     else if (groundRef.current === 'ascii') void import('./GradientASCII');
     else if (groundRef.current === 'pillar') void import('./LightPillar');
-    else if (groundRef.current === 'grain') void import('./Grainient');
+    else if (groundRef.current === 'grain') {
+      if (terrainWanted.current || forcedMotion()) void import('./Grainient');
+    }
     else if (terrainWanted.current) void import('./Topography');
     setWide(window.matchMedia('(min-width: 900px)').matches);
     // Arm the load-in before the first paint, only where motion runs; the prerender and reduced
@@ -268,8 +274,12 @@ export default function Hero() {
     loadEngine().then(() =>
       window.setTimeout(() => {
         if (cancelled) return;
-        // The gradient runs wherever WebGL2 does, reduced motion included (it holds still there).
-        setLive(groundRef.current !== 'terrain' || terrainWanted.current);
+        // The terrain and the grain (the default) run only where the inline check says a GPU can
+        // (html[data-terrain='live']: no software renderer, no automated browser unless ?motion, no
+        // reduced motion); elsewhere the grain's CSS gradient stands in, still. The other trial grounds
+        // run wherever WebGL2 does.
+        const g = groundRef.current;
+        setLive(g === 'terrain' || g === 'grain' ? terrainWanted.current || (g === 'grain' && forcedMotion()) : true);
         setMounted(true);
       }, 0),
     );
@@ -471,10 +481,12 @@ export default function Hero() {
               </Suspense>
             )}
           </div>
-          <picture className="nx-hero-still">
-            <source media="(min-width: 900px)" srcSet={STILL.srcSet} sizes="100vw" />
-            <img {...responsive('/images/hero-topo/terrain-phone.webp', '100vw')} alt="Rust contour lines of rolling terrain" decoding="async" />
-          </picture>
+          {ground === 'terrain' && (
+            <picture className="nx-hero-still">
+              <source media="(min-width: 900px)" srcSet={STILL.srcSet} sizes="100vw" />
+              <img {...responsive('/images/hero-topo/terrain-phone.webp', '100vw')} alt="Rust contour lines of rolling terrain" decoding="async" />
+            </picture>
+          )}
           {live && !copper && (
             <Suspense fallback={null}>
               <Topography

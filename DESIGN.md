@@ -546,7 +546,15 @@ and `nx-*.css` (class prefix `nx-`).
   lines take 2.64em under the nav and its gap and the foot (lead, buttons, proof) about 210px, so the size
   is the most that leaves 56px between them; 188px wherever there is room, 1680x900 and up (phones
   `clamp(48px, 14.4vw, 80px)`), leading 0.88, three lines on desktop at every size ("Security officers / for sites across / Colorado"; the 7em measure keeps the breaks), four on phones.
-  The ground is a warm rust field (brightest low and to the right) with the Topography terrain
+  **The ground is a moving gradient since 2026-12-16 (owner, for Deidre: the terrain read as a "tactical
+  movement thing"):** React Bits' Grainient (`Grainient.tsx`), one smooth sweep of the site's rust
+  (#3a1a0a, #5a2a10, #8b4920, #bc6f40, #e0884f at 340deg: brightest at the top left, the lines rising left
+  to right) that drifts slowly (flow 1.25, scale 0.7, speed 2.6, contrast 1.12, silk 0.35), with a fine
+  grain (0.07) that changes slowly, a new pattern fading in about every 0.7s; the scroll speeds the drift,
+  the cursor drags the colors, and a click twists a swirl. It runs where the terrain did
+  (`html[data-terrain='live']`); elsewhere (no GPU, reduced motion, the prerender, no JavaScript) the same
+  ramp shows as a still CSS gradient. The terrain and three other trials stay at `/?ground=terrain|copper|
+  ascii|pillar` (`docs/options-archive.md`). Until then: the ground was a warm rust field (brightest low and to the right) with the Topography terrain
   screened over it (`#9c4f22`, 26 lines at 1.4px, glow 0.9, brightness 1.5, tilt 32; from 900px
   elevation 0.3, scale 0.7, detail 0.14; phones 0.5, 1, 0.35), or the captured still where the
   terrain can't run (the same `data-terrain` check as before, in index.html). Below the

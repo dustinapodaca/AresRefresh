@@ -1,7 +1,7 @@
 # Options archive
 
-**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper|ascii|pillar|grain`**, the Home hero's ground, seen through
-the cut-out headline. `terrain` (the Topography contours over the rust light) is the default and what ships;
+**Live (Deidre, via the owner, 2026-12-16): `/?ground=grain|terrain|copper|ascii|pillar` (grain the default since 2026-12-16, owner; terrain until then)**, the Home hero's ground, seen through
+the cut-out headline. `grain` (below) is the default and what ships; `terrain` (the Topography contours over the rust light) was until 2026-12-16;
 `copper` is Vanta Supply's "Fall · Copper" WebGL2 gradient (`src/components/home/VantaGradient.tsx`), retuned
 to the site's rust with more fluid movement (owner: "more of our rust color, plenty of movement ... less
 white"). Vanta's original settings are in the comment above `RECIPE`.

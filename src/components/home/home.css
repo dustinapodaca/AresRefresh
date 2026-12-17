@@ -131,6 +131,12 @@ html[data-terrain='live'] .nx-hero-still { display: none; }
     #2a1208;
 }
 .nx-hero-gradient { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The grain (the default since 2026-12-16): its own sweep as a CSS gradient under the canvas, which is all
+   that shows where the grain doesn't run (no GPU, reduced motion, the prerender, no JavaScript). The same
+   ramp and angle as Hero.tsx's Grainient. */
+.nx-hero[data-ground='grain'] .nx-hero-light {
+  background: linear-gradient(340deg, #3a1a0a 0%, #5a2a10 25%, #8b4920 50%, #bc6f40 75%, #e0884f 100%);
+}
 /* ?ground=ascii: React Bits' GradientASCII leaves its dark parts clear, so a deep umber floor under it
    instead of the bright rust light (it would wash out the characters). */
 .nx-hero[data-ground='ascii'] .nx-hero-light { background: #1f0d05; }
