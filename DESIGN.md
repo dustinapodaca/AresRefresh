@@ -1782,8 +1782,9 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   2026-12-17: "make it subtle"; ReactDrops' Topographic Flow contours from 2026-10-26 removed with their
   files) React Bits' GradientASCII (`home/GradientASCII.tsx`, the Home trial's copy; `market/RoleGround.tsx`):
   a faint band of rust light (#3a1a0a to #bc6f40, pinch, wash at 0.16 so ink faint text over its brightest
-  part keeps 4.5:1) under a grid of binary, 0s and 1s (owner, 2026-12-17: "a tad stronger"), in the data face
-  (15px, density 0.7, a soft glow, about a third out of focus for depth), drifting slowly, the
+  part keeps 4.5:1) under a grid of shade blocks, ░ ▒ ▓ █ (owner, 2026-12-17: "try blocks instead and maybe
+  slightly more subtle"; binary 0s and 1s and a sparser ` .:+*` were tried the same day), 15px cells
+  (density 0.6, glyphs 0.6, a soft glow, about a third out of focus for depth), drifting slowly, the
   characters under the pointer scrambling, no click effect, running up behind the nav and masked into the canvas at its foot; loaded on its own after the page,
   not in the prerender or automated browsers, still under reduced motion; beside it a spec
   sheet on hairlines (label 13px faint over value 16px ink; GSA routes to eLibrary; across the full width
