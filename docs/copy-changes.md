@@ -1780,3 +1780,33 @@ Washington's code (Lakewood, Colorado has no chapter 9.13; its business licenses
 for security). Aurora's "employees working in the city" quote is from auroragov.org/bl, not Sec.
 86-87 (which requires the license; 86-90 sets the two-year term). The Aurora lookup shows S20111703-0001,
 first licensed 1/1/2023, business type 561612 Security Guards and Patrol Services.
+
+## Armed security guide (Cowork patch, 2026-12-17)
+
+Fact-checked against the codes and signed acts before release (owner: "yes" to all corrections, 2026-12-17).
+In the new article `/insights/hiring-armed-security-colorado`:
+- Schools: the 18-12-105.5 exemption covers security for licensed child care centers, colleges, and
+  universities only. At a public K-12 school only a school security officer retained by the district or
+  charter school may carry, concealed, with a concealed handgun permit (C.R.S. 18-12-214). Was "security
+  personnel employed or retained by the school or center".
+- Polling places: the rule is from HB22-1086 (2022), amended by SB24-131, and bars open carry only. The
+  intro no longer says SB24-131 set all three rules "even with a concealed handgun permit".
+- Alamosa: since Ord. 4-2025 (April 2025), an armed officer needs a concealed handgun permit OR documented
+  training and a background check meeting the permit standard, shown to the Chief of Police (Sec. 10-197(b)).
+- Colorado Springs (Ord. 26-53, effective 2026-10-05): the officer license is now the Private Security
+  Guard license; the firearm course is 16 hours; concealed carry takes a concealed firearm endorsement AND a
+  state permit; a firearm or CEW discharge is reported within 24 hours (2.3.211(C), 2.3.208(A)), not "by
+  the end of the next business day" (the City's web page still says that; the code governs).
+- Denver: concealed carry also takes a state permit (38-118(d)). "The endorsement is what lets an armed
+  officer carry" now says so.
+- Deadly force: "Property alone never justifies deadly force" now names the one property exception
+  (a trespasser's attempted first-degree arson, 18-1-705). FAQ answer starts "Not to protect property alone."
+- Dropped "Most uniformed armed officers carry openly" (no source).
+- Insurance: Alamosa also sets a minimum, with assault and battery coverage.
+- Sources added: Ord. 26-53, HB22-1086, C.R.S. 18-12-214, Alamosa Code Ch. 10 Art. VII.
+
+Live pages fixed the same day from the same check:
+- Alamosa page: the armed-officer ledger row, "Security in Alamosa", and the license FAQ now give the
+  permit or the equivalent training and background check.
+- Armed-or-unarmed article (Updated Dec 17) and the licensing article: Colorado Springs' license name,
+  16-hour course, concealed carry permit, and the 24-hour discharge notice; Ord. 26-53 added to sources.

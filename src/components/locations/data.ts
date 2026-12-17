@@ -689,17 +689,17 @@ export const ALAMOSA: LocationFile = {
     'Colorado has no statewide security license. Alamosa licenses contract security companies and every officer who works in the city, under an ordinance it rewrote in 2024, and these are ours here.',
   license: [
     { label: 'Contract security license', value: 'Company and each officer', route: { note: 'Renewed each calendar year' } },
-    { label: 'Armed officers', value: 'Each holds a Colorado concealed handgun permit' },
+    { label: 'Armed officers', value: 'A Colorado concealed handgun permit, or equivalent training and a background check' },
     armedRow,
     { label: 'Office', value: 'Colorado Springs, CO 80906', mono: true, route: { note: 'Headquarters, about 2.5 hours by road' } },
   ],
   local:
-    'Alamosa is the center of the San Luis Valley, and its licensing is the strictest of any city we staff. Since 2024 the city has licensed contract security companies and each officer who works in the city, and every armed officer must also hold a Colorado concealed handgun permit. Ares holds the company license and licenses each officer it posts here, and we give the police chief the name of every armed officer. Here we are ready to staff public-sector and federal facilities, campuses, hospitals and clinics, commercial property and retail, and agricultural and industrial sites across Alamosa County. Our headquarters is about two and a half hours away in Colorado Springs, and a member of our leadership walks every new site before anything is signed.',
+    'Alamosa is the center of the San Luis Valley, and its licensing is the strictest of any city we staff. Since 2024 the city has licensed contract security companies and each officer who works in the city, and every armed officer must also hold a Colorado concealed handgun permit or show the police chief equivalent firearms training and a background check. Ares holds the company license and licenses each officer it posts here, and we give the police chief the name of every armed officer. Here we are ready to staff public-sector and federal facilities, campuses, hospitals and clinics, commercial property and retail, and agricultural and industrial sites across Alamosa County. Our headquarters is about two and a half hours away in Colorado Springs, and a member of our leadership walks every new site before anything is signed.',
   sectorsTitle: 'Sites we are ready to staff here',
   faq: [
     {
       q: 'Does a security company need an Alamosa license?',
-      a: 'Yes, and so does each officer. Colorado has no statewide security license, but Alamosa’s security ordinance (rewritten in 2024) licenses contract security companies and every officer who works in the city, and armed officers must hold a Colorado concealed handgun permit. Ares holds the company license and licenses each officer it posts here.',
+      a: 'Yes, and so does each officer. Colorado has no statewide security license, but Alamosa’s security ordinance (rewritten in 2024) licenses contract security companies and every officer who works in the city, and armed officers must hold a Colorado concealed handgun permit or show the police chief equivalent firearms training and a background check (since 2025). Ares holds the company license and licenses each officer it posts here.',
     },
     {
       q: 'Do you cover sites outside Alamosa?',
