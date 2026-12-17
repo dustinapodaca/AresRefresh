@@ -7,7 +7,7 @@ import { ROLE_PAGES, SHEET_NOTE, capabilityFor, roleBySlug, sheetFor } from '../
 import { industryBySlug } from '../components/market/industries';
 import { AskStrip, FaqSection, RouteRow, Sheet } from '../components/market/parts';
 import { heroTitle } from '../lib/heroTitle';
-import RoleTerrain from '../components/market/RoleTerrain';
+import RoleGround from '../components/market/RoleGround';
 import CallLink from '../components/CallLink';
 
 // A role page ("The Post Sheet", docs/market-concepts.md): the service named as buyers
@@ -25,9 +25,9 @@ export default function RolePage() {
     <main id="main" tabIndex={-1} className="ds ds-page ds-mk">
       <Seo path={`/services/${role.slug}`} />
 
-      {/* The topographic background behind every role page's opening (owner, 2026-10-26). */}
+      {/* The rust ASCII ground behind every role page's opening (owner, 2026-12-17; contours before). */}
       <div className="ds-mk-hero" data-terrain>
-      <RoleTerrain />
+      <RoleGround />
       <section className="ds-container ds-mk-open" aria-labelledby="mk-title">
         <div className="ds-mk-open-copy">
           <Crumbs path={`/services/${role.slug}`} current={role.name} />

@@ -1779,10 +1779,11 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
 - **Role pages (`/services/<slug>`):** the search phrase as the headline (display-xl, 7
   columns), lead, quote button (`/contact?service=<slug>`; below 1024px only since 2026-11-22, owner: the nav carries it
   from there up) and call link; behind the opening (owner,
-  2026-10-26, on all six after a trial on Armed Security Officers) ReactDrops' Topographic Flow
-  (`components/topographic-*`, unchanged; `market/RoleTerrain.tsx`): grey contour lines with deep rust
-  (#8b4920) accents drifting on the black at 0.38 opacity, faint (owner), rings where the pointer moves,
-  running up behind the nav and masked into the canvas at its foot; loaded on its own after the page,
+  2026-12-17: "make it subtle"; ReactDrops' Topographic Flow contours from 2026-10-26 removed with their
+  files) React Bits' GradientASCII (`home/GradientASCII.tsx`, the Home trial's copy; `market/RoleGround.tsx`):
+  a faint band of rust light (#3a1a0a to #bc6f40, pinch, wash at 0.15 so ink faint text over its brightest
+  part keeps 4.5:1) under a sparse grid of characters in the data face (` .:+*`, 14px), drifting slowly, the
+  characters under the pointer scrambling, no click effect, running up behind the nav and masked into the canvas at its foot; loaded on its own after the page,
   not in the prerender or automated browsers, still under reduced motion; beside it a spec
   sheet on hairlines (label 13px faint over value 16px ink; GSA routes to eLibrary; across the full width
   below the desktop forms, from 600px the label in three columns beside its value in nine, pass 2,
