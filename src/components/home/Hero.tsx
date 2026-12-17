@@ -424,6 +424,7 @@ export default function Hero() {
                     speed={1.6}
                     silk={0.35}
                     grainAmount={0.07}
+                    grainAnimated={false}
                     grainSize={1.2}
                     control={control}
                     onReady={begin}
