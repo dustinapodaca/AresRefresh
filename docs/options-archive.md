@@ -1,13 +1,13 @@
 # Options archive
 
-**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper|ribbon|drift|rays`**, the Home hero's ground, seen through
+**Live (Deidre, via the owner, 2026-12-16): `/?ground=terrain|copper`**, the Home hero's ground, seen through
 the cut-out headline. `terrain` (the Topography contours over the rust light) is the default and what ships;
 `copper` is Vanta Supply's "Fall · Copper" WebGL2 gradient (`src/components/home/VantaGradient.tsx`), retuned
 to the site's rust with more fluid movement (owner: "more of our rust color, plenty of movement ... less
 white"). Vanta's original settings are in the comment above `RECIPE`.
-Also on the switch (owner, 2026-12-16, after browsing Vanta's vault): `ribbon`, `drift`, and `rays`, our own
-WebGL2 shader (`src/components/home/RustField.tsx`, none of Vanta's paid code), in the site's rust ramp over a
-rust floor; the cursor swirls and warms the field and a click sends a ring through it.
+Removed the same day (owner): `ribbon`, `drift`, and `rays`, our own WebGL2 shader after browsing Vanta's
+vault (`src/components/home/RustField.tsx`: the site's rust ramp over a rust floor, a cursor swirl, click
+rings). In tag `home-ground-rustfield-option` (c54d7a7).
 
 **Removed (owner, 2026-12-02): `?brief=`**, the Home post brief's body. `lines` was chosen and is the only
 form (the services as a ruled list of links in the text face, each line under it, an arrow). The others

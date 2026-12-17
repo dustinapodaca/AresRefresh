@@ -19,14 +19,13 @@ import { TABLET, TABLET_WIDE } from '../../lib/ranges';
 
 const Topography = lazy(() => import('./Topography'));
 const VantaGradient = lazy(() => import('./VantaGradient'));
-const RustField = lazy(() => import('./RustField'));
 // The ground behind the letters (Deidre, via the owner, 2026-12-16: try a moving gradient in place of the
-// terrain), for the owner to compare at /?ground=terrain|copper|ribbon|drift|rays. `terrain` (the
-// Topography contours over the rust light) is the default. `copper` is Vanta Supply's "Fall · Copper"
-// gradient (VantaGradient.tsx), retuned. `ribbon`, `drift`, and `rays` are our own shader (RustField.tsx),
-// after the kinds of light in Vanta's vault, with the cursor swirling the field and a click sending a ring.
-// All are seen through the cut-out letters (owner, 2026-12-16: not full bleed behind white type).
-const GROUNDS = ['terrain', 'copper', 'ribbon', 'drift', 'rays'] as const;
+// terrain), for the owner to compare at /?ground=terrain|copper. `terrain` (the Topography contours over
+// the rust light) is the default; `copper` is Vanta Supply's "Fall · Copper" gradient (VantaGradient.tsx),
+// retuned, seen through the cut-out letters like the terrain (owner, 2026-12-16: not full bleed behind white
+// type). Our own ribbon, drift, and rays shader was tried the same day and removed (owner); it is in tag
+// home-ground-rustfield-option.
+const GROUNDS = ['terrain', 'copper'] as const;
 type Ground = (typeof GROUNDS)[number];
 const STILL = responsive('/images/hero-topo/terrain-desktop.webp');
 const TEL = 'tel:+17196963966';
@@ -90,7 +89,6 @@ export default function Hero() {
     terrainWanted.current = html.dataset.terrain === 'live';
     // Fetch the terrain's code now, alongside the engine, so mounting it after the scenes waits on nothing.
     if (groundRef.current === 'copper') void import('./VantaGradient');
-    else if (groundRef.current !== 'terrain') void import('./RustField');
     else if (terrainWanted.current) void import('./Topography');
     setWide(window.matchMedia('(min-width: 900px)').matches);
     // Arm the load-in before the first paint, only where motion runs; the prerender and reduced
@@ -402,11 +400,7 @@ export default function Hero() {
           <div className="nx-hero-light">
             {copper && live && (
               <Suspense fallback={null}>
-                {ground === 'copper' ? (
-                  <VantaGradient onReady={begin} />
-                ) : (
-                  <RustField shape={ground} control={control} onReady={begin} />
-                )}
+                <VantaGradient onReady={begin} />
               </Suspense>
             )}
           </div>

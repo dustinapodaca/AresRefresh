@@ -121,7 +121,7 @@ html:is([data-restoring], [data-refreshing]) main.nx > :not(.sv-hero:not([data-s
 }
 .nx-hero-still img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.7) contrast(1.15); }
 html[data-terrain='live'] .nx-hero-still { display: none; }
-/* ?ground=copper|ribbon|drift|rays (2026-12-16, a trial): a moving gradient is the ground itself, seen
+/* ?ground=copper (2026-12-16, a trial): Vanta Supply's "Fall · Copper" gradient is the ground itself, seen
    through the cut-out letters, drawn in a canvas inside the light layer (so the load-in fades and settles it
    like the light). No terrain and no still; where WebGL2 can't run, the light layer's CSS stands in. */
 .nx-hero:not([data-ground='terrain']) .nx-hero-still { display: none; }
