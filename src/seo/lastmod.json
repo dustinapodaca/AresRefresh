@@ -28,20 +28,28 @@
     "date": "2026-12-05"
   },
   "/locations": {
-    "hash": "e6192c0dbc9b2b3acf5606f4d5a438192dc674b5",
-    "date": "2026-12-05"
+    "hash": "b89d3e1e9105fc8e8beadddf837914211a7f05f0",
+    "date": "2026-12-17"
   },
   "/locations/colorado-springs": {
-    "hash": "b1e9f8d260cd45cfa9989f5268c544a896b95993",
-    "date": "2026-12-05"
+    "hash": "b602e4cd599261add27e209a5c194d3cdbe2a5fc",
+    "date": "2026-12-17"
   },
   "/locations/denver": {
-    "hash": "f2054835e808dc9a103116a78310cb31deba1881",
-    "date": "2026-12-05"
+    "hash": "031c9a8778b31076aad54bed7de8afbc3120c193",
+    "date": "2026-12-17"
+  },
+  "/locations/aurora": {
+    "hash": "054965ab16a2d0b2a8af1658448b162d6d83c2aa",
+    "date": "2026-12-17"
+  },
+  "/locations/lakewood": {
+    "hash": "008bb1ac6d8883c007e54badb63b3fcac0d0d4fa",
+    "date": "2026-12-17"
   },
   "/locations/pueblo": {
-    "hash": "588b94150d48cf81e008faa2e96ef9d3034053b1",
-    "date": "2026-12-05"
+    "hash": "81364024a3d017f1a0daf3e63053311eff4006de",
+    "date": "2026-12-17"
   },
   "/locations/grand-junction": {
     "hash": "ec1caef2e7a9db46cb4d6937970357b61c063e87",
@@ -64,8 +72,8 @@
     "date": "2026-12-05"
   },
   "/locations/fort-collins": {
-    "hash": "687596c14ee4856e59ca5c19c069c08dc712ef6c",
-    "date": "2026-12-05"
+    "hash": "407d003e2767c6762e757793f3753da883d608e9",
+    "date": "2026-12-17"
   },
   "/locations/trinidad": {
     "hash": "b325caa13a1ea108f771e2e7095fb65cac988f35",
@@ -132,8 +140,8 @@
     "date": "2026-12-05"
   },
   "/insights": {
-    "hash": "ee9431a4e1743d828d472fe976a9dced095823d0",
-    "date": "2026-12-07"
+    "hash": "0878ff3dbe484a4cab10aa96062a9c7e94f99f04",
+    "date": "2026-12-17"
   },
   "/insights/data-center-security-officers": {
     "hash": "a7ff3da34a95dd1849d50a74ac63420904eec1ed",
@@ -184,8 +192,8 @@
     "date": "2026-12-07"
   },
   "/insights/colorado-security-licensing": {
-    "hash": "8f519a3e81cba51c8d99da9abba48baca4150782",
-    "date": "2026-12-07"
+    "hash": "d34c1c7c6e8fcacc5bae10f0e8a1133e55608776",
+    "date": "2026-12-17"
   },
   "/careers/colorado-springs": {
     "hash": "efa26acef3563d0f0026b97c4580ba98f6e3eb20",
