@@ -67,7 +67,8 @@ export default function LocationMap({
   const kmAcross = (lon1 - lon0) * 111.32 * Math.cos(midLat);
   const scaleMi = kmAcross < 100 ? 10 : 25;
   const scaleLen = ((scaleMi * 1.609344) / (111.32 * Math.cos(midLat)) / (lon1 - lon0)) * W;
-  const roads = [...region.roads, ...extraRoads];
+  // A window's own road replaces the region's of the same name (the metro window's real I-25).
+  const roads = [...region.roads.filter((r) => !extraRoads.some((e) => e.name === r.name)), ...extraRoads];
   // The region's other cities that fall on this plate.
   const onPlate = (c: City) => c.coord.lon >= lon0 && c.coord.lon <= lon1 && c.coord.lat <= lat0 && c.coord.lat >= lat1;
   // The Denver metro cities (metro) only on a metro city's own window: beside Denver on the region's

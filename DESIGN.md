@@ -1675,7 +1675,10 @@ Front Range after Denver. Neither city licenses security; Aurora requires its ge
 business license. At the statewide and Front Range scales they would sit on Denver, so the hub's map draws
 no dot or name for them (pointing at one in the list lights Denver's) and the Front Range plate leaves them
 off; their own pages share a closer metro window (about 60 km across, the plates' shape, a 10-mile scale
-bar) with I-70, I-225, and US-6 (6th Avenue) over I-25, Denver and the other metro city faint. A road's
+bar) with I-70, I-225, and US-6 (6th Avenue, then up Clear Creek Canyon off the plate) over I-25, Denver
+and the other metro city faint. The window draws its own I-25 (OpenStreetMap, owner 2026-12-17: "finish
+the lines"), in place of the region's straight one, so I-225 meets it at the Tech Center and US-6 at 6th
+Avenue. A road's
 name shows only where its spot is on the plate (I-25's region spot fell below the metro window and showed
 over the next heading on a phone). **Where we staff** went from three columns to two from 900px (owner,
 2026-12-17: six Front Range cities ran one column long): the Front Range on the left, the Western Slope
