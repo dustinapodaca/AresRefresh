@@ -115,8 +115,14 @@
 .ds-sa-hq { font-size: 13px; color: var(--ds-rust); }
 .ds-sa-county { grid-column: 1; font-size: 13px; color: var(--ds-fg-faint); }
 .ds-sa-city-list .ds-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--ds-fg-muted); transition: transform 180ms var(--ds-ease), color 180ms var(--ds-ease); }
+/* Two columns from 900px (owner, 2026-12-17: with Aurora and Lakewood the Front Range has six cities,
+   so three even columns ran one long): the Front Range on the left, the Western Slope over the San Luis
+   Valley on the right, the row gap between them. Was three columns. */
 @media (min-width: 900px) {
-  .ds-sa-region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .ds-sa-region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 56px; align-items: start; }
+  .ds-sa-region#front-range { grid-column: 1; grid-row: 1 / span 2; }
+  .ds-sa-region#western-slope { grid-column: 2; grid-row: 1; }
+  .ds-sa-region#san-luis-valley { grid-column: 2; grid-row: 2; }
 }
 /* Tablets from 768 to 899px (2026-12-05; pass 2 the same day): each region a band, its name with its
    line beside it across the top, then its cities two across under both (with the name on

@@ -163,7 +163,7 @@ const PICKS = [
   { route: '/industries/construction-industrial', file: 'industries/construction-industrial', src: SRC + 'market/construction-colorado-springs-clean.png', pos: '50% 35%', treat: 'corner', alt: 'A steel-frame build in downtown Colorado Springs' },
   { route: '/industries/airport-transportation', file: 'industries/airport-transportation', src: SRC + 'market/airport-denver-sunset.jpg', pos: '50% 86%', treat: 'corner', alt: 'Denver International at sunset, a jet climbing out' },
   // P16 to P25, the title cards
-  ...['colorado-springs', 'denver', 'fort-collins', 'pueblo', 'grand-junction', 'glenwood-springs', 'montrose', 'durango', 'alamosa', 'trinidad']
+  ...['colorado-springs', 'denver', 'aurora', 'lakewood', 'fort-collins', 'pueblo', 'grand-junction', 'glenwood-springs', 'montrose', 'durango', 'alamosa', 'trinidad']
     .map((c) => ({ route: `/locations/${c}`, file: `locations/${c}`, page: true, card: true })),
   // P26 as P16b, P27 as P17b (owner, 2026-12-05), P28b, on glass
   { route: '/careers/colorado-springs', file: 'careers/colorado-springs', src: 'assets/careers-hero-options/8-colorado-springs-sunset.jpg', pos: '50% 40%', treat: 'glass', alt: 'Ares Security logo on glass over downtown Colorado Springs at sunset' },

@@ -4,7 +4,8 @@ import { CITIES, regionOf, type City, type Landmark, type Region } from './data'
 // A city's region, drawn to scale (Region.bounds in data.ts; each plate's bounds keep its 480 by
 // 500 shape in kilometres). The Front Range runs 37.95°N to 40.05°N, 106.2°W to 103.6°W; the
 // Western Slope and San Luis Valley plates are set the same way (owner, 2026-11-22). The page's
-// city is lit in rust; the region's other cities sit faint on its roads. A 25-mile scale bar
+// city is lit in rust; the region's other cities sit faint on its roads. A 25-mile scale bar (10 on the
+// Denver metro window)
 // keeps it honest. The drawing is SVG; the words are HTML laid over it, placed from the same
 // projection, so they keep their CSS pixel sizes at every plate width (faint text never under 12px).
 const W = 480;
@@ -42,12 +43,18 @@ export default function LocationMap({
   landmarks = [],
   focusSide = 'right',
   bounds,
+  roads: extraRoads = [],
+  roadLabels = {},
 }: {
   focus: City;
   landmarks?: Landmark[];
   focusSide?: 'left' | 'right';
   /** The city's own window on its region (LocationFile.bounds), else the region's plate. */
   bounds?: Region['bounds'];
+  /** Roads on this city's window only (the Denver metro's freeways). */
+  roads?: Region['roads'];
+  /** Where a region road's name sits on this window, when its own spot is off it (I-25 on the metro's). */
+  roadLabels?: Record<string, [number, number]>;
 }) {
   const region = regionOf(focus.region);
   const { lon0, lon1, lat0, lat1 } = bounds ?? region.bounds;
@@ -55,11 +62,17 @@ export default function LocationMap({
   const y = (lat: number) => ((lat0 - lat) / (lat0 - lat1)) * H;
   const line = (pts: [number, number][]) => pts.map(([lat, lon], i) => `${i ? 'L' : 'M'}${x(lon).toFixed(1)} ${y(lat).toFixed(1)}`).join(' ');
   // 25 miles at the plate's middle latitude: 40.23 km / (111.32 km × cos lat) degrees of longitude.
+  // A window under 100 km across (the Denver metro's) measures 10 miles instead.
   const midLat = ((lat0 + lat1) / 2) * (Math.PI / 180);
-  const miles25 = (40.23 / (111.32 * Math.cos(midLat)) / (lon1 - lon0)) * W;
+  const kmAcross = (lon1 - lon0) * 111.32 * Math.cos(midLat);
+  const scaleMi = kmAcross < 100 ? 10 : 25;
+  const scaleLen = ((scaleMi * 1.609344) / (111.32 * Math.cos(midLat)) / (lon1 - lon0)) * W;
+  const roads = [...region.roads, ...extraRoads];
   // The region's other cities that fall on this plate.
   const onPlate = (c: City) => c.coord.lon >= lon0 && c.coord.lon <= lon1 && c.coord.lat <= lat0 && c.coord.lat >= lat1;
-  const others = CITIES.filter((c) => c.slug !== focus.slug && c.region === focus.region && onPlate(c));
+  // The Denver metro cities (metro) only on a metro city's own window: beside Denver on the region's
+  // plate their names would run over Denver's.
+  const others = CITIES.filter((c) => c.slug !== focus.slug && c.region === focus.region && onPlate(c) && (!c.metro || focus.metro));
   const fx = x(focus.coord.lon);
   const fy = y(focus.coord.lat);
 
@@ -128,7 +141,7 @@ export default function LocationMap({
         {region.borders?.map((b) => (
           <path key={b.label} d={line(b.points)} fill="none" stroke="#2c3037" strokeWidth="1" strokeDasharray="4 5" />
         ))}
-        {region.roads.map((r) => (
+        {roads.map((r) => (
           <path key={r.name} className="ds-loc-route" d={line(r.points)} pathLength={1} fill="none" stroke="#5a6069" strokeWidth="1.25" />
         ))}
 
@@ -157,16 +170,20 @@ export default function LocationMap({
         <circle className="ds-loc-pulse" cx={fx} cy={fy} r="14" fill="none" stroke="#bc6f40" />
         <circle cx={fx} cy={fy} r="5.5" fill="#bc6f40" />
 
-        <g transform={`translate(${W - 16 - miles25} ${H - 22})`}>
-          <path d={`M0 0 V8 H${miles25} V0`} fill="none" stroke="#7d838c" strokeWidth="1" />
+        <g transform={`translate(${W - 16 - scaleLen} ${H - 22})`}>
+          <path d={`M0 0 V8 H${scaleLen} V0`} fill="none" stroke="#7d838c" strokeWidth="1" />
         </g>
       </svg>
 
       <div className="ds-loc-pins" aria-hidden="true">
         <Pin text={region.name.toUpperCase()} cls="ds-loc-faint" px={16} py={28} />
-        {region.roads.map((r) => (
-          <Pin key={r.name} text={r.name} cls="ds-loc-faint" px={x(r.label[1])} py={y(r.label[0])} dx={10} />
-        ))}
+        {/* A road's name only where its spot falls on this plate or window (2026-12-17: on the metro
+            window I-25's region spot fell below the map, over the next heading on a phone). */}
+        {roads.map((r) => {
+          const [la, lo] = roadLabels[r.name] ?? r.label;
+          if (lo < lon0 || lo > lon1 || la > lat0 || la < lat1) return null;
+          return <Pin key={r.name} text={r.name} cls="ds-loc-faint" px={x(lo)} py={y(la)} dx={10} />;
+        })}
         {region.borders?.map((b) => (
           <Pin key={b.label} text={b.label} cls="ds-loc-faint" px={x(b.at[1])} py={y(b.at[0])} dx={b.end ? -8 : 8} dy={b.below ? 12 : -12} end={b.end} />
         ))}
@@ -191,7 +208,7 @@ export default function LocationMap({
         ))}
         <Pin text={focus.name} cls="ds-loc-focus" px={fx} py={fy} dx={focusSide === 'left' ? -22 : 22} end={focusSide === 'left'} />
         <Pin text={`${fmt(focus.coord.lat, 'N', 'S')}  ${fmt(focus.coord.lon, 'E', 'W')}`} cls="ds-loc-faint" px={16} py={H - 22} />
-        <Pin text="25 MI" cls="ds-loc-faint" px={W - 16} py={H - 36} end />
+        <Pin text={`${scaleMi} MI`} cls="ds-loc-faint" px={W - 16} py={H - 36} end />
       </div>
     </figure>
   );

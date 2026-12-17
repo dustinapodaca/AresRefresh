@@ -88,6 +88,8 @@ const U4 = { updated: '2026-11-30', updatedLabel: 'November 30, 2026' };
 // The search-terms pass (owner, 2026-12-01): escorted access and the guard card, from Search Console.
 const U5 = { updated: '2026-12-01', updatedLabel: 'December 1, 2026' };
 const U6 = { updated: '2026-12-04', updatedLabel: 'December 4, 2026' };
+// Aurora and Lakewood (owner, 2026-12-17): the licensing article's other cities, from each City's own pages.
+const U7 = { updated: '2026-12-17', updatedLabel: 'December 17, 2026' };
 
 // Primary sources, shared across articles.
 const SRC = {
@@ -1155,8 +1157,8 @@ export const INSIGHTS: Insight[] = [
     title: 'Security guard licensing in Colorado: what each city requires.',
     category: 'Licensing',
     ...D,
-    ...U6,
-    summary: 'Colorado has no statewide security license. What Denver, Colorado Springs, Pueblo, and seven other cities require of security companies and officers, how to get and renew a Denver license, and how to check a company’s license and insurance.',
+    ...U7,
+    summary: 'Colorado has no statewide security license. What Denver, Colorado Springs, Pueblo, and nine other cities require of security companies and officers, how to get and renew a Denver license, and how to check a company’s license and insurance.',
     shortAnswer: 'Colorado has no statewide license for security companies or officers. Cities license them instead, so the rules depend on where the post is. Denver, Colorado Springs, and Pueblo each license individual officers, with their own training, background, insurance, and firearm rules. Many other Colorado cities license no security at all, so ask any company for the license in your city.',
     body: [
       { h: 'Are Colorado security companies licensed by the state?' },
@@ -1198,8 +1200,10 @@ export const INSIGHTS: Insight[] = [
         'The chapter does not require the company or its officers to have an office in Pueblo.',
       ] },
       { h: 'The other cities we staff' },
-      { p: 'Most Colorado cities license no security, though many require a business license of any company working there. What the other seven cities where Ares works require, from each city’s code and its written answers to Ares:' },
+      { p: 'Most Colorado cities license no security, though many require a business license of any company working there. What the other nine cities where Ares works require, from each city’s code, its own licensing pages, and its written answers to Ares:' },
       { list: [
+        'Aurora: no security license; a general business license, on a two-year term, for any business with employees working in the city.',
+        'Lakewood: no security license; the City’s sales and use tax license, which serves as its business license, on a two-year term, for a business that keeps employees on duty in the city.',
         'Fort Collins: the City’s sales and use tax license, which it calls its business license, for a company that sends employees to work in the city.',
         'Grand Junction: no city license for security companies.',
         'Glenwood Springs: a city business license, on a two-year term.',
@@ -1220,7 +1224,7 @@ export const INSIGHTS: Insight[] = [
       { h: 'For officers: do you need a license to work security in Colorado?' },
       { p: 'In Denver, Colorado Springs, and Pueblo, yes. You need the city’s individual license before you stand a post there, and a firearm endorsement or armed license to carry on duty. The training comes first, from a provider the city approves; some security companies, Ares included, are approved providers.' },
       { h: 'Ares’ licenses' },
-      { p: 'Ares is licensed and bonded for armed and unarmed security in Colorado Springs (Contract Security Agency license 0850744L), Denver (Private Security Employer license 2021-BFN-0001984), and Pueblo (merchant patrol and security license 26422, through the Pueblo Police Department), and is an approved training provider for armed and unarmed officers in all three cities. Each license is listed on our city pages, with a way to verify it or request a copy. Beyond those three we hold what Fort Collins, Grand Junction, Glenwood Springs, Montrose, Durango, Alamosa, and Trinidad each require; our Service Areas page lists them city by city. Ask for copies of our licenses and our certificate of insurance when you request a quote.' },
+      { p: 'Ares is licensed and bonded for armed and unarmed security in Colorado Springs (Contract Security Agency license 0850744L), Denver (Private Security Employer license 2021-BFN-0001984), and Pueblo (merchant patrol and security license 26422, through the Pueblo Police Department), and is an approved training provider for armed and unarmed officers in all three cities. Each license is listed on our city pages, with a way to verify it or request a copy. Beyond those three we hold what Aurora, Lakewood, Fort Collins, Grand Junction, Glenwood Springs, Montrose, Durango, Alamosa, and Trinidad each require; our Service Areas page lists them city by city. Ask for copies of our licenses and our certificate of insurance when you request a quote.' },
     ],
     faq: [
       { q: 'Does Colorado have a statewide security guard license?', a: 'No. Colorado has no statewide license for security companies or officers. A 2025 bill to create one, HB25-1262, was postponed indefinitely in committee and did not become law. Cities such as Denver, Colorado Springs, and Pueblo license security themselves.' },

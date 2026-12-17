@@ -20,6 +20,10 @@ export type City = {
   held: string;
   /** Which side of its dot the name sits on the statewide map (default right). */
   side?: 'left' | 'right';
+  /** A Denver metro city beside Denver (owner, 2026-12-17: Aurora, Lakewood). Too close to Denver for a
+   *  dot or name of its own on the statewide map (pointing at it lights Denver's) or the Front Range
+   *  plate; it shows on a plate only on a metro city's own window. */
+  metro?: boolean;
 };
 
 /** A region's own map (LocationMap): its bounds, its roads, and its name on the plate. Each plate
@@ -179,8 +183,13 @@ export type LocationFile = {
   /** Which side of its dot the city's name sits on the map (default right). */
   focusSide?: 'left' | 'right';
   /** A window of its own on the region's map, when the city sits off the region's plate (Fort Collins,
-   *  north of the Front Range plate). Same shape in kilometres as the plates. */
+   *  north of the Front Range plate) or needs a closer look (the Denver metro cities). Same shape in
+   *  kilometres as the plates. */
   bounds?: Region['bounds'];
+  /** Roads drawn on this city's window only, on top of the region's (the metro freeways). */
+  roads?: Region['roads'];
+  /** Where a region road's name sits on this city's window, when its own spot is off it. */
+  roadLabels?: Record<string, [number, number]>;
 };
 
 // Every city Ares is set up to staff (owner, 2026-11-22: Colorado-wide). The hub at /locations
@@ -206,7 +215,34 @@ export const CITIES: City[] = [
     counties: 'Denver, Arapahoe, Adams, Jefferson, Douglas, and Broomfield counties',
     rule: 'Private security employer license',
     held: '2021-BFN-0001984',
-  },  {
+  },
+  // The Denver metro's two largest cities after Denver (owner, 2026-12-17), each with its own page.
+  // Neither licenses security; each requires a general business license, from the City's own pages
+  // and code (Aurora City Code Ch. 86, Art. III; Lakewood's "License My Business" page), checked
+  // 2026-12-17. Aurora's number is in the City's public license lookup; Lakewood's is held (owner).
+  {
+    slug: 'aurora',
+    name: 'Aurora',
+    path: '/locations/aurora',
+    coord: { lat: 39.7294, lon: -104.8319 },
+    region: 'front-range',
+    counties: 'Arapahoe, Adams, and Douglas counties',
+    rule: 'City business license, two-year term',
+    held: 'S20111703-0001',
+    metro: true,
+  },
+  {
+    slug: 'lakewood',
+    name: 'Lakewood',
+    path: '/locations/lakewood',
+    coord: { lat: 39.7047, lon: -105.0814 },
+    region: 'front-range',
+    counties: 'Jefferson County',
+    rule: 'City sales and use tax license, its business license',
+    held: 'Sales and use tax license',
+    metro: true,
+  },
+  {
     slug: 'fort-collins',
     name: 'Fort Collins',
     path: '/locations/fort-collins',
@@ -216,7 +252,6 @@ export const CITIES: City[] = [
     rule: 'City sales and use tax license, its business license',
     held: 'Sales and use tax license',
   },
-
   {
     slug: 'pueblo',
     name: 'Pueblo',
@@ -773,4 +808,157 @@ export const FORT_COLLINS: LocationFile = {
 };
 
 /** Every city page, in the hub's order. */
-export const LOCATION_FILES: LocationFile[] = [COLORADO_SPRINGS, DENVER, FORT_COLLINS, PUEBLO, GRAND_JUNCTION, GLENWOOD_SPRINGS, MONTROSE, DURANGO, ALAMOSA, TRINIDAD];
+// The Denver metro cities' own window (2026-12-17): about 60 km across, centered between Lakewood and
+// Aurora, the plates' 480 by 500 shape in kilometres, so Denver, Aurora, and Lakewood each have room
+// for a name. With I-70, I-225, and US-6 (6th Avenue), the metro's freeways, over the region's I-25.
+const METRO_BOUNDS: Region['bounds'] = { lon0: -105.31, lon1: -104.61, lat0: 40.01, lat1: 39.4473 };
+const METRO_ROADS: Region['roads'] = [
+  {
+    name: 'I-70',
+    // The foothills, C-470, Kipling, the Mousetrap at I-25, Colorado Blvd, I-225, E-470, east.
+    points: [
+      [39.71, -105.31],
+      [39.7, -105.27],
+      [39.722, -105.198],
+      [39.785, -105.109],
+      [39.7786, -104.9999],
+      [39.776, -104.94],
+      [39.764, -104.818],
+      [39.766, -104.735],
+      [39.77, -104.61],
+    ],
+    label: [39.81, -104.7],
+  },
+  {
+    name: 'I-225',
+    // From I-25 at the Tech Center north through Aurora to I-70.
+    points: [
+      [39.616, -104.895],
+      [39.65, -104.856],
+      [39.69, -104.826],
+      [39.72, -104.812],
+      [39.764, -104.818],
+    ],
+    label: [39.64, -104.83],
+  },
+  {
+    name: 'US-6',
+    // 6th Avenue from I-25 west through Lakewood to Golden.
+    points: [
+      [39.725, -105.0057],
+      [39.7254, -105.053],
+      [39.7253, -105.0815],
+      [39.7255, -105.1094],
+      [39.735, -105.19],
+      [39.75, -105.215],
+    ],
+    label: [39.705, -105.265],
+  },
+];
+
+export const AURORA: LocationFile = {
+  city: city('aurora'),
+  path: '/locations/aurora',
+  title: 'Security guards in Aurora.',
+  lead: 'Armed and unarmed security officers for sites across Aurora, Colorado\u2019s third-largest city, in Arapahoe, Adams, and Douglas counties.',
+  licenseTitle: 'Licensed in Aurora',
+  licenseIntro:
+    'Colorado has no statewide security license, and Aurora has no security license of its own. The city requires a general business license of any business with employees working in Aurora, and Ares holds one.',
+  license: [
+    {
+      label: 'City of Aurora business license',
+      value: 'S20111703-0001',
+      mono: true,
+      // The City's public lookup (search "Ares Security"); it has no page per license.
+      route: { links: [{ label: 'Verify', href: 'https://apps2.auroragov.org/businesslicenselookup/', external: true }] },
+    },
+    { label: 'Status', value: 'Active since 2023, renewed every two years' },
+    { label: 'Business type', value: 'Security guards and patrol services' },
+    armedRow,
+    { label: 'Office', value: 'Colorado Springs, CO 80906', mono: true, route: { note: 'Headquarters, about an hour by road' } },
+  ],
+  local:
+    'Aurora is Colorado\u2019s third-largest city, spread across Arapahoe, Adams, and Douglas counties from the I-70 and E-470 corridors to the southeast suburbs. It has no security license of its own; the city requires a general business license of any business with employees working in Aurora, and Ares has held one since 2023. Here we are ready to staff data centers and their builds, warehouses and logistics, hospitals and clinics, public-sector facilities, construction sites, and commercial property and retail. Every officer is screened before hire and trained on the post before the first shift, and armed officers are qualified by our NRA-certified firearms instructor. Our headquarters is about an hour south in Colorado Springs, and a member of our leadership walks every new site before anything is signed.',
+  sectorsTitle: 'Sites we are ready to staff here',
+  faq: [
+    {
+      q: 'Does a security company need an Aurora license?',
+      a: 'Aurora has no license for security companies or officers, and Colorado has no statewide one. The city does require a general business license of any business with employees working in Aurora, renewed every two years. Ares holds Aurora business license S20111703-0001, which you can find in the city\u2019s public license lookup.',
+    },
+    {
+      q: 'Do you provide armed security in Aurora?',
+      a: 'Yes. Aurora has no firearm endorsement of its own for security officers, so what an armed post needs is set by the site, its contract, and its insurer. Our armed officers are firearms-qualified by our NRA-certified firearms instructor before the first shift.',
+    },
+    {
+      q: 'Does your Denver license cover Aurora?',
+      a: 'No, and it doesn\u2019t need to. Denver\u2019s Private Security Employer license covers posts inside the City and County of Denver. Aurora is its own city with its own rule, a general business license, which Ares holds. The site\u2019s address decides which city\u2019s rule applies, so we check it before we quote.',
+    },
+    {
+      q: 'How soon can you start a post in Aurora?',
+      a: 'It depends on the site, what our technical audit finds before anything is signed, how many officers the post needs, and any clearance requirements. Leadership comes up from Colorado Springs to walk the site and train each officer on the post before the first shift. Tell us your start date and we will say plainly whether we can meet it.',
+    },
+  ],
+  sectors: [
+    { name: 'Data centers and their builds', division: 'Critical & High-Liability Sites', divisionId: 'critical' },
+    { name: 'Warehouses and logistics', division: 'Construction, Industrial & Logistics', divisionId: 'industrial' },
+    { name: 'Hospitals and clinics', division: 'Critical & High-Liability Sites', divisionId: 'critical' },
+    { name: 'Public-sector facilities', division: 'Government & Defense', divisionId: 'government' },
+    { name: 'Construction sites', division: 'Construction, Industrial & Logistics', divisionId: 'industrial' },
+    { name: 'Commercial property and retail', division: 'Commercial & Retail', divisionId: 'commercial' },
+  ],
+  landmarks: [],
+  bounds: METRO_BOUNDS,
+  roads: METRO_ROADS,
+  roadLabels: { 'I-25': [39.9, -104.985] },
+};
+
+export const LAKEWOOD: LocationFile = {
+  city: city('lakewood'),
+  path: '/locations/lakewood',
+  title: 'Security guards in Lakewood.',
+  lead: 'Armed and unarmed security officers for sites across Lakewood and Jefferson County, on the west side of the Denver metro area.',
+  licenseTitle: 'Licensed in Lakewood',
+  licenseIntro:
+    'Colorado has no statewide security license, and Lakewood has no security license of its own. The city requires its sales and use tax license, which serves as its business license, of any business that keeps employees on duty in Lakewood, and Ares holds one.',
+  license: [
+    { label: 'City of Lakewood sales and use tax license', value: 'Active', route: { note: 'The city\u2019s business license' } },
+    { label: 'Status', value: 'Armed and unarmed security' },
+    armedRow,
+    { label: 'Office', value: 'Colorado Springs, CO 80906', mono: true, route: { note: 'Headquarters, about an hour by road' } },
+  ],
+  local:
+    'Lakewood is the largest city in Jefferson County, on the west side of the Denver metro area where the plains meet the foothills. It has no security license of its own; the city requires its sales and use tax license, which serves as its business license, of any business that keeps employees on duty there, and Ares holds one. Here we are ready to staff public-sector and federal facilities, hospitals and clinics, campuses, office parks, construction sites, and commercial property and retail. Every officer is screened before hire and trained on the post before the first shift, and armed officers are qualified by our NRA-certified firearms instructor. Our headquarters is about an hour south in Colorado Springs, and a member of our leadership walks every new site before anything is signed.',
+  sectorsTitle: 'Sites we are ready to staff here',
+  faq: [
+    {
+      q: 'Does a security company need a Lakewood license?',
+      a: 'Lakewood has no license for security companies or officers, and Colorado has no statewide one. The city does require its sales and use tax license, which serves as its business license, of any business that keeps employees on duty at a location in Lakewood, renewed every two years. Ares holds one.',
+    },
+    {
+      q: 'Do you provide armed security in Lakewood?',
+      a: 'Yes. Lakewood has no firearm endorsement of its own for security officers, so what an armed post needs is set by the site, its contract, and its insurer. Our armed officers are firearms-qualified by our NRA-certified firearms instructor before the first shift.',
+    },
+    {
+      q: 'Do you cover sites outside Lakewood?',
+      a: 'Yes, across Jefferson County and the west side of the metro area, including Golden, Wheat Ridge, Arvada, and Littleton. Some cities nearby set their own rules for security companies, so we check what the address requires before we quote. Tell us the address and the hours, and we will tell you plainly whether we can staff it and when.',
+    },
+    {
+      q: 'How soon can you start a post in Lakewood?',
+      a: 'Four things set it: the site, what our technical audit finds before anything is signed, how many officers the post needs, and any clearance requirements. Leadership comes up from Colorado Springs to walk the site and train each officer on the post before the first shift. Give us your start date and we will tell you plainly whether we can meet it.',
+    },
+  ],
+  sectors: [
+    { name: 'Public-sector and federal facilities', division: 'Government & Defense', divisionId: 'government' },
+    { name: 'Hospitals and clinics', division: 'Critical & High-Liability Sites', divisionId: 'critical' },
+    { name: 'Campuses and institutions', division: 'Institutional & Community', divisionId: 'community' },
+    { name: 'Offices and office parks', division: 'Commercial & Retail', divisionId: 'commercial' },
+    { name: 'Construction sites', division: 'Construction, Industrial & Logistics', divisionId: 'industrial' },
+    { name: 'Commercial property and retail', division: 'Commercial & Retail', divisionId: 'commercial' },
+  ],
+  landmarks: [],
+  bounds: METRO_BOUNDS,
+  roads: METRO_ROADS,
+  roadLabels: { 'I-25': [39.9, -104.985] },
+};
+
+export const LOCATION_FILES: LocationFile[] = [COLORADO_SPRINGS, DENVER, AURORA, LAKEWOOD, FORT_COLLINS, PUEBLO, GRAND_JUNCTION, GLENWOOD_SPRINGS, MONTROSE, DURANGO, ALAMOSA, TRINIDAD];

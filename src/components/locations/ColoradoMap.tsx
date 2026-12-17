@@ -118,6 +118,9 @@ export default function ColoradoMap({ active }: { active?: string | null }) {
     return () => io.disconnect();
   }, []);
 
+  // The Denver metro cities (Aurora, Lakewood) sit within a few pixels of Denver at this scale, so they
+  // have no dot of their own here: pointing at one in the list lights Denver's (owner, 2026-12-17).
+  const lit = CITIES.find((c) => c.slug === active)?.metro ? 'denver' : active;
   const hx = x(HQ.coord.lon);
   const hy = y(HQ.coord.lat);
 
@@ -125,7 +128,7 @@ export default function ColoradoMap({ active }: { active?: string | null }) {
     <figure
       ref={ref}
       className="ds-loc-map ds-sa-map"
-      data-active={active || undefined}
+      data-active={lit || undefined}
       aria-label={`Map of Colorado with the ${CITIES.length} cities Ares staffs: ${CITIES.map((c) => c.name).join(', ')}. Headquarters in Colorado Springs.`}
       role="img"
     >
@@ -149,7 +152,7 @@ export default function ColoradoMap({ active }: { active?: string | null }) {
         {MAIN.map((r) => (
           <path key={r.name} className="ds-loc-route" d={line(r.pts)} pathLength={1} fill="none" stroke="#5a6069" strokeWidth="1.25" />
         ))}
-        {CITIES.filter((c) => c.slug !== HQ.slug).map((c) => (
+        {CITIES.filter((c) => c.slug !== HQ.slug && !c.metro).map((c) => (
           <g key={c.slug} className="ds-sa-dot" data-city={c.slug}>
             <circle className="ds-sa-dot-ring" cx={x(c.coord.lon)} cy={y(c.coord.lat)} r="11" fill="none" stroke="#eef0f2" />
             <circle cx={x(c.coord.lon)} cy={y(c.coord.lat)} r="4" />
@@ -188,7 +191,8 @@ export default function ColoradoMap({ active }: { active?: string | null }) {
           </span>
         ))}
         {/* Each city's name is a link to its page, so the map works as an index too. */}
-        {CITIES.map((c) => {
+        {/* No name for the Denver metro cities either (see `lit`); the list under the map names them. */}
+        {CITIES.filter((c) => !c.metro).map((c) => {
           // Every name to the right of its dot here (the region maps set their own sides).
           const left = false;
           const isHq = c.slug === HQ.slug;

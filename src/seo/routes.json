@@ -52,7 +52,7 @@
     },
     "/locations": {
       "title": "Service Areas Across Colorado | Ares Security",
-      "description": "Armed and unarmed officers in ten Colorado cities, from the Front Range to the Western Slope and San Luis Valley, licensed the way each city requires.",
+      "description": "Armed and unarmed officers in twelve Colorado cities, from the Front Range to the Western Slope and San Luis Valley, licensed the way each city requires.",
       "serviceType": "Security guard and patrol services",
       "areaServed": [
         "Colorado Springs",
@@ -100,6 +100,38 @@
       ],
       "ogImage": "/images/og/locations/denver.jpg",
       "ogImageAlt": "Security guards in Denver, with a map"
+    },
+    "/locations/aurora": {
+      "title": "Security Guards in Aurora, CO | Ares Security",
+      "description": "Armed and unarmed officers for Aurora sites in Arapahoe, Adams, and Douglas counties, from a minority woman-owned firm with Aurora’s business license.",
+      "breadcrumbs": [
+        {
+          "name": "Service Areas",
+          "path": "/locations"
+        }
+      ],
+      "serviceType": "Security guard and patrol services",
+      "areaServed": [
+        "Aurora"
+      ],
+      "ogImage": "/images/og/locations/aurora.jpg",
+      "ogImageAlt": "Security guards in Aurora, with a map"
+    },
+    "/locations/lakewood": {
+      "title": "Security Guards in Lakewood, CO | Ares Security",
+      "description": "Armed and unarmed officers for Lakewood and Jefferson County sites, from a minority woman-owned Colorado firm that holds Lakewood’s business license.",
+      "breadcrumbs": [
+        {
+          "name": "Service Areas",
+          "path": "/locations"
+        }
+      ],
+      "serviceType": "Security guard and patrol services",
+      "areaServed": [
+        "Lakewood"
+      ],
+      "ogImage": "/images/og/locations/lakewood.jpg",
+      "ogImageAlt": "Security guards in Lakewood, with a map"
     },
     "/locations/pueblo": {
       "title": "Security Guard Services in Pueblo, CO | Ares Security",
@@ -699,7 +731,7 @@
     },
     "/insights/colorado-security-licensing": {
       "title": "Colorado Security Guard License Requirements by City | Ares",
-      "description": "No statewide security license in Colorado: what Denver, Colorado Springs, Pueblo, and seven other cities require, and how to get or renew a Denver license.",
+      "description": "No statewide security license in Colorado: what Denver, Colorado Springs, Pueblo, and nine other cities require, and how to get or renew a Denver license.",
       "breadcrumbs": [
         {
           "name": "Insights",

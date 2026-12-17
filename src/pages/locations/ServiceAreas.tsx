@@ -15,7 +15,8 @@ import Fold from '../../components/Fold';
 // Front Range to the Western Slope and the San Luis Valley). It answers "security company in
 // Colorado" and hands each reader to their city. Three parts: the opening with Colorado drawn to
 // scale (ColoradoMap, after Cloudflare's "Where we work"); the cities by region in three ruled
-// columns (after Shopify's "Where we hire" and Slack's "Explore by region" on Mobbin), each row
+// columns (after Shopify's "Where we hire" and Slack's "Explore by region" on Mobbin; two columns since
+// 2026-12-17, the Western Slope over the San Luis Valley), each row
 // lighting its dot on the map; then licensing city by city, since Colorado has no statewide license
 // and every city sets its own rule. Then the questions and the ask. Class prefix `ds-sa-`.
 
@@ -24,7 +25,7 @@ const COUNT_WORDS: Record<number, string> = { 8: 'eight', 9: 'nine', 10: 'ten', 
 const FAQ = [
   {
     q: 'Does Colorado have a statewide security guard license?',
-    a: 'No. Colorado has no statewide license for security companies or officers; a 2025 bill to create one was postponed indefinitely. Each city decides for itself, and the rules differ a great deal: Denver, Colorado Springs, Pueblo, and Alamosa license security companies, Durango, Glenwood Springs, and Trinidad require a general business license, Fort Collins its sales and use tax license, and Grand Junction and Montrose require none. Ares holds what each city requires.',
+    a: 'No. Colorado has no statewide license for security companies or officers; a 2025 bill to create one was postponed indefinitely. Each city decides for itself, and the rules differ a great deal: Denver, Colorado Springs, Pueblo, and Alamosa license security companies, Aurora, Durango, Glenwood Springs, and Trinidad require a general business license, Fort Collins and Lakewood their sales and use tax license, and Grand Junction and Montrose require none. Ares holds what each city requires.',
   },
   {
     q: `Do you staff sites outside these ${COUNT_WORDS[CITIES.length] ?? CITIES.length} cities?`,

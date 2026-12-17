@@ -1668,6 +1668,19 @@ per city. No rail, no close, no photo, no section numbers.
   and still.
 
 ### Service Areas hub and Colorado-wide pages (owner, 2026-11-22)
+**Aurora and Lakewood (owner, 2026-12-17):** twelve cities now; the two Denver metro cities have pages of
+their own (`AURORA`, `LAKEWOOD` in `data.ts`, `metro: true`) at the same level as the others, listed in the
+Front Range after Denver. Neither city licenses security; Aurora requires its general business license
+(Ares holds S20111703-0001, in the City's public lookup) and Lakewood its sales and use tax license, its
+business license. At the statewide and Front Range scales they would sit on Denver, so the hub's map draws
+no dot or name for them (pointing at one in the list lights Denver's) and the Front Range plate leaves them
+off; their own pages share a closer metro window (about 60 km across, the plates' shape, a 10-mile scale
+bar) with I-70, I-225, and US-6 (6th Avenue) over I-25, Denver and the other metro city faint. A road's
+name shows only where its spot is on the plate (I-25's region spot fell below the metro window and showed
+over the next heading on a phone). **Where we staff** went from three columns to two from 900px (owner,
+2026-12-17: six Front Range cities ran one column long): the Front Range on the left, the Western Slope
+over the San Luis Valley on the right; tablets keep the bands, phones the accordion.
+
 Ares goes Colorado-wide: ten cities in three regions (Front Range: Colorado Springs, Denver, Fort
 Collins (added by the owner, 2026-11-22), Pueblo;
 Western Slope: Grand Junction, Glenwood Springs, Montrose, Durango; San Luis Valley, which takes in the

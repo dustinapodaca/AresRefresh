@@ -48,7 +48,7 @@ export default function LocationPage({ file }: { file: LocationFile }) {
               <CallLink />
             </div>
           </div>
-          <LocationMap focus={file.city} landmarks={file.landmarks} focusSide={file.focusSide} bounds={file.bounds} />
+          <LocationMap focus={file.city} landmarks={file.landmarks} focusSide={file.focusSide} bounds={file.bounds} roads={file.roads} roadLabels={file.roadLabels} />
         </div>
       </section>
 
