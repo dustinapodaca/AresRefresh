@@ -419,10 +419,11 @@ export default function Hero() {
                     className="nx-hero-gradient"
                     colors={['#3a1a0a', '#5a2a10', '#8b4920', '#bc6f40', '#e0884f']}
                     angle={20}
-                    flow={1}
-                    scale={0.8}
-                    speed={1.6}
+                    flow={1.25}
+                    scale={0.7}
+                    speed={2.6}
                     silk={0.35}
+                    contrast={1.12}
                     grainAmount={0.07}
                     grainSpeed={1.5}
                     grainSize={1.2}

@@ -14,8 +14,8 @@ Also on the switch (owner, 2026-12-16): `pillar`, React Bits' LightPillar (`src/
 a deep rust floor #3a1a0a); the cursor leans and turns it, a click sends a surge up it, it ignites from the foot
 on load.
 Also on the switch (owner, 2026-12-16): `grain`, React Bits' Grainient (`src/components/home/Grainient.tsx`): one
-smooth sweep of the site's rust (#3a1a0a to #e0884f, angle 20) with film grain and a gentle drift (flow 1, scale
-0.8, speed 1.6, silk 0.35, grain 0.07, was 0.1 until the owner asked for a tad less; the grain changes slowly, a new pattern fading in about every 0.7s instead of 24 a second, owner: it moved too fast but should still move a little); the cursor drags the colors and a click twists a swirl. Repeating the ramp (bands 3)
+smooth sweep of the site's rust (#3a1a0a to #e0884f, angle 20) with film grain and a gentle drift (flow 1.25, scale
+0.7, speed 2.6, contrast 1.12, silk 0.35; owner, the same day: a tad more movement and range of rust, grain 0.07, was 0.1 until the owner asked for a tad less; the grain changes slowly, a new pattern fading in about every 0.7s instead of 24 a second, owner: it moved too fast but should still move a little); the cursor drags the colors and a click twists a swirl. Repeating the ramp (bands 3)
 was tried and dropped the same day: the owner preferred it subtle, not rippled.
 Removed the same day (owner): `ribbon`, `drift`, and `rays`, our own WebGL2 shader after browsing Vanta's
 vault (`src/components/home/RustField.tsx`: the site's rust ramp over a rust floor, a cursor swirl, click
