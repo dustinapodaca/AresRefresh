@@ -58,6 +58,20 @@ html:is([data-restoring], [data-refreshing]) main.nx > :not(.sv-hero:not([data-s
   background: #000;
 }
 .nx-hero-ground { position: absolute; inset: 0; isolation: isolate; }
+/* The browser's bar (owner, 2026-12-17). On phones and tablets the address bar slides away as the reader
+   scrolls into the hero's hold, and the screen grows from the small viewport (100svh, the stage's height)
+   to the large one (100lvh); it comes back on the way up. The ground, the black layer, and the foot shade
+   run that much past the stage's foot, and the stage clips there rather than at its own edge, so the land
+   fills the screen with the bar gone or back. Nothing redraws as the bar moves: the gradient's canvas is
+   sized once, to the large viewport. On a desktop the two viewports are the same and nothing changes. */
+.nx-hero-stage {
+  --nx-bar: max(0px, 100lvh - 100svh);
+  overflow: visible;
+  clip-path: inset(0 0 calc(-1 * var(--nx-bar)) 0);
+}
+.nx-hero-stage > .nx-hero-ground,
+.nx-hero-stage > .nx-hero-mask,
+.nx-hero-stage > .nx-hero-foot { bottom: calc(-1 * var(--nx-bar)); }
 /* The title card: the Ares mark in white, dead center of the screen, faded in by the scroll once the
    headline layer has gone (owner, 2026-10-22; was black, then on a silver glass tile), with a
    second Scroll cue at its lower right, its foot level with the mark's. Hidden wherever the scroll
@@ -375,7 +389,8 @@ html[data-hero-arm] .nx-hero:not([data-in]) .nx-hero-lift { opacity: 0; transfor
 }
 /* Short phones (owner, 2026-12-04; Hero.tsx sets data-short): the proof row moves just under the first
    screen, which fits the window. */
-.nx-hero-proof-below { display: none; }
+/* Over the stage's run past its foot (the browser's bar, above). */
+.nx-hero-proof-below { display: none; position: relative; }
 @media (max-width: 599px) {
   .nx-hero[data-short='true'] .nx-hero-stage { min-height: 0; }
   .nx-hero[data-short='true'] .nx-hero-copy .nx-hero-proof { display: none; }
