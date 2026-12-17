@@ -179,6 +179,8 @@ uniform sampler2D uField;
 uniform float uGrain;
 uniform float uGrainSize;
 uniform float uFrame;
+uniform float uFrameNext;
+uniform float uBlend;
 in vec2 vUv;
 out vec4 outColor;
 
@@ -195,12 +197,18 @@ float clump(vec2 p) {
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 
-void main() {
-  vec3 color = texture(uField, vUv).rgb;
-  vec2 pixel = gl_FragCoord.xy + uFrame * vec2(17.0, 59.0);
+float grainAt(float frame) {
+  vec2 pixel = gl_FragCoord.xy + frame * vec2(17.0, 59.0);
   float fine = hash(pixel) + hash(pixel + 7.13) - 1.0;
   float coarse = (clump(pixel / max(uGrainSize, 1.0)) - 0.5) * 2.0;
-  float grain = mix(fine, coarse, clamp(uGrainSize - 1.0, 0.0, 1.0) * 0.8);
+  return mix(fine, coarse, clamp(uGrainSize - 1.0, 0.0, 1.0) * 0.8);
+}
+
+void main() {
+  vec3 color = texture(uField, vUv).rgb;
+  // Ares: a slow grain fades from one pattern to the next (uBlend), held at the same strength throughout,
+  // instead of jumping to a new one each step.
+  float grain = mix(grainAt(uFrame), grainAt(uFrameNext), uBlend) / sqrt(uBlend * uBlend + (1.0 - uBlend) * (1.0 - uBlend));
   float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
   color += grain * uGrain * (0.45 + 2.2 * luma * (1.0 - luma));
   outColor = vec4(clamp(color, 0.0, 1.0), 1.0);
@@ -272,6 +280,7 @@ const Grainient = ({
   grainAmount = 0.08,
   grainSize = 1.2,
   grainAnimated = true,
+  grainSpeed = 24,
   contrast = 1,
   saturation = 1,
   variation = 0,
@@ -306,6 +315,7 @@ const Grainient = ({
     grainAmount: clamp(grainAmount, 0, 0.5),
     grainSize: clamp(grainSize, 0.5, 4),
     grainAnimated,
+    grainSpeed: Math.max(0.1, grainSpeed),
     contrast: clamp(contrast, 0.2, 2),
     saturation: clamp(saturation, 0, 2),
     variation: Math.max(0, variation),
@@ -453,6 +463,8 @@ const Grainient = ({
       gl.uniform1f(cu.uGrain, s.grainAmount);
       gl.uniform1f(cu.uGrainSize, s.grainSize * view.ratio);
       gl.uniform1f(cu.uFrame, frameSeed);
+      gl.uniform1f(cu.uFrameNext, (frameSeed + 1) % 97);
+      gl.uniform1f(cu.uBlend, s.grainSpeed < 24 ? Math.min(1, grainClock * s.grainSpeed) : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       announce();
     };
@@ -549,7 +561,8 @@ const Grainient = ({
       if (!reduce) time += dt * s.speed * 0.16 * boost;
       if (introClock < 1) introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
       grainClock += dt;
-      if (s.grainAnimated && !reduce && grainClock > 1 / 24) {
+      if (!s.grainAnimated || reduce) grainClock = 0;
+      else if (grainClock > 1 / Math.min(24, s.grainSpeed)) {
         grainClock = 0;
         frameSeed = (frameSeed + 1) % 97;
       }
