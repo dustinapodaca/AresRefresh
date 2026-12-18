@@ -26,7 +26,7 @@
 }
 
 /* Desktop (owner, 2026-12-17: at 18px it went to a second line and read small under the headline): one line
-   in the headline face, one color (owner: two tones read as AI-made), the hero lead's #c4c8ce. */
+   in the headline face, one color (owner: two tones read as AI-made), the hero lead's #c4c8ce, set flush right. */
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   /* Lowered by the distance the headline's words read in from (owner, 2026-12-17: they rose to within touching
      of the lead before settling): 0.38 of a word's 0.92em line, so the lead is clear of them from the start. */
@@ -41,6 +41,7 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
     color: #c4c8ce;
+    text-align: right; /* owner, 2026-12-17 */
   }
 }
 
