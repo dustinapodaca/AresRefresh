@@ -14,9 +14,18 @@ const GradientWaves = lazy(() => import('./GradientWaves'));
 
 export default function RoleGround() {
   const [on, setOn] = useState(false);
+  // Phones (owner, 2026-12-17: "on mobile, it needs to be a little higher up, desktop looks okay"): on a tall
+  // narrow opening the far haze left the top of the screen black, so the camera looks a little further down
+  // (tilt 52, was 64) and sees a little further (fog 22, was 15); the waves start by the headline.
+  const [phone, setPhone] = useState(false);
   useEffect(() => {
     const forced = new URLSearchParams(window.location.search).has('motion');
     if (!navigator.webdriver || forced) setOn(true);
+    const q = window.matchMedia('(max-width: 743px)');
+    const update = () => setPhone(q.matches);
+    update();
+    q.addEventListener('change', update);
+    return () => q.removeEventListener('change', update);
   }, []);
   return (
     <div className="ds-mk-waves" aria-hidden="true">
@@ -38,6 +47,8 @@ export default function RoleGround() {
             dpr={1}
             grain={0.15}
             intro={false}
+            tilt={phone ? 52 : 64}
+            fogDepth={phone ? 22 : 15}
           />
         </Suspense>
       )}
