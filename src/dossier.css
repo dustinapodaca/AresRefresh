@@ -3219,29 +3219,24 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-mk-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
 .ds-mk-hero { position: relative; }
 .ds-mk-hero > .ds-mk-open { position: relative; z-index: 1; }
-/* The rust sea behind the whole of a role page (RoleGround, owner 2026-12-17): fixed to the screen under the
-   page. The page's own black is taken off so the sea shows, its sections lifted over it, and the footer (with
-   its own canvas) lifted too, so it covers the sea as it comes up. On these pages ink faint is a step lighter
-   so it keeps 4.5:1 over the brightest crest (#969ca4, 4.6:1; the usual #7d838c measured 3.6). The
-   Topographic Flow contours (2026-10-26) and GradientASCII (earlier 2026-12-17) sat behind the hero only. */
-.ds-mk-waves { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-.ds-mk[data-waves] { background: transparent; }
-/* z-index 2: over the footer's fade (z-index 1), which reaches up behind the last section. */
-.ds-mk[data-waves] > :not(.ds-mk-waves) { position: relative; z-index: 2; }
-body:has(.ds-mk[data-waves]) .ds-footer { position: relative; z-index: 1; }
-body:has(.ds-mk[data-waves]) .ds-footer::before {
-  content: '';
+/* The rust sea behind a role page's opening and "How it works at your site" (RoleGround; owner 2026-12-17:
+   "I dont want it to go past how it works at your site"). It runs up behind the nav and on 160px past the
+   section's foot, fading into the canvas over its last third with a mask, never an overlay edge, so it is gone
+   before "What the post covers". Inside it, ink faint is a step lighter so it keeps 4.5:1 over the brightest
+   crest (#969ca4, 4.6:1; the usual #7d838c measured 3.6). The Topographic Flow contours (2026-10-26) and
+   GradientASCII (earlier 2026-12-17) sat behind the hero only. */
+.ds-mk-sea { position: relative; --ds-fg-faint: #969ca4; }
+.ds-mk-sea > :not(.ds-mk-waves) { position: relative; z-index: 1; }
+.ds-mk-waves {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: 240px;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 0), var(--ds-canvas));
+  inset: 0 0 -160px;
+  z-index: 0;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
 }
 .ds-mk-waves .gradient-waves-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .ds-mk-waves .gradient-waves-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.ds-mk[data-waves] { --ds-fg-faint: #969ca4; }
 .ds-mk-open-copy .ds-lead { margin-top: 24px; max-width: 46ch; }
 .ds-mk-open-copy .ds-actions { margin-top: 32px; }
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {

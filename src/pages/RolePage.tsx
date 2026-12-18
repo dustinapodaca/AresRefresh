@@ -22,10 +22,12 @@ export default function RolePage() {
   const others = ROLE_PAGES.filter((r) => r.slug !== role.slug);
 
   return (
-    <main id="main" tabIndex={-1} className="ds ds-page ds-mk" data-waves>
+    <main id="main" tabIndex={-1} className="ds ds-page ds-mk">
       <Seo path={`/services/${role.slug}`} />
 
-      {/* The rust sea behind the whole page, fixed while the page scrolls over it (owner, 2026-12-17). */}
+      {/* The rust sea behind the opening and "How it works at your site", fading out before "What the post
+          covers" (owner, 2026-12-17: "I dont want it to go past how it works at your site"). */}
+      <div className="ds-mk-sea">
       <RoleGround />
       <div className="ds-mk-hero">
       <section className="ds-container ds-mk-open" aria-labelledby="mk-title">
@@ -55,6 +57,10 @@ export default function RolePage() {
           <h2 id="mk-how" className="ds-display-lg">How it works at your site</h2>
           <div className="ds-mk-prose"><p>{role.how}</p></div>
         </section>
+      </div>
+      </div>
+
+      <div className="ds-container">
 
         <section className="ds-mk-sec" aria-labelledby="mk-covers">
           <h2 id="mk-covers" className="ds-display-lg">What the post covers</h2>
