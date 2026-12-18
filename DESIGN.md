@@ -608,7 +608,9 @@ and `nx-*.css` (class prefix `nx-`).
 - **01 Record:** "The record so far." with one lead line ("Federal agencies and commercial
   clients hold us to the same record."; on desktop one line in the headline face, 500 at
   `clamp(26px, 2.3vw, 36px)` in #c4c8ce, owner 2026-12-17: at 18px it wrapped and read small under the headline; a
-  two-tone version was tried and dropped the same day as an AI tell). Each proof gets its own moment: the figure in the data face
+  two-tone version was tried and dropped the same day as an AI tell; it rides up with the headline's last word as
+  the headline reads in, so the gap between them holds at every point of the scroll; it had sat still while the
+  words rose to it). Each proof gets its own moment: the figure in the data face
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
   links to Indeed), its line, and a diagram drawn only from its own number, never a count we
   don't have: <1% as a 10 by 10 field, 43/45 as 45 criteria with 43 lit and 2 outlined, 4.8/5 as
