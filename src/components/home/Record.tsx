@@ -147,18 +147,6 @@ export default function Record() {
   useScene(ref, (e, root) => {
     const { gsap } = e;
     readIn(e, root.querySelector('.nx-rec-head h2'));
-    // The lead rides up with the headline's words (owner, 2026-12-17: they start 38% of a line low, so the
-    // lead first sat crowded under them and the gap only opened as they settled). Same distance, same scroll.
-    const h2 = root.querySelector<HTMLElement>('.nx-rec-head h2');
-    const lead = root.querySelector<HTMLElement>('.nx-rec-lead');
-    const ws = h2 ? h2.querySelectorAll<HTMLElement>('.nx-w') : [];
-    if (h2 && lead && ws.length) {
-      // Timed to the last word (readIn: GSAP's 0.5 default, staggered 0.1), the lowest one until it settles.
-      const last = ws[ws.length - 1];
-      gsap
-        .timeline({ scrollTrigger: { trigger: h2, start: 'top 88%', end: 'top 50%', scrub: true, invalidateOnRefresh: true } })
-        .fromTo(lead, { y: () => last.offsetHeight * 0.38 }, { y: 0, ease: 'none', duration: 0.5, immediateRender: true }, 0.1 * (ws.length - 1));
-    }
 
     const moments = gsap.utils.toArray<HTMLElement>('.nx-rec-moment', root);
     const stage = root.querySelector<HTMLElement>('.nx-rec-stage')!;
