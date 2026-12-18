@@ -1786,7 +1786,7 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   `market/RoleGround.tsx`) behind the opening and "How it works at your site" (`.ds-mk-sea`): a rust sea seen
   from above (horizon #3a1a0a, waves #8b4920, crests #e0884f; scale 0.8, height 2.6, speed 0.2, 0.6, drawn at
   1x; on phones tilt 52 and fog 22, not 64 and 15, so the waves start by the headline, owner 2026-12-17: "a little
-  higher up"), rolling slowly toward the reader out of a deep rust haze, running up behind the nav and on 160px past
+  higher up"; and smaller there, "less huge": scale 1.6, height 1.8, at 0.5), rolling slowly toward the reader out of a deep rust haze, running up behind the nav and on 160px past
   that section, fading into the canvas over its last third, so it is gone before "What the post covers"; the
   light follows the pointer and a click on the black sends a swell in. Inside it ink faint is #969ca4 (owner
   exception to the palette, 2026-12-17) so it keeps 4.5:1 over the brightest crest (measured 4.7; the usual
