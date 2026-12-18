@@ -1779,13 +1779,12 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
 - **Role pages (`/services/<slug>`):** the search phrase as the headline (display-xl, 7
   columns), lead, quote button (`/contact?service=<slug>`; below 1024px only since 2026-11-22, owner: the nav carries it
   from there up) and call link; behind the opening (owner,
-  2026-12-17: "make it subtle"; ReactDrops' Topographic Flow contours from 2026-10-26 removed with their
-  files) React Bits' GradientASCII (`home/GradientASCII.tsx`, the Home trial's copy; `market/RoleGround.tsx`):
-  a faint band of rust light (#3a1a0a to #bc6f40, pinch, wash at 0.16 so ink faint text over its brightest
-  part keeps 4.5:1) under a grid of shade blocks, ░ ▒ ▓ █ (owner, 2026-12-17: "try blocks instead and maybe
-  slightly more subtle"; binary 0s and 1s and a sparser ` .:+*` were tried the same day), 15px cells
-  (density 0.6, glyphs 0.6, a soft glow, about a third out of focus for depth), drifting slowly, the
-  characters under the pointer scrambling, no click effect, running up behind the nav and masked into the canvas at its foot; loaded on its own after the page,
+  2026-12-17: "try playing with this one instead"; ReactDrops' Topographic Flow contours from 2026-10-26
+  removed with their files, then React Bits' GradientASCII the same day in sparse characters, binary, and shade
+  blocks, `e70faa6`) React Bits' GradientWaves (`market/GradientWaves.tsx`; `market/RoleGround.tsx`): a rust
+  sea seen from above (horizon #3a1a0a, waves #8b4920, crests #e0884f; scale 0.8, height 2.6, speed 0.2),
+  rolling slowly toward the reader into a deep rust haze, at 0.35 so ink faint text over the brightest crest
+  keeps 4.5:1; the light follows the pointer and a click on the black sends a swell in; running up behind the nav and masked into the canvas at its foot; loaded on its own after the page,
   not in the prerender or automated browsers, still under reduced motion; beside it a spec
   sheet on hairlines (label 13px faint over value 16px ink; GSA routes to eLibrary; across the full width
   below the desktop forms, from 600px the label in three columns beside its value in nine, pass 2,

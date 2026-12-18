@@ -3217,10 +3217,10 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
    ============================================================ */
 /* minmax(0, 1fr) on phones (2026-12-04): the nowrap breadcrumb widened an implicit column past the gutter. */
 .ds-mk-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: calc(var(--ds-header) + var(--ds-beat-tight)); }
-/* The ground behind a role page's hero (RoleGround: rust GradientASCII since 2026-12-17, owner; the
-   Topographic Flow contours from 2026-10-26). It runs up behind the nav and dissolves into the canvas at
+/* The ground behind a role page's hero (RoleGround: rust GradientWaves since 2026-12-17, owner; GradientASCII
+   earlier that day; the Topographic Flow contours from 2026-10-26). It runs up behind the nav and dissolves into the canvas at
    its foot with a mask, never an overlay edge. The hero's copy lets the pointer through to it (the
-   characters scramble under it), except its links and buttons. */
+   light follows it; a click sends a swell), except its links and buttons. */
 .ds-mk-hero { position: relative; }
 .ds-mk-hero > .ds-mk-open { position: relative; z-index: 1; }
 .ds-mk-terrain {
@@ -3231,8 +3231,8 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
 }
 .ds-mk-hero[data-terrain] > .ds-mk-open { pointer-events: none; }
-.ds-mk-terrain .gradient-ascii-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
-.ds-mk-terrain .gradient-ascii-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ds-mk-terrain .gradient-waves-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.ds-mk-terrain .gradient-waves-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .ds-mk-hero[data-terrain] > .ds-mk-open :is(a, button, summary, input, select, textarea) { pointer-events: auto; }
 .ds-mk-open-copy .ds-lead { margin-top: 24px; max-width: 46ch; }
 .ds-mk-open-copy .ds-actions { margin-top: 32px; }
