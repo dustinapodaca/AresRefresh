@@ -28,7 +28,9 @@
 /* Desktop (owner, 2026-12-17: at 18px it went to a second line and read small under the headline): one line
    in the headline face, one color (owner: two tones read as AI-made), the hero lead's #c4c8ce. */
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
-  .nx-rec-head { row-gap: 28px; }
+  /* Lowered by the distance the headline's words read in from (owner, 2026-12-17: they rose to within touching
+     of the lead before settling): 0.38 of a word's 0.92em line, so the lead is clear of them from the start. */
+  .nx-rec-head { row-gap: calc(28px + 0.35 * clamp(48px, 8.4vw, 150px)); }
   .nx-rec-lead {
     grid-column: 1 / -1;
     max-width: none;
