@@ -1,9 +1,9 @@
 // @ts-nocheck
-// React Bits' GradientWaves (JavaScript + CSS variant), behind the six role pages' openings (owner, 2026-12-17:
+// React Bits' GradientWaves (JavaScript + CSS variant), behind the whole of the six role pages (owner, 2026-12-17:
 // "try playing with this one instead", in place of the GradientASCII blocks). The drawing is React Bits' (a
 // ray-marched sea seen from above, fading into a haze toward the horizon; the light follows the cursor and a
 // click sends a swell rolling in). Ares changes around it: the stylesheet is dossier.css's
-// (`.gradient-waves-*`, under `.ds-mk-terrain`), and in development `window.__waves` holds the live settings
+// (`.gradient-waves-*`, under `.ds-mk-waves`), and in development `window.__waves` holds the live settings
 // for tuning (`Object.assign(__waves.settings.current, {...}); __waves.wake()`; colors there are 0-1 arrays,
 // tilt and lightAngle radians).
 import { useEffect, useMemo, useRef } from 'react';

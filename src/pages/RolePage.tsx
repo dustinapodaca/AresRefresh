@@ -22,12 +22,12 @@ export default function RolePage() {
   const others = ROLE_PAGES.filter((r) => r.slug !== role.slug);
 
   return (
-    <main id="main" tabIndex={-1} className="ds ds-page ds-mk">
+    <main id="main" tabIndex={-1} className="ds ds-page ds-mk" data-waves>
       <Seo path={`/services/${role.slug}`} />
 
-      {/* The rust ASCII ground behind every role page's opening (owner, 2026-12-17; contours before). */}
-      <div className="ds-mk-hero" data-terrain>
+      {/* The rust sea behind the whole page, fixed while the page scrolls over it (owner, 2026-12-17). */}
       <RoleGround />
+      <div className="ds-mk-hero">
       <section className="ds-container ds-mk-open" aria-labelledby="mk-title">
         <div className="ds-mk-open-copy">
           <Crumbs path={`/services/${role.slug}`} current={role.name} />
