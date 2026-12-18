@@ -25,6 +25,23 @@
   max-width: 40ch;
 }
 
+/* Desktop (owner, 2026-12-17: at 18px it went to a second line and read small under the headline): one line
+   in the headline face, one color (owner: two tones read as AI-made), the hero lead's #c4c8ce. */
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
+  .nx-rec-head { row-gap: 28px; }
+  .nx-rec-lead {
+    grid-column: 1 / -1;
+    max-width: none;
+    font-family: var(--ds-display);
+    font-weight: 500;
+    font-size: clamp(26px, 2.3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: #c4c8ce;
+  }
+}
+
 /* The three tabs and the meter only matter while the stage is pinned. */
 .nx-rec-tabs { display: none; }
 

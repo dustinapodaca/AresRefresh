@@ -606,7 +606,9 @@ and `nx-*.css` (class prefix `nx-`).
   ("Security / officers for / sites across / Colorado"), as large as the width allows up to 16.1vw (164px on
   the 12.9-inch iPad Pro, 134 on the 11-inch), and the lead steps up to `clamp(20px, 2.35vw, 24px)`.
 - **01 Record:** "The record so far." with one lead line ("Federal agencies and commercial
-  clients hold us to the same record."). Each proof gets its own moment: the figure in the data face
+  clients hold us to the same record."; on desktop one line in the headline face, 500 at
+  `clamp(26px, 2.3vw, 36px)` in #c4c8ce, owner 2026-12-17: at 18px it wrapped and read small under the headline; a
+  two-tone version was tried and dropped the same day as an AI tell). Each proof gets its own moment: the figure in the data face
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
   links to Indeed), its line, and a diagram drawn only from its own number, never a count we
   don't have: <1% as a 10 by 10 field, 43/45 as 45 criteria with 43 lit and 2 outlined, 4.8/5 as
