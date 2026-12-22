@@ -58,7 +58,9 @@ async function calm() {
 // the owner picks. All share the mark and the timing; the lights are in dossier.css ([data-form]).
 export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
   // Rust gradients with grain, all moving like `line` (owner, 2026-12-22).
-  'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full'] as const;
+  'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full',
+  // Light instead of a panel, after icomat.co.uk's, and hybrids of it with the ones above (owner, 2026-12-22).
+  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave'] as const;
 type Form = (typeof FORMS)[number];
 
 function form(): Form {
@@ -76,6 +78,7 @@ function form(): Form {
 // idle. (As an SVG noise filter it stalled a first visit's first click for 1.8s while the graphics chip
 // prepared it; 2026-12-22.)
 let grain = '';
+const GRAINY = /^(grain-|dawn-)/;
 function drawGrain() {
   if (grain) return;
   const n = 256;
@@ -97,7 +100,7 @@ function drawGrain() {
 }
 
 // Read on arrival, before a link drops the query.
-if (typeof window !== 'undefined' && form().startsWith('grain-')) window.setTimeout(drawGrain, 600);
+if (typeof window !== 'undefined' && GRAINY.test(form())) window.setTimeout(drawGrain, 600);
 
 // Where each part starts, covers, and leaves to; or, where it leaves another way than it came, the two
 // moves in full (from, to, from, to).
@@ -129,6 +132,48 @@ const MOVES: Partial<Record<Form, Moves>> = {
   fade: { panel: ['fade:0', 'fade:1', 'fade:0'] },
 };
 
+// The `dawn` forms (after icomat.co.uk): the page washes out into light, the light goes and leaves black, and
+// the next page comes up out of the dark. Each is a list of moves: part, keyframes, start, length, easing.
+type Step = [string, PropertyIndexedKeyframes, number, number, string?];
+type Light = { cover: Step[]; leave: Step[]; mark: number | null; reveal: number; emerge?: boolean };
+const SOFT = 'cubic-bezier(0.45, 0, 0.55, 1)';
+const WASH = 420;
+const wash = (part: string): Step => [part, { opacity: [0, 1] }, 0, WASH, SOFT];
+/** The black behind the light, in once the light hides it. */
+const NIGHT: Step = ['door-a', { opacity: [0, 1] }, WASH, 1];
+/** The light goes up and off, its curved lower edge crossing the screen. */
+const DRAIN: Step = ['door-b', { transform: ['none', 'translateY(-100%)'] }, WASH, 820, 'cubic-bezier(0.5, 0, 0.3, 1)'];
+const EMERGE = { leave: [['panel', { opacity: [1, 0] }, 0, 760, SOFT]] as Step[], reveal: 260, emerge: true };
+const LIFTS = {
+  leave: [['panel', { transform: ['none', 'translateY(-100%)'] }, 0, LIFT, LEAVE], ['still', { transform: ['none', 'translateY(45%)'] }, 0, LIFT, LEAVE]] as Step[],
+  reveal: REVEAL_AT,
+};
+const LIGHTS: Partial<Record<Form, Light>> = {
+  // As icomat's: white light, and no mark.
+  dawn: { cover: [wash('door-b'), NIGHT, DRAIN], mark: null, ...EMERGE },
+  'dawn-rust': { cover: [wash('door-b'), NIGHT, DRAIN], mark: 640, ...EMERGE },
+  // Their opening, our ending.
+  'dawn-lift': { cover: [wash('door-b'), NIGHT, DRAIN], mark: 640, ...LIFTS },
+  // The black opens from the middle and leaves the light along both sides.
+  'dawn-sides': { cover: [wash('door-a'), ['door-b', { opacity: [0, 1] }, WASH - 60, 1], ['door-b', { transform: ['scaleX(0.001)', 'none'] }, WASH - 60, 760, RISE]], mark: 600, ...LIFTS },
+  // The black comes down and leaves the light along the foot.
+  'dawn-horizon': { cover: [wash('door-a'), ['door-b', { transform: ['translateY(-100%)', 'none'] }, WASH - 100, 820, RISE]], mark: 640, ...LIFTS },
+  // The light draws in behind the mark.
+  'dawn-mark': {
+    // (Its wash and its fading to a glow are one move: two on one property would override each other.)
+    cover: [['door-b', { opacity: [0, 1, 1, 0.6], offset: [0, WASH / 1220, 0.42, 1] }, 0, 1220], NIGHT, ['door-b', { transform: ['none', 'scale(0.2)'] }, WASH, 800, 'cubic-bezier(0.5, 0, 0.2, 1)']],
+    mark: 700, ...EMERGE,
+  },
+  // Our opening (`grain-sides`), their ending.
+  'dawn-line': { cover: [['door-a', { transform: ['scaleY(0.001)', 'none'] }, 0, COVER, RISE]], mark: 240, ...EMERGE },
+  // One soft-edged wave of light with the black behind it, up and off.
+  'dawn-wave': {
+    cover: [['door-a', { transform: ['translateY(66%)', 'none'] }, 0, 860, 'cubic-bezier(0.45, 0, 0.25, 1)']],
+    leave: [['door-a', { transform: ['none', 'translateY(-66%)'] }, 0, 980, 'cubic-bezier(0.6, 0, 0.4, 1)']],
+    mark: 420, reveal: 420, emerge: true,
+  },
+};
+
 const frames = (from: string, to: string): PropertyIndexedKeyframes => {
   const cut = (v: string) => v.slice(v.indexOf(':') + 1);
   if (from.startsWith('clip:')) return { clipPath: [cut(from), cut(to)] };
@@ -148,7 +193,7 @@ export async function pageCurtain(swap: () => void) {
   el.className = 'ds-curtain';
   const name = form();
   el.dataset.form = name;
-  if (name.startsWith('grain-')) {
+  if (GRAINY.test(name)) {
     drawGrain();
     el.style.setProperty('--grain', grain || 'none');
   }
@@ -158,6 +203,9 @@ export async function pageCurtain(swap: () => void) {
   const $ = (part: string) => el.querySelector(`.ds-curtain-${part}`)!;
   const [dim, mark, ring, arc] = ['dim', 'mark', 'ring', 'arc'].map($);
   const moves = Object.entries(MOVES[name.startsWith('grain-') ? 'line' : name] ?? RISES);
+  const light = LIGHTS[name];
+  const play = (steps: Step[]) =>
+    Promise.all(steps.map(([part, keys, delay, duration, easing = 'linear']) => $(part).animate(keys, { delay, duration, easing, fill: 'both' }).finished));
   /** Run every part from one place to the next; done when they all are. */
   const run = (from: 0 | 1, timing: KeyframeAnimationOptions) =>
     Promise.all(moves.map(([part, at]) => {
@@ -172,16 +220,19 @@ export async function pageCurtain(swap: () => void) {
 
   try {
     const rise = { duration: COVER, easing: RISE, fill: 'both' } as const;
-    dim.animate({ opacity: [0, 0.75] }, rise);
+    // (In the light, the page is not dimmed: it washes out.)
+    if (!light) dim.animate({ opacity: [0, 0.75] }, rise);
+    const markAt = light ? light.mark : 240;
     // The mark is whole before the page changes. Drawing a page stalls the browser for 30 to 90ms
     // (more on a phone), and it used to land mid-swing, freezing the arc (owner, 2026-12-22: stutter).
     // Now nothing on the screen is moving when it happens.
-    const whole = [
-      ring.animate({ transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, { duration: 520, delay: 240, easing: SETTLE, fill: 'both' }),
-      arc.animate({ transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, { duration: 560, delay: 300, easing: SETTLE, fill: 'both' }),
+    const whole = markAt === null ? [] : [
+      ring.animate({ transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, { duration: 520, delay: markAt, easing: SETTLE, fill: 'both' }),
+      arc.animate({ transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, { duration: 560, delay: markAt + 60, easing: SETTLE, fill: 'both' }),
     ];
     // (The panel's contents hold still on the screen while its edge travels over them: `still`.)
-    await Promise.all([run(0, rise), ...whole.map((a) => a.finished)]);
+    if (markAt === null) mark.remove();
+    await Promise.all([light ? play(light.cover) : run(0, rise), ...whole.map((a) => a.finished)]);
     await frame();
 
     window.removeEventListener('popstate', onPop);
@@ -194,11 +245,11 @@ export async function pageCurtain(swap: () => void) {
     // The next page can be used as soon as the panel starts to leave.
     el.style.pointerEvents = 'none';
     running = false;
-    dim.animate({ opacity: [0.75, 0] }, lift);
-    // Nothing carries the mark off in these two, so it goes first.
-    if (name === 'doors' || name === 'fade') mark.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-out', fill: 'both' });
-    window.setTimeout(reveal, REVEAL_AT);
-    await run(1, lift);
+    if (!light?.emerge) dim.animate({ opacity: [0.75, 0] }, lift);
+    // Nothing carries the mark off in these, so it goes first.
+    if (name === 'doors' || name === 'fade' || light?.emerge) mark.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-out', fill: 'both' });
+    window.setTimeout(reveal, light?.reveal ?? REVEAL_AT);
+    await (light ? play(light.leave) : run(1, lift));
   } finally {
     window.removeEventListener('popstate', onPop);
     running = false;

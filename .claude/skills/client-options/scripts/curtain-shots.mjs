@@ -4,7 +4,8 @@
 // Writes .playwright-mcp/gallery/curtain/<name>-<open|full|close|phone>.jpg.
 import puppeteer from 'puppeteer';
 const ALL = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
-  'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full'];
+  'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full',
+  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave'];
 const names = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const OUT = '.playwright-mcp/gallery/curtain/';
 const b = await puppeteer.launch({ headless: true, args: ['--use-angle=metal', '--enable-gpu'] });
@@ -30,6 +31,8 @@ async function shoot(name, phone) {
   await hold(p, name === 'fade' ? 270 : 290);
   await W(150);
   if (!phone) await snap('open');
+  // The light forms have a second moment, as the light goes.
+  if (!phone && name.startsWith('dawn')) { await hold(p, name === 'dawn-line' ? 480 : name === 'dawn-wave' ? 560 : 830); await W(200); await snap('mid'); }
   await p.evaluate(() => {
     const held = new Set(document.getAnimations());
     const real = Element.prototype.animate;
