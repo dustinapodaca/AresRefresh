@@ -1,0 +1,100 @@
+// The page change (owner, 2026-12-22; after dapper.agency's): a black panel with a line of rust light
+// on its edge rises over the page, the Ares mark comes together on it (the outer arc swings round
+// the ring), the page changes while it is covered, and the panel lifts off the new one.
+// Built on demand, so nothing of it is in the prerendered pages. Transforms and opacity only, on
+// whole elements, so the compositor keeps it moving while React draws the next page. The page itself
+// is only dimmed, never scaled as Dapper's is: a transform on it would break Home's pinned sections
+// and throw off what its scroll engine measures.
+
+const COVER = 640;
+const LIFT = 760;
+/** The mark is whole by here; the panel never lifts sooner. */
+const MARK_DONE = 1080;
+/** How long the lift waits for the new page's first photo. */
+const PHOTO_WAIT = 500;
+/** And for it to finish setting itself up (Services' and Home's scroll scenes). */
+const CALM_WAIT = 700;
+
+const RISE = 'cubic-bezier(0.6, 0, 0.1, 1)';
+const LEAVE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+const SETTLE = 'cubic-bezier(0.3, 0.7, 0.1, 1)';
+
+// public/ares-logo.svg, its two shapes apart.
+const RING =
+  'M407.7,421.8h-156.8c-10.1,0-20.1-.5-30.1-2.2-12.2-2.1-24.1-5.4-35.6-10.3-13.3-5.6-25.6-12.7-36.9-21.6-23-18.1-40.2-40.7-51.1-67.9-4-10-6.8-20.4-8.8-31.1-2.3-12.3-2.6-24.7-2.1-37.2.4-9.5,2-18.8,4.2-28,2.7-11.5,6.7-22.6,12-33.1,10.2-20.2,23.8-37.7,41.1-52.2,16.4-13.7,34.8-24,55.3-30.4,7.9-2.5,15.9-4.5,24.1-5.6,12.2-1.6,24.4-2.3,36.6-1.2,9.6.8,19,2.4,28.3,4.8,15.8,4.2,30.7,10.7,44.5,19.5,24.6,15.8,43.8,36.6,57.3,62.5,5.1,9.8,9.1,20,12,30.6,3.6,13.5,5.8,27.2,5.8,41.2v159.9c.2.8.2,1.4.2,2.3h0ZM332.6,346.2v-10.4c0-23.4-.1-46.9,0-70.3,0-11.2-1.4-22.2-5.1-32.8-6.2-17.6-17.2-31.6-32.6-42.2-12.1-8.3-25.4-13.1-40.1-14.3-12.6-1-24.9.1-36.7,4.5-14.5,5.4-26.8,13.9-36.8,25.9-10.2,12.3-16.7,26.2-19,42-2,13.9-.8,27.6,4,40.9,4.8,13.4,12.4,25,22.9,34.6,16.3,14.8,35.6,22.3,57.7,22.4h83.4c.7-.1,1.4,0,2.3-.3h0Z';
+const ARC =
+  'M195.1,425.3c-.8.6-1.6.4-2.4.5-8.2.4-16.4-.3-24.5-1.7-19.7-3.5-38.3-10.2-55.8-19.8-18.9-10.3-35.5-23.5-50.3-39-16-16.7-28.9-35.5-39.1-56.2-5.3-10.6-9.7-21.6-13.1-33-3.3-10.8-6-21.8-7.5-33-2-14.4-3.1-29-1.8-43.6.9-10.9,2.3-21.7,4.9-32.3,3.4-13.9,8.2-27.4,14.5-40.2,6.7-13.4,14.6-26.1,24-37.8,20.1-25,44.4-45,72.7-60,12.6-6.7,25.8-12.3,39.4-16.8,10.4-3.4,21.1-6.1,31.9-8.1C207.2.8,226.4-.5,245.9.2c11.7.4,23.4,1.8,34.9,3.8,20.2,3.5,39.8,9.3,58.7,17.3,2.2,1,4.5,1.9,7,3-11,24.3-21.9,48.5-32.9,72.8-3.5-1.2-6.9-2.3-10.2-3.5-12.3-4.2-24.8-7-37.7-8.2-7.8-.8-15.6-1.2-23.4-1-6.4,0-12.7.9-19,1.7-15.4,1.9-30.2,6.2-44.5,12.1-13.8,5.7-26.6,13.1-38.4,22.1-22.7,17.2-40.1,38.7-52.2,64.5-4.8,10.3-8.4,21-11.2,32-2.4,9.3-3.5,18.7-4.4,28.2-.8,8.5-.8,17.1,0,25.6.6,6,1,12,2.2,17.9,5.2,27.1,16.2,51.7,33,73.6,14.4,18.8,31.6,34.5,51.8,47,10.8,6.7,22.1,12.2,34.2,16,.2-.2.6,0,1.2.2h0Z';
+
+const svg = (name: string, d: string) =>
+  `<svg class="ds-curtain-${name}" viewBox="0 0 407.7 425.9" fill="currentColor"><path d="${d}"/></svg>`;
+
+const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+
+/** The new page's first photo, decoded, so the panel lifts off a finished page (or the time is up). */
+function firstPhoto() {
+  const img = document.querySelector<HTMLImageElement>('main img:not([loading="lazy"])');
+  return img ? Promise.race([img.decode().catch(() => {}), wait(PHOTO_WAIT)]) : Promise.resolve();
+}
+
+/** Six smooth frames in a row: the new page is done with its heavy work, so the lift won't skip. */
+async function calm() {
+  const start = performance.now();
+  let last = start;
+  for (let smooth = 0; smooth < 6 && last - start < CALM_WAIT; ) {
+    await frame();
+    const now = performance.now();
+    smooth = now - last < 34 ? smooth + 1 : 0;
+    last = now;
+  }
+}
+
+let running = false;
+export const curtainRunning = () => running;
+
+/** Cover the page, call `swap` once nothing of it shows, and lift off what it left. */
+export async function pageCurtain(swap: () => void) {
+  if (running) return;
+  running = true;
+
+  const el = document.createElement('div');
+  el.className = 'ds-curtain';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div>`;
+  document.body.append(el);
+  const $ = (name: string) => el.querySelector(`.ds-curtain-${name}`)!;
+  const [dim, panel, still, ring, arc] = ['dim', 'panel', 'still', 'ring', 'arc'].map($);
+
+  // Back or Forward while the panel is still rising: the reader has gone elsewhere, so don't.
+  let left = false;
+  const onPop = () => { left = true; };
+  window.addEventListener('popstate', onPop);
+
+  try {
+    const start = performance.now();
+    const rise = { duration: COVER, easing: RISE, fill: 'both' } as const;
+    dim.animate({ opacity: [0, 0.75] }, rise);
+    // The panel's contents hold still on the screen while its edge travels over them.
+    still.animate({ transform: ['translateY(-100%)', 'none'] }, rise);
+    ring.animate({ transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, { duration: 600, delay: 340, easing: SETTLE, fill: 'both' });
+    arc.animate({ transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, { duration: 660, delay: 420, easing: SETTLE, fill: 'both' });
+    await panel.animate({ transform: ['translateY(100%)', 'none'] }, rise).finished;
+
+    window.removeEventListener('popstate', onPop);
+    if (!left) swap();
+    await frame();
+    await Promise.all([calm(), firstPhoto(), wait(Math.max(0, MARK_DONE - (performance.now() - start)))]);
+
+    const lift = { duration: LIFT, easing: LEAVE, fill: 'both' } as const;
+    // The next page can be used as soon as the panel starts to leave.
+    el.style.pointerEvents = 'none';
+    running = false;
+    dim.animate({ opacity: [0.75, 0] }, lift);
+    still.animate({ transform: ['none', 'translateY(45%)'] }, lift);
+    await panel.animate({ transform: ['none', 'translateY(-100%)'] }, lift).finished;
+  } finally {
+    window.removeEventListener('popstate', onPop);
+    running = false;
+    el.remove();
+  }
+}

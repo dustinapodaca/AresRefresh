@@ -2144,13 +2144,19 @@ Few, fast, and crisp. Four to six moments per page.
   Insights topics) keeps the place. The first load is left alone, so a reader who scrolls before the
   script runs is no longer sent back to the top; the browser's own restoring is off, so a reload still
   starts at the top.
-- **Page changes** (owner, 2026-10-09; reworked the same day for phones): on phones and
-  tablets a View Transition where supported: the old page fades out in 160ms while the new one rises 12px
-  into place over 320ms (strong ease-out), on the compositor, so a busy phone can't eat it.
-  The header gets no view-transition-name (that made it a backdrop root and its frosted glass
-  vanished). **Desktop** (owner's preference), browsers without View Transitions, and back and
-  forward get a one-shot soft CSS fade
-  (opacity 0.35 to 1, 260ms). **From the phone menu** the page changes behind the menu, and
+- **Page changes** (owner, 2026-12-22, after dapper.agency; `src/lib/pageCurtain.ts`): a link changes the
+  page behind a panel, at every width. The page dims to 25% while a black panel rises over it (640ms), a
+  1px line of rust light on its edge and a low rust horizon at its foot; the Ares mark comes together in
+  the middle (the ring grows in, then the arc swings 110 degrees round it into place, whole by about
+  1.1s), holding still on the screen while the panel's edge passes over it; the page changes once it is
+  covered; and the panel lifts off the top (760ms), its rust foot trailing, onto the new page at 25%
+  coming up to full. About 1.9s in all (an owner exception to the 300ms limit and to "no entrance from
+  opacity 0"). The lift waits, within limits, for the new page's first photo and for its scroll scenes to
+  be built, so it never skips. The page itself is dimmed, not scaled as Dapper's is (a transform would
+  break Home's pinned sections). Not on the first load, a link to the same page, or a change of the query
+  alone; nothing under reduced motion. Back and Forward get the soft CSS fade (opacity 0.35 to 1, 260ms).
+  Until then: a View Transition crossfade on phones and tablets, that CSS fade on desktop.
+  **From the phone menu** the page changes behind the menu, and
   the menu, still on the page that was tapped, is drawn back up into the hairline under the logo
   bar (340ms, the drawer curve, transform only; owner, 2026-11-29, "into the line"). The menu lives
   only below the logo bar's hairline, clipped there, so nothing passes behind the bar. The bar is
