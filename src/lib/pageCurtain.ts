@@ -1,5 +1,5 @@
-// The page change (owner, 2026-12-22; after dapper.agency's): a black panel with a line of rust light
-// on its edge rises over the page, the Ares mark comes together on it (the outer arc swings round
+// The page change (owner, 2026-12-22; after dapper.agency's): a black panel with a low rust light
+// rises over the page, the Ares mark comes together on it (the outer arc swings round
 // the ring), the page changes while it is covered, and the panel lifts off the new one.
 // Built on demand, so nothing of it is in the prerendered pages. Transforms and opacity only, on
 // whole elements, so the compositor keeps it moving while React draws the next page. The page itself
@@ -69,19 +69,19 @@ function form(): Form {
 // Read on arrival, before a link drops the query.
 if (typeof window !== 'undefined') form();
 
-// Where each part starts, covers, and leaves to.
-type Moves = Record<string, [string, string, string]>;
+// Where each part starts, covers, and leaves to; or, where it leaves another way than it came, the two
+// moves in full (from, to, from, to).
+type Moves = Record<string, [string, string, string] | [string, string, string, string]>;
 const RISES: Moves = { panel: ['translateY(100%)', 'none', 'translateY(-100%)'], still: ['translateY(-100%)', 'none', 'translateY(45%)'] };
 const MOVES: Partial<Record<Form, Moves>> = {
   // Across, right to left.
   sweep: { panel: ['translateX(100%)', 'none', 'translateX(-100%)'], still: ['translateX(-100%)', 'none', 'translateX(45%)'] },
   // Two halves meet in the middle, then part.
   doors: { 'door-a': ['translateX(-100%)', 'none', 'translateX(-100%)'], 'door-b': ['translateX(100%)', 'none', 'translateX(100%)'] },
-  // Opens out of a line across the middle and folds back into it. (`clip:` animates clip-path.)
+  // Opens out of the middle of the screen, then lifts off the top like `sides` (owner, 2026-12-22).
   line: {
-    panel: ['clip:inset(50% 0)', 'clip:inset(0% 0)', 'clip:inset(50% 0)'],
-    'line-a': ['translateY(50%)', 'none', 'translateY(50%)'],
-    'line-b': ['translateY(-50%)', 'none', 'translateY(-50%)'],
+    panel: ['clip:inset(50% 0)', 'clip:inset(0% 0)', 'none', 'translateY(-100%)'],
+    still: ['none', 'none', 'none', 'translateY(45%)'],
   },
   // Comes down from the top and goes back up.
   halo: { panel: ['translateY(-100%)', 'none', 'translateY(-100%)'], still: ['translateY(100%)', 'none', 'translateY(45%)'] },
@@ -117,14 +117,17 @@ export async function pageCurtain(swap: () => void) {
   const name = form();
   el.dataset.form = name;
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-door-a"></div><div class="ds-curtain-door-b"></div><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div><div class="ds-curtain-line-a"></div><div class="ds-curtain-line-b"></div>`;
+  el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-door-a"></div><div class="ds-curtain-door-b"></div><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div>`;
   document.body.append(el);
   const $ = (part: string) => el.querySelector(`.ds-curtain-${part}`)!;
   const [dim, mark, ring, arc] = ['dim', 'mark', 'ring', 'arc'].map($);
   const moves = Object.entries(MOVES[name] ?? RISES);
   /** Run every part from one place to the next; done when they all are. */
   const run = (from: 0 | 1, timing: KeyframeAnimationOptions) =>
-    Promise.all(moves.map(([part, at]) => $(part).animate(frames(at[from], at[from + 1]), timing).finished));
+    Promise.all(moves.map(([part, at]) => {
+      const i = from && at.length === 4 ? 2 : from;
+      return $(part).animate(frames(at[i], at[i + 1]!), timing).finished;
+    }));
 
   // Back or Forward while the panel is still rising: the reader has gone elsewhere, so don't.
   let left = false;

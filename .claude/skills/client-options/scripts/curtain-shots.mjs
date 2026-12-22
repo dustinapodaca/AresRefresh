@@ -42,7 +42,7 @@ async function shoot(name, phone) {
   await p.waitForFunction('window.__lift', { timeout: 15000 });
   await W(1200);
   await snap(phone ? 'phone' : 'full');
-  if (!phone) { await hold(p, name === 'doors' || name === 'line' ? 400 : 390); await W(200); await snap('close'); }
+  if (!phone) { await hold(p, name === 'doors' ? 400 : 390); await W(200); await snap('close'); }
   await c.close();
 }
 const jobs = names.flatMap((n) => [[n, false], [n, true]]);

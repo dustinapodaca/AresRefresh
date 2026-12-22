@@ -195,8 +195,7 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
    so fixed and sticky elements inside it are untouched; never from 0). Not on the first
    load, and not under reduced motion. */
 /* That fade is for back and forward only. A link changes the page behind this panel (owner,
-   2026-12-22; lib/pageCurtain.ts has the motion): black, a line of rust light on the edge that
-   leads, a low rust horizon at its foot that trails as it lifts, and the mark in the middle. */
+   2026-12-22; lib/pageCurtain.ts has the motion): black, a low rust horizon at its foot that trails as it lifts, and the mark in the middle. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-nav-fade] main.ds-page { animation: ds-page-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 }
@@ -205,25 +204,17 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
 .ds-curtain-dim, .ds-curtain-panel, .ds-curtain-still { position: absolute; inset: 0; }
 .ds-curtain-dim { background: #000; opacity: 0; }
 .ds-curtain-panel { overflow: hidden; background: #000; }
-.ds-curtain-panel::before, .ds-curtain-panel::after { content: ''; position: absolute; inset-inline: 0; height: 1px; background: linear-gradient(to right, transparent, rgb(188 111 64 / 0.75) 50%, transparent); }
-.ds-curtain-panel::before { top: 0; }
-.ds-curtain-panel::after { bottom: 0; }
-.ds-curtain-door-a, .ds-curtain-door-b, .ds-curtain-line-a, .ds-curtain-line-b { display: none; position: absolute; inset: 0; }
+.ds-curtain-door-a, .ds-curtain-door-b { display: none; position: absolute; inset: 0; }
 /* The forms (?curtain=, lib/pageCurtain.ts): where the rust light sits. */
 .ds-curtain[data-form='foot'] .ds-curtain-panel { background: radial-gradient(70% 30% at 50% 100%, rgb(188 111 64 / 0.26), rgb(139 73 32 / 0.12) 45%, transparent) #000; }
 .ds-curtain[data-form='left'] .ds-curtain-panel { background: radial-gradient(30% 75% at 0% 50%, rgb(188 111 64 / 0.3), rgb(139 73 32 / 0.13) 48%, transparent) #000; }
-.ds-curtain[data-form='sides'] .ds-curtain-panel { background: radial-gradient(20% 70% at 0% 50%, rgb(188 111 64 / 0.22), rgb(139 73 32 / 0.1) 48%, transparent), radial-gradient(20% 70% at 100% 50%, rgb(188 111 64 / 0.22), rgb(139 73 32 / 0.1) 48%, transparent) #000; }
+.ds-curtain:is([data-form='sides'], [data-form='line']) .ds-curtain-panel { background: radial-gradient(20% 70% at 0% 50%, rgb(188 111 64 / 0.22), rgb(139 73 32 / 0.1) 48%, transparent), radial-gradient(20% 70% at 100% 50%, rgb(188 111 64 / 0.22), rgb(139 73 32 / 0.1) 48%, transparent) #000; }
 .ds-curtain[data-form='sweep'] .ds-curtain-panel { background: radial-gradient(26% 80% at 100% 50%, rgb(188 111 64 / 0.3), rgb(139 73 32 / 0.13) 48%, transparent) #000; }
-.ds-curtain[data-form='sweep'] .ds-curtain-panel::before, .ds-curtain[data-form='sweep'] .ds-curtain-panel::after { inset: 0 auto 0 0; width: 1px; height: auto; background: linear-gradient(transparent, rgb(188 111 64 / 0.75) 50%, transparent); }
-.ds-curtain[data-form='sweep'] .ds-curtain-panel::after { inset: 0 0 0 auto; }
 .ds-curtain[data-form='doors'] .ds-curtain-panel { background: none; }
-.ds-curtain:is([data-form='doors'], [data-form='line'], [data-form='slant'], [data-form='fade']) .ds-curtain-panel:is(::before, ::after) { content: none; }
 .ds-curtain[data-form='doors'] :is(.ds-curtain-door-a, .ds-curtain-door-b) { display: block; background: #000; }
 /* A pixel past the middle, so no seam shows between them. */
 .ds-curtain[data-form='doors'] .ds-curtain-door-a { right: calc(50% - 1px); background: radial-gradient(44% 70% at 0% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.1) 48%, transparent) #000; }
 .ds-curtain[data-form='doors'] .ds-curtain-door-b { left: 50%; background: radial-gradient(44% 70% at 100% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.1) 48%, transparent) #000; }
-.ds-curtain[data-form='line'] :is(.ds-curtain-line-a, .ds-curtain-line-b) { display: block; border: solid transparent; border-width: 1px 0 0; border-image: linear-gradient(to right, transparent, rgb(188 111 64 / 0.85) 50%, transparent) 1; }
-.ds-curtain[data-form='line'] .ds-curtain-line-b { border-width: 0 0 1px; }
 .ds-curtain[data-form='halo'] .ds-curtain-panel { background: radial-gradient(min(46vw, 30rem) min(46vw, 30rem) at 50% 50%, rgb(188 111 64 / 0.2), rgb(139 73 32 / 0.09) 45%, transparent) #000; }
 .ds-curtain[data-form='slant'] .ds-curtain-panel { background: radial-gradient(48% 58% at 100% 100%, rgb(188 111 64 / 0.32), rgb(139 73 32 / 0.13) 48%, transparent) #000; }
 .ds-curtain[data-form='fade'] .ds-curtain-panel { background: radial-gradient(24% 85% at 0% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.1) 48%, transparent) #000; }

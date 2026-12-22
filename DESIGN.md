@@ -2148,7 +2148,7 @@ Few, fast, and crisp. Four to six moments per page.
   page behind a panel, at every width, from the page, the desktop menus, the phone menu (which closes
   unseen under it), and the footer; ten forms to compare at `?curtain=` (`docs/options-archive.md`),
   `foot`, described here, until the owner picks. The page dims to 25% while a black panel rises over it (640ms), a
-  1px line of rust light on its edge and a low rust horizon at its foot; the Ares mark comes together in
+  low rust horizon at its foot (no line on its edges; owner, 2026-12-22); the Ares mark comes together in
   the middle (the ring grows in, then the arc swings 110 degrees round it into place, whole by about
   1.1s), holding still on the screen while the panel's edge passes over it; the page changes once it is
   covered; and the panel lifts off the top (760ms), its rust foot trailing, onto the new page at 25%
