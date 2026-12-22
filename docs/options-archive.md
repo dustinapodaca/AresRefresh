@@ -65,6 +65,14 @@ here and in git.
   Home hero gained ten headlines on 2026-10-19 (`h1`…`h10`; `h1` chosen); the Services opening
   headline became "A prepared officer on every post." (its earlier line at `?hero=officers`).
 
+## Live now: the page transition (`?curtain=`, owner, 2026-12-22)
+
+Ten forms of the panel between pages (`src/lib/pageCurtain.ts`, lights in `dossier.css`): `foot` (the
+default until the owner picks), `left`, `sides`, `sweep`, `doors`, `line`, `halo`, `slant`, `fade`,
+`grain`. The choice sticks for the browser session. Screenshots:
+`node .claude/skills/client-options/scripts/curtain-shots.mjs`, then
+`.playwright-mcp/gallery/page-transitions.html`.
+
 ## Query switches
 
 | Where | Switch | Default | Other options | Code | Gallery selector |

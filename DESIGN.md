@@ -2144,8 +2144,10 @@ Few, fast, and crisp. Four to six moments per page.
   Insights topics) keeps the place. The first load is left alone, so a reader who scrolls before the
   script runs is no longer sent back to the top; the browser's own restoring is off, so a reload still
   starts at the top.
-- **Page changes** (owner, 2026-12-22, after dapper.agency; `src/lib/pageCurtain.ts`): a link changes the
-  page behind a panel, at every width. The page dims to 25% while a black panel rises over it (640ms), a
+- **Page changes** (owner, 2026-12-22, after dapper.agency; `src/lib/pageCurtain.ts`): every link changes the
+  page behind a panel, at every width, from the page, the desktop menus, the phone menu (which closes
+  unseen under it), and the footer; ten forms to compare at `?curtain=` (`docs/options-archive.md`),
+  `foot`, described here, until the owner picks. The page dims to 25% while a black panel rises over it (640ms), a
   1px line of rust light on its edge and a low rust horizon at its foot; the Ares mark comes together in
   the middle (the ring grows in, then the arc swings 110 degrees round it into place, whole by about
   1.1s), holding still on the screen while the panel's edge passes over it; the page changes once it is
@@ -2156,7 +2158,7 @@ Few, fast, and crisp. Four to six moments per page.
   break Home's pinned sections). Not on the first load, a link to the same page, or a change of the query
   alone; nothing under reduced motion. Back and Forward get the soft CSS fade (opacity 0.35 to 1, 260ms).
   Until then: a View Transition crossfade on phones and tablets, that CSS fade on desktop.
-  **From the phone menu** the page changes behind the menu, and
+  **The phone menu's own close** (the X, Escape; its links go behind the panel since 2026-12-22): until then the page changed behind the menu, and
   the menu, still on the page that was tapped, is drawn back up into the hairline under the logo
   bar (340ms, the drawer curve, transform only; owner, 2026-11-29, "into the line"). The menu lives
   only below the logo bar's hairline, clipped there, so nothing passes behind the bar. The bar is

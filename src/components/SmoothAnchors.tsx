@@ -3,13 +3,10 @@ import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { scrollToSection } from '../lib/scrollToSection';
 import { curtainRunning, pageCurtain } from '../lib/pageCurtain';
-import { BELOW_DESKTOP } from '../lib/ranges';
 
 // How clicks move around the site (owner, 2026-10-09).
 // - Same-page "#" links glide to their section (src/lib/scrollToSection.ts).
 // - A link to the page already open scrolls back to the top instead of doing nothing.
-// - With the phone menu open, the page changes behind the solid sheet and the sheet then
-//   rolls up off it (NavPanel's 'leaving'); the roll is the transition.
 // - Otherwise the page changes behind a black panel that rises over it, puts the Ares mark
 //   together, and lifts off the new page (src/lib/pageCurtain.ts; owner, 2026-12-22). Back and
 //   forward keep the soft CSS fade (html[data-nav-fade], set by ScrollToTop).
@@ -57,34 +54,15 @@ export default function SmoothAnchors() {
       const to = url.pathname + url.search + url.hash;
       e.preventDefault();
 
-      // Between the policy pages on phones and tablets, no transition at all (owner,
-      // 2026-10-09): the documents switch in place.
-      const POLICIES = ['/privacy', '/terms', '/accessibility'];
-      if (POLICIES.includes(location.pathname) && POLICIES.includes(url.pathname) && window.matchMedia(BELOW_DESKTOP).matches) {
-        const root = document.documentElement;
-        root.setAttribute('data-nav-quiet', '');
-        navigate(to);
-        window.setTimeout(() => root.removeAttribute('data-nav-quiet'), 400);
-        return;
-      }
-
-      // The phone menu: change the page now, hidden behind the solid sheet, with no other
-      // transition; the Header then closes the sheet over the painted page, revealing it.
-      if (menuOpen) {
-        const root = document.documentElement;
-        root.setAttribute('data-nav-quiet', '');
-        navigate(to);
-        window.setTimeout(() => root.removeAttribute('data-nav-quiet'), 400);
-        return;
-      }
-
       // Only the query changes (an Insights topic), or motion is off: no panel.
       if (url.pathname === location.pathname || reduceMotion()) {
+        if (menuOpen) window.dispatchEvent(new Event('ares:close-menu'));
         navigate(to);
         return;
       }
 
-      // Every other page change goes behind the panel. A second click while it covers is ignored.
+      // Every other page change goes behind the panel, from anywhere: the page, the desktop menus, the
+      // phone menu (which closes under it), the footer (owner, 2026-12-22). A second click while it covers is ignored.
       if (curtainRunning()) return;
       void pageCurtain(() => {
         // The panel is the transition: ScrollToTop's fade stands down.

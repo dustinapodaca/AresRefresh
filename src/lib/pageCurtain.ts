@@ -49,6 +49,61 @@ async function calm() {
   }
 }
 
+// Ten forms to compare at ?curtain=<name> (owner, 2026-12-22: subtler, less rust, the light at the side).
+// The choice sticks for the browser session, so it holds from page to page. `foot` is the default until
+// the owner picks. All share the mark and the timing; the lights are in dossier.css ([data-form]).
+export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain'] as const;
+type Form = (typeof FORMS)[number];
+
+function form(): Form {
+  const known = (v: string | null): v is Form => FORMS.includes(v as Form);
+  try {
+    const asked = new URLSearchParams(location.search).get('curtain');
+    if (known(asked)) sessionStorage.setItem('ares-curtain', asked);
+    const kept = sessionStorage.getItem('ares-curtain');
+    return known(kept) ? kept : 'foot';
+  } catch {
+    return 'foot';
+  }
+}
+// Read on arrival, before a link drops the query.
+if (typeof window !== 'undefined') form();
+
+// Where each part starts, covers, and leaves to.
+type Moves = Record<string, [string, string, string]>;
+const RISES: Moves = { panel: ['translateY(100%)', 'none', 'translateY(-100%)'], still: ['translateY(-100%)', 'none', 'translateY(45%)'] };
+const MOVES: Partial<Record<Form, Moves>> = {
+  // Across, right to left.
+  sweep: { panel: ['translateX(100%)', 'none', 'translateX(-100%)'], still: ['translateX(-100%)', 'none', 'translateX(45%)'] },
+  // Two halves meet in the middle, then part.
+  doors: { 'door-a': ['translateX(-100%)', 'none', 'translateX(-100%)'], 'door-b': ['translateX(100%)', 'none', 'translateX(100%)'] },
+  // Opens out of a line across the middle and folds back into it. (`clip:` animates clip-path.)
+  line: {
+    panel: ['clip:inset(50% 0)', 'clip:inset(0% 0)', 'clip:inset(50% 0)'],
+    'line-a': ['translateY(50%)', 'none', 'translateY(50%)'],
+    'line-b': ['translateY(-50%)', 'none', 'translateY(-50%)'],
+  },
+  // Comes down from the top and goes back up.
+  halo: { panel: ['translateY(-100%)', 'none', 'translateY(-100%)'], still: ['translateY(100%)', 'none', 'translateY(45%)'] },
+  // A rising edge on a slant, higher at the right.
+  slant: {
+    panel: [
+      'clip:polygon(0% 130%, 100% 100%, 100% 130%, 0% 160%)',
+      'clip:polygon(0% 0%, 100% -30%, 100% 100%, 0% 130%)',
+      'clip:polygon(0% -30%, 100% -60%, 100% -30%, 0% 0%)',
+    ],
+  },
+  // No travel: the page goes down to black and the next one comes up out of it.
+  fade: { panel: ['fade:0', 'fade:1', 'fade:0'] },
+};
+
+const frames = (from: string, to: string): PropertyIndexedKeyframes => {
+  const cut = (v: string) => v.slice(v.indexOf(':') + 1);
+  if (from.startsWith('clip:')) return { clipPath: [cut(from), cut(to)] };
+  if (from.startsWith('fade:')) return { opacity: [cut(from), cut(to)] };
+  return { transform: [from, to] };
+};
+
 let running = false;
 export const curtainRunning = () => running;
 
@@ -59,11 +114,17 @@ export async function pageCurtain(swap: () => void) {
 
   const el = document.createElement('div');
   el.className = 'ds-curtain';
+  const name = form();
+  el.dataset.form = name;
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div>`;
+  el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-door-a"></div><div class="ds-curtain-door-b"></div><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div><div class="ds-curtain-line-a"></div><div class="ds-curtain-line-b"></div>`;
   document.body.append(el);
-  const $ = (name: string) => el.querySelector(`.ds-curtain-${name}`)!;
-  const [dim, panel, still, ring, arc] = ['dim', 'panel', 'still', 'ring', 'arc'].map($);
+  const $ = (part: string) => el.querySelector(`.ds-curtain-${part}`)!;
+  const [dim, mark, ring, arc] = ['dim', 'mark', 'ring', 'arc'].map($);
+  const moves = Object.entries(MOVES[name] ?? RISES);
+  /** Run every part from one place to the next; done when they all are. */
+  const run = (from: 0 | 1, timing: KeyframeAnimationOptions) =>
+    Promise.all(moves.map(([part, at]) => $(part).animate(frames(at[from], at[from + 1]), timing).finished));
 
   // Back or Forward while the panel is still rising: the reader has gone elsewhere, so don't.
   let left = false;
@@ -74,11 +135,10 @@ export async function pageCurtain(swap: () => void) {
     const start = performance.now();
     const rise = { duration: COVER, easing: RISE, fill: 'both' } as const;
     dim.animate({ opacity: [0, 0.75] }, rise);
-    // The panel's contents hold still on the screen while its edge travels over them.
-    still.animate({ transform: ['translateY(-100%)', 'none'] }, rise);
     ring.animate({ transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, { duration: 600, delay: 340, easing: SETTLE, fill: 'both' });
     arc.animate({ transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, { duration: 660, delay: 420, easing: SETTLE, fill: 'both' });
-    await panel.animate({ transform: ['translateY(100%)', 'none'] }, rise).finished;
+    // (The panel's contents hold still on the screen while its edge travels over them: `still`.)
+    await run(0, rise);
 
     window.removeEventListener('popstate', onPop);
     if (!left) swap();
@@ -90,8 +150,9 @@ export async function pageCurtain(swap: () => void) {
     el.style.pointerEvents = 'none';
     running = false;
     dim.animate({ opacity: [0.75, 0] }, lift);
-    still.animate({ transform: ['none', 'translateY(45%)'] }, lift);
-    await panel.animate({ transform: ['none', 'translateY(-100%)'] }, lift).finished;
+    // Nothing carries the mark off in these two, so it goes first.
+    if (name === 'doors' || name === 'fade') mark.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-out', fill: 'both' });
+    await run(1, lift);
   } finally {
     window.removeEventListener('popstate', onPop);
     running = false;
