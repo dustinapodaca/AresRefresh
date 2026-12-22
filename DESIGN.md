@@ -2146,7 +2146,7 @@ Few, fast, and crisp. Four to six moments per page.
   starts at the top.
 - **Page changes** (owner, 2026-12-22, after dapper.agency; `src/lib/pageCurtain.ts`): every link changes the
   page behind a panel, at every width, from the page, the desktop menus, the phone menu (which closes
-  unseen under it), and the footer; ten forms to compare at `?curtain=` (`docs/options-archive.md`),
+  unseen under it), and the footer; sixteen forms to compare at `?curtain=` (`docs/options-archive.md`),
   `foot`, described here, until the owner picks. The page dims to 25% while a black panel rises over it (640ms), a
   low rust horizon at its foot (no line on its edges; owner, 2026-12-22); the Ares mark comes together in
   the middle (the ring grows in, then the arc swings 110 degrees round it into place, whole by 860ms),

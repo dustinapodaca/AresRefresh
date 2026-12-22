@@ -53,10 +53,12 @@ async function calm() {
   }
 }
 
-// Ten forms to compare at ?curtain=<name> (owner, 2026-12-22: subtler, less rust, the light at the side).
+// Forms to compare at ?curtain=<name> (owner, 2026-12-22: subtler, less rust, the light at the side).
 // The choice sticks for the browser session, so it holds from page to page. `foot` is the default until
 // the owner picks. All share the mark and the timing; the lights are in dossier.css ([data-form]).
-export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain'] as const;
+export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
+  // Rust gradients with grain, all moving like `line` (owner, 2026-12-22).
+  'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full'] as const;
 type Form = (typeof FORMS)[number];
 
 function form(): Form {
@@ -70,8 +72,32 @@ function form(): Form {
     return 'foot';
   }
 }
+// The grain for the `grain-` forms: one small tile of rust and black specks, drawn once while the page is
+// idle. (As an SVG noise filter it stalled a first visit's first click for 1.8s while the graphics chip
+// prepared it; 2026-12-22.)
+let grain = '';
+function drawGrain() {
+  if (grain) return;
+  const n = 256;
+  const c = document.createElement('canvas');
+  c.width = c.height = n;
+  const ctx = c.getContext('2d');
+  if (!ctx) return;
+  const px = ctx.createImageData(n, n);
+  for (let i = 0; i < px.data.length; i += 4) {
+    const v = Math.random() + Math.random() - 1; // mostly faint, a few strong
+    if (v > 0) px.data.set([219, 115, 51], i);
+    px.data[i + 3] = Math.abs(v) * 200;
+  }
+  ctx.putImageData(px, 0, 0);
+  grain = `url(${c.toDataURL()})`;
+  const img = new Image();
+  img.src = grain.slice(4, -1);
+  void img.decode().catch(() => {});
+}
+
 // Read on arrival, before a link drops the query.
-if (typeof window !== 'undefined') form();
+if (typeof window !== 'undefined' && form().startsWith('grain-')) window.setTimeout(drawGrain, 600);
 
 // Where each part starts, covers, and leaves to; or, where it leaves another way than it came, the two
 // moves in full (from, to, from, to).
@@ -122,12 +148,16 @@ export async function pageCurtain(swap: () => void) {
   el.className = 'ds-curtain';
   const name = form();
   el.dataset.form = name;
+  if (name.startsWith('grain-')) {
+    drawGrain();
+    el.style.setProperty('--grain', grain || 'none');
+  }
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-door-a"></div><div class="ds-curtain-door-b"></div><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div>`;
   document.body.append(el);
   const $ = (part: string) => el.querySelector(`.ds-curtain-${part}`)!;
   const [dim, mark, ring, arc] = ['dim', 'mark', 'ring', 'arc'].map($);
-  const moves = Object.entries(MOVES[name] ?? RISES);
+  const moves = Object.entries(MOVES[name.startsWith('grain-') ? 'line' : name] ?? RISES);
   /** Run every part from one place to the next; done when they all are. */
   const run = (from: 0 | 1, timing: KeyframeAnimationOptions) =>
     Promise.all(moves.map(([part, at]) => {

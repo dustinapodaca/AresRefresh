@@ -3,7 +3,8 @@
 //   node .claude/skills/client-options/scripts/curtain-shots.mjs [name ...]   (dev server on :5173)
 // Writes .playwright-mcp/gallery/curtain/<name>-<open|full|close|phone>.jpg.
 import puppeteer from 'puppeteer';
-const ALL = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain'];
+const ALL = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
+  'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full'];
 const names = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const OUT = '.playwright-mcp/gallery/curtain/';
 const b = await puppeteer.launch({ headless: true, args: ['--use-angle=metal', '--enable-gpu'] });
