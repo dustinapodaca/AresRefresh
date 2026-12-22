@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { CITIES, REGIONS } from './data';
+import { onReveal } from '../../lib/reveal';
 
 // Colorado to scale for the Service Areas hub (owner, 2026-11-22: Colorado-wide). The state is a
 // box, 41°N to 37°N and 109.05°W to 102.05°W, about 605 by 442 km, so the plate is 700 by 512. The
@@ -114,8 +115,12 @@ export default function ColoradoMap({ active }: { active?: string | null }) {
       },
       { threshold: 0.4 },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    // Not behind the page transition (lib/reveal.ts).
+    const cancel = onReveal(() => io.observe(el));
+    return () => {
+      cancel();
+      io.disconnect();
+    };
   }, []);
 
   // The Denver metro cities (Aurora, Lakewood) sit within a few pixels of Denver at this scale, so they

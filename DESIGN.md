@@ -2149,12 +2149,15 @@ Few, fast, and crisp. Four to six moments per page.
   unseen under it), and the footer; ten forms to compare at `?curtain=` (`docs/options-archive.md`),
   `foot`, described here, until the owner picks. The page dims to 25% while a black panel rises over it (640ms), a
   low rust horizon at its foot (no line on its edges; owner, 2026-12-22); the Ares mark comes together in
-  the middle (the ring grows in, then the arc swings 110 degrees round it into place, whole by about
-  1.1s), holding still on the screen while the panel's edge passes over it; the page changes once it is
-  covered; and the panel lifts off the top (760ms), its rust foot trailing, onto the new page at 25%
-  coming up to full. About 1.9s in all (an owner exception to the 300ms limit and to "no entrance from
-  opacity 0"). The lift waits, within limits, for the new page's first photo and for its scroll scenes to
-  be built, so it never skips. The page itself is dimmed, not scaled as Dapper's is (a transform would
+  the middle (the ring grows in, then the arc swings 110 degrees round it into place, whole by 860ms),
+  holding still on the screen while the panel's edge passes over it. Only then, with nothing moving, does
+  the page change: drawing it stalls the browser for 30 to 90ms (more on a phone), which froze the arc
+  mid-swing when it came sooner (owner, 2026-12-22: stutter). The panel lifts off the top (840ms) once the
+  new page has settled and its first photo is in. A page's own opening waits for the lift (owner,
+  2026-12-22: "almost like a reveal"; `src/lib/reveal.ts`): it starts 440ms into it, most of the page clear
+  (Home's light, the Services photo, About's marks, Teaming's halves, the Capability card's mountains,
+  the location maps, the Insights drawing); a new page with an opening uses `onReveal()`. About 2s in all
+  (an owner exception to the 300ms limit and to "no entrance from opacity 0"). The page itself is dimmed, not scaled as Dapper's is (a transform would
   break Home's pinned sections). Not on the first load, a link to the same page, or a change of the query
   alone; nothing under reduced motion. Back and Forward get the soft CSS fade (opacity 0.35 to 1, 260ms).
   Until then: a View Transition crossfade on phones and tablets, that CSS fade on desktop.

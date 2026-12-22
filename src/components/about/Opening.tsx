@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import Arrow from '../Arrow';
 import { CREDENTIALS } from './data';
 import { responsive } from '../../lib/responsive';
+import { onReveal } from '../../lib/reveal';
 
 // The opening: Pikes Peak behind Garden of the Gods, full bleed (a real place, so it
 // carries a caption), the headline low on it, then the four certification marks, each
@@ -22,7 +23,7 @@ export default function Opening() {
     // At load, wait a beat so the cascade plays after the page has settled, not during the first
     // paint.
     const items = Array.from(row.querySelectorAll<HTMLElement>(':scope > li'));
-    const armed = performance.now();
+    let armed = performance.now();
     const timers: number[] = [];
     const queued = new Set<HTMLElement>();
     let raf = 0;
@@ -47,10 +48,17 @@ export default function Opening() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    check();
+    // Not behind the page transition (lib/reveal.ts), and no beat after it: the page has settled by then.
+    let now = true;
+    const cancel = onReveal(() => {
+      if (!now) armed = -Infinity;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      check();
+    });
+    now = false;
     return () => {
+      cancel();
       stop();
       cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);

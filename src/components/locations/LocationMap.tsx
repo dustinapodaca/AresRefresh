@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { CITIES, regionOf, type City, type Landmark, type Region } from './data';
+import { onReveal } from '../../lib/reveal';
 
 // A city's region, drawn to scale (Region.bounds in data.ts; each plate's bounds keep its 480 by
 // 500 shape in kilometres). The Front Range runs 37.95°N to 40.05°N, 106.2°W to 103.6°W; the
@@ -114,8 +115,12 @@ export default function LocationMap({
       },
       { threshold: 0.5, rootMargin: '0px 0px -15% 0px' },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    // Not behind the page transition (lib/reveal.ts).
+    const cancel = onReveal(() => io.observe(el));
+    return () => {
+      cancel();
+      io.disconnect();
+    };
   }, []);
 
   return (

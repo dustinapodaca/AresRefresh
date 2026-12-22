@@ -7,6 +7,7 @@ import { responsive } from '../../lib/responsive';
 import { terrainMode } from '../../lib/terrainSupport';
 import { loadEngine, motionAllowed, useScene, SCRUB } from './engine';
 import { TABLET, TABLET_WIDE } from '../../lib/ranges';
+import { onReveal } from '../../lib/reveal';
 
 // Hero, "The ground" (home-flora, 2026-10-20). One visual, no floating images (owner): the
 // headline is cut out of the black, a window onto the rust terrain moving behind it. Scrolling
@@ -254,14 +255,17 @@ export default function Hero() {
   const begin = useCallback(() => {
     if (started.current) return;
     started.current = true;
-    requestAnimationFrame(() => {
-      if (ref.current && !ref.current.dataset.in) ref.current.setAttribute('data-in', 'true');
+    // Not behind the page transition (lib/reveal.ts).
+    onReveal(() => {
+      requestAnimationFrame(() => {
+        if (ref.current && !ref.current.dataset.in) ref.current.setAttribute('data-in', 'true');
+      });
+      // After the load-in (its last step ends about 2.3s in), drop its transitions so they never
+      // smooth or delay the scroll's own motion.
+      doneTimer.current = window.setTimeout(() => {
+        if (ref.current?.dataset.in === 'true') ref.current.dataset.in = 'done';
+      }, 2600);
     });
-    // After the load-in (its last step ends about 2.3s in), drop its transitions so they never
-    // smooth or delay the scroll's own motion.
-    doneTimer.current = window.setTimeout(() => {
-      if (ref.current?.dataset.in === 'true') ref.current.dataset.in = 'done';
-    }, 2600);
   }, []);
   const [mounted, setMounted] = useState(false);
   useEffect(() => {

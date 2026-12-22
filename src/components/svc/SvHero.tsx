@@ -5,6 +5,7 @@ import { CAPABILITIES } from '../capability/data';
 import { motionAllowed, useScene, SCRUB } from '../home/engine';
 import { responsive } from '../../lib/responsive';
 import { DESKTOP, BELOW_DESKTOP, TABLET_WIDE } from '../../lib/ranges';
+import { onReveal } from '../../lib/reveal';
 
 // Phones and tablets (the window form, below the desktop forms since 2026-12-05): the glass Ares mark
 // in the window (WebGL, so it loads on its own and never on desktop).
@@ -170,8 +171,13 @@ export default function SvHero() {
   // data-settled drops the opener's delays, so a node's hover answers at once.
   useLayoutEffect(() => {
     if (motionAllowed()) ref.current?.setAttribute('data-arm', 'true');
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => ref.current?.setAttribute('data-in', 'true')));
-    const done = window.setTimeout(() => ref.current?.setAttribute('data-settled', 'true'), 2500);
+    let id = 0;
+    let done = 0;
+    // Not behind the page transition (lib/reveal.ts).
+    const cancel = onReveal(() => {
+      id = requestAnimationFrame(() => { id = requestAnimationFrame(() => ref.current?.setAttribute('data-in', 'true')); });
+      done = window.setTimeout(() => ref.current?.setAttribute('data-settled', 'true'), 2500);
+    });
     // Once the reader scrolls, the window's outline and light follow the scroll, not the opener's
     // delayed fades (owner, 2026-10-25: scrolling right away, the outline lingered).
     const onScroll = () => {
@@ -181,6 +187,7 @@ export default function SvHero() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      cancel();
       cancelAnimationFrame(id);
       window.clearTimeout(done);
       window.removeEventListener('scroll', onScroll);

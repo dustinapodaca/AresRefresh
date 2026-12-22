@@ -279,6 +279,8 @@
 /* The drawing wipes in once, left to right, as the article opens. */
 @media (prefers-reduced-motion: no-preference) {
   .ds-in-plate .ia-draw { animation: ds-in-wipe 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both; }
+  /* Not behind the page transition (lib/reveal.ts). */
+  html[data-covered] .ds-in-plate .ia-draw { animation-play-state: paused; }
 }
 @keyframes ds-in-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 

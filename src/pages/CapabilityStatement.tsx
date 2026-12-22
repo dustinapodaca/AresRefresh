@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { isCovered, onReveal } from '../lib/reveal';
 import { Link } from 'react-router-dom';
 import Seo from '../seo/Seo';
 import Arrow from '../components/Arrow';
@@ -137,8 +138,17 @@ const SKETCH_DETAIL: [string, string, string][] = [
 
 function RidgeSketch() {
   const draw = { begin: '0.5s', dur: '2.8s', calcMode: 'spline', keyTimes: '0;1', keySplines: '0.45 0 0.25 1', fill: 'freeze' } as const;
+  // Behind the page transition the drawing waits at its start (lib/reveal.ts).
+  const ref = useRef<SVGSVGElement>(null);
+  useLayoutEffect(() => {
+    const svg = ref.current;
+    if (!svg || !isCovered()) return;
+    svg.pauseAnimations();
+    svg.setCurrentTime(0);
+    return onReveal(() => svg.unpauseAnimations());
+  }, []);
   return (
-    <svg className="cc-ridge cc-sketch" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+    <svg ref={ref} className="cc-ridge cc-sketch" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <GlowDefs start="3.2s" />
       </defs>
@@ -742,6 +752,7 @@ export default function CapabilityStatement() {
       if (el) io.observe(el);
     });
     let rv: IntersectionObserver | undefined;
+    let cancel = () => {};
     if (motionAllowed()) {
       root.dataset.rvArm = 'true';
       rv = new IntersectionObserver(
@@ -753,9 +764,10 @@ export default function CapabilityStatement() {
           }),
         { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
       );
-      root.querySelectorAll('[data-rv]').forEach((el) => rv!.observe(el));
+      cancel = onReveal(() => root.querySelectorAll('[data-rv]').forEach((el) => rv!.observe(el)));
     }
     return () => {
+      cancel();
       io.disconnect();
       rv?.disconnect();
     };

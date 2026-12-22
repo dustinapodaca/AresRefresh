@@ -11,6 +11,7 @@ import { motionAllowed } from '../components/home/engine';
 import { responsive } from '../lib/responsive';
 import '../components/teaming/tb.css';
 import { WIDE } from '../lib/ranges';
+import { onReveal } from '../lib/reveal';
 
 // Teaming and subcontracting, "Your contract, our officers" (owner, 2026-10-26: the second of two
 // forms from the teaming-previews bundle, live at /teaming in place of the market-parts page). The page
@@ -395,7 +396,7 @@ export default function Teaming() {
     const root = ref.current;
     if (!root || !motionAllowed()) return;
     root.dataset.rvArm = 'true';
-    const id = requestAnimationFrame(() => requestAnimationFrame(() => setInHero(true)));
+    let id = 0;
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -405,8 +406,13 @@ export default function Teaming() {
         }),
       { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
     );
-    root.querySelectorAll('[data-rv]').forEach((el) => io.observe(el));
+    // Not behind the page transition (lib/reveal.ts).
+    const cancel = onReveal(() => {
+      id = requestAnimationFrame(() => { id = requestAnimationFrame(() => setInHero(true)); });
+      root.querySelectorAll('[data-rv]').forEach((el) => io.observe(el));
+    });
     return () => {
+      cancel();
       cancelAnimationFrame(id);
       io.disconnect();
     };

@@ -6,17 +6,20 @@
 // is only dimmed, never scaled as Dapper's is: a transform on it would break Home's pinned sections
 // and throw off what its scroll engine measures.
 
+import { cover, reveal } from './reveal';
+
 const COVER = 640;
-const LIFT = 760;
-/** The mark is whole by here; the panel never lifts sooner. */
-const MARK_DONE = 1080;
+const LIFT = 840;
+/** Into the lift, when the new page's own opening starts: most of the page is clear by then. */
+const REVEAL_AT = 440;
 /** How long the lift waits for the new page's first photo. */
 const PHOTO_WAIT = 500;
 /** And for it to finish setting itself up (Services' and Home's scroll scenes). */
 const CALM_WAIT = 700;
 
-const RISE = 'cubic-bezier(0.6, 0, 0.1, 1)';
-const LEAVE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+// Eased at both ends with a gentle middle: a steeper curve crosses the screen in a few big jumps.
+const RISE = 'cubic-bezier(0.6, 0, 0.2, 1)';
+const LEAVE = 'cubic-bezier(0.65, 0, 0.3, 1)';
 const SETTLE = 'cubic-bezier(0.3, 0.7, 0.1, 1)';
 
 // public/ares-logo.svg, its two shapes apart.
@@ -37,14 +40,15 @@ function firstPhoto() {
   return img ? Promise.race([img.decode().catch(() => {}), wait(PHOTO_WAIT)]) : Promise.resolve();
 }
 
-/** Six smooth frames in a row: the new page is done with its heavy work, so the lift won't skip. */
+/** A stretch of smooth frames: the new page is done with its heavy work, so the lift won't skip. */
 async function calm() {
   const start = performance.now();
   let last = start;
-  for (let smooth = 0; smooth < 6 && last - start < CALM_WAIT; ) {
+  let since = start;
+  while (last - since < 120 && last - start < CALM_WAIT) {
     await frame();
     const now = performance.now();
-    smooth = now - last < 34 ? smooth + 1 : 0;
+    if (now - last > 34) since = now;
     last = now;
   }
 }
@@ -78,9 +82,11 @@ const MOVES: Partial<Record<Form, Moves>> = {
   sweep: { panel: ['translateX(100%)', 'none', 'translateX(-100%)'], still: ['translateX(-100%)', 'none', 'translateX(45%)'] },
   // Two halves meet in the middle, then part.
   doors: { 'door-a': ['translateX(-100%)', 'none', 'translateX(-100%)'], 'door-b': ['translateX(100%)', 'none', 'translateX(100%)'] },
-  // Opens out of the middle of the screen, then lifts off the top like `sides` (owner, 2026-12-22).
+  // Opens out of the middle of the screen, then lifts off the top like `sides` (owner, 2026-12-22). The
+  // black (door-a) is scaled open, not clipped: a clip is redrawn on every frame, a scale is not.
   line: {
-    panel: ['clip:inset(50% 0)', 'clip:inset(0% 0)', 'none', 'translateY(-100%)'],
+    'door-a': ['scaleY(0.001)', 'none', 'none', 'none'],
+    panel: ['none', 'none', 'none', 'translateY(-100%)'],
     still: ['none', 'none', 'none', 'translateY(45%)'],
   },
   // Comes down from the top and goes back up.
@@ -135,18 +141,24 @@ export async function pageCurtain(swap: () => void) {
   window.addEventListener('popstate', onPop);
 
   try {
-    const start = performance.now();
     const rise = { duration: COVER, easing: RISE, fill: 'both' } as const;
     dim.animate({ opacity: [0, 0.75] }, rise);
-    ring.animate({ transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, { duration: 600, delay: 340, easing: SETTLE, fill: 'both' });
-    arc.animate({ transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, { duration: 660, delay: 420, easing: SETTLE, fill: 'both' });
+    // The mark is whole before the page changes. Drawing a page stalls the browser for 30 to 90ms
+    // (more on a phone), and it used to land mid-swing, freezing the arc (owner, 2026-12-22: stutter).
+    // Now nothing on the screen is moving when it happens.
+    const whole = [
+      ring.animate({ transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, { duration: 520, delay: 240, easing: SETTLE, fill: 'both' }),
+      arc.animate({ transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, { duration: 560, delay: 300, easing: SETTLE, fill: 'both' }),
+    ];
     // (The panel's contents hold still on the screen while its edge travels over them: `still`.)
-    await run(0, rise);
+    await Promise.all([run(0, rise), ...whole.map((a) => a.finished)]);
+    await frame();
 
     window.removeEventListener('popstate', onPop);
+    cover();
     if (!left) swap();
     await frame();
-    await Promise.all([calm(), firstPhoto(), wait(Math.max(0, MARK_DONE - (performance.now() - start)))]);
+    await Promise.all([calm(), firstPhoto()]);
 
     const lift = { duration: LIFT, easing: LEAVE, fill: 'both' } as const;
     // The next page can be used as soon as the panel starts to leave.
@@ -155,10 +167,12 @@ export async function pageCurtain(swap: () => void) {
     dim.animate({ opacity: [0.75, 0] }, lift);
     // Nothing carries the mark off in these two, so it goes first.
     if (name === 'doors' || name === 'fade') mark.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-out', fill: 'both' });
+    window.setTimeout(reveal, REVEAL_AT);
     await run(1, lift);
   } finally {
     window.removeEventListener('popstate', onPop);
     running = false;
+    reveal();
     el.remove();
   }
 }
