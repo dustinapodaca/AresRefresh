@@ -71,13 +71,13 @@ const MENUS: Record<string, Menu> = {
       { links: roles.slice(3) },
     ],
     top: [
-      { label: 'All services & how a post starts', to: '/services' },
+      { label: 'All services', to: '/services' },
       { label: 'Teaming & subcontracting', to: '/teaming' },
     ],
     // The cars just below center (owner, 2026-10-13).
     image: { src: '/images/mission-vehicle.jpg', caption: 'Ares patrol vehicles', position: '50% 90%' },
     phoneTop: [
-      { label: 'All services & how a post starts', to: '/services' },
+      { label: 'All services', to: '/services' },
       { label: 'Teaming & subcontracting', to: '/teaming' },
     ],
   },
