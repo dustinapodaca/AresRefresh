@@ -4320,6 +4320,9 @@ html[data-cards='glass'] .ds-pipe :is(.ds-pipe-card, .ds-pipe-post) {
 /* The main page: large links, an arrow on each. */
 .ds-np-mlist-slide .ds-np-mitem { padding: 16px 0; font: 600 20px/1.1 var(--ds-display); letter-spacing: -0.03em; } /* 20px, the same as the page titles (owner, 2026-10-15; was 25, then 21) */
 .ds-np-mlist-slide .ds-np-mitem .ds-arrow { flex: none; }
+/* The current section, as in the desktop bar: a rust tick under the word, on the row's hairline. */
+.ds-np-mlist-slide .ds-np-mitem > span { position: relative; }
+.ds-np-mlist-slide .ds-np-mitem[aria-current] > span::after { content: ''; position: absolute; inset: auto 0 -17px; height: 2px; background: var(--ds-rust); }
 /* A section page: back, its title, then its content coming up in turn. */
 .ds-np-back { display: inline-flex; align-items: center; gap: 10px; height: 44px; margin: 0 0 0 -4px; padding: 0 4px; border: 0; background: none; font: 400 14px var(--ds-text); color: var(--ds-fg-muted); cursor: pointer; }
 .ds-np-pane-title { margin: 0; font: 600 20px/1.1 var(--ds-display); letter-spacing: -0.03em; color: var(--ds-fg); } /* 20px, matching the main links (owner, 2026-10-15; was 26) */

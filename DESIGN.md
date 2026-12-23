@@ -1979,6 +1979,8 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   quote form, and Capability Statement for its own; none on Home or the policies. The word white, the pressed
   band, and a 2px rust tick under the word on the bar's hairline (the band can't show on a black page). With
   another menu open the band moves to that one and the tick stays.
+  The phone and tablet menu's main list has the same tick under the current section's word (a trial, owner
+  2026-12-22), with Service Areas marked on its own row there.
   The desktop Company menu's Ares column reads About, Insights, Careers (owner, 2026-11-20).
   Desktop menus since 2026-10-15 (owner): the overview links (All services and how a post starts,
   Teaming; All industries and how a post starts) sit in a row above the columns, under a hairline,

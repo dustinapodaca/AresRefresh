@@ -404,6 +404,11 @@ function SlideMenu({
   warm: boolean;
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+  // The section the page is in, marked as in the desktop bar (a trial, owner 2026-12-22). Service Areas has
+  // its own row here.
+  const here = (item: (typeof ITEMS)[number]) =>
+    (item.to ? pathname === item.to || pathname.startsWith(`${item.to}/`) : sectionOf(pathname) === item.menu && !pathname.startsWith('/locations')) ? 'true' as const : undefined;
   // A page that slides in starts at its top, with the focus on its back button.
   useEffect(() => {
     // The menu part scrolls on its own under the bar (owner, 2026-11-29); the card did before.
@@ -423,13 +428,13 @@ function SlideMenu({
           {PHONE_ITEMS.map((item) => (
             <li key={item.label}>
               {item.menu ? (
-                <button type="button" className="ds-np-mitem" onClick={() => setPanel(item.menu!)}>
-                  {item.label}
+                <button type="button" className="ds-np-mitem" aria-current={here(item)} onClick={() => setPanel(item.menu!)}>
+                  <span>{item.label}</span>
                   <Arrow size={18} />
                 </button>
               ) : (
-                <Link to={item.to!} className="ds-np-mitem">
-                  {item.label}
+                <Link to={item.to!} className="ds-np-mitem" aria-current={here(item)}>
+                  <span>{item.label}</span>
                   <Arrow size={18} />
                 </Link>
               )}
