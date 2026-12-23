@@ -2153,7 +2153,8 @@ Few, fast, and crisp. Four to six moments per page.
   holding still on the screen while the panel's edge passes over it. Only then, with nothing moving, does
   the page change: drawing it stalls the browser for 30 to 90ms (more on a phone), which froze the arc
   mid-swing when it came sooner (owner, 2026-12-22: stutter). The panel lifts off the top (840ms) once the
-  new page has settled and its first photo is in. A page's own opening waits for the lift (owner,
+  new page has settled and its first photo is in. The mark goes up with the black, fixed to it
+  (owner, 2026-12-22), so the last thing seen is the black's plain lower half. A page's own opening waits for the lift (owner,
   2026-12-22: "almost like a reveal"; `src/lib/reveal.ts`): it starts 440ms into it, most of the page clear
   (Home's light, the Services photo, About's marks, Teaming's halves, the Capability card's mountains,
   the location maps, the Insights drawing); a new page with an opening uses `onReveal()`. About 2s in all

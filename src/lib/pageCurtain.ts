@@ -107,10 +107,12 @@ if (typeof window !== 'undefined' && GRAINY.test(form())) window.setTimeout(draw
 // Where each part starts, covers, and leaves to; or, where it leaves another way than it came, the two
 // moves in full (from, to, from, to).
 type Moves = Record<string, [string, string, string] | [string, string, string, string]>;
-const RISES: Moves = { panel: ['translateY(100%)', 'none', 'translateY(-100%)'], still: ['translateY(-100%)', 'none', 'translateY(45%)'] };
+// As it leaves, the mark is fixed to the black and goes with it, so the last thing seen is the black's plain
+// far half (owner, 2026-12-22: it used to hold back, and was the last thing to go).
+const RISES: Moves = { panel: ['translateY(100%)', 'none', 'translateY(-100%)'], still: ['translateY(-100%)', 'none', 'none'] };
 const MOVES: Partial<Record<Form, Moves>> = {
   // Across, right to left.
-  sweep: { panel: ['translateX(100%)', 'none', 'translateX(-100%)'], still: ['translateX(-100%)', 'none', 'translateX(45%)'] },
+  sweep: { panel: ['translateX(100%)', 'none', 'translateX(-100%)'], still: ['translateX(-100%)', 'none', 'none'] },
   // Two halves meet in the middle, then part.
   doors: { 'door-a': ['translateX(-100%)', 'none', 'translateX(-100%)'], 'door-b': ['translateX(100%)', 'none', 'translateX(100%)'] },
   // Opens out of the middle of the screen, then lifts off the top like `sides` (owner, 2026-12-22). The
@@ -118,10 +120,9 @@ const MOVES: Partial<Record<Form, Moves>> = {
   line: {
     'door-a': ['scaleY(0.001)', 'none', 'none', 'none'],
     panel: ['none', 'none', 'none', 'translateY(-100%)'],
-    still: ['none', 'none', 'none', 'translateY(45%)'],
   },
   // Comes down from the top and goes back up.
-  halo: { panel: ['translateY(-100%)', 'none', 'translateY(-100%)'], still: ['translateY(100%)', 'none', 'translateY(45%)'] },
+  halo: { panel: ['translateY(-100%)', 'none', 'translateY(-100%)'], still: ['translateY(100%)', 'none', 'none'] },
   // A rising edge on a slant, higher at the right.
   slant: {
     panel: [
@@ -129,6 +130,8 @@ const MOVES: Partial<Record<Form, Moves>> = {
       'clip:polygon(0% 0%, 100% -30%, 100% 100%, 0% 130%)',
       'clip:polygon(0% -30%, 100% -60%, 100% -30%, 0% 0%)',
     ],
+    // The edge is cut, not moved, so the mark is taken up at its pace.
+    still: ['none', 'none', 'translateY(-130%)'],
   },
   // No travel: the page goes down to black and the next one comes up out of it.
   fade: { panel: ['fade:0', 'fade:1', 'fade:0'] },
@@ -147,7 +150,7 @@ const NIGHT: Step = ['door-a', { opacity: [0, 1] }, WASH, 1];
 const DRAIN: Step = ['door-b', { transform: ['none', 'translateY(-100%)'] }, WASH, 820, 'cubic-bezier(0.5, 0, 0.3, 1)'];
 const EMERGE = { leave: [['panel', { opacity: [1, 0] }, 0, 760, SOFT]] as Step[], reveal: 260, emerge: true };
 const LIFTS = {
-  leave: [['panel', { transform: ['none', 'translateY(-100%)'] }, 0, LIFT, LEAVE], ['still', { transform: ['none', 'translateY(45%)'] }, 0, LIFT, LEAVE]] as Step[],
+  leave: [['panel', { transform: ['none', 'translateY(-100%)'] }, 0, LIFT, LEAVE]] as Step[],
   reveal: REVEAL_AT,
 };
 const WAVE = {
