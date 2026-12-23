@@ -2144,23 +2144,23 @@ Few, fast, and crisp. Four to six moments per page.
   Insights topics) keeps the place. The first load is left alone, so a reader who scrolls before the
   script runs is no longer sent back to the top; the browser's own restoring is off, so a reload still
   starts at the top.
-- **Page changes** (owner, 2026-12-22, after dapper.agency; `src/lib/pageCurtain.ts`): every link changes the
-  page behind a panel, at every width, from the page, the desktop menus, the phone menu (which closes
-  unseen under it), and the footer; thirty-one forms to compare at `?curtain=` (`docs/options-archive.md`),
-  `foot`, described here, until the owner picks. The page dims to 25% while a black panel rises over it (640ms), a
-  low rust horizon at its foot (no line on its edges; owner, 2026-12-22); the Ares mark comes together in
-  the middle (the ring grows in, then the arc swings 110 degrees round it into place, whole by 860ms),
-  holding still on the screen while the panel's edge passes over it. Only then, with nothing moving, does
-  the page change: drawing it stalls the browser for 30 to 90ms (more on a phone), which froze the arc
-  mid-swing when it came sooner (owner, 2026-12-22: stutter). The panel lifts off the top (840ms) once the
-  new page has settled and its first photo is in. The mark goes up with the black, fixed to it
-  (owner, 2026-12-22), so the last thing seen is the black's plain lower half. A page's own opening waits for the lift (owner,
-  2026-12-22: "almost like a reveal"; `src/lib/reveal.ts`): it starts 440ms into it, most of the page clear
-  (Home's light, the Services photo, About's marks, Teaming's halves, the Capability card's mountains,
-  the location maps, the Insights drawing); a new page with an opening uses `onReveal()`. About 2s in all
-  (an owner exception to the 300ms limit and to "no entrance from opacity 0"). The page itself is dimmed, not scaled as Dapper's is (a transform would
-  break Home's pinned sections). Not on the first load, a link to the same page, or a change of the query
-  alone; nothing under reduced motion. Back and Forward get the soft CSS fade (opacity 0.35 to 1, 260ms).
+- **Page changes** (owner, 2026-12-22, after dapper.agency; `src/lib/pageCurtain.ts`): two transitions, at
+  every width, from the page, the menus, and the footer.
+  **Between main pages, the full one** (`dawn-wave-relay-quick`, "25b"; about 2.1s): a wave of rust light with
+  black behind it rises over the page (720ms); the Ares mark comes together in the middle (the ring grows in,
+  the arc swings round it into place); with nothing moving, the page changes (drawing it stalls the browser
+  for 30 to 90ms); once the new page has settled and its first photo is in, the mark undoes itself in one cut
+  (the arc trims to its foot, then the ring carries on from there; 560ms) and the plain black slides up off
+  the page (400 to 1080ms).
+  **Inside a section, a quick fade** (about 0.45s): down to black (150ms), the next page, up (260ms), under the
+  nav, which stays put (over it when a menu is open). It plays for a link to any service, industry, city,
+  article, city jobs, or policy page, from anywhere; from one of those back up to its main page (industries
+  to Services); and from one to the quote form. `insideSection()` holds the rule.
+  A page's own opening waits for either ("almost like a reveal"; `src/lib/reveal.ts`, `onReveal()`); Home and
+  Services, which open out of black, start sooner. An owner exception to the 300ms limit and to "no entrance
+  from opacity 0". Not on the first load, a link to the same page, or a change of the query alone; nothing
+  under reduced motion. Back and Forward get the soft CSS fade (opacity 0.35 to 1, 260ms). The other thirty
+  forms of the full one stay at `?curtain=` until the owner says to remove them (`docs/options-archive.md`).
   Until then: a View Transition crossfade on phones and tablets, that CSS fade on desktop.
   **The phone menu's own close** (the X, Escape; its links go behind the panel since 2026-12-22): until then the page changed behind the menu, and
   the menu, still on the page that was tapped, is drawn back up into the hairline under the logo

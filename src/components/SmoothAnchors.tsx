@@ -2,13 +2,14 @@ import { useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { scrollToSection } from '../lib/scrollToSection';
-import { curtainRunning, pageCurtain } from '../lib/pageCurtain';
+import { curtainRunning, insideSection, pageCurtain, pageFade } from '../lib/pageCurtain';
 
 // How clicks move around the site (owner, 2026-10-09).
 // - Same-page "#" links glide to their section (src/lib/scrollToSection.ts).
 // - A link to the page already open scrolls back to the top instead of doing nothing.
 // - Otherwise the page changes behind a black panel that rises over it, puts the Ares mark
-//   together, and lifts off the new page (src/lib/pageCurtain.ts; owner, 2026-12-22). Back and
+//   together, and lifts off the new page (src/lib/pageCurtain.ts; owner, 2026-12-22); inside a
+//   section (a service, a city, an article) it is a quick fade instead. Back and
 //   forward keep the soft CSS fade (html[data-nav-fade], set by ScrollToTop).
 //   None of it under reduced motion.
 // Capture phase, so this runs before React Router's own Link handler (which then sees the
@@ -64,7 +65,9 @@ export default function SmoothAnchors() {
       // Every other page change goes behind the panel, from anywhere: the page, the desktop menus, the
       // phone menu (which closes under it), the footer (owner, 2026-12-22). A second click while it covers is ignored.
       if (curtainRunning()) return;
-      void pageCurtain(() => {
+      // Inside a section, the quick fade; between main pages, the full one.
+      const change = insideSection(location.pathname, url.pathname) ? pageFade : pageCurtain;
+      void change(() => {
         // The panel is the transition: ScrollToTop's fade stands down.
         const root = document.documentElement;
         root.setAttribute('data-nav-quiet', '');

@@ -54,8 +54,8 @@ async function calm() {
 }
 
 // Forms to compare at ?curtain=<name> (owner, 2026-12-22: subtler, less rust, the light at the side).
-// The choice sticks for the browser session, so it holds from page to page. `foot` is the default until
-// the owner picks. All share the mark and the timing; the lights are in dossier.css ([data-form]).
+// The choice sticks for the browser session, so it holds from page to page. `dawn-wave-relay-quick` (25b) is the
+// default (owner, 2026-12-22). All share the mark and the timing; the lights are in dossier.css ([data-form]).
 export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
   // Rust gradients with grain, all moving like `line` (owner, 2026-12-22).
   'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full',
@@ -73,9 +73,9 @@ function form(): Form {
     const asked = new URLSearchParams(location.search).get('curtain');
     if (known(asked)) sessionStorage.setItem('ares-curtain', asked);
     const kept = sessionStorage.getItem('ares-curtain');
-    return known(kept) ? kept : 'foot';
+    return known(kept) ? kept : 'dawn-wave-relay-quick';
   } catch {
-    return 'foot';
+    return 'dawn-wave-relay-quick';
   }
 }
 // The grain for the `grain-` forms: one small tile of rust and black specks, drawn once while the page is
@@ -280,6 +280,57 @@ const frames = (from: string, to: string): PropertyIndexedKeyframes => {
 
 let running = false;
 export const curtainRunning = () => running;
+
+// Two transitions (owner, 2026-12-22): the full one between main pages, a quick fade once inside a section
+// (its service, industry, city, article, or city job pages, and the policies).
+const DETAIL = /^\/(?:(services|industries|locations|insights|careers)\/.+|privacy|terms|accessibility)$/;
+const trim = (path: string) => path.replace(/(.)\/+$/, '$1');
+
+/** Whether going from one path to another stays inside a section: into a detail page, between them, back up
+ * to their main page, or from one to the quote form (nobody asking for a quote should wait). */
+export function insideSection(from: string, to: string) {
+  if (DETAIL.test(trim(to))) return true;
+  const at = trim(from).match(DETAIL);
+  if (!at) return false;
+  // The industries' main page is Services.
+  const up = at[1] === 'industries' ? '/services' : `/${at[1]}`;
+  return trim(to) === up || trim(to) === '/contact';
+}
+
+/** The quick one: down to black, the next page, up. Under the nav, which stays; over it if a menu is open. */
+export async function pageFade(swap: () => void) {
+  if (running) return;
+  running = true;
+  const el = document.createElement('div');
+  el.className = 'ds-curtain';
+  el.dataset.form = 'quick';
+  if (document.querySelector('[data-site-header][data-open="true"]')) el.dataset.over = '';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<div class="ds-curtain-dim"></div>';
+  document.body.append(el);
+  const dim = el.firstElementChild!;
+  let left = false;
+  const onPop = () => { left = true; };
+  window.addEventListener('popstate', onPop);
+  try {
+    await dim.animate({ opacity: [0, 1] }, { duration: 150, easing: 'ease-out', fill: 'both' }).finished;
+    window.removeEventListener('popstate', onPop);
+    cover();
+    if (!left) swap();
+    await frame();
+    await frame();
+    await Promise.race([firstPhoto(), wait(200)]);
+    el.style.pointerEvents = 'none';
+    running = false;
+    window.setTimeout(reveal, 60);
+    await dim.animate({ opacity: [1, 0] }, { duration: 260, easing: 'cubic-bezier(0.3, 0, 0.3, 1)', fill: 'both' }).finished;
+  } finally {
+    window.removeEventListener('popstate', onPop);
+    running = false;
+    reveal();
+    el.remove();
+  }
+}
 
 /** Cover the page, call `swap` once nothing of it shows, and lift off what it left. */
 export async function pageCurtain(swap: () => void) {

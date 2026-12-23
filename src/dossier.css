@@ -201,6 +201,8 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
 }
 @keyframes ds-page-in { from { opacity: 0.35; } to { opacity: 1; } }
 .ds-curtain { position: fixed; inset: 0 0 auto; z-index: 110; height: 100vh; height: 100lvh; overflow: hidden; }
+/* The quick fade inside a section goes under the nav (50), unless a menu is open. */
+.ds-curtain[data-form='quick']:not([data-over]) { z-index: 49; }
 .ds-curtain-dim, .ds-curtain-panel, .ds-curtain-still { position: absolute; inset: 0; }
 .ds-curtain-dim { background: #000; opacity: 0; }
 .ds-curtain-panel { overflow: hidden; background: #000; }
