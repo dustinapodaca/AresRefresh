@@ -132,6 +132,13 @@ const ITEMS: { label: string; menu?: string; to?: string }[] = [
   { label: 'Company', menu: 'Company' },
   { label: 'Capability Statement', to: '/capability-statement' },
 ];
+/** The bar's item for the section a page is in, held as if pressed (owner, 2026-12-22). None on Home, the
+ * policies, and the Capability Statement, which has its own item. */
+const sectionOf = (path: string) =>
+  /^\/(services|teaming)(\/|$)/.test(path) ? 'Services'
+    : /^\/industries\//.test(path) ? 'Industries'
+      : /^\/(about|insights|careers|contact|locations)(\/|$)/.test(path) ? 'Company'
+        : null;
 // The phone menu's first screen adds Service Areas, straight to the page (owner, 2026-11-22: a buyer's
 // first question is whether we cover their city; on desktop it sits in Company's footer row).
 const PHONE_ITEMS: typeof ITEMS = [...ITEMS.slice(0, 2), { label: 'Service Areas', to: '/locations' }, ...ITEMS.slice(2)];
@@ -738,6 +745,7 @@ export default function NavPanel() {
                     aria-expanded={openMenu === item.menu}
                     aria-controls="np-menu"
                     data-active={openMenu === item.menu || undefined}
+                    aria-current={sectionOf(pathname) === item.menu ? 'true' : undefined}
                     onClick={() => {
                       window.clearTimeout(hoverTimer.current);
                       // With a mouse the hover already opened it, so a click keeps it open;

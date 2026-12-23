@@ -3836,8 +3836,15 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
   .ds-np-item { position: relative; display: inline-flex; align-items: center; padding: 0 24px; /* 48px between the words (owner, 2026-11-13; was 36) */ border: 0; background: none; font: 400 15px/1 var(--ds-text); letter-spacing: -0.01em; color: rgb(238 240 242 / 0.78); cursor: pointer; transition: color 180ms var(--ds-ease); }
   .ds-np-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.48) 38%, rgb(0 0 0 / 0.48) 62%, rgb(0 0 0 / 0)); /* 48% black at the center (owner, 2026-11-13; was solid) */ opacity: 0; transition: opacity 180ms var(--ds-ease); z-index: -1; }
   .ds-np-nav { isolation: isolate; }
-  .ds-np-item[data-active], .ds-np-item[aria-current='page'] { color: #fff; }
-  .ds-np-item[data-active]::after, .ds-np-item[aria-current='page']::after { opacity: 1; }
+  .ds-np-item[data-active], .ds-np-item[aria-current] { color: #fff; }
+  .ds-np-item[data-active]::after, .ds-np-item[aria-current]::after { opacity: 1; }
+  /* The band can't show on a black page, so the current section also has the site's rust tick, on the bar's
+     hairline; it grows out from the middle as the section changes. */
+  .ds-np-item::before { content: ''; position: absolute; inset: auto 24px 0; height: 2px; background: var(--ds-rust); transform: scaleX(0); transition: transform 260ms var(--ds-ease); }
+  .ds-np-item[aria-current]::before { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .ds-np-item::before { transition: none; } }
+  /* While another menu is open the band is on that one; the page's own section keeps its white word. */
+  .ds-np-nav:has([data-active]) .ds-np-item[aria-current]:not([data-active])::after { opacity: 0; }
   .ds-np-cta { display: inline-flex; height: 40px; padding: 0 16px; }
   .ds-np-phone, .ds-np-burger, .ds-np-mobile { display: none; }
   .ds-np-drop { display: grid; }
