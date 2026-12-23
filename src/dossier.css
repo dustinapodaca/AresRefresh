@@ -258,10 +258,10 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
 .ds-curtain[data-form='dawn-mark'] .ds-curtain-door-b { inset: 50% auto auto 50%; width: 200vmax; height: 200vmax; margin: -100vmax 0 0 -100vmax; background: var(--light); }
 .ds-curtain[data-form='dawn-line'] { --light: radial-gradient(min(24vw, 12rem) 95% at 0% 50%, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.32) 45%, transparent), radial-gradient(min(24vw, 12rem) 95% at 100% 50%, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.32) 45%, transparent); }
 .ds-curtain[data-form='dawn-line'] .ds-curtain-door-a { background: var(--light), #000; }
-.ds-curtain[data-form='dawn-wave'] { --light: radial-gradient(closest-side, transparent 58%, rgb(58 26 10 / 0.7) 68%, rgb(110 56 25 / 0.85) 79%, rgb(90 42 16 / 0.5) 88%, transparent); }
-.ds-curtain[data-form='dawn-wave'] .ds-curtain-door-a { inset: -110% -60%; background: var(--light), radial-gradient(closest-side, #000 74%, rgb(0 0 0 / 0.6) 84%, transparent); }
+.ds-curtain[data-form^='dawn-wave'] { --light: radial-gradient(closest-side, transparent 58%, rgb(58 26 10 / 0.7) 68%, rgb(110 56 25 / 0.85) 79%, rgb(90 42 16 / 0.5) 88%, transparent); }
+.ds-curtain[data-form^='dawn-wave'] .ds-curtain-door-a { inset: -110% -60%; background: var(--light), radial-gradient(closest-side, #000 74%, rgb(0 0 0 / 0.6) 84%, transparent); }
 .ds-curtain:is([data-form='dawn-rust'], [data-form='dawn-lift'], [data-form='dawn-mark']) .ds-curtain-door-b::after,
-.ds-curtain:is([data-form='dawn-sides'], [data-form='dawn-horizon'], [data-form='dawn-line'], [data-form='dawn-wave']) .ds-curtain-door-a::after {
+.ds-curtain:is([data-form='dawn-sides'], [data-form='dawn-horizon'], [data-form='dawn-line'], [data-form^='dawn-wave']) .ds-curtain-door-a::after {
   content: ''; position: absolute; inset: 0; opacity: 0.45;
   background: var(--grain) 0 0 / 200px 200px;
   -webkit-mask-image: var(--light); mask-image: var(--light);

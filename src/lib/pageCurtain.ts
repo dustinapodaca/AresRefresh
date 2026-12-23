@@ -60,7 +60,9 @@ export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo',
   // Rust gradients with grain, all moving like `line` (owner, 2026-12-22).
   'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full',
   // Light instead of a panel, after icomat.co.uk's, and hybrids of it with the ones above (owner, 2026-12-22).
-  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave'] as const;
+  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave',
+  // The wave, then the lift; and the same with the new page zooming out as it is uncovered (owner, 2026-12-22).
+  'dawn-wave-up', 'dawn-wave-zoom'] as const;
 type Form = (typeof FORMS)[number];
 
 function form(): Form {
@@ -135,7 +137,7 @@ const MOVES: Partial<Record<Form, Moves>> = {
 // The `dawn` forms (after icomat.co.uk): the page washes out into light, the light goes and leaves black, and
 // the next page comes up out of the dark. Each is a list of moves: part, keyframes, start, length, easing.
 type Step = [string, PropertyIndexedKeyframes, number, number, string?];
-type Light = { cover: Step[]; leave: Step[]; mark: number | null; reveal: number; emerge?: boolean };
+type Light = { cover: Step[]; leave: Step[]; mark: number | null; reveal: number; emerge?: boolean; zoom?: boolean };
 const SOFT = 'cubic-bezier(0.45, 0, 0.55, 1)';
 const WASH = 420;
 const wash = (part: string): Step => [part, { opacity: [0, 1] }, 0, WASH, SOFT];
@@ -147,6 +149,10 @@ const EMERGE = { leave: [['panel', { opacity: [1, 0] }, 0, 760, SOFT]] as Step[]
 const LIFTS = {
   leave: [['panel', { transform: ['none', 'translateY(-100%)'] }, 0, LIFT, LEAVE], ['still', { transform: ['none', 'translateY(45%)'] }, 0, LIFT, LEAVE]] as Step[],
   reveal: REVEAL_AT,
+};
+const WAVE = {
+  cover: [['door-a', { transform: ['translateY(66%)', 'none'] }, 0, 860, 'cubic-bezier(0.45, 0, 0.25, 1)']] as Step[],
+  mark: 420,
 };
 const LIGHTS: Partial<Record<Form, Light>> = {
   // As icomat's: white light, and no mark.
@@ -168,11 +174,28 @@ const LIGHTS: Partial<Record<Form, Light>> = {
   'dawn-line': { cover: [['door-a', { transform: ['scaleY(0.001)', 'none'] }, 0, COVER, RISE]], mark: 240, ...EMERGE },
   // One soft-edged wave of light with the black behind it, up and off.
   'dawn-wave': {
-    cover: [['door-a', { transform: ['translateY(66%)', 'none'] }, 0, 860, 'cubic-bezier(0.45, 0, 0.25, 1)']],
+    ...WAVE,
     leave: [['door-a', { transform: ['none', 'translateY(-66%)'] }, 0, 980, 'cubic-bezier(0.6, 0, 0.4, 1)']],
-    mark: 420, reveal: 420, emerge: true,
+    reveal: 420, emerge: true,
   },
+  'dawn-wave-up': { ...WAVE, ...LIFTS },
+  'dawn-wave-zoom': { ...WAVE, ...LIFTS, zoom: true },
 };
+
+/** The new page starts a little close and draws back to its size as the panel leaves. Not Home or Services:
+ * scaled, they would mismeasure their scroll scenes, and their own openings already settle from close. */
+function zoomOut() {
+  const main = document.querySelector<HTMLElement>('main');
+  if (!main || main.querySelector('.nx-hero, .sv-hero')) return;
+  const middle = window.innerHeight / 2 - main.getBoundingClientRect().top;
+  main.style.transformOrigin = `50% ${middle}px`;
+  const done = () => {
+    main.style.transformOrigin = '';
+    // Whatever checks if it is on screen (About's marks) checks again at the page's real size.
+    window.dispatchEvent(new Event('scroll'));
+  };
+  main.animate({ scale: ['1.1', '1'] }, { delay: 120, duration: 1250, easing: 'cubic-bezier(0.4, 0, 0.1, 1)', fill: 'backwards' }).finished.then(done, done);
+}
 
 const frames = (from: string, to: string): PropertyIndexedKeyframes => {
   const cut = (v: string) => v.slice(v.indexOf(':') + 1);
@@ -248,6 +271,7 @@ export async function pageCurtain(swap: () => void) {
     if (!light?.emerge) dim.animate({ opacity: [0.75, 0] }, lift);
     // Nothing carries the mark off in these, so it goes first.
     if (name === 'doors' || name === 'fade' || light?.emerge) mark.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-out', fill: 'both' });
+    if (light?.zoom) zoomOut();
     window.setTimeout(reveal, light?.reveal ?? REVEAL_AT);
     await (light ? play(light.leave) : run(1, lift));
   } finally {
