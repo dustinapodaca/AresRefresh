@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import Arrow from './Arrow';
-import { GBP_URL, GSA_ELIBRARY } from './home/links';
+import { GSA_ELIBRARY } from './home/links';
+import { PROFILES, PROFILE_ICONS } from './profiles';
 import { PDF_URL, SAM_ACTIVE_THROUGH, SAM_VERIFY } from './capability/data';
 import { responsive } from '../lib/responsive';
 
@@ -10,13 +11,6 @@ import { responsive } from '../lib/responsive';
 // carry it. The mark and the company line with the phone, email, and profiles beside them;
 // the columns; the certification marks; then the ARES wordmark set large over a slow rust
 // light, its foot under a band of dark glass that holds the legal row.
-
-// LinkedIn, Google (GBP_URL, home/links.ts), and Indeed match the sameAs links in index.html.
-const PROFILES = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aressecurity' },
-  { label: 'Google', href: GBP_URL },
-  { label: 'Indeed', href: 'https://www.indeed.com/cmp/Ares-Security-1' },
-];
 
 // The copyright year is the year the site is built, so it rolls over with the first build
 // of each new year.
@@ -57,8 +51,8 @@ export default function Footer() {
               {PROFILES.map((p) => (
                 <li key={p.label}>
                   <a href={p.href} target="_blank" rel="noopener noreferrer">
+                    {PROFILE_ICONS[p.label]}
                     {p.label}
-                    <Arrow external size={12} />
                   </a>
                 </li>
               ))}

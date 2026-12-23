@@ -1980,7 +1980,12 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   band, and a 2px rust tick under the word on the bar's hairline (the band can't show on a black page). With
   another menu open the band moves to that one and the tick stays.
   The phone and tablet menu's main list has the same tick under the current section's word (owner,
-  2026-12-22), by where the link is there: Service Areas on its own row, Teaming under Services.
+  2026-12-22), except that Service Areas is marked on its own row there. The phone menu's Company page has a
+  fifth tile, Teaming, between Capability Statement and Careers, with the Space Force base from the air off the
+  Teaming page (owner, 2026-12-22; earlier mentions of four tiles predate it).
+  The profiles (LinkedIn, Google, Indeed; `components/profiles.tsx`) carry their small monochrome mark beside
+  the name, in place of the external arrow, in the desktop menus and the footer (owner, 2026-12-22); the
+  phone menu's strip keeps the marks alone.
   The Industries menu has no link to the Services page (owner, 2026-12-22: it lit Services, whose menu has
   it; earlier mentions of "All industries & how a post starts" predate this); its foot is Company's, All
   service areas and the profiles. On phones the industries' page opens straight on its photo row.

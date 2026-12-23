@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { PROFILES, PROFILE_ICONS } from './profiles';
 import Arrow from './Arrow';
 import PhoneIcon from './PhoneIcon';
 import { ROLE_PAGES, capabilityFor } from './market/roles';
 import { INDUSTRY_PAGES } from './market/industries';
 import { responsive } from '../lib/responsive';
 import { DESKTOP, TABLET } from '../lib/ranges';
-import { GBP_URL } from './home/links';
 
 // Tablets (600px up to the desktop forms; owner decision C, 2026-12-05): the phone menu opens as a
 // side sheet from the right over the dimmed page (dossier.css, "Tablet menu"). The same range as the
@@ -120,12 +120,6 @@ const MENUS: Record<string, Menu> = {
   },
 };
 
-const PROFILES = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aressecurity' },
-  { label: 'Google', href: GBP_URL },
-  { label: 'Indeed', href: 'https://www.indeed.com/cmp/Ares-Security-1' },
-];
-
 const ITEMS: { label: string; menu?: string; to?: string }[] = [
   { label: 'Services', menu: 'Services' },
   { label: 'Industries', menu: 'Industries' },
@@ -142,30 +136,6 @@ const sectionOf = (path: string) =>
 // The phone menu's first screen adds Service Areas, straight to the page (owner, 2026-11-22: a buyer's
 // first question is whether we cover their city; on desktop it sits in Company's footer row).
 const PHONE_ITEMS: typeof ITEMS = [...ITEMS.slice(0, 2), { label: 'Service Areas', to: '/locations' }, ...ITEMS.slice(2)];
-
-// The three profiles as small monochrome marks for the phone menu (owner, 2026-10-13).
-const PROFILE_ICONS: Record<string, JSX.Element> = {
-  LinkedIn: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
-    </svg>
-  ),
-  Google: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M21.6 12.23c0-.74-.06-1.46-.18-2.15H12v4.07h5.39a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.98-4.3 2.98-7.44Z" />
-      <path d="M12 22c2.7 0 4.96-.9 6.62-2.43l-3.23-2.5c-.9.6-2.05.95-3.39.95-2.6 0-4.81-1.76-5.6-4.12H3.06v2.58A10 10 0 0 0 12 22Z" />
-      <path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.52H3.06a10 10 0 0 0 0 8.96l3.34-2.58Z" />
-      <path d="M12 6c1.47 0 2.78.5 3.82 1.5l2.86-2.87C16.95 3.05 14.7 2.13 12 2.13a10 10 0 0 0-8.94 5.4L6.4 10.1C7.19 7.74 9.4 6 12 6Z" />
-    </svg>
-  ),
-  Indeed: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4.5 10.2C7.3 5.2 13.4 2.6 19.4 4" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="12.6" cy="10.6" r="2.7" fill="currentColor" />
-      <rect x="10.6" y="14.6" width="4" height="7.4" rx="2" fill="currentColor" />
-    </svg>
-  ),
-};
 
 // The overview links' arrow: the site's arrow, pointing down and to the right, drawn as large as
 // the 18px arrows in the phone menu (owner, 2026-10-16; it was a small 6px glyph).
@@ -259,8 +229,8 @@ function MenuBody({ menu }: { menu: Menu }) {
             <span className="ds-np-profiles">
               {PROFILES.map((p) => (
                 <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className="ds-link">
+                  {PROFILE_ICONS[p.label]}
                   {p.label}
-                  <Arrow external size={11} />
                 </a>
               ))}
             </span>
@@ -336,16 +306,17 @@ function PhoneIndustries({ warm }: { warm: boolean }) {
 // The phone menu's pages (owner, 2026-10-15, after yucca.co.za): the main page lists the sections,
 // each with an arrow; tapping one slides the list away to the left as its page slides in from the
 // right, with a back button. Services and Industries keep their photos (the photo list and the
-// swipe row); Company is four photo tiles (owner, 2026-10-15). Teaming and Request a Quote aren't
-// repeated there on phones: Teaming is on the Services page and the quote button is always pinned
-// at the foot of the menu.
-// Order (owner, 2026-11-20): About, Insights, Capability Statement, Careers.
+// swipe row); Company is photo tiles (owner, 2026-10-15). Request a Quote isn't repeated
+// there on phones: its button is always pinned at the foot of the menu.
+// Order (owner, 2026-11-20): About, Insights, Capability Statement, Teaming (added 2026-12-22), Careers.
 const COMPANY_TILES = [
   { label: 'About Ares', to: '/about', src: '/images/about-hero.jpg', alt: 'Pikes Peak and Garden of the Gods', position: '50% 60%' },
   // The owner's LinkedIn banner (2026-10-15), its frosted logo card centered in the tile on a phone
   // (owner, 2026-10-26: it sat a little low at 50%).
   { label: 'Insights', to: '/insights', src: '/images/nav/insights.png', alt: 'The Ares logo over glass towers', position: '50% 68%' },
   { label: 'Capability Statement', to: '/capability-statement', src: '/images/services-hero/denver-sunset.webp', alt: 'Downtown Denver at sunset', position: '50% 55%' },
+  // The Space Force base from the Teaming page's own opening (owner, 2026-12-22).
+  { label: 'Teaming', to: '/teaming', src: '/images/market/base-aerial.jpg', alt: 'A Space Force base from the air', position: '50% 60%' },
   // The two officers, backs to the camera, from the Home page's careers band (owner, 2026-10-15).
   { label: 'Careers', to: '/careers', src: '/images/about-security.jpg', alt: 'Two Ares officers seen from behind', position: '50% 60%' },
 ];
@@ -405,9 +376,9 @@ function SlideMenu({
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
-  // The section the page is in, marked as in the desktop bar (owner, 2026-12-22), by where its link
-  // is here: Service Areas has its own row, and Teaming is under Services.
-  const section = pathname === '/teaming' ? 'Services' : pathname.startsWith('/locations') ? null : sectionOf(pathname);
+  // The section the page is in, marked as in the desktop bar (owner, 2026-12-22), except that
+  // Service Areas has its own row here.
+  const section = pathname.startsWith('/locations') ? null : sectionOf(pathname);
   const here = (item: (typeof ITEMS)[number]) =>
     (item.to ? pathname === item.to || pathname.startsWith(`${item.to}/`) : section === item.menu) ? 'true' as const : undefined;
   // A page that slides in starts at its top, with the focus on its back button.

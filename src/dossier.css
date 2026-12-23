@@ -356,6 +356,7 @@ main[tabindex="-1"]:focus { outline: none; } /* the skip link's target; no ring 
   color: var(--ds-fg-muted);
   transition: color 180ms var(--ds-ease);
 }
+.ds-ft-profiles svg { flex: none; width: 16px; height: 16px; }
 .ds-ft-profiles a:hover { color: var(--ds-fg); }
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
   .ds-ft-top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
@@ -3898,7 +3899,9 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-np-photo::after { content: ''; position: absolute; inset: 0 0 auto; height: 190px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); pointer-events: none; }
 .ds-np-foot { grid-column: 2 / 4; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 28px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 14px; }
 .ds-np-foot .ds-link { color: var(--ds-fg-muted); }
-.ds-np-profiles { display: inline-flex; gap: 18px; margin-left: auto; }
+.ds-np-profiles { display: inline-flex; gap: 22px; margin-left: auto; }
+.ds-np-profiles a { display: inline-flex; align-items: center; gap: 7px; }
+.ds-np-profiles svg { flex: none; width: 15px; height: 15px; }
 @media (hover: hover) and (pointer: fine) {
   .ds-np-big:hover { color: #fff; }
   .ds-np-big:hover .ds-np-big-in { transform: translateX(24px); }
@@ -4055,6 +4058,7 @@ textarea.ds-qt-input { height: auto; min-height: 9.5rem; padding: 12px 14px; lin
 .ds-np-mcontact-row + a { margin-top: -4px; } /* the email 4px higher (owner, 2026-10-13) */
 .ds-np-micons { display: inline-flex; align-items: center; gap: 2px; margin-right: -10px; }
 .ds-np-micons a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 34px; color: var(--ds-fg-muted) !important; transition: color 180ms var(--ds-ease); }
+.ds-np-micons svg { width: 18px; height: 18px; }
 .ds-np-micons a:hover { color: #fff !important; }
 
 /* ---------- Prime pipeline (owner, 2026-10-15, after gladia.io; /?prime=pipeline) ----------
