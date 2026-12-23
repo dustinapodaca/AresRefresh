@@ -62,7 +62,7 @@ export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo',
   // Light instead of a panel, after icomat.co.uk's, and hybrids of it with the ones above (owner, 2026-12-22).
   'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave',
   // The wave, then the lift; and the same with the new page zooming out as it is uncovered (owner, 2026-12-22).
-  'dawn-wave-up', 'dawn-wave-zoom'] as const;
+  'dawn-wave-up', 'dawn-wave-relay', 'dawn-wave-zoom'] as const;
 type Form = (typeof FORMS)[number];
 
 function form(): Form {
@@ -140,7 +140,7 @@ const MOVES: Partial<Record<Form, Moves>> = {
 // The `dawn` forms (after icomat.co.uk): the page washes out into light, the light goes and leaves black, and
 // the next page comes up out of the dark. Each is a list of moves: part, keyframes, start, length, easing.
 type Step = [string, PropertyIndexedKeyframes, number, number, string?];
-type Light = { cover: Step[]; leave: Step[]; mark: number | null; reveal: number; emerge?: boolean; zoom?: boolean };
+type Light = { cover: Step[]; leave: Step[]; mark: number | null; reveal: number; emerge?: boolean; zoom?: boolean; hold?: number };
 const SOFT = 'cubic-bezier(0.45, 0, 0.55, 1)';
 const WASH = 420;
 const wash = (part: string): Step => [part, { opacity: [0, 1] }, 0, WASH, SOFT];
@@ -153,6 +153,16 @@ const LIFTS = {
   leave: [['panel', { transform: ['none', 'translateY(-100%)'] }, 0, LIFT, LEAVE]] as Step[],
   reveal: REVEAL_AT,
 };
+const UNDO = 'cubic-bezier(0.5, 0, 0.35, 1)';
+const UNDONE = 480;
+// One cut travelling back round the whole mark (owner, 2026-12-22): from the arc's tip down to its foot, then
+// on from there round the ring, at one eased pace, so the hand-over doesn't hitch. In degrees clockwise from
+// the top; sampled into keyframes, since the two parts share the one curve.
+const RELAY = 800;
+const ARC_FOOT = 188;
+const RING_FROM = 194;
+const relay = Array.from({ length: 41 }, (_, i) => 394 - 566 * ((1 - Math.cos((Math.PI * i) / 40)) / 2));
+const cuts = (left: (at: number) => number) => ({ '--cut': relay.map((at) => `${Math.max(-8, Math.min(368, left(at))).toFixed(1)}deg`) });
 const WAVE = {
   cover: [['door-a', { transform: ['translateY(66%)', 'none'] }, 0, 860, 'cubic-bezier(0.45, 0, 0.25, 1)']] as Step[],
   mark: 420,
@@ -181,7 +191,30 @@ const LIGHTS: Partial<Record<Form, Light>> = {
     leave: [['door-a', { transform: ['none', 'translateY(-66%)'] }, 0, 980, 'cubic-bezier(0.6, 0, 0.4, 1)']],
     reveal: 420, emerge: true,
   },
-  'dawn-wave-up': { ...WAVE, ...LIFTS },
+  // The mark undoes itself before the black goes (owner, 2026-12-22): the arc swings back the way it came,
+  // trimmed from its tip until it is gone, and the ring unwinds beside it from the same
+  // place (owner), all the way round.
+  // --cut is how much of each is left (a conic mask, dossier.css). The black starts up over the last of it.
+  'dawn-wave-up': {
+    ...WAVE,
+    leave: [
+      ['arc', { '--cut': ['205deg', '-8deg'], transform: ['none', 'rotate(-40deg)'] }, 0, 500, UNDO],
+      ['ring', { '--cut': ['368deg', '-8deg'] }, 0, 620, UNDO],
+      ['panel', { transform: ['none', 'translateY(-100%)'] }, UNDONE, LIFT, LEAVE],
+    ],
+    hold: UNDONE,
+    reveal: UNDONE + REVEAL_AT,
+  },
+  'dawn-wave-relay': {
+    ...WAVE,
+    leave: [
+      ['arc', cuts((at) => at - ARC_FOOT), 0, RELAY],
+      ['ring', cuts((at) => (at > RING_FROM ? 368 : at + 360 - RING_FROM)), 0, RELAY],
+      ['panel', { transform: ['none', 'translateY(-100%)'] }, RELAY - 130, LIFT, LEAVE],
+    ],
+    hold: RELAY - 130,
+    reveal: RELAY - 130 + REVEAL_AT,
+  },
   'dawn-wave-zoom': { ...WAVE, ...LIFTS, zoom: true },
 };
 
@@ -271,7 +304,7 @@ export async function pageCurtain(swap: () => void) {
     // The next page can be used as soon as the panel starts to leave.
     el.style.pointerEvents = 'none';
     running = false;
-    if (!light?.emerge) dim.animate({ opacity: [0.75, 0] }, lift);
+    if (!light?.emerge) dim.animate({ opacity: [0.75, 0] }, { ...lift, delay: light?.hold ?? 0 });
     // Nothing carries the mark off in these, so it goes first.
     if (name === 'doors' || name === 'fade' || light?.emerge) mark.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-out', fill: 'both' });
     if (light?.zoom) zoomOut();

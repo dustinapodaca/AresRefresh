@@ -5,7 +5,7 @@
 import puppeteer from 'puppeteer';
 const ALL = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
   'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full',
-  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave', 'dawn-wave-up', 'dawn-wave-zoom'];
+  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave', 'dawn-wave-up', 'dawn-wave-relay', 'dawn-wave-zoom'];
 const names = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const OUT = '.playwright-mcp/gallery/curtain/';
 const b = await puppeteer.launch({ headless: true, args: ['--use-angle=metal', '--enable-gpu'] });
@@ -46,7 +46,11 @@ async function shoot(name, phone) {
   await p.waitForFunction('window.__lift', { timeout: 15000 });
   await W(1200);
   await snap(phone ? 'phone' : 'full');
-  if (!phone) { await hold(p, name === 'doors' ? 400 : 390); await W(200); await snap('close'); }
+  if (!phone) { 
+    // The mark undoes itself first in this one.
+    const relay = name === 'dawn-wave-relay';
+    if (relay || name === 'dawn-wave-up') { await hold(p, relay ? 420 : 270); await W(200); await snap('out'); }
+    await hold(p, relay ? 1060 : name === 'dawn-wave-up' ? 870 : name === 'doors' ? 400 : 390); await W(200); await snap('close'); }
   await c.close();
 }
 const jobs = names.flatMap((n) => [[n, false], [n, true]]);

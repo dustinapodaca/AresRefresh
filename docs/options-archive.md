@@ -67,12 +67,12 @@ here and in git.
 
 ## Live now: the page transition (`?curtain=`, owner, 2026-12-22)
 
-Twenty-six forms of the panel between pages (`src/lib/pageCurtain.ts`, lights in `dossier.css`): `foot` (the
+Twenty-seven forms of the panel between pages (`src/lib/pageCurtain.ts`, lights in `dossier.css`): `foot` (the
 default until the owner picks), `left`, `sides`, `sweep`, `doors`, `line`, `halo`, `slant`, `fade`,
 `grain`, and six rust gradients with grain that move like `line` (`grain-sides`, `grain-left`, `grain-band`,
-`grain-foot`, `grain-corners`, `grain-full`), and ten of light instead of a panel, after icomat.co.uk
+`grain-foot`, `grain-corners`, `grain-full`), and eleven of light instead of a panel, after icomat.co.uk
 (`dawn`, closest to theirs; `dawn-rust`, `dawn-lift`, `dawn-sides`, `dawn-horizon`, `dawn-mark`, `dawn-line`,
-`dawn-wave`, `dawn-wave-up`, `dawn-wave-zoom`). The choice sticks for the browser session. Screenshots:
+`dawn-wave`, `dawn-wave-up`, `dawn-wave-relay`, `dawn-wave-zoom`). The choice sticks for the browser session. Screenshots:
 `node .claude/skills/client-options/scripts/curtain-shots.mjs`, then
 `.playwright-mcp/gallery/page-transitions.html`.
 
