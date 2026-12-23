@@ -65,18 +65,16 @@ here and in git.
   Home hero gained ten headlines on 2026-10-19 (`h1`…`h10`; `h1` chosen); the Services opening
   headline became "A prepared officer on every post." (its earlier line at `?hero=officers`).
 
-## Live now: the page transition (`?curtain=`, owner, 2026-12-22)
+## Page transitions (`?curtain=`, removed 2026-12-22, tag `page-transition-options-archive`)
 
-Thirty-one forms of the full transition, between main pages (`src/lib/pageCurtain.ts`, lights in `dossier.css`).
-`dawn-wave-relay-quick` (25b) is the default (owner, 2026-12-22); inside a section a quick fade plays whatever
-the switch says. The forms: `foot` (the default at first), `left`, `sides`, `sweep`, `doors`, `line`, `halo`, `slant`, `fade`,
-`grain`, and six rust gradients with grain that move like `line` (`grain-sides`, `grain-left`, `grain-band`,
-`grain-foot`, `grain-corners`, `grain-full`), and fifteen of light instead of a panel, after icomat.co.uk
-(`dawn`, closest to theirs; `dawn-rust`, `dawn-lift`, `dawn-sides`, `dawn-horizon`, `dawn-mark`, `dawn-line`,
-`dawn-wave`, `dawn-wave-up`, `dawn-wave-relay`, `dawn-wave-zoom`, and
-`dawn-wave-relay-quick|over|iris|through`). The choice sticks for the browser session. Screenshots:
-`node .claude/skills/client-options/scripts/curtain-shots.mjs`, then
-`.playwright-mcp/gallery/page-transitions.html`.
+Thirty-one forms of the full transition, between main pages. The owner chose `dawn-wave-relay-quick` ("25b")
+the same day, with a quick fade inside a section; the switch and the other thirty were removed. In the tag:
+`foot` (the default at first), `left`, `sides`, `sweep`, `doors`, `line`, `halo`, `slant`, `fade`, `grain`; six
+rust gradients with grain (`grain-sides`, `grain-left`, `grain-band`, `grain-foot`, `grain-corners`,
+`grain-full`); and light instead of a panel, after icomat.co.uk (`dawn`, `dawn-rust`, `dawn-lift`,
+`dawn-sides`, `dawn-horizon`, `dawn-mark`, `dawn-line`, `dawn-wave`, `dawn-wave-up`, `dawn-wave-relay`,
+`dawn-wave-zoom`, `dawn-wave-relay-over|iris|through`). Its `curtain-shots.mjs` (client-options skill) retakes
+the screenshots.
 
 ## Query switches
 

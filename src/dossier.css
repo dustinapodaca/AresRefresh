@@ -194,8 +194,8 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
 /* Page changes (owner, 2026-10-09): the new page comes up out of a light fade (opacity only,
    so fixed and sticky elements inside it are untouched; never from 0). Not on the first
    load, and not under reduced motion. */
-/* That fade is for back and forward only. A link changes the page behind this panel (owner,
-   2026-12-22; lib/pageCurtain.ts has the motion): black, a low rust horizon at its foot that trails as it lifts, and the mark in the middle. */
+/* That fade is for back and forward only. A link changes the page behind these (owner, 2026-12-22;
+   lib/pageCurtain.ts has the motion): the wave and the mark between main pages, the quick fade inside a section. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-nav-fade] main.ds-page { animation: ds-page-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 }
@@ -205,76 +205,18 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
 .ds-curtain[data-form='quick']:not([data-over]) { z-index: 49; }
 .ds-curtain-dim, .ds-curtain-panel, .ds-curtain-still { position: absolute; inset: 0; }
 .ds-curtain-dim { background: #000; opacity: 0; }
-.ds-curtain-panel { overflow: hidden; background: #000; }
-.ds-curtain-door-a, .ds-curtain-door-b { display: none; position: absolute; inset: 0; }
-/* The forms (?curtain=, lib/pageCurtain.ts): where the rust light sits. */
-.ds-curtain[data-form='foot'] .ds-curtain-panel { background: radial-gradient(70% 30% at 50% 100%, rgb(188 111 64 / 0.26), rgb(139 73 32 / 0.12) 45%, transparent) #000; }
-.ds-curtain[data-form='left'] .ds-curtain-panel { background: radial-gradient(30% 75% at 0% 50%, rgb(188 111 64 / 0.3), rgb(139 73 32 / 0.13) 48%, transparent) #000; }
-.ds-curtain[data-form='line'] .ds-curtain-panel { background: none; }
-.ds-curtain[data-form='line'] .ds-curtain-door-a { display: block; }
-/* Long and thin at every width, as it looks on a phone (owner, 2026-12-22; it was 20% of a desktop's
-   width, a wide glow). */
-.ds-curtain[data-form='sides'] .ds-curtain-panel, .ds-curtain[data-form='line'] .ds-curtain-door-a {
-  --w: min(20vw, 8.5rem); --h: 70%;
-  background: radial-gradient(var(--w) var(--h) at 0% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.11) 48%, transparent), radial-gradient(var(--w) var(--h) at 100% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.11) 48%, transparent) #000;
+.ds-curtain-panel { overflow: hidden; }
+/* The wave: a soft ring of rust light round the black, far larger than the screen, so only soft light ever
+   crosses it, never an edge. Its grain (a tile drawn by lib/pageCurtain.ts) shows only where it is lit. */
+.ds-curtain-wave {
+  --light: radial-gradient(closest-side, transparent 58%, rgb(58 26 10 / 0.7) 68%, rgb(110 56 25 / 0.85) 79%, rgb(90 42 16 / 0.5) 88%, transparent);
+  position: absolute; inset: -110% -60%; will-change: transform;
+  background: var(--light), radial-gradient(closest-side, #000 74%, rgb(0 0 0 / 0.6) 84%, transparent);
 }
-@media (min-width: 744px) { .ds-curtain[data-form='sides'] .ds-curtain-panel, .ds-curtain[data-form='line'] .ds-curtain-door-a { --h: 92%; } }
-.ds-curtain[data-form='sweep'] .ds-curtain-panel { background: radial-gradient(26% 80% at 100% 50%, rgb(188 111 64 / 0.3), rgb(139 73 32 / 0.13) 48%, transparent) #000; }
-.ds-curtain[data-form='doors'] .ds-curtain-panel { background: none; }
-.ds-curtain[data-form='doors'] :is(.ds-curtain-door-a, .ds-curtain-door-b) { display: block; background: #000; }
-/* A pixel past the middle, so no seam shows between them. */
-.ds-curtain[data-form='doors'] .ds-curtain-door-a { right: calc(50% - 1px); background: radial-gradient(44% 70% at 0% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.1) 48%, transparent) #000; }
-.ds-curtain[data-form='doors'] .ds-curtain-door-b { left: 50%; background: radial-gradient(44% 70% at 100% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.1) 48%, transparent) #000; }
-.ds-curtain[data-form='halo'] .ds-curtain-panel { background: radial-gradient(min(46vw, 30rem) min(46vw, 30rem) at 50% 50%, rgb(188 111 64 / 0.2), rgb(139 73 32 / 0.09) 45%, transparent) #000; }
-.ds-curtain[data-form='slant'] .ds-curtain-panel { background: radial-gradient(48% 58% at 100% 100%, rgb(188 111 64 / 0.32), rgb(139 73 32 / 0.13) 48%, transparent) #000; }
-.ds-curtain[data-form='fade'] .ds-curtain-panel { background: radial-gradient(24% 85% at 0% 50%, rgb(188 111 64 / 0.24), rgb(139 73 32 / 0.1) 48%, transparent) #000; }
-/* Rust with grain: --light is the gradient; the grain (light and dark specks) shows only where it is lit,
-   through the same gradient as a mask. One flat layer, so nothing is redrawn as it moves. */
-.ds-curtain[data-form^='grain-'] .ds-curtain-panel { background: none; }
-.ds-curtain[data-form^='grain-'] .ds-curtain-door-a { display: block; background: var(--light), #000; }
-.ds-curtain[data-form^='grain-'] .ds-curtain-door-a::after {
-  content: ''; position: absolute; inset: 0; opacity: 0.7;
-  background: var(--grain) 0 0 / 200px 200px; /* drawn by lib/pageCurtain.ts */
-  -webkit-mask-image: var(--light); mask-image: var(--light);
-}
-.ds-curtain[data-form='grain-sides'] { --light: radial-gradient(min(24vw, 12rem) 95% at 0% 50%, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.32) 45%, transparent), radial-gradient(min(24vw, 12rem) 95% at 100% 50%, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.32) 45%, transparent); }
-.ds-curtain[data-form='grain-left'] { --light: linear-gradient(100deg, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.4) 14%, rgb(58 26 10 / 0.26) 27%, transparent 42%); }
-.ds-curtain[data-form='grain-band'] { --light: linear-gradient(118deg, transparent 22%, rgb(58 26 10 / 0.3) 36%, rgb(120 62 27 / 0.42) 50%, rgb(58 26 10 / 0.3) 64%, transparent 78%); }
-.ds-curtain[data-form='grain-foot'] { --light: linear-gradient(to top, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.36) 13%, rgb(58 26 10 / 0.2) 25%, transparent 40%); }
-.ds-curtain[data-form='grain-corners'] { --light: radial-gradient(48% 62% at 0% 0%, rgb(139 73 32 / 0.5), rgb(90 42 16 / 0.27) 45%, transparent), radial-gradient(48% 62% at 100% 100%, rgb(139 73 32 / 0.5), rgb(90 42 16 / 0.27) 45%, transparent); }
-.ds-curtain[data-form='grain-full'] { --light: linear-gradient(160deg, rgb(139 73 32 / 0.44), rgb(90 42 16 / 0.36) 30%, rgb(58 26 10 / 0.3) 58%, rgb(40 18 7 / 0.24)); }
-/* Light instead of a panel (after icomat.co.uk; lib/pageCurtain.ts, LIGHTS). --c is the light's color; the
-   parts are taller than the screen where they travel, so only soft light ever crosses it, never an edge. */
-.ds-curtain[data-form^='dawn'] .ds-curtain-panel { background: none; }
-.ds-curtain[data-form^='dawn'] :is(.ds-curtain-door-a, .ds-curtain-door-b) { display: block; will-change: transform, opacity; }
-.ds-curtain[data-form^='dawn'] .ds-curtain-door-a { background: #000; }
-.ds-curtain:is([data-form='dawn'], [data-form='dawn-rust'], [data-form='dawn-lift']) .ds-curtain-door-b { bottom: auto; height: 260%; background: var(--light); }
-.ds-curtain[data-form='dawn'] { --light: radial-gradient(110% 100% at 50% 0%, #eef0f2 60%, rgb(238 240 242 / 0.72) 69%, rgb(238 240 242 / 0.36) 79%, rgb(238 240 242 / 0.1) 90%, transparent); }
-.ds-curtain:is([data-form='dawn-rust'], [data-form='dawn-lift']) { --light: radial-gradient(110% 100% at 50% 0%, #5f3015 0%, #502610 38%, #41200c 60%, rgb(65 32 12 / 0.7) 70%, rgb(58 26 10 / 0.36) 80%, rgb(58 26 10 / 0.1) 91%, transparent); }
-.ds-curtain:is([data-form='dawn-sides'], [data-form='dawn-horizon']) .ds-curtain-door-a { background: var(--light), #000; }
-.ds-curtain[data-form='dawn-sides'] { --w: min(24vw, 12rem); --light: linear-gradient(rgb(95 48 21 / 0.5), rgb(95 48 21 / 0.9) 50%, rgb(95 48 21 / 0.5)); }
-.ds-curtain[data-form='dawn-sides'] .ds-curtain-door-b { background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.55) calc(var(--w) * 0.4), rgb(0 0 0 / 0.88) calc(var(--w) * 0.75), #000 var(--w), #000 calc(100% - var(--w)), rgb(0 0 0 / 0.88) calc(100% - var(--w) * 0.75), rgb(0 0 0 / 0.55) calc(100% - var(--w) * 0.4), transparent); }
-.ds-curtain[data-form='dawn-horizon'] { --light: linear-gradient(#41200c, #5f3015); }
-.ds-curtain[data-form='dawn-horizon'] .ds-curtain-door-b { top: -60%; background: radial-gradient(130% 100% at 50% 0%, #000 62%, rgb(0 0 0 / 0.88) 71%, rgb(0 0 0 / 0.58) 82%, rgb(0 0 0 / 0.2) 93%, transparent); }
-.ds-curtain[data-form='dawn-mark'] { --light: radial-gradient(closest-side, #7a3f1c, #5a2c12 22%, #3c1c0b 42%, #28120a 60%, rgb(32 14 6 / 0.55) 76%, rgb(32 14 6 / 0.18) 90%, transparent); }
-.ds-curtain[data-form='dawn-mark'] .ds-curtain-door-b { inset: 50% auto auto 50%; width: 200vmax; height: 200vmax; margin: -100vmax 0 0 -100vmax; background: var(--light); }
-.ds-curtain[data-form='dawn-line'] { --light: radial-gradient(min(24vw, 12rem) 95% at 0% 50%, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.32) 45%, transparent), radial-gradient(min(24vw, 12rem) 95% at 100% 50%, rgb(139 73 32 / 0.55), rgb(90 42 16 / 0.32) 45%, transparent); }
-.ds-curtain[data-form='dawn-line'] .ds-curtain-door-a { background: var(--light), #000; }
-.ds-curtain[data-form^='dawn-wave'] { --light: radial-gradient(closest-side, transparent 58%, rgb(58 26 10 / 0.7) 68%, rgb(110 56 25 / 0.85) 79%, rgb(90 42 16 / 0.5) 88%, transparent); }
-.ds-curtain[data-form^='dawn-wave'] .ds-curtain-door-a { inset: -110% -60%; background: var(--light), radial-gradient(closest-side, #000 74%, rgb(0 0 0 / 0.6) 84%, transparent); }
-.ds-curtain:is([data-form='dawn-rust'], [data-form='dawn-lift'], [data-form='dawn-mark']) .ds-curtain-door-b::after,
-.ds-curtain:is([data-form='dawn-sides'], [data-form='dawn-horizon'], [data-form='dawn-line'], [data-form^='dawn-wave']) .ds-curtain-door-a::after {
+.ds-curtain-wave::after {
   content: ''; position: absolute; inset: 0; opacity: 0.45;
   background: var(--grain) 0 0 / 200px 200px;
   -webkit-mask-image: var(--light); mask-image: var(--light);
-}
-.ds-curtain[data-form='dawn-mark'] .ds-curtain-door-b::after { content: none; } /* it shrinks, and the grain would with it */
-.ds-curtain[data-form='grain'] .ds-curtain-panel { background: linear-gradient(285deg, rgb(139 73 32 / 0.38), rgb(90 42 16 / 0.28) 16%, rgb(58 26 10 / 0.2) 29%, transparent 48%) #000; }
-.ds-curtain[data-form='grain'] .ds-curtain-door-a { display: block; opacity: 0.16; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
-@media (max-width: 743px) {
-  /* A side light at a phone's width is a sliver: let it reach in further. */
-  .ds-curtain[data-form='left'] .ds-curtain-panel, .ds-curtain[data-form='fade'] .ds-curtain-panel { background-image: radial-gradient(55% 60% at 0% 50%, rgb(188 111 64 / 0.28), rgb(139 73 32 / 0.12) 48%, transparent); }
-  .ds-curtain[data-form='sweep'] .ds-curtain-panel { background-image: radial-gradient(55% 60% at 100% 50%, rgb(188 111 64 / 0.28), rgb(139 73 32 / 0.12) 48%, transparent); }
 }
 .ds-curtain-still { display: grid; place-items: center; height: 100vh; height: 100svh; }
 .ds-curtain-mark { position: relative; width: clamp(64px, 6vw, 92px); aspect-ratio: 407.7 / 425.9; color: #fff; }
@@ -282,25 +224,14 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
 /* Both turn about the middle of the ring, so the arc swings round it into place. */
 .ds-curtain-ring, .ds-curtain-arc { transform-origin: 60.5% 59%; }
 /* The mark undoing itself (lib/pageCurtain.ts): --cut is the angle of each part still showing, clockwise
-   from the arc's foot, and for the ring from beside the arc's tip, round the ring's center. */
-/* The hole the page opens through, out of the middle of the mark's ring. */
-@property --hole { syntax: '<length>'; inherits: false; initial-value: -2px; }
-.ds-curtain[data-form='dawn-wave-relay-iris'][data-leaving] .ds-curtain-panel {
-  --m: clamp(64px, 6vw, 92px);
-  --mask: radial-gradient(circle at calc(50% + var(--m) * 0.105) calc(50vh + var(--m) * 0.094), transparent var(--hole), #000 calc(var(--hole) + 1.5px));
-  -webkit-mask-image: var(--mask); mask-image: var(--mask);
-}
-@supports (height: 1svh) {
-  .ds-curtain[data-form='dawn-wave-relay-iris'][data-leaving] .ds-curtain-panel { --mask: radial-gradient(circle at calc(50% + var(--m) * 0.105) calc(50svh + var(--m) * 0.094), transparent var(--hole), #000 calc(var(--hole) + 1.5px)); }
-}
+   from the arc's foot, and for the ring from where the arc leaves off, round the ring's center. */
 @property --cut { syntax: '<angle>'; inherits: false; initial-value: 368deg; }
-.ds-curtain:is([data-form='dawn-wave-up'], [data-form^='dawn-wave-relay']) :is(.ds-curtain-ring, .ds-curtain-arc) {
+.ds-curtain-ring, .ds-curtain-arc {
   --mask: conic-gradient(from var(--from) at 60.5% 59%, #000 var(--cut), transparent calc(var(--cut) + 3deg));
   -webkit-mask-image: var(--mask); mask-image: var(--mask);
 }
-.ds-curtain[data-form='dawn-wave-up'] .ds-curtain-ring { --from: 23deg; }
-.ds-curtain[data-form^='dawn-wave-relay'] .ds-curtain-ring { --from: 194deg; } /* where the arc leaves off */
-.ds-curtain:is([data-form='dawn-wave-up'], [data-form^='dawn-wave-relay']) .ds-curtain-arc { --from: 188deg; }
+.ds-curtain-ring { --from: 194deg; }
+.ds-curtain-arc { --from: 188deg; }
 .ds-skip {
   position: fixed;
   z-index: 100;

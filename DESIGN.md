@@ -2146,7 +2146,7 @@ Few, fast, and crisp. Four to six moments per page.
   starts at the top.
 - **Page changes** (owner, 2026-12-22, after dapper.agency; `src/lib/pageCurtain.ts`): two transitions, at
   every width, from the page, the menus, and the footer.
-  **Between main pages, the full one** (`dawn-wave-relay-quick`, "25b"; about 2.1s): a wave of rust light with
+  **Between main pages, the full one** (about 2.1s): a wave of rust light with
   black behind it rises over the page (720ms); the Ares mark comes together in the middle (the ring grows in,
   the arc swings round it into place); with nothing moving, the page changes (drawing it stalls the browser
   for 30 to 90ms); once the new page has settled and its first photo is in, the mark undoes itself in one cut
@@ -2159,8 +2159,8 @@ Few, fast, and crisp. Four to six moments per page.
   A page's own opening waits for either ("almost like a reveal"; `src/lib/reveal.ts`, `onReveal()`); Home and
   Services, which open out of black, start sooner. An owner exception to the 300ms limit and to "no entrance
   from opacity 0". Not on the first load, a link to the same page, or a change of the query alone; nothing
-  under reduced motion. Back and Forward get the soft CSS fade (opacity 0.35 to 1, 260ms). The other thirty
-  forms of the full one stay at `?curtain=` until the owner says to remove them (`docs/options-archive.md`).
+  under reduced motion. Back and Forward get the soft CSS fade (opacity 0.35 to 1, 260ms). Thirty other
+  forms of the full one were compared and removed the same day (tag `page-transition-options-archive`).
   Until then: a View Transition crossfade on phones and tablets, that CSS fade on desktop.
   **The phone menu's own close** (the X, Escape; its links go behind the panel since 2026-12-22): until then the page changed behind the menu, and
   the menu, still on the page that was tapped, is drawn back up into the hairline under the logo

@@ -1,24 +1,20 @@
-// The page change (owner, 2026-12-22; after dapper.agency's): a black panel with a low rust light
-// rises over the page, the Ares mark comes together on it (the outer arc swings round
-// the ring), the page changes while it is covered, and the panel lifts off the new one.
-// Built on demand, so nothing of it is in the prerendered pages. Transforms and opacity only, on
-// whole elements, so the compositor keeps it moving while React draws the next page. The page itself
-// is only dimmed, never scaled as Dapper's is: a transform on it would break Home's pinned sections
-// and throw off what its scroll engine measures.
+// The page change (owner, 2026-12-22; after dapper.agency's and icomat.co.uk's). Between main pages: a wave of
+// rust light with black behind it rises over the page, the Ares mark comes together on it (the outer arc
+// swings round the ring), the page changes while it is covered, the mark undoes itself in one cut, and the
+// black slides up off the new page. Inside a section: a quick fade (pageFade). Thirty other forms were
+// compared at ?curtain=; they are in git tag page-transition-options-archive.
+// Built on demand, so nothing of it is in the prerendered pages. The wave, the black, and the mark coming in
+// move by transform and opacity only, so the compositor keeps them going. The page itself is never scaled: a
+// transform on it would break Home's pinned sections and throw off what its scroll engine measures.
 
 import { cover, reveal } from './reveal';
 
-const COVER = 640;
-const LIFT = 840;
-/** Into the lift, when the new page's own opening starts: most of the page is clear by then. */
-const REVEAL_AT = 440;
 /** How long the lift waits for the new page's first photo. */
 const PHOTO_WAIT = 500;
 /** And for it to finish setting itself up (Services' and Home's scroll scenes). */
 const CALM_WAIT = 700;
 
 // Eased at both ends with a gentle middle: a steeper curve crosses the screen in a few big jumps.
-const RISE = 'cubic-bezier(0.6, 0, 0.2, 1)';
 const LEAVE = 'cubic-bezier(0.65, 0, 0.3, 1)';
 const SETTLE = 'cubic-bezier(0.3, 0.7, 0.1, 1)';
 
@@ -53,36 +49,9 @@ async function calm() {
   }
 }
 
-// Forms to compare at ?curtain=<name> (owner, 2026-12-22: subtler, less rust, the light at the side).
-// The choice sticks for the browser session, so it holds from page to page. `dawn-wave-relay-quick` (25b) is the
-// default (owner, 2026-12-22). All share the mark and the timing; the lights are in dossier.css ([data-form]).
-export const FORMS = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
-  // Rust gradients with grain, all moving like `line` (owner, 2026-12-22).
-  'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full',
-  // Light instead of a panel, after icomat.co.uk's, and hybrids of it with the ones above (owner, 2026-12-22).
-  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave',
-  // The wave, then the lift; and the same with the new page zooming out as it is uncovered (owner, 2026-12-22).
-  'dawn-wave-up', 'dawn-wave-relay', 'dawn-wave-zoom',
-  // `dawn-wave-relay`, quicker, four ways (owner, 2026-12-22: the page ready behind once the mark is done).
-  'dawn-wave-relay-quick', 'dawn-wave-relay-over', 'dawn-wave-relay-iris', 'dawn-wave-relay-through'] as const;
-type Form = (typeof FORMS)[number];
-
-function form(): Form {
-  const known = (v: string | null): v is Form => FORMS.includes(v as Form);
-  try {
-    const asked = new URLSearchParams(location.search).get('curtain');
-    if (known(asked)) sessionStorage.setItem('ares-curtain', asked);
-    const kept = sessionStorage.getItem('ares-curtain');
-    return known(kept) ? kept : 'dawn-wave-relay-quick';
-  } catch {
-    return 'dawn-wave-relay-quick';
-  }
-}
-// The grain for the `grain-` forms: one small tile of rust and black specks, drawn once while the page is
-// idle. (As an SVG noise filter it stalled a first visit's first click for 1.8s while the graphics chip
-// prepared it; 2026-12-22.)
+// The wave's grain: one small tile of rust and black specks, drawn once while the page is idle. (As an SVG
+// noise filter it stalled a first visit's first click for 1.8s while the graphics chip prepared it; 2026-12-22.)
 let grain = '';
-const GRAINY = /^(grain-|dawn-)/;
 function drawGrain() {
   if (grain) return;
   const n = 256;
@@ -103,180 +72,27 @@ function drawGrain() {
   void img.decode().catch(() => {});
 }
 
-// Read on arrival, before a link drops the query.
-if (typeof window !== 'undefined' && GRAINY.test(form())) window.setTimeout(drawGrain, 600);
+if (typeof window !== 'undefined') window.setTimeout(drawGrain, 600);
 
-// Where each part starts, covers, and leaves to; or, where it leaves another way than it came, the two
-// moves in full (from, to, from, to).
-type Moves = Record<string, [string, string, string] | [string, string, string, string]>;
-// As it leaves, the mark is fixed to the black and goes with it, so the last thing seen is the black's plain
-// far half (owner, 2026-12-22: it used to hold back, and was the last thing to go).
-const RISES: Moves = { panel: ['translateY(100%)', 'none', 'translateY(-100%)'], still: ['translateY(-100%)', 'none', 'none'] };
-const MOVES: Partial<Record<Form, Moves>> = {
-  // Across, right to left.
-  sweep: { panel: ['translateX(100%)', 'none', 'translateX(-100%)'], still: ['translateX(-100%)', 'none', 'none'] },
-  // Two halves meet in the middle, then part.
-  doors: { 'door-a': ['translateX(-100%)', 'none', 'translateX(-100%)'], 'door-b': ['translateX(100%)', 'none', 'translateX(100%)'] },
-  // Opens out of the middle of the screen, then lifts off the top like `sides` (owner, 2026-12-22). The
-  // black (door-a) is scaled open, not clipped: a clip is redrawn on every frame, a scale is not.
-  line: {
-    'door-a': ['scaleY(0.001)', 'none', 'none', 'none'],
-    panel: ['none', 'none', 'none', 'translateY(-100%)'],
-  },
-  // Comes down from the top and goes back up.
-  halo: { panel: ['translateY(-100%)', 'none', 'translateY(-100%)'], still: ['translateY(100%)', 'none', 'none'] },
-  // A rising edge on a slant, higher at the right.
-  slant: {
-    panel: [
-      'clip:polygon(0% 130%, 100% 100%, 100% 130%, 0% 160%)',
-      'clip:polygon(0% 0%, 100% -30%, 100% 100%, 0% 130%)',
-      'clip:polygon(0% -30%, 100% -60%, 100% -30%, 0% 0%)',
-    ],
-    // The edge is cut, not moved, so the mark is taken up at its pace.
-    still: ['none', 'none', 'translateY(-130%)'],
-  },
-  // No travel: the page goes down to black and the next one comes up out of it.
-  fade: { panel: ['fade:0', 'fade:1', 'fade:0'] },
-};
-
-// The `dawn` forms (after icomat.co.uk): the page washes out into light, the light goes and leaves black, and
-// the next page comes up out of the dark. Each is a list of moves: part, keyframes, start, length, easing.
-type Step = [string, PropertyIndexedKeyframes, number, number, string?];
-type Light = { cover: Step[]; leave: Step[]; mark: number | null; reveal: number; emerge?: boolean; zoom?: boolean; hold?: number; dim?: number;
-  /** `reveal` for Home and Services, which open out of black: sooner, so the mark doesn't leave a black page. */ dark?: number;
-  /** How long the mark takes to come in, against the usual. */ pace?: number;
-  /** The mark stands on the screen, over the new page, not on the black. */ over?: boolean };
-const SOFT = 'cubic-bezier(0.45, 0, 0.55, 1)';
-const WASH = 420;
-const wash = (part: string): Step => [part, { opacity: [0, 1] }, 0, WASH, SOFT];
-/** The black behind the light, in once the light hides it. */
-const NIGHT: Step = ['door-a', { opacity: [0, 1] }, WASH, 1];
-/** The light goes up and off, its curved lower edge crossing the screen. */
-const DRAIN: Step = ['door-b', { transform: ['none', 'translateY(-100%)'] }, WASH, 820, 'cubic-bezier(0.5, 0, 0.3, 1)'];
-const EMERGE = { leave: [['panel', { opacity: [1, 0] }, 0, 760, SOFT]] as Step[], reveal: 260, emerge: true };
-const LIFTS = {
-  leave: [['panel', { transform: ['none', 'translateY(-100%)'] }, 0, LIFT, LEAVE]] as Step[],
-  reveal: REVEAL_AT,
-};
-const UNDO = 'cubic-bezier(0.5, 0, 0.35, 1)';
-const UNDONE = 480;
-// One cut travelling back round the whole mark (owner, 2026-12-22): from the arc's tip down to its foot, then
-// on from there round the ring, at one eased pace, so the hand-over doesn't hitch. In degrees clockwise from
-// the top; sampled into keyframes, since the two parts share the one curve.
-const RELAY = 800;
+// The mark undoes itself in one cut travelling back round it (owner, 2026-12-22): from the arc's tip down to
+// its foot, then on from there round the ring, at one eased pace, so the hand-over doesn't hitch. --cut is how
+// much of each is left (a conic mask, dossier.css), in degrees clockwise from the top; sampled into keyframes,
+// since the two parts share the one curve.
 const ARC_FOOT = 188;
 const RING_FROM = 194;
 const relay = Array.from({ length: 41 }, (_, i) => 394 - 566 * ((1 - Math.cos((Math.PI * i) / 40)) / 2));
 const cuts = (left: (at: number) => number) => ({ '--cut': relay.map((at) => `${Math.max(-8, Math.min(368, left(at))).toFixed(1)}deg`) });
-const WAVE = {
-  cover: [['door-a', { transform: ['translateY(66%)', 'none'] }, 0, 860, 'cubic-bezier(0.45, 0, 0.25, 1)']] as Step[],
-  mark: 420,
-};
-const QUICK = {
-  cover: [['door-a', { transform: ['translateY(66%)', 'none'] }, 0, 720, 'cubic-bezier(0.45, 0, 0.25, 1)']] as Step[],
-  mark: 300,
-  pace: 0.8,
-};
-/** The mark's one cut, as `dawn-wave-relay`. */
-const undo = (ms: number): Step[] => [
-  ['arc', cuts((at) => at - ARC_FOOT), 0, ms],
-  ['ring', cuts((at) => (at > RING_FROM ? 368 : at + 360 - RING_FROM)), 0, ms],
-];
-const LIGHTS: Partial<Record<Form, Light>> = {
-  // As icomat's: white light, and no mark.
-  dawn: { cover: [wash('door-b'), NIGHT, DRAIN], mark: null, ...EMERGE },
-  'dawn-rust': { cover: [wash('door-b'), NIGHT, DRAIN], mark: 640, ...EMERGE },
-  // Their opening, our ending.
-  'dawn-lift': { cover: [wash('door-b'), NIGHT, DRAIN], mark: 640, ...LIFTS },
-  // The black opens from the middle and leaves the light along both sides.
-  'dawn-sides': { cover: [wash('door-a'), ['door-b', { opacity: [0, 1] }, WASH - 60, 1], ['door-b', { transform: ['scaleX(0.001)', 'none'] }, WASH - 60, 760, RISE]], mark: 600, ...LIFTS },
-  // The black comes down and leaves the light along the foot.
-  'dawn-horizon': { cover: [wash('door-a'), ['door-b', { transform: ['translateY(-100%)', 'none'] }, WASH - 100, 820, RISE]], mark: 640, ...LIFTS },
-  // The light draws in behind the mark.
-  'dawn-mark': {
-    // (Its wash and its fading to a glow are one move: two on one property would override each other.)
-    cover: [['door-b', { opacity: [0, 1, 1, 0.6], offset: [0, WASH / 1220, 0.42, 1] }, 0, 1220], NIGHT, ['door-b', { transform: ['none', 'scale(0.2)'] }, WASH, 800, 'cubic-bezier(0.5, 0, 0.2, 1)']],
-    mark: 700, ...EMERGE,
-  },
-  // Our opening (`grain-sides`), their ending.
-  'dawn-line': { cover: [['door-a', { transform: ['scaleY(0.001)', 'none'] }, 0, COVER, RISE]], mark: 240, ...EMERGE },
-  // One soft-edged wave of light with the black behind it, up and off.
-  'dawn-wave': {
-    ...WAVE,
-    leave: [['door-a', { transform: ['none', 'translateY(-66%)'] }, 0, 980, 'cubic-bezier(0.6, 0, 0.4, 1)']],
-    reveal: 420, emerge: true,
-  },
-  // The mark undoes itself before the black goes (owner, 2026-12-22): the arc swings back the way it came,
-  // trimmed from its tip until it is gone, and the ring unwinds beside it from the same
-  // place (owner), all the way round.
-  // --cut is how much of each is left (a conic mask, dossier.css). The black starts up over the last of it.
-  'dawn-wave-up': {
-    ...WAVE,
-    leave: [
-      ['arc', { '--cut': ['205deg', '-8deg'], transform: ['none', 'rotate(-40deg)'] }, 0, 500, UNDO],
-      ['ring', { '--cut': ['368deg', '-8deg'] }, 0, 620, UNDO],
-      ['panel', { transform: ['none', 'translateY(-100%)'] }, UNDONE, LIFT, LEAVE],
-    ],
-    hold: UNDONE,
-    reveal: UNDONE + REVEAL_AT,
-  },
-  'dawn-wave-relay': {
-    ...WAVE,
-    leave: [
-      ...undo(RELAY),
-      ['panel', { transform: ['none', 'translateY(-100%)'] }, RELAY - 130, LIFT, LEAVE],
-    ],
-    hold: RELAY - 130,
-    reveal: RELAY - 130 + REVEAL_AT,
-  },
-  // The same, tightened: a quicker wave and mark, and the black off as the last of the ring goes.
-  'dawn-wave-relay-quick': {
-    ...QUICK,
-    leave: [...undo(560), ['panel', { transform: ['none', 'translateY(-100%)'] }, 400, 680, LEAVE]],
-    hold: 400, dim: 680, reveal: 740, dark: 420,
-  },
-  // The black slides off from behind the mark while it undoes itself in place: both done together.
-  'dawn-wave-relay-over': {
-    ...QUICK,
-    leave: [...undo(740), ['panel', { transform: ['none', 'translateY(-100%)'] }, 0, 740, LEAVE]],
-    dim: 740, reveal: 480, dark: 180, over: true,
-  },
-  // The page opens out of the middle of the ring as it goes.
-  'dawn-wave-relay-iris': {
-    ...QUICK,
-    leave: [...undo(640), ['panel', { '--hole': ['-2px', '75vmax'] }, 160, 740, 'cubic-bezier(0.6, 0, 0.35, 1)']],
-    hold: 160, dim: 740, reveal: 560, dark: 180, over: true,
-  },
-  // The page comes up through the black behind the mark.
-  'dawn-wave-relay-through': {
-    ...QUICK,
-    leave: [...undo(700), ['panel', { opacity: [1, 0] }, 60, 640, SOFT]],
-    dim: 1, reveal: 440, dark: 120, over: true,
-  },
-  'dawn-wave-zoom': { ...WAVE, ...LIFTS, zoom: true },
-};
+const ARC_CUTS = cuts((at) => at - ARC_FOOT);
+const RING_CUTS = cuts((at) => (at > RING_FROM ? 368 : at + 360 - RING_FROM));
 
-/** The new page starts a little close and draws back to its size as the panel leaves. Not Home or Services:
- * scaled, they would mismeasure their scroll scenes, and their own openings already settle from close. */
-function zoomOut() {
-  const main = document.querySelector<HTMLElement>('main');
-  if (!main || main.querySelector('.nx-hero, .sv-hero')) return;
-  const middle = window.innerHeight / 2 - main.getBoundingClientRect().top;
-  main.style.transformOrigin = `50% ${middle}px`;
-  const done = () => {
-    main.style.transformOrigin = '';
-    // Whatever checks if it is on screen (About's marks) checks again at the page's real size.
-    window.dispatchEvent(new Event('scroll'));
-  };
-  main.animate({ scale: ['1.1', '1'] }, { delay: 120, duration: 1250, easing: 'cubic-bezier(0.4, 0, 0.1, 1)', fill: 'backwards' }).finished.then(done, done);
-}
-
-const frames = (from: string, to: string): PropertyIndexedKeyframes => {
-  const cut = (v: string) => v.slice(v.indexOf(':') + 1);
-  if (from.startsWith('clip:')) return { clipPath: [cut(from), cut(to)] };
-  if (from.startsWith('fade:')) return { opacity: [cut(from), cut(to)] };
-  return { transform: [from, to] };
-};
+/** As the mark undoes itself: the black starts up over the last of it. */
+const UNDO = 560;
+const SLIDE_AT = 400;
+const SLIDE = 680;
+/** When the new page's own opening starts, most of the page clear; sooner on Home and Services, which open
+ * out of black, so the mark doesn't leave a black page. */
+const REVEAL_AT = 740;
+const REVEAL_DARK_AT = 420;
 
 let running = false;
 export const curtainRunning = () => running;
@@ -332,57 +148,35 @@ export async function pageFade(swap: () => void) {
   }
 }
 
-/** Cover the page, call `swap` once nothing of it shows, and lift off what it left. */
+/** The full one: cover the page, call `swap` once nothing of it shows, and lift off what it left. */
 export async function pageCurtain(swap: () => void) {
   if (running) return;
   running = true;
+  drawGrain();
 
   const el = document.createElement('div');
   el.className = 'ds-curtain';
-  const name = form();
-  el.dataset.form = name;
-  if (GRAINY.test(name)) {
-    drawGrain();
-    el.style.setProperty('--grain', grain || 'none');
-  }
+  el.style.setProperty('--grain', grain || 'none');
   el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-door-a"></div><div class="ds-curtain-door-b"></div><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div>`;
+  el.innerHTML = `<div class="ds-curtain-dim"></div><div class="ds-curtain-panel"><div class="ds-curtain-wave"></div><div class="ds-curtain-still"><div class="ds-curtain-mark">${svg('ring', RING)}${svg('arc', ARC)}</div></div></div>`;
   document.body.append(el);
-  const $ = (part: string) => el.querySelector(`.ds-curtain-${part}`)!;
-  const [dim, mark, ring, arc] = ['dim', 'mark', 'ring', 'arc'].map($);
-  const moves = Object.entries(MOVES[name.startsWith('grain-') ? 'line' : name] ?? RISES);
-  const light = LIGHTS[name];
-  if (light?.over) el.append($('still'));
-  const play = (steps: Step[]) =>
-    Promise.all(steps.map(([part, keys, delay, duration, easing = 'linear']) => $(part).animate(keys, { delay, duration, easing, fill: 'both' }).finished));
-  /** Run every part from one place to the next; done when they all are. */
-  const run = (from: 0 | 1, timing: KeyframeAnimationOptions) =>
-    Promise.all(moves.map(([part, at]) => {
-      const i = from && at.length === 4 ? 2 : from;
-      return $(part).animate(frames(at[i], at[i + 1]!), timing).finished;
-    }));
+  const play = (part: string, keys: PropertyIndexedKeyframes, delay: number, duration: number, easing = 'linear') =>
+    el.querySelector(`.ds-curtain-${part}`)!.animate(keys, { delay, duration, easing, fill: 'both' }).finished;
 
-  // Back or Forward while the panel is still rising: the reader has gone elsewhere, so don't.
+  // Back or Forward while the black is still rising: the reader has gone elsewhere, so don't.
   let left = false;
   const onPop = () => { left = true; };
   window.addEventListener('popstate', onPop);
 
   try {
-    const rise = { duration: COVER, easing: RISE, fill: 'both' } as const;
-    // (In the light, the page is not dimmed: it washes out.)
-    if (!light) dim.animate({ opacity: [0, 0.75] }, rise);
-    const markAt = light ? light.mark : 240;
-    const pace = light?.pace ?? 1;
     // The mark is whole before the page changes. Drawing a page stalls the browser for 30 to 90ms
     // (more on a phone), and it used to land mid-swing, freezing the arc (owner, 2026-12-22: stutter).
     // Now nothing on the screen is moving when it happens.
-    const whole = markAt === null ? [] : [
-      ring.animate({ transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, { duration: 520 * pace, delay: markAt, easing: SETTLE, fill: 'both' }),
-      arc.animate({ transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, { duration: 560 * pace, delay: markAt + 60, easing: SETTLE, fill: 'both' }),
-    ];
-    // (The panel's contents hold still on the screen while its edge travels over them: `still`.)
-    if (markAt === null) mark.remove();
-    await Promise.all([light ? play(light.cover) : run(0, rise), ...whole.map((a) => a.finished)]);
+    await Promise.all([
+      play('wave', { transform: ['translateY(66%)', 'none'] }, 0, 720, 'cubic-bezier(0.45, 0, 0.25, 1)'),
+      play('ring', { transform: ['scale(0.55)', 'none'], opacity: [0, 1] }, 300, 416, SETTLE),
+      play('arc', { transform: ['rotate(-110deg) scale(0.8)', 'none'], opacity: [0, 1] }, 360, 448, SETTLE),
+    ]);
     await frame();
 
     window.removeEventListener('popstate', onPop);
@@ -391,18 +185,16 @@ export async function pageCurtain(swap: () => void) {
     await frame();
     await Promise.all([calm(), firstPhoto()]);
 
-    const lift = { duration: LIFT, easing: LEAVE, fill: 'both' } as const;
-    // The next page can be used as soon as the panel starts to leave.
+    // The next page can be used as soon as the black starts to leave.
     el.style.pointerEvents = 'none';
-    el.dataset.leaving = '';
     running = false;
-    if (!light?.emerge) dim.animate({ opacity: [0.75, 0] }, { ...lift, duration: light?.dim ?? LIFT, delay: light?.hold ?? 0 });
-    // Nothing carries the mark off in these, so it goes first.
-    if (name === 'doors' || name === 'fade' || light?.emerge) mark.animate({ opacity: [1, 0] }, { duration: 240, easing: 'ease-out', fill: 'both' });
-    if (light?.zoom) zoomOut();
-    const dark = document.querySelector('.nx-hero, .sv-hero') ? light?.dark : undefined;
-    window.setTimeout(reveal, dark ?? light?.reveal ?? REVEAL_AT);
-    await (light ? play(light.leave) : run(1, lift));
+    window.setTimeout(reveal, document.querySelector('.nx-hero, .sv-hero') ? REVEAL_DARK_AT : REVEAL_AT);
+    await Promise.all([
+      play('arc', ARC_CUTS, 0, UNDO),
+      play('ring', RING_CUTS, 0, UNDO),
+      play('dim', { opacity: [0.75, 0] }, SLIDE_AT, SLIDE, LEAVE),
+      play('panel', { transform: ['none', 'translateY(-100%)'] }, SLIDE_AT, SLIDE, LEAVE),
+    ]);
   } finally {
     window.removeEventListener('popstate', onPop);
     running = false;
