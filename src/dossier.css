@@ -281,14 +281,24 @@ p > a.ds-link.ds-data { font-size: 1.125em; }
 .ds-curtain-ring, .ds-curtain-arc { transform-origin: 60.5% 59%; }
 /* The mark undoing itself (lib/pageCurtain.ts): --cut is the angle of each part still showing, clockwise
    from the arc's foot, and for the ring from beside the arc's tip, round the ring's center. */
+/* The hole the page opens through, out of the middle of the mark's ring. */
+@property --hole { syntax: '<length>'; inherits: false; initial-value: -2px; }
+.ds-curtain[data-form='dawn-wave-relay-iris'][data-leaving] .ds-curtain-panel {
+  --m: clamp(64px, 6vw, 92px);
+  --mask: radial-gradient(circle at calc(50% + var(--m) * 0.105) calc(50vh + var(--m) * 0.094), transparent var(--hole), #000 calc(var(--hole) + 1.5px));
+  -webkit-mask-image: var(--mask); mask-image: var(--mask);
+}
+@supports (height: 1svh) {
+  .ds-curtain[data-form='dawn-wave-relay-iris'][data-leaving] .ds-curtain-panel { --mask: radial-gradient(circle at calc(50% + var(--m) * 0.105) calc(50svh + var(--m) * 0.094), transparent var(--hole), #000 calc(var(--hole) + 1.5px)); }
+}
 @property --cut { syntax: '<angle>'; inherits: false; initial-value: 368deg; }
-.ds-curtain:is([data-form='dawn-wave-up'], [data-form='dawn-wave-relay']) :is(.ds-curtain-ring, .ds-curtain-arc) {
+.ds-curtain:is([data-form='dawn-wave-up'], [data-form^='dawn-wave-relay']) :is(.ds-curtain-ring, .ds-curtain-arc) {
   --mask: conic-gradient(from var(--from) at 60.5% 59%, #000 var(--cut), transparent calc(var(--cut) + 3deg));
   -webkit-mask-image: var(--mask); mask-image: var(--mask);
 }
 .ds-curtain[data-form='dawn-wave-up'] .ds-curtain-ring { --from: 23deg; }
-.ds-curtain[data-form='dawn-wave-relay'] .ds-curtain-ring { --from: 194deg; } /* where the arc leaves off */
-.ds-curtain:is([data-form='dawn-wave-up'], [data-form='dawn-wave-relay']) .ds-curtain-arc { --from: 188deg; }
+.ds-curtain[data-form^='dawn-wave-relay'] .ds-curtain-ring { --from: 194deg; } /* where the arc leaves off */
+.ds-curtain:is([data-form='dawn-wave-up'], [data-form^='dawn-wave-relay']) .ds-curtain-arc { --from: 188deg; }
 .ds-skip {
   position: fixed;
   z-index: 100;

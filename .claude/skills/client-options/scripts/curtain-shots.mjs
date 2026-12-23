@@ -5,7 +5,8 @@
 import puppeteer from 'puppeteer';
 const ALL = ['foot', 'left', 'sides', 'sweep', 'doors', 'line', 'halo', 'slant', 'fade', 'grain',
   'grain-sides', 'grain-left', 'grain-band', 'grain-foot', 'grain-corners', 'grain-full',
-  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave', 'dawn-wave-up', 'dawn-wave-relay', 'dawn-wave-zoom'];
+  'dawn', 'dawn-rust', 'dawn-lift', 'dawn-sides', 'dawn-horizon', 'dawn-mark', 'dawn-line', 'dawn-wave', 'dawn-wave-up', 'dawn-wave-relay', 'dawn-wave-zoom',
+  'dawn-wave-relay-quick', 'dawn-wave-relay-over', 'dawn-wave-relay-iris', 'dawn-wave-relay-through'];
 const names = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const OUT = '.playwright-mcp/gallery/curtain/';
 const b = await puppeteer.launch({ headless: true, args: ['--use-angle=metal', '--enable-gpu'] });
@@ -23,11 +24,11 @@ async function shoot(name, phone) {
   const snap = (s) => p.screenshot({ path: `${OUT}${name}-${s}.jpg`, type: 'jpeg', quality: 86 });
   await p.goto(`http://localhost:5173/?curtain=${name}`, { waitUntil: 'load' });
   await W(4500);
-  await p.evaluate(() => {
+  await p.evaluate((to) => {
     // Held from its first moment; the lift is held as it starts, below.
-    document.querySelector('a[href="/services"]').click();
+    document.querySelector(`a[href="${to}"]`).click();
     for (const a of document.getAnimations()) if (a.effect.target.closest?.('.ds-curtain')) a.pause();
-  });
+  }, name.startsWith('dawn-wave-relay-') ? '/about' : '/services'); // (Services opens out of black.)
   await hold(p, name === 'fade' ? 270 : 290);
   await W(150);
   if (!phone) await snap('open');
@@ -48,9 +49,10 @@ async function shoot(name, phone) {
   await snap(phone ? 'phone' : 'full');
   if (!phone) { 
     // The mark undoes itself first in this one.
-    const relay = name === 'dawn-wave-relay';
-    if (relay || name === 'dawn-wave-up') { await hold(p, relay ? 420 : 270); await W(200); await snap('out'); }
-    await hold(p, relay ? 1060 : name === 'dawn-wave-up' ? 870 : name === 'doors' ? 400 : 390); await W(200); await snap('close'); }
+    const relay = name.startsWith('dawn-wave-relay');
+    const quick = name.startsWith('dawn-wave-relay-');
+    if (relay || name === 'dawn-wave-up') { await hold(p, quick ? 320 : relay ? 420 : 270); await W(200); await snap('out'); }
+    await hold(p, name === 'dawn-wave-relay-quick' ? 740 : quick ? 500 : relay ? 1060 : name === 'dawn-wave-up' ? 870 : name === 'doors' ? 400 : 390); await W(200); await snap('close'); }
   await c.close();
 }
 const jobs = names.flatMap((n) => [[n, false], [n, true]]);
