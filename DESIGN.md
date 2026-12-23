@@ -1995,9 +1995,9 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   in Inter Tight 600 22px white, the menu links' size, with an 18px down-right arrow drawn like the
   site's arrows (turning rust on hover, owner 2026-10-19), no underline (owner, 2026-10-16; were 17px with a small arrow; they were the footer
   row before that). "&" in their names: "All services & how a post starts", "Teaming &
-  subcontracting", "All industries & how a post starts" (since 2026-12-22 just "All services" in the desktop and phone
-  menus, wherever this file gives the longer name: short link text is what search engines use to name sitelinks;
-  Home's link under 02 keeps the longer one; the industries link is gone). On the phone pages they are 20px rows with
+  subcontracting", "All industries & how a post starts" (the services link was just "All services" for part of
+  2026-12-22, then back to the longer name, owner: Google's sitelinks take their names from page titles, not menu
+  text; the industries link is gone). On the phone pages they are 20px rows with
   the 18px arrow at the right, like the main list, no underline (were 16px, underlined), with a
   hairline between them. On desktop the row is two columns like the menu's, so Teaming sits over the
   right-hand links (owner, 2026-10-16). The menu links have no underline: on hover the text slides 24px right and a rust → comes
