@@ -86,12 +86,12 @@ const MENUS: Record<string, Menu> = {
       { label: 'Who we protect', links: industries.slice(0, 3) },
       { links: industries.slice(3) },
     ],
-    // The overview link, as on phones (owner, 2026-10-13; was the city pages).
-    top: [{ label: 'All industries & how a post starts', to: '/services' }],
     image: GOV_IMAGE,
     linkImages: industryImages,
-    // The industries live on the Services page too (owner, 2026-10-13).
-    phoneTop: [{ label: 'All industries & how a post starts', to: '/services' }],
+    // No link to the Services page here (owner, 2026-12-22): it lit Services, and that menu carries it. The
+    // foot is Company's instead.
+    footer: [{ label: 'All service areas', to: '/locations' }],
+    profiles: true,
   },
   Company: {
     columns: [
@@ -135,9 +135,9 @@ const ITEMS: { label: string; menu?: string; to?: string }[] = [
 /** The bar's item for the section a page is in, held as if pressed (owner, 2026-12-22). None on Home, the
  * policies, and the Capability Statement, which has its own item. */
 const sectionOf = (path: string) =>
-  /^\/(services|teaming)(\/|$)/.test(path) ? 'Services'
+  /^\/services(\/|$)/.test(path) ? 'Services'
     : /^\/industries\//.test(path) ? 'Industries'
-      : /^\/(about|insights|careers|contact|locations)(\/|$)/.test(path) ? 'Company'
+      : /^\/(about|insights|careers|contact|locations|teaming)(\/|$)/.test(path) ? 'Company'
         : null;
 // The phone menu's first screen adds Service Areas, straight to the page (owner, 2026-11-22: a buyer's
 // first question is whether we cover their city; on desktop it sits in Company's footer row).
@@ -405,10 +405,11 @@ function SlideMenu({
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
-  // The section the page is in, marked as in the desktop bar (a trial, owner 2026-12-22). Service Areas has
-  // its own row here.
+  // The section the page is in, marked as in the desktop bar (owner, 2026-12-22), by where its link
+  // is here: Service Areas has its own row, and Teaming is under Services.
+  const section = pathname === '/teaming' ? 'Services' : pathname.startsWith('/locations') ? null : sectionOf(pathname);
   const here = (item: (typeof ITEMS)[number]) =>
-    (item.to ? pathname === item.to || pathname.startsWith(`${item.to}/`) : sectionOf(pathname) === item.menu && !pathname.startsWith('/locations')) ? 'true' as const : undefined;
+    (item.to ? pathname === item.to || pathname.startsWith(`${item.to}/`) : section === item.menu) ? 'true' as const : undefined;
   // A page that slides in starts at its top, with the focus on its back button.
   useEffect(() => {
     // The menu part scrolls on its own under the bar (owner, 2026-11-29); the card did before.
@@ -418,7 +419,7 @@ function SlideMenu({
   }, [panel, backRef]);
   const pages: { m: string; body: JSX.Element }[] = [
     { m: 'Services', body: <><Overview links={MENUS.Services.phoneTop} /><PhoneServices warm={warm} /></> },
-    { m: 'Industries', body: <><Overview links={MENUS.Industries.phoneTop} /><PhoneIndustries warm={warm} /></> },
+    { m: 'Industries', body: <PhoneIndustries warm={warm} /> },
     { m: 'Company', body: <CompanyPane warm={warm} /> },
   ];
   return (

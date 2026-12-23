@@ -99,18 +99,15 @@ export const curtainRunning = () => running;
 
 // Two transitions (owner, 2026-12-22): the full one between main pages, a quick fade once inside a section
 // (its service, industry, city, article, or city job pages, and the policies).
-const DETAIL = /^\/(?:(services|industries|locations|insights|careers)\/.+|privacy|terms|accessibility)$/;
+const DETAIL = /^\/(?:(?:services|industries|locations|insights|careers)\/.+|privacy|terms|accessibility)$/;
 const trim = (path: string) => path.replace(/(.)\/+$/, '$1');
 
-/** Whether going from one path to another stays inside a section: into a detail page, between them, back up
- * to their main page, or from one to the quote form (nobody asking for a quote should wait). */
+/** Whether going from one path to another gets the quick fade: into a detail page, between them, or from one
+ * to the quote form (nobody asking for a quote should wait). Back up to a main page, its own included, is the
+ * full one (owner, 2026-12-22). */
 export function insideSection(from: string, to: string) {
   if (DETAIL.test(trim(to))) return true;
-  const at = trim(from).match(DETAIL);
-  if (!at) return false;
-  // The industries' main page is Services.
-  const up = at[1] === 'industries' ? '/services' : `/${at[1]}`;
-  return trim(to) === up || trim(to) === '/contact';
+  return DETAIL.test(trim(from)) && trim(to) === '/contact';
 }
 
 /** The quick one: down to black, the next page, up. Under the nav, which stays; over it if a menu is open. */

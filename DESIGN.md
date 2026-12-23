@@ -1974,13 +1974,16 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   only. (Owner, 2026-10-13.) On desktop, hovering the lockup grows it from its left edge (220ms), so it
   reads as the link home: 1.04 with the wordmark showing, 1.07 for the mark alone once folded (owner,
   2026-10-19); none under reduced motion.
-  The bar holds the section the page is in as if pressed (owner, 2026-12-22): Services for the service pages
-  and Teaming, Industries for the industry pages, Company for About, Insights, Careers, Service Areas, and the
+  The bar holds the section the page is in as if pressed (owner, 2026-12-22): Services for the service pages,
+  Industries for the industry pages, Company for About, Insights, Careers, Service Areas, Teaming, and the
   quote form, and Capability Statement for its own; none on Home or the policies. The word white, the pressed
   band, and a 2px rust tick under the word on the bar's hairline (the band can't show on a black page). With
   another menu open the band moves to that one and the tick stays.
-  The phone and tablet menu's main list has the same tick under the current section's word (a trial, owner
-  2026-12-22), with Service Areas marked on its own row there.
+  The phone and tablet menu's main list has the same tick under the current section's word (owner,
+  2026-12-22), by where the link is there: Service Areas on its own row, Teaming under Services.
+  The Industries menu has no link to the Services page (owner, 2026-12-22: it lit Services, whose menu has
+  it; earlier mentions of "All industries & how a post starts" predate this); its foot is Company's, All
+  service areas and the profiles. On phones the industries' page opens straight on its photo row.
   The desktop Company menu's Ares column reads About, Insights, Careers (owner, 2026-11-20).
   Desktop menus since 2026-10-15 (owner): the overview links (All services and how a post starts,
   Teaming; All industries and how a post starts) sit in a row above the columns, under a hairline,
@@ -2161,8 +2164,8 @@ Few, fast, and crisp. Four to six moments per page.
   the page (400 to 1080ms).
   **Inside a section, a quick fade** (about 0.45s): down to black (150ms), the next page, up (260ms), under the
   nav, which stays put (over it when a menu is open). It plays for a link to any service, industry, city,
-  article, city jobs, or policy page, from anywhere; from one of those back up to its main page (industries
-  to Services); and from one to the quote form. `insideSection()` holds the rule.
+  article, city jobs, or policy page, from anywhere, and from one of those to the quote form. Back up to a main
+  page, its own included, is the full one (owner, 2026-12-22). `insideSection()` holds the rule.
   A page's own opening waits for either ("almost like a reveal"; `src/lib/reveal.ts`, `onReveal()`); Home and
   Services, which open out of black, start sooner. An owner exception to the 300ms limit and to "no entrance
   from opacity 0". Not on the first load, a link to the same page, or a change of the query alone; nothing
