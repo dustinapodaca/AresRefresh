@@ -172,10 +172,10 @@ function MenuBody({ menu }: { menu: Menu }) {
           <ul>
             {col.links.map((l) => (
               <li key={l.to + l.label}>
+                {/* No `end`: an article keeps Insights' arrow, a city's jobs page keeps Careers' (owner, 2026-12-22). */}
                 <NavLink
                   to={l.to}
                   className="ds-np-big"
-                  end
                   onMouseEnter={menu.linkImages?.[l.to] ? () => setPick(l.to) : undefined}
                   onFocus={menu.linkImages?.[l.to] ? () => setPick(l.to) : undefined}
                 >

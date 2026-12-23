@@ -2001,7 +2001,8 @@ rail, no cards, no eyebrows (breadcrumbs live in JSON-LD only).
   the 18px arrow at the right, like the main list, no underline (were 16px, underlined), with a
   hairline between them. On desktop the row is two columns like the menu's, so Teaming sits over the
   right-hand links (owner, 2026-10-16). The menu links have no underline: on hover the text slides 24px right and a rust → comes
-  in on its left (260ms; rust since 2026-10-19, owner), sliding back out after; the current page holds that state. The desktop
+  in on its left (260ms; rust since 2026-10-19, owner), sliding back out after; the current page holds that state, and so does
+  the page it sits under (Insights on an article, Careers on a city's jobs page; owner, 2026-12-22). The desktop
   bar's items carry no + (owner, 2026-11-13; it was a + that turned into a -) and no rules between
   them (tried the same day and removed); 48px between the words (was 36). Each menu's caption slot holds
   two lines, every caption stacked in it, so a longer caption never grows the menu and all three open
