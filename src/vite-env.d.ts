@@ -8,3 +8,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+/** The year the site was built, in Colorado (vite.config.ts). */
+declare const __BUILD_YEAR__: string;

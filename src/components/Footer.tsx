@@ -13,8 +13,9 @@ import { responsive } from '../lib/responsive';
 // light, its foot under a band of dark glass that holds the legal row.
 
 // The copyright year is the year the site is built, so it rolls over with the first build
-// of each new year.
-const YEAR = new Date().getFullYear();
+// of each new year (vite.config.ts, in Colorado's time). Never the reader's clock: a page built in one
+// year and read in the next would say one thing in its HTML and another in the browser (2026-12-31).
+const YEAR = __BUILD_YEAR__;
 
 // The certification marks, in the order the email signature uses. On phones (owner, 2026-10-23) GSA
 // sits on its own above the others and they run SBA, Denver, Women Owned, WBENC; CSS does that.
