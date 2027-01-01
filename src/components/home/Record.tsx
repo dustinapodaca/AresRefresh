@@ -2,6 +2,7 @@ import { useRef, type CSSProperties, type ReactNode } from 'react';
 import Arrow from '../Arrow';
 import { INDEED_REVIEWS } from '../careers/data';
 import { readIn, useScene, useSplitWords, words, SCRUB } from './engine';
+import { BLOOM, bloom, flipTiles } from './recordPictures';
 import './nx-record.css';
 import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 
@@ -10,7 +11,8 @@ import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 // <1% as a 10 x 10 field that fills (fewer than 1 in 100), 43/45 as 45 criteria with 43 lit and
 // 2 outlined, 4.8/5 as five bars with the last at 80%. On desktop with motion the section holds
 // still while the three moments play in turn; the digits roll into place from nearby values,
-// never from 0. Resolved default (prerender, phones, reduced motion): the three moments stacked,
+// never from 0. Desktop since 2026-12-31 (owner): the hundred flips over like a departure board, the 45
+// bloom from the center as dots, the five points rise as columns. Resolved default (prerender, phones, reduced motion): the three moments stacked,
 // every diagram built.
 
 // The three proofs (owner, 2026-10-06 to 2026-10-18).
@@ -109,17 +111,21 @@ function Figure({ figure }: { figure: string }) {
 function Diagram({ i }: { i: number }): ReactNode {
   if (i === 0)
     return (
-      <div className="nx-rec-grid" data-kind="hundred">
-        {Array.from({ length: 100 }, (_, k) => (
-          <i key={k} className="nx-sq" />
-        ))}
+      <div className="nx-rec-field">
+        <div className="nx-rec-grid" data-kind="hundred">
+          {Array.from({ length: 100 }, (_, k) => (
+            <i key={k} className="nx-sq" />
+          ))}
+        </div>
+        <canvas className="nx-rec-flip" />
       </div>
     );
   if (i === 1)
     return (
       <div className="nx-rec-grid" data-kind="criteria">
-        {Array.from({ length: 45 }, (_, k) => (
-          <i key={k} className="nx-sq" data-off={k >= 43 || undefined} />
+        {BLOOM.map((at, k) => (
+          // eslint-disable-next-line react/no-array-index-key
+          <i key={k} className="nx-sq" data-off={k >= 43 || undefined} style={{ ['--bx' as string]: `${at.x}%`, ['--by' as string]: `${at.y}%` }} />
         ))}
       </div>
     );
@@ -140,6 +146,9 @@ const CAPTION_MONO = [
   '5 past performance evaluations · 45 criteria · none below Satisfactory',
   'Indeed · employee rating',
 ];
+
+// Desktop's line under each picture (owner, 2026-12-31: larger, and not a repeat of the copy beside it).
+const NOTE_WIDE = ['Fewer than 1 in every 100 shifts', 'Five evaluations, none below Satisfactory', 'Public reviews on Indeed'];
 
 export default function Record() {
   const ref = useRef<HTMLElement>(null);
@@ -187,7 +196,15 @@ export default function Record() {
       };
       evenUp();
       e.ScrollTrigger.addEventListener('refreshInit', evenUp);
-      gsap.set(moments.slice(1), { autoAlpha: 0 });
+      // Desktop: the words and the picture of a figure leave on their own beats (the words rise, the
+      // picture stays where it is), so each is faded by itself. Below desktop the whole figure is.
+      const copies = moments.map((m) => m.querySelector<HTMLElement>('.nx-rec-copy')!);
+      const vizzes = moments.map((m) => m.querySelector<HTMLElement>('.nx-rec-viz')!);
+      gsap.set(narrow ? moments.slice(1) : [...copies.slice(1), ...vizzes.slice(1)], { autoAlpha: 0 });
+      const flip = narrow
+        ? null
+        : flipTiles(root.querySelector<HTMLCanvasElement>('.nx-rec-flip')!, root.querySelector<HTMLElement>('.nx-rec-grid[data-kind="hundred"]')!);
+      const dots = narrow ? [] : gsap.utils.toArray<HTMLElement>('.nx-rec-grid[data-kind="criteria"] .nx-sq', root);
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -216,7 +233,32 @@ export default function Record() {
           },
         },
       });
-      moments.forEach((m, k) => {
+      if (!narrow) {
+        moments.forEach((m, k) => {
+          if (k > 0) {
+            tl.to(copies[k - 1], { autoAlpha: 0, y: -40, duration: 0.1 }, k - 0.12);
+            tl.to(vizzes[k - 1], { autoAlpha: 0, duration: 0.06 }, k - 0.06);
+            tl.fromTo(copies[k], { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: 'power2.out' }, k - 0.02);
+            tl.fromTo(vizzes[k], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, k);
+          }
+          tl.fromTo(
+            m.querySelectorAll('.nx-rec-cap, .nx-rec-line, .nx-rec-mono'),
+            { opacity: 0, y: 22 },
+            { opacity: 1, y: 0, duration: 0.18, stagger: 0.06, ease: 'power2.out' },
+            k + 0.06,
+          );
+        });
+        const turn = { flip: 0, bloom: 0 };
+        tl.to(turn, { flip: 1, duration: 1, onUpdate: () => flip?.draw(turn.flip) }, 0);
+        const plate = dots[0].parentElement!;
+        bloom(dots, plate.clientWidth, 0);
+        tl.to(turn, { bloom: 1, duration: 1, onUpdate: () => bloom(dots, plate.clientWidth, turn.bloom) }, 1);
+        const cols = gsap.utils.toArray<HTMLElement>('.nx-bar', root);
+        tl.fromTo(cols[cols.length - 1], { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.28);
+        tl.fromTo(root.querySelectorAll('.nx-bar i'), { scaleY: 0 }, { scaleY: 1, duration: 0.3, stagger: 0.07, ease: 'power2.inOut' }, 2.03);
+        tl.to({}, { duration: 0.1 }, 2.9); // three even turns, in step with the meter
+      }
+      if (narrow) moments.forEach((m, k) => {
         const { sq, bars } = build(m);
         const at = k;
         if (k > 0) {
@@ -259,6 +301,11 @@ export default function Record() {
       tabs[0] && (tabs[0].dataset.live = 'true');
       return () => {
         e.ScrollTrigger.removeEventListener('refreshInit', evenUp);
+        flip?.stop();
+        dots.forEach((d) => {
+          d.style.removeProperty('opacity');
+          d.style.removeProperty('transform');
+        });
         stage.style.removeProperty('--rec-copy-h');
         stage.style.removeProperty('--rec-viz-h');
         delete root.dataset.pin;
@@ -314,7 +361,10 @@ export default function Record() {
               </div>
               <div className="nx-rec-viz" aria-hidden="true">
                 <Diagram i={i} />
-                <p className="nx-rec-mono">{CAPTION_MONO[i]}</p>
+                <p className="nx-rec-mono">
+                  <span className="nx-rec-note-wide">{NOTE_WIDE[i]}</span>
+                  <span className="nx-rec-note-narrow">{CAPTION_MONO[i]}</span>
+                </p>
               </div>
             </figure>
           ))}

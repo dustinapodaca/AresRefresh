@@ -613,8 +613,18 @@ and `nx-*.css` (class prefix `nx-`).
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
   links to Indeed), its line, and a diagram drawn only from its own number, never a count we
   don't have: <1% as a 10 by 10 field, 43/45 as 45 criteria with 43 lit and 2 outlined, 4.8/5 as
-  five bars with the last at 80%, each under a mono line and over a low rust light. Desktop with
-  motion: the section pins for about a screen per figure, with a meter across the top and the three names (Reliability, Client rating,
+  five bars with the last at 80%, each under a mono line and over a low rust light. **Desktop since
+  2026-12-31 (owner: the words beside the figures were too small to read, and the second and third pictures too
+  slight next to the first;** picked from six pictures per figure; `recordPictures.ts`**):** the title in the headline
+  face, 500 at `clamp(26px, 2.3vw, 36px)` in ink; its line 20px in #c4c8ce, 42ch; the meter's names and the note
+  under the picture in the data face at 18px (the note 15px at 1024), the note a short fact, never an explanation of
+  the picture ("Fewer than 1 in every 100 shifts", "Five evaluations, none below Satisfactory", "Public
+  reviews on Indeed"). The three pictures share one square, 420px or what the screen's height allows: the hundred
+  as split-flap tiles that flip from dark to white corner to corner, the last one rust, and flip back as the figure
+  leaves; the 45 as dots that turn outward from the center into a packed bloom, 43 lit, the 43rd rust, 2 outlined;
+  the five points as columns that rise, the last to 80% under an outline. The words still rise in turn and leave
+  upward, the digits still roll, and it all runs backwards. Phones and tablets keep the forms described below.
+  Desktop with motion: the section pins for about a screen per figure, with a meter across the top and the three names (Reliability, Client rating,
   Personnel; no numbers since 2026-10-25; under 334px wide "Client rating" reads "Rating", owner 2026-12-04) each set where its stretch of the meter starts, on a tick
   that drops to the line: as the rust fill reaches a tick, the tick lights with a small glowing point
   where the tick meets the line, drawn over the line so the fill passes behind it, and its name turns ink; names already passed stay ink muted (owner, 2026-10-25); the moments cross over, the diagrams
@@ -1365,7 +1375,8 @@ Teaming is two companies, so the hero is two photos, not one card.
   hairline photo edge: a Space Force base from the air, its row of domes and a C-17 on the apron,
   Denver and the Front Range behind (owner, 2026-10-26; zoomed 1.12x, brightness 0.88; tried before it the same day:
   the base at golden hour zoomed on its domes; the bundle had the steel-frame build downtown), "Your contract" / "You hold the
-  contract and the posts under it."; About's two Ares officers seen from behind, "Our officers" /
+  contract and the posts under it." (two lines on desktop, breaking before "and", to match the other half; owner,
+  2026-12-31); About's two Ares officers seen from behind, "Our officers" /
   "Trained on your post, with relief behind every shift." A 2px rust wire with a soft glow crosses the
   seam (down the right edge on phones) with a small glass "Teaming" label where it crosses (2px corners,
   sentence case; a 34% wash over a 20px blur at 1.6 color, the glass edge and top line; owner,

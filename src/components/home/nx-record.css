@@ -359,6 +359,67 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   .nx-record[data-pin='on'] .nx-rec-head { margin-bottom: clamp(40px, 5vw, 64px); }
 }
 
+/* The hundred's split-flap tiles (recordPictures.ts): desktop with motion only. */
+.nx-rec-field { position: relative; }
+.nx-rec-flip { display: none; }
+.nx-rec-note-wide { display: none; }
+
+/* Desktop (owner, 2026-12-31: everything beside the figures was too small to read, and the second and
+   third pictures too slight next to the first). Each figure's title in the headline face at the lead's
+   size, its line at the hero lead's, the meter's names and the note under the picture in the data face.
+   The three pictures share one square. */
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
+  .nx-record { --rec-pic: clamp(260px, 100svh - 290px, 420px); }
+  .nx-rec-cap { margin-top: 20px; }
+  .nx-rec-caption {
+    font-family: var(--ds-display);
+    font-weight: 500;
+    font-size: clamp(26px, 2.3vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ds-fg);
+  }
+  .nx-rec-caption svg { width: 20px; height: 20px; }
+  a.nx-rec-caption { text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .nx-rec-line { margin-top: 16px; max-width: 42ch; font-size: 20px; line-height: 1.5; color: #c4c8ce; }
+  .nx-rec-mono { margin-top: 24px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.4; letter-spacing: -0.01em; color: var(--ds-fg-muted); }
+  .nx-rec-note-wide { display: inline; }
+  .nx-rec-note-narrow { display: none; }
+
+  .nx-record[data-pin='on'] .nx-rec-tabs { height: 34px; font-size: 18px; letter-spacing: -0.01em; }
+  .nx-rec-tab::before { height: 36px; }
+  .nx-rec-tab::after { top: 30.5px; }
+
+  .nx-rec-grid[data-kind='hundred'] { max-width: var(--rec-pic); }
+  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { visibility: hidden; }
+  .nx-record[data-pin='on'] .nx-rec-flip {
+    display: block;
+    position: absolute;
+    left: -40px;
+    top: -40px;
+    width: calc(min(100%, var(--rec-pic)) + 80px);
+    pointer-events: none;
+  }
+
+  /* 45 dots packed round a center (positions from recordPictures.ts). */
+  .nx-rec-grid[data-kind='criteria'] { display: block; position: relative; max-width: var(--rec-pic); aspect-ratio: 1; }
+  .nx-rec-grid[data-kind='criteria'] .nx-sq {
+    position: absolute;
+    left: var(--bx);
+    top: var(--by);
+    width: 9.8%;
+    margin: -4.9% 0 0 -4.9%;
+    border-radius: 50%;
+  }
+
+  /* Five columns, the last at 80%. */
+  .nx-rec-bars { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: var(--rec-pic); aspect-ratio: 1; }
+  .nx-bar { height: 100%; display: flex; align-items: flex-end; box-shadow: none; overflow: visible; }
+  .nx-bar:last-child { box-shadow: inset 0 0 0 1px #59606a; }
+  .nx-bar i { width: 100%; height: calc(var(--f) * 100%); transform-origin: center bottom; }
+  .nx-bar:last-child i { background: linear-gradient(0deg, var(--ds-fg) 68%, #f0c7a8); }
+}
+
 /* The meter's short label (owner, 2026-12-04): under 334px wide "Client rating" reads "Rating". */
 .nx-rec-tab-short { display: none; }
 @media (max-width: 333px) {
