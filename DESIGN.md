@@ -612,7 +612,7 @@ and `nx-*.css` (class prefix `nx-`).
   distance the headline's words read in from, so they never crowd it as they rise). Each proof gets its own moment: the figure in the data face
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
   links to Indeed), its line, and a diagram drawn only from its own number, never a count we
-  don't have: <1% as a 10 by 10 field, 43/45 as 45 criteria with 43 lit and 2 outlined, 4.8/5 as
+  don't have: <1% as a 10 by 10 field, 43/45 as 45 criteria with 43 lit and the 2 rated Satisfactory solid grey (#59606a at every width; owner, 2026-12-31, were outlined; on phones and tablets the 45 fill by two thirds of their turn so the grey shows at full strength), 4.8/5 as
   five bars with the last at 80%, each under a mono line and over a low rust light. **Desktop since
   2026-12-31 (owner: the words beside the figures were too small to read, and the second and third pictures too
   slight next to the first;** picked from six pictures per figure; `recordPictures.ts`**):** the title in the headline

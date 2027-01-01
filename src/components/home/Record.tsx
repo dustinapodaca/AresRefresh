@@ -265,11 +265,14 @@ export default function Record() {
           tl.to(moments[k - 1], { autoAlpha: 0, y: -40, duration: 0.25 }, at - 0.05);
           tl.fromTo(m, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.3 }, at);
         }
+        // The 45 are whole well before the next figure (owner, 2026-12-31): the last two, solid grey, never
+        // got past half strength and still read as missing.
+        const fill = k === 1 ? 0.3 : 0.5;
         if (sq.length)
           tl.fromTo(
             sq,
             { opacity: 0.08, scale: 0.4 },
-            { opacity: 1, scale: 1, duration: 0.5, stagger: { each: 0.5 / sq.length, from: 'start' } },
+            { opacity: 1, scale: 1, duration: fill, stagger: { each: fill / sq.length, from: 'start' } },
             at + 0.08,
           );
         if (bars.length)
