@@ -621,8 +621,8 @@ and `nx-*.css` (class prefix `nx-`).
   the picture ("Fewer than 1 in every 100 shifts", "Five evaluations, none below Satisfactory", "Public
   reviews on Indeed"). The three pictures share one square, 420px or what the screen's height allows: the hundred
   as split-flap tiles that flip from dark to white corner to corner, the last one rust, and flip back as the figure
-  leaves; the 45 as dots that turn outward from the center into a packed bloom, 43 lit, the 43rd rust, the 2 rated Satisfactory solid in
-  ink faint (owner: outlined, they read as nothing);
+  leaves; the 45 as dots that turn outward from the center into a packed bloom, 43 lit, the 43rd rust, the 2 rated Satisfactory solid
+  #59606a (owner: outlined, they read as nothing; ink faint was too close to the white);
   the five points as columns that rise, the last to 80% under an outline. The words still rise in turn and leave
   upward, the digits still roll, and it all runs backwards. Phones and tablets keep the forms described below.
   Desktop with motion: the section pins for about a screen per figure, with a meter across the top and the three names (Reliability, Client rating,

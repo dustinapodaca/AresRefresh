@@ -411,8 +411,9 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
     margin: -4.9% 0 0 -4.9%;
     border-radius: 50%;
   }
-  /* The other two were rated Satisfactory: solid grey, not an empty outline (owner, 2026-12-31). */
-  .nx-rec-grid[data-kind='criteria'] .nx-sq[data-off] { background: var(--ds-fg-faint); box-shadow: none; }
+  /* The other two were rated Satisfactory: solid grey, not an empty outline (owner, 2026-12-31),
+     a step darker than ink faint, which was hard to tell from the white ones. */
+  .nx-rec-grid[data-kind='criteria'] .nx-sq[data-off] { background: #59606a; box-shadow: none; }
 
   /* Five columns, the last at 80%. */
   .nx-rec-bars { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: var(--rec-pic); aspect-ratio: 1; }
