@@ -144,6 +144,9 @@ function Diagram({ i }: { i: number }): ReactNode {
 // The line under each picture: a short fact, not a repeat of the copy beside it (owner, 2026-12-31).
 const NOTES = ['Fewer than 1 in every 100 shifts', 'Five evaluations, none below Satisfactory', 'Public reviews on Indeed'];
 
+// The words over the picture, in one column (nx-record.css).
+const ONE_COLUMN = '(max-width: 743px)';
+
 export default function Record() {
   const ref = useRef<HTMLElement>(null);
 
@@ -170,26 +173,28 @@ export default function Record() {
     const mm = gsap.matchMedia();
     // Pinned at every width where motion runs (phones and tablets too since 2026-10-25, owner; they
     // had the three stacked): about a screen per figure on desktop, a little less on a phone.
-    mm.add({ wide: DESKTOP, narrow: BELOW_DESKTOP }, (ctx) => {
+    mm.add({ wide: DESKTOP, narrow: BELOW_DESKTOP, column: ONE_COLUMN }, (ctx) => {
       const narrow = !!ctx.conditions?.narrow;
+      const column = !!ctx.conditions?.column;
       root.dataset.pin = 'on';
       // Phones (one column): every figure's words take the tallest one's height, so the three line up, and the
-      // pictures take the height left under them, up to the column's width. Side by side from 744px, the CSS
+      // pictures take the height left under them, up to 80% of the column, centered. Side by side from 744px, the CSS
       // sizes them.
       const evenUp = () => {
         stage.style.removeProperty('--rec-copy-h');
         stage.style.removeProperty('--rec-pic');
-        if (!window.matchMedia('(max-width: 743px)').matches) return;
+        if (!column) return;
         const tallest = (of: (m: HTMLElement) => number) => Math.max(...moments.map(of));
         const copy = tallest((m) => m.querySelector<HTMLElement>('.nx-rec-copy')!.offsetHeight);
         const note = tallest((m) => {
           const viz = m.querySelector<HTMLElement>('.nx-rec-viz')!;
           return viz.offsetHeight - (viz.firstElementChild as HTMLElement).offsetHeight;
         });
-        const gap = parseFloat(getComputedStyle(moments[0]).rowGap) || 24;
-        const room = moments[0].parentElement!.clientHeight - copy - gap - note - 16; // clear of the meter
+        const set = getComputedStyle(moments[0]);
+        const gap = parseFloat(set.rowGap) || 24;
+        const room = moments[0].clientHeight - parseFloat(set.paddingTop) - copy - gap - note;
         stage.style.setProperty('--rec-copy-h', `${copy}px`);
-        stage.style.setProperty('--rec-pic', `${Math.max(140, Math.min(420, Math.floor(room)))}px`);
+        stage.style.setProperty('--rec-pic', `${Math.floor(Math.max(132, Math.min(380, moments[0].clientWidth * 0.8, room)))}px`);
       };
       evenUp();
       e.ScrollTrigger.addEventListener('refreshInit', evenUp);
@@ -235,12 +240,15 @@ export default function Record() {
           tl.fromTo(copies[k], { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: 'power2.out' }, k - 0.02);
           tl.fromTo(vizzes[k], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, k);
         }
-        tl.fromTo(
-          m.querySelectorAll('.nx-rec-cap, .nx-rec-line, .nx-rec-mono'),
-          { opacity: 0, y: 22 },
-          { opacity: 1, y: 0, duration: 0.18, stagger: 0.06, ease: 'power2.out' },
-          k + 0.06,
-        );
+        const said = m.querySelectorAll('.nx-rec-cap, .nx-rec-line, .nx-rec-mono');
+        // One column: the first figure's words rise as the frame comes up the screen, not once it holds;
+        // waiting left a hole between the figure and its picture (owner, 2026-12-31).
+        if (column && k === 0)
+          gsap.fromTo(said, { opacity: 0, y: 22 }, {
+            opacity: 1, y: 0, duration: 0.5, stagger: 0.2, ease: 'power2.out',
+            scrollTrigger: { trigger: stage, start: 'top 55%', end: 'top 8%', scrub: SCRUB },
+          });
+        else tl.fromTo(said, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.18, stagger: 0.06, ease: 'power2.out' }, k + 0.06);
       });
       const turn = { flip: 0, bloom: 0 };
       tl.to(turn, { flip: 1, duration: 1, onUpdate: () => flip.draw(turn.flip) }, 0);

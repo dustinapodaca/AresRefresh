@@ -627,8 +627,13 @@ and `nx-*.css` (class prefix `nx-`).
   tablets side by side (744 up) title `clamp(20px, 2.6vw, 36px)`, line 17 to 20, note 13 to 18, names 16, picture the
   column's width; 600 to 743 title 26, line 18, note 16, names 16;
   phones title `clamp(17px, 5.3vw, 26px)` (about 21 at 390), line 16, note `clamp(11.5px, 3.6vw, 14px)`; the picture
-  takes the height left under the words, up to the full width (Record.tsx measures it: 350px on a 390 by 844 phone,
-  224 with Safari's bars showing); under 600px tall the figure drops to 60px and the line to 15.
+  takes the height left under the words, up to 80% of the column (Record.tsx measures it: 280px on a 390 by 844 phone,
+  205 with Safari's bars showing); under 600px tall the figure drops to 60px and the line to 15.
+  In one column (under 744px; owner, 2026-12-31: the pictures sat to the left and the section read tight) the picture
+  and its note are centered, the words stay flush left, the figure is pulled 0.045em left so its edge meets the
+  title's, and it keeps 24px or more from the meter (20 under 600px tall), the height left over shared above and
+  below; phones 780px and taller take a larger figure (25vw) and wider gaps. There the first figure's words rise as
+  the frame comes up the screen, not once it holds, so no hole shows between the figure and its picture.
   The words rise in turn and leave upward, the picture stays put and changes, and it all runs backwards.
   Desktop with motion: the section pins for about a screen per figure, with a meter across the top and the three names (Reliability, Client rating,
   Personnel; no numbers since 2026-10-25; under 334px wide "Client rating" reads "Rating", owner 2026-12-04) each set where its stretch of the meter starts, on a tick
