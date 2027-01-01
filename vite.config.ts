@@ -14,11 +14,9 @@ const PREVIEW_ALIASES: { find: RegExp; replacement: string }[] = [];
 export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
   server: { port: 5173 },
-  // The footer's copyright year, set when the site is built (Footer.tsx). Colorado's date, so the deploy
-  // server (UTC) doesn't turn the year over hours early.
-  define: {
-    __BUILD_YEAR__: JSON.stringify(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', year: 'numeric' }).format(new Date())),
-  },
+  // The footer's copyright year, set when the site is built (Footer.tsx). In UTC, like the sitemap's dates,
+  // so a build here and one on the deploy server always agree.
+  define: { __BUILD_YEAR__: JSON.stringify(String(new Date().getUTCFullYear())) },
   resolve:
     command === 'build' && process.env.VITE_PREVIEW_PAGES !== 'true'
       ? { alias: PREVIEW_ALIASES }

@@ -13,7 +13,7 @@ import { responsive } from '../lib/responsive';
 // light, its foot under a band of dark glass that holds the legal row.
 
 // The copyright year is the year the site is built, so it rolls over with the first build
-// of each new year (vite.config.ts, in Colorado's time). Never the reader's clock: a page built in one
+// of each new year (vite.config.ts). Never the reader's clock: a page built in one
 // year and read in the next would say one thing in its HTML and another in the browser (2026-12-31).
 const YEAR = __BUILD_YEAR__;
 

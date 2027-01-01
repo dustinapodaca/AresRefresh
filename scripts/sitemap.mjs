@@ -34,6 +34,9 @@ function fingerprint(p) {
     .replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
+    // The footer's copyright year turning over is not a change to the page (owner, 2026-12-31). Kept as the
+    // year the stored fingerprints were made with, so they all still match.
+    .replace(/© \d{4}/g, '© 2026')
     .trim();
   return createHash('sha1').update([title, description, ld, body].join('\n')).digest('hex');
 }
