@@ -4,6 +4,12 @@
    own files (nx-*.css) beside this one. */
 
 .nx { background: var(--ds-canvas); color: var(--ds-fg); }
+/* Home ends where its sections end (owner, 2026-12-31: the page scrolled on past the footer). The hero's stage
+   clips with a clip-path so its ground can run past its foot (the browser's bar, below), and a clip-path hides
+   what spills over but leaves it in the page's height: the headline, left at 40 times its size after the
+   fly-in, added up to 15,000px once the pin let go. `clip`, not `hidden`: no scroll container, so the sticky
+   and view-timeline scenes inside still work. */
+.nx:not(.sv) { overflow: clip; }
 /* Back or Forward to Home or Services mid-page: hidden for the moment the scroll scenes take to rebuild
    in place (lib/restoring.ts, at most 700ms), so the unbuilt page never shows at the reader's spot. */
 html[data-restoring] main.nx { visibility: hidden; }

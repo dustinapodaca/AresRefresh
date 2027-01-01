@@ -901,6 +901,8 @@ and `nx-*.css` (class prefix `nx-`).
   The resolved page is the default and is what the prerender, no JavaScript, reduced motion, and
   automated browsers get: every section laid out and fully visible, nothing pinned or scrubbed
   (`?motion` forces the engine on in an automated browser for checks).
+  Home's `main` clips what spills past it (`overflow: clip`, 2026-12-31): the hero headline keeps its 40x size
+  after the fly-in and had made the page scroll on thousands of pixels past the footer.
 
 ### Prime contractors panel (Government & Defense page and /teaming; was Home, end of 02 Industries; owner 2026-10-10, pass 2)
 - **Replaced 2026-10-25 (owner, the AI-tells pass) on both pages by "How teaming works"**

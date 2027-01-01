@@ -29,6 +29,7 @@ warnings across 37 routes; treat any new line as real until shown otherwise.
 | `errors` | script error, console error, or a same-origin file returning 4xx | the page's component |
 | `images` | a broken `<img>` | run the `site-images` skill's audit |
 | `overflow` | something wider than the screen, usually at 390 | the listed elements; sticky and scroll-timeline ancestors need `overflow: clip`, never `hidden` |
+| `scroll` | with motion on, Home or Services scrolls past the footer, never reaches it, or throws (`scripts/scroll-check.mjs`, Playwright, Chromium and WebKit, phone to 2560) | something spilling out of a pinned scene; `clip-path` hides a spill but leaves it in the page's height, `overflow: clip` doesn't |
 | `h1` | zero or two `<h1>` on a page | one per page; hero H1s carry no closing period (`heroTitle()`) |
 | `links` / `anchors` | a link to a route that does not exist, or to an `#id` the target page lacks | the linking component; same-page `#` links must match a real `id` |
 | `facts` | an identifier, phone, or date that differs from the real one, or `ard.json` and `ai-catalog.json` differ | fix the text; the real values are in `DESIGN.md` "Do's" and `docs/HANDOFF.md` |
@@ -39,6 +40,10 @@ URL), an email that isn't contact@ or careers@, or wording the owner ruled out: 
 times, growth paths, badging, a named installation, the retired "Emergency response" or
 "Event security" names. Lines that state a rule ("never state a response time") are skipped
 on purpose. If a warning is a legitimate use, say so in the report; don't contort the copy.
+
+The main pass sees the site's still version (an automated browser gets no motion); only the scroll step
+sees the real scenes. After a deploy, run it on the live site too:
+`node .claude/skills/preship-check/scripts/scroll-check.mjs https://aressecurity.co`.
 
 ## What the script cannot see (do these by hand when they apply)
 

@@ -8,15 +8,18 @@
 // 3. Opens every route in src/seo/routes.json (plus a made-up URL) at 1440 and 390 in
 //    Chromium and reports CSP violations, console and page errors, failed requests, broken
 //    images, sideways overflow, and the H1 count
+// 3b. scroll-check.mjs: the animated pages with motion ON, scrolled to the very bottom in Chrome and WebKit
+//    (Playwright). The pass above is an automated browser, which the site gives its still version
 // 4. Checks every internal link and #anchor resolves
 // 5. Checks facts and wording (page text, structured data, llms.txt, the AI catalogs and skills):
 //    identifiers, phone, emails, the SAM date, that the two AI catalogs match,
 //    and phrases the owner has ruled out
 //
 // Exit code 1 when anything under "Errors" is found. "Warnings" need a person to read them.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import http from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { extname, join, resolve } from 'node:path';
 
 const ROOT = process.cwd();
@@ -68,7 +71,9 @@ function parseHeaders() {
   for (const raw of readFileSync(file, 'utf8').split('\n')) {
     if (!raw.trim() || raw.trim().startsWith('#')) continue;
     if (/^\S/.test(raw)) { cur = { re: new RegExp('^' + raw.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$'), headers: {} }; rules.push(cur); }
-    else if (cur) { const i = raw.indexOf(':'); cur.headers[raw.slice(0, i).trim()] = raw.slice(i + 1).trim(); }
+    else if (cur) { const i = raw.indexOf(':'); 
+      // This server is http, and WebKit obeys upgrade-insecure-requests even on localhost: every file would fail.
+      cur.headers[raw.slice(0, i).trim()] = raw.slice(i + 1).trim().replace(/;?\s*upgrade-insecure-requests/, ''); }
   }
   return rules;
 }
@@ -127,7 +132,7 @@ const idsByPage = new Map();
 const links = []; // { from, path, hash }
 
 step(`Browser pass: ${pages.length} pages x ${VIEWPORTS.length} widths`);
-for (const vp of VIEWPORTS) {
+await Promise.all(VIEWPORTS.map(async (vp) => {
   const page = await browser.newPage();
   await page.setViewport(vp);
   await page.evaluateOnNewDocument(() => {
@@ -196,8 +201,25 @@ for (const vp of VIEWPORTS) {
     process.stdout.write(`  ${where}${r.over > 1 || r.csp.length || pageErrs.length || r.broken.length ? '  <- issues' : ''}\n`);
   }
   await page.close();
-}
+}));
 await browser.close();
+
+// ---------- 3b. The scroll scenes ----------
+step('Scroll scenes, motion on (Playwright)');
+const moving = pages.filter((p) => p === '/' || p === '/services');
+if (moving.length) {
+  // Not spawnSync: this process is the server.
+  const out = await new Promise((ok) => {
+    const c = spawn(process.execPath, [join(fileURLToPath(new URL(".", import.meta.url)), 'scroll-check.mjs'), BASE, moving.join(',')]);
+    let t = '';
+    c.stdout.on('data', (d) => { t += d; process.stdout.write(d); });
+    c.stderr.on('data', (d) => { t += d; });
+    c.on('close', (code) => ok({ code, t }));
+  });
+  for (const l of out.t.split('\n')) if (l.startsWith('  x ')) err('scroll', l.slice(4));
+  if (out.code === 2) warn('scroll', 'Playwright was not found, so the scroll scenes were NOT checked; run scroll-check.mjs once it is');
+  else if (out.code && !/^  x /m.test(out.t)) err('scroll', `scroll-check.mjs stopped: ${out.t.trim().split('\n').pop()}`);
+}
 
 // ---------- 4. Links and anchors ----------
 step('Internal links and anchors');
