@@ -148,10 +148,7 @@ function Hero() {
           </div>
           <figcaption className="tb-half-copy">
             <p className="tb-half-name">Your contract</p>
-            <p className="tb-half-line">
-              You hold the contract <br className="tb-half-break" />
-              and the posts under it.
-            </p>
+            <p className="tb-half-line">You hold the contract and the posts under it.</p>
           </figcaption>
         </figure>
 

@@ -1375,7 +1375,7 @@ Teaming is two companies, so the hero is two photos, not one card.
   hairline photo edge: a Space Force base from the air, its row of domes and a C-17 on the apron,
   Denver and the Front Range behind (owner, 2026-10-26; zoomed 1.12x, brightness 0.88; tried before it the same day:
   the base at golden hour zoomed on its domes; the bundle had the steel-frame build downtown), "Your contract" / "You hold the
-  contract and the posts under it." (two lines on desktop, breaking before "and", to match the other half; owner,
+  contract and the posts under it." (on desktop each half's line is one line, so the two names sit level; owner,
   2026-12-31); About's two Ares officers seen from behind, "Our officers" /
   "Trained on your post, with relief behind every shift." A 2px rust wire with a soft glow crosses the
   seam (down the right edge on phones) with a small glass "Teaming" label where it crosses (2px corners,
