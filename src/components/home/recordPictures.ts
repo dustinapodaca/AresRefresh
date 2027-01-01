@@ -11,13 +11,12 @@ const easeOut = (t: number) => 1 - (1 - t) ** 3;
 /** Room round the tiles for the last one's glow; nx-record.css pulls the canvas out by the same. */
 const BLEED = 40;
 
-// The board's faces: blank, the characters it runs through, and the two it lands on.
-const CHARS = 'ARES0123456789COLORADO';
+// The board's faces. No letters or numbers (owner, 2026-12-31: tried, and dropped).
 const BLANK = 0;
-const LIT = CHARS.length + 1;
-const HOT = CHARS.length + 2; // the last tile, which carries the rust light
-const FLIP = 95; // ms for one flap to fall, running through the characters
-const LAND = 190; // the last one, slow enough to follow
+const LIT = 1;
+const HOT = 2; // the last tile, which carries the rust light
+const FLIP = 110; // ms for a blank flap to fall
+const LAND = 280; // the white one, slow enough to follow
 
 type Tile = { at: number; queue: number[]; t: number; wait: number; on: boolean; order: number };
 
@@ -26,7 +25,7 @@ type Tile = { at: number; queue: number[]; t: number; wait: number; on: boolean;
  * board; one slow flip tied to the scroll read as a fade). `draw(u)` only says which tiles are due: from
  * 0.08 to 0.52 of the figure's turn, top left corner to bottom right, they go to white, the last one rust;
  * from 0.82 they go back to blank. Each then falls in its own time, as a board does: the top half drops
- * forward over the bottom one, through a few characters, and lands.
+ * forward over the bottom one, a blank flap or two and then the white.
  */
 export function flipTiles(canvas: HTMLCanvasElement, grid: HTMLElement) {
   const c = canvas.getContext('2d');
@@ -49,15 +48,13 @@ export function flipTiles(canvas: HTMLCanvasElement, grid: HTMLElement) {
   const paint = () => {
     const { s } = metrics();
     const px = Math.max(2, Math.round(s * dpr));
-    const family = getComputedStyle(document.documentElement).getPropertyValue('--ds-data') || 'monospace';
     faces = Array.from({ length: HOT + 1 }, (_, f) => {
       const face = document.createElement('canvas');
       face.width = px;
       face.height = px;
       const g = face.getContext('2d')!;
-      const lit = f >= LIT;
       // The lower half sits a shade under the upper one, as flaps lit from above do.
-      const [top, foot] = f === HOT ? ['#f3ccae', '#eec2a2'] : lit ? ['#f1f3f5', '#e9ebee'] : ['#22262c', '#181b20'];
+      const [top, foot] = f === HOT ? ['#f3ccae', '#eec2a2'] : f === LIT ? ['#f1f3f5', '#e9ebee'] : ['#22262c', '#181b20'];
       g.beginPath();
       g.roundRect(0, 0, px, px, Math.max(1, px * 0.06));
       g.clip();
@@ -65,13 +62,6 @@ export function flipTiles(canvas: HTMLCanvasElement, grid: HTMLElement) {
       g.fillRect(0, 0, px, px / 2);
       g.fillStyle = foot;
       g.fillRect(0, px / 2, px, px / 2);
-      if (f > BLANK && !lit) {
-        g.fillStyle = '#eef0f2';
-        g.font = `400 ${px * 0.74}px ${family}`;
-        g.textAlign = 'center';
-        const m = g.measureText('0');
-        g.fillText(CHARS[f - 1], px / 2, px / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
-      }
       return face;
     });
   };
@@ -166,9 +156,9 @@ export function flipTiles(canvas: HTMLCanvasElement, grid: HTMLElement) {
       const i = tiles.indexOf(tile);
       const end = !tile.on ? BLANK : i === 99 ? HOT : LIT;
       const idle = !tile.queue.length;
-      const through = Array.from({ length: tile.on ? 3 + ((i * 7) % 4) : 1 + (i % 2) }, (_, n) => 1 + ((i * 13 + n * 5) % CHARS.length));
+      const blanks: number[] = tile.on ? Array(1 + ((i * 7) % 2)).fill(BLANK) : [];
       // A flap already falling finishes its fall, then the tile turns to its new face.
-      tile.queue = idle ? [...through, end] : [tile.queue[0], through[0], end];
+      tile.queue = idle ? [...blanks, end] : [tile.queue[0], end];
       // A fast scroll makes many due at once: they still go in a wave across the board.
       if (idle) {
         tile.t = 0;
@@ -224,7 +214,6 @@ export function flipTiles(canvas: HTMLCanvasElement, grid: HTMLElement) {
   const ro = new ResizeObserver(fit);
   ro.observe(grid);
   fit();
-  document.fonts?.ready.then(() => !stopped && fit()); // the characters in the data face
   return {
     draw,
     stop: () => {
@@ -243,10 +232,10 @@ export const BLOOM = Array.from({ length: 45 }, (_, i) => ({
   y: (50 + Math.sin(i * TURN) * radius(i)).toFixed(2),
 }));
 
-/** The dots turn outward from the center into place, one after another, by 0.63 of the figure's turn; from
- * 0.76 to 0.95 they wind back in the same way, the last one out first in (owner, 2026-12-31: it only faded). */
+/** The dots turn outward from the center into place, one after another, by half of the figure's turn; they
+ * hold whole for a third of it (owner, 2026-12-31: longer), then from 0.83 to 0.97 they wind back in the same way, the last one out first in (owner, 2026-12-31: it only faded). */
 export function bloom(dots: HTMLElement[], size: number, turn: number) {
-  const u = turn > 0.76 ? lerp(0.63, 0.03, seg(turn, 0.76, 0.95)) : turn;
+  const u = turn > 0.83 ? lerp(0.63, 0.03, seg(turn, 0.83, 0.97)) : lerp(0, 0.63, seg(turn, 0, 0.5));
   dots.forEach((dot, i) => {
     const start = 0.03 + (i / 45) * 0.34;
     const k = easeOut(seg(u, start, start + 0.26));

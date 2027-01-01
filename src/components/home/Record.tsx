@@ -237,7 +237,7 @@ export default function Record() {
         if (k > 0) {
           tl.to(copies[k - 1], { autoAlpha: 0, y: -40, duration: 0.1 }, k - 0.12);
           // By now the board has turned back to blank and the bloom has wound in.
-          tl.to(vizzes[k - 1], { autoAlpha: 0, duration: 0.05 }, k - 0.05);
+          tl.to(vizzes[k - 1], { autoAlpha: 0, duration: 0.03 }, k - 0.03);
           tl.fromTo(copies[k], { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: 'power2.out' }, k - 0.02);
           tl.fromTo(vizzes[k], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, k);
         }

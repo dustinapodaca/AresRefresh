@@ -617,10 +617,10 @@ and `nx-*.css` (class prefix `nx-`).
   too slight next to the first; picked from six pictures per figure; desktop first, phones and tablets the same day;
   `recordPictures.ts`):** the three pictures share one square. The hundred are an airport departure
   board (owner, 2026-12-31; one slow flip tied to the scroll read as a fade): split-flap tiles with a hinge and pins,
-  each running through a few letters and numbers in the data face (95ms a flap, the top half falling forward over the
-  lower one, the last at 190ms) before it lands white, corner to corner, the last one rust; the scroll says which
+  the top half falling forward over the lower one, a blank flap or two (110ms) and then the white (280ms), corner to
+  corner, the last one rust; no letters or numbers (tried the same day; owner); the scroll says which
   tiles are due, each falls in its own time, and they turn back to blank as the figure leaves. The 45 turn outward
-  from the center into a packed bloom and wind back into it, the last one out first in, as the figure leaves (owner,
+  from the center into a packed bloom by half of the figure's turn, hold whole for a third of it, and wind back into it, the last one out first in, as the figure leaves (owner,
   2026-12-31: it only faded), 43 lit, the 43rd rust, the 2 rated Satisfactory solid #59606a (owner: outlined, they
   read as nothing; ink faint was too close to the white); the five points rise as columns, the last to 80% under an
   outline. Mixed type: the title in the headline face, 500, ink; its line in the text face, #c4c8ce, 42ch; the
