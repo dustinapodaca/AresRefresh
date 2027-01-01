@@ -243,7 +243,7 @@ for (const p of Object.keys(routes)) {
     sources.push({ name: `${p} (structured data)`, text, page: false });
   }
 }
-const publicDocs = ['public/llms.txt', 'public/.well-known/ard.json', ...readdirSync(join(ROOT, 'public/skills')).map((d) => `public/skills/${d}/SKILL.md`)];
+const publicDocs = ['public/llms.txt', 'public/.well-known/ard.json', ...readdirSync(join(ROOT, 'public/skills')).filter((d) => !d.startsWith('.')).map((d) => `public/skills/${d}/SKILL.md`)];
 for (const f of publicDocs) if (existsSync(join(ROOT, f))) sources.push({ name: f, text: readFileSync(join(ROOT, f), 'utf8').replace(/\s+/g, ' '), page: false });
 
 const ctx = (text, i, len) => '"…' + text.slice(Math.max(0, i - 50), i + len + 50).trim() + '…"';
