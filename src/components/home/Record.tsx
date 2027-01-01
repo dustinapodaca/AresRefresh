@@ -11,7 +11,7 @@ import { DESKTOP, BELOW_DESKTOP } from '../../lib/ranges';
 // <1% as a 10 x 10 field that fills (fewer than 1 in 100), 43/45 as 45 criteria with 43 lit and
 // 2 outlined, 4.8/5 as five bars with the last at 80%. On desktop with motion the section holds
 // still while the three moments play in turn; the digits roll into place from nearby values,
-// never from 0. Desktop since 2026-12-31 (owner): the hundred flips over like a departure board, the 45
+// never from 0. Since 2026-12-31 (owner), at every width: the hundred flips over like a departure board, the 45
 // bloom from the center as dots, the five points rise as columns. Resolved default (prerender, phones, reduced motion): the three moments stacked,
 // every diagram built.
 
@@ -141,14 +141,8 @@ function Diagram({ i }: { i: number }): ReactNode {
   );
 }
 
-const CAPTION_MONO = [
-  'Fewer than 1 in 100 shifts missed · since 2021',
-  '5 past performance evaluations · 45 criteria · none below Satisfactory',
-  'Indeed · employee rating',
-];
-
-// Desktop's line under each picture (owner, 2026-12-31: larger, and not a repeat of the copy beside it).
-const NOTE_WIDE = ['Fewer than 1 in every 100 shifts', 'Five evaluations, none below Satisfactory', 'Public reviews on Indeed'];
+// The line under each picture: a short fact, not a repeat of the copy beside it (owner, 2026-12-31).
+const NOTES = ['Fewer than 1 in every 100 shifts', 'Five evaluations, none below Satisfactory', 'Public reviews on Indeed'];
 
 export default function Record() {
   const ref = useRef<HTMLElement>(null);
@@ -173,38 +167,39 @@ export default function Record() {
       }
       gsap.fromTo(strips, { y: 0, yPercent: 0 }, { yPercent: -75, duration: 0.7, ease: 'power3.out', stagger: 0.06, overwrite: true });
     };
-    const build = (m: HTMLElement) => {
-      const sq = m.querySelectorAll('.nx-sq');
-      const bars = m.querySelectorAll('.nx-bar i');
-      return { sq, bars };
-    };
-
     const mm = gsap.matchMedia();
     // Pinned at every width where motion runs (phones and tablets too since 2026-10-25, owner; they
     // had the three stacked): about a screen per figure on desktop, a little less on a phone.
     mm.add({ wide: DESKTOP, narrow: BELOW_DESKTOP }, (ctx) => {
       const narrow = !!ctx.conditions?.narrow;
       root.dataset.pin = 'on';
-      // Narrow screens: every slide's words take the tallest one's height, so the three line up.
+      // Phones (one column): every figure's words take the tallest one's height, so the three line up, and the
+      // pictures take the height left under them, up to the column's width. Side by side from 744px, the CSS
+      // sizes them.
       const evenUp = () => {
         stage.style.removeProperty('--rec-copy-h');
-        stage.style.removeProperty('--rec-viz-h');
-        if (!narrow) return;
-        const tallest = (sel: string) => Math.max(...moments.map((m) => m.querySelector<HTMLElement>(sel)?.offsetHeight ?? 0));
-        stage.style.setProperty('--rec-copy-h', `${tallest('.nx-rec-copy')}px`);
-        stage.style.setProperty('--rec-viz-h', `${tallest('.nx-rec-viz')}px`);
+        stage.style.removeProperty('--rec-pic');
+        if (!window.matchMedia('(max-width: 743px)').matches) return;
+        const tallest = (of: (m: HTMLElement) => number) => Math.max(...moments.map(of));
+        const copy = tallest((m) => m.querySelector<HTMLElement>('.nx-rec-copy')!.offsetHeight);
+        const note = tallest((m) => {
+          const viz = m.querySelector<HTMLElement>('.nx-rec-viz')!;
+          return viz.offsetHeight - (viz.firstElementChild as HTMLElement).offsetHeight;
+        });
+        const gap = parseFloat(getComputedStyle(moments[0]).rowGap) || 24;
+        const room = moments[0].parentElement!.clientHeight - copy - gap - note - 16; // clear of the meter
+        stage.style.setProperty('--rec-copy-h', `${copy}px`);
+        stage.style.setProperty('--rec-pic', `${Math.max(140, Math.min(420, Math.floor(room)))}px`);
       };
       evenUp();
       e.ScrollTrigger.addEventListener('refreshInit', evenUp);
-      // Desktop: the words and the picture of a figure leave on their own beats (the words rise, the
-      // picture stays where it is), so each is faded by itself. Below desktop the whole figure is.
+      // The words and the picture of a figure leave on their own beats (the words rise, the picture stays
+      // where it is), so each is faded by itself.
       const copies = moments.map((m) => m.querySelector<HTMLElement>('.nx-rec-copy')!);
       const vizzes = moments.map((m) => m.querySelector<HTMLElement>('.nx-rec-viz')!);
-      gsap.set(narrow ? moments.slice(1) : [...copies.slice(1), ...vizzes.slice(1)], { autoAlpha: 0 });
-      const flip = narrow
-        ? null
-        : flipTiles(root.querySelector<HTMLCanvasElement>('.nx-rec-flip')!, root.querySelector<HTMLElement>('.nx-rec-grid[data-kind="hundred"]')!);
-      const dots = narrow ? [] : gsap.utils.toArray<HTMLElement>('.nx-rec-grid[data-kind="criteria"] .nx-sq', root);
+      gsap.set([...copies.slice(1), ...vizzes.slice(1)], { autoAlpha: 0 });
+      const flip = flipTiles(root.querySelector<HTMLCanvasElement>('.nx-rec-flip')!, root.querySelector<HTMLElement>('.nx-rec-field')!);
+      const dots = gsap.utils.toArray<HTMLElement>('.nx-rec-grid[data-kind="criteria"] .nx-sq', root);
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -233,58 +228,29 @@ export default function Record() {
           },
         },
       });
-      if (!narrow) {
-        moments.forEach((m, k) => {
-          if (k > 0) {
-            tl.to(copies[k - 1], { autoAlpha: 0, y: -40, duration: 0.1 }, k - 0.12);
-            tl.to(vizzes[k - 1], { autoAlpha: 0, duration: 0.06 }, k - 0.06);
-            tl.fromTo(copies[k], { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: 'power2.out' }, k - 0.02);
-            tl.fromTo(vizzes[k], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, k);
-          }
-          tl.fromTo(
-            m.querySelectorAll('.nx-rec-cap, .nx-rec-line, .nx-rec-mono'),
-            { opacity: 0, y: 22 },
-            { opacity: 1, y: 0, duration: 0.18, stagger: 0.06, ease: 'power2.out' },
-            k + 0.06,
-          );
-        });
-        const turn = { flip: 0, bloom: 0 };
-        tl.to(turn, { flip: 1, duration: 1, onUpdate: () => flip?.draw(turn.flip) }, 0);
-        const plate = dots[0].parentElement!;
-        bloom(dots, plate.clientWidth, 0);
-        tl.to(turn, { bloom: 1, duration: 1, onUpdate: () => bloom(dots, plate.clientWidth, turn.bloom) }, 1);
-        const cols = gsap.utils.toArray<HTMLElement>('.nx-bar', root);
-        tl.fromTo(cols[cols.length - 1], { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.28);
-        tl.fromTo(root.querySelectorAll('.nx-bar i'), { scaleY: 0 }, { scaleY: 1, duration: 0.3, stagger: 0.07, ease: 'power2.inOut' }, 2.03);
-        tl.to({}, { duration: 0.1 }, 2.9); // three even turns, in step with the meter
-      }
-      if (narrow) moments.forEach((m, k) => {
-        const { sq, bars } = build(m);
-        const at = k;
+      moments.forEach((m, k) => {
         if (k > 0) {
-          tl.to(moments[k - 1], { autoAlpha: 0, y: -40, duration: 0.25 }, at - 0.05);
-          tl.fromTo(m, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.3 }, at);
+          tl.to(copies[k - 1], { autoAlpha: 0, y: -40, duration: 0.1 }, k - 0.12);
+          tl.to(vizzes[k - 1], { autoAlpha: 0, duration: 0.06 }, k - 0.06);
+          tl.fromTo(copies[k], { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: 'power2.out' }, k - 0.02);
+          tl.fromTo(vizzes[k], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06 }, k);
         }
-        // The 45 are whole well before the next figure (owner, 2026-12-31): the last two, solid grey, never
-        // got past half strength and still read as missing.
-        const fill = k === 1 ? 0.3 : 0.5;
-        if (sq.length)
-          tl.fromTo(
-            sq,
-            { opacity: 0.08, scale: 0.4 },
-            { opacity: 1, scale: 1, duration: fill, stagger: { each: fill / sq.length, from: 'start' } },
-            at + 0.08,
-          );
-        if (bars.length)
-          tl.fromTo(bars, { scaleX: 0 }, { scaleX: 1, duration: 0.45, stagger: 0.07 }, at + 0.08);
         tl.fromTo(
-          m.querySelectorAll('.nx-rec-cap, .nx-rec-line'),
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.2, stagger: 0.06 },
-          at + 0.12,
+          m.querySelectorAll('.nx-rec-cap, .nx-rec-line, .nx-rec-mono'),
+          { opacity: 0, y: 22 },
+          { opacity: 1, y: 0, duration: 0.18, stagger: 0.06, ease: 'power2.out' },
+          k + 0.06,
         );
-        tl.to({}, { duration: 0.3 }, at + 0.6);
       });
+      const turn = { flip: 0, bloom: 0 };
+      tl.to(turn, { flip: 1, duration: 1, onUpdate: () => flip.draw(turn.flip) }, 0);
+      const plate = dots[0].parentElement!;
+      bloom(dots, plate.clientWidth, 0);
+      tl.to(turn, { bloom: 1, duration: 1, onUpdate: () => bloom(dots, plate.clientWidth, turn.bloom) }, 1);
+      const cols = gsap.utils.toArray<HTMLElement>('.nx-bar', root);
+      tl.fromTo(cols[cols.length - 1], { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.28);
+      tl.fromTo(root.querySelectorAll('.nx-bar i'), { scaleY: 0 }, { scaleY: 1, duration: 0.3, stagger: 0.07, ease: 'power2.inOut' }, 2.03);
+      tl.to({}, { duration: 0.1 }, 2.9); // three even turns, in step with the meter
       // The first figure rolls once, as the section peeks into view (owner, 2026-10-25: it rolled at
       // setup, off screen, then rolled again from the start when the pin's first update came, so it
       // showed its final digit, ticked down, and came back). It waits at its first digit off screen,
@@ -304,13 +270,13 @@ export default function Record() {
       tabs[0] && (tabs[0].dataset.live = 'true');
       return () => {
         e.ScrollTrigger.removeEventListener('refreshInit', evenUp);
-        flip?.stop();
+        flip.stop();
         dots.forEach((d) => {
           d.style.removeProperty('opacity');
           d.style.removeProperty('transform');
         });
         stage.style.removeProperty('--rec-copy-h');
-        stage.style.removeProperty('--rec-viz-h');
+        stage.style.removeProperty('--rec-pic');
         delete root.dataset.pin;
         delete stage.dataset.at;
       };
@@ -365,8 +331,7 @@ export default function Record() {
               <div className="nx-rec-viz" aria-hidden="true">
                 <Diagram i={i} />
                 <p className="nx-rec-mono">
-                  <span className="nx-rec-note-wide">{NOTE_WIDE[i]}</span>
-                  <span className="nx-rec-note-narrow">{CAPTION_MONO[i]}</span>
+                  {NOTES[i]}
                 </p>
               </div>
             </figure>

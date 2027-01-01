@@ -1,6 +1,6 @@
-// The Record's desktop pictures that plain tweens can't draw (owner, 2026-12-31): the hundred as
-// split-flap tiles and the 45 criteria as a bloom. Both are pure functions of the scroll, so they run
-// backwards as well as forwards. Phones, tablets, and the resolved page don't use this file's motion.
+// The Record's pictures that plain tweens can't draw (owner, 2026-12-31): the hundred as split-flap tiles
+// and the 45 criteria as a bloom. Both are pure functions of the scroll, so they run backwards as well as
+// forwards. The resolved page doesn't use this file's motion.
 
 const INK = '#eef0f2';
 const HOT = '#f0c7a8'; // the lit square that carries the rust light
@@ -82,7 +82,7 @@ export function flipTiles(canvas: HTMLCanvasElement, grid: HTMLElement) {
 
   const fit = () => {
     size = grid.clientWidth;
-    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)) /* 3x phones: as crisp to the eye, under half the pixels */;
     canvas.width = Math.round((size + 2 * BLEED) * dpr);
     canvas.height = canvas.width;
     c?.setTransform(dpr, 0, 0, dpr, BLEED * dpr, BLEED * dpr);

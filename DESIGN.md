@@ -612,19 +612,24 @@ and `nx-*.css` (class prefix `nx-`).
   distance the headline's words read in from, so they never crowd it as they rise). Each proof gets its own moment: the figure in the data face
   at `clamp(96px, 14vw, 232px)` (the "/45" and "/5" quieter at 0.42em), its caption (Personnel's
   links to Indeed), its line, and a diagram drawn only from its own number, never a count we
-  don't have: <1% as a 10 by 10 field, 43/45 as 45 criteria with 43 lit and the 2 rated Satisfactory solid grey (#59606a at every width; owner, 2026-12-31, were outlined; on phones and tablets the 45 fill by two thirds of their turn so the grey shows at full strength), 4.8/5 as
-  five bars with the last at 80%, each under a mono line and over a low rust light. **Desktop since
-  2026-12-31 (owner: the words beside the figures were too small to read, and the second and third pictures too
-  slight next to the first;** picked from six pictures per figure; `recordPictures.ts`**):** the title in the headline
-  face, 500 at `clamp(26px, 2.3vw, 36px)` in ink; its line 20px in #c4c8ce, 42ch; the meter's names and the note
-  under the picture in the data face at 18px (the note 15px at 1024), the note a short fact, never an explanation of
-  the picture ("Fewer than 1 in every 100 shifts", "Five evaluations, none below Satisfactory", "Public
-  reviews on Indeed"). The three pictures share one square, 420px or what the screen's height allows: the hundred
-  as split-flap tiles that flip from dark to white corner to corner, the last one rust, and flip back as the figure
-  leaves; the 45 as dots that turn outward from the center into a packed bloom, 43 lit, the 43rd rust, the 2 rated Satisfactory solid
-  #59606a (owner: outlined, they read as nothing; ink faint was too close to the white);
-  the five points as columns that rise, the last to 80% under an outline. The words still rise in turn and leave
-  upward, the digits still roll, and it all runs backwards. Phones and tablets keep the forms described below.
+  don't have: <1% as 100 squares, 43/45 as 45 dots, 4.8/5 as five columns, each over a low rust light with a mono note under it.
+  **Since 2026-12-31 (owner: the words beside the figures were too small to read, and the second and third pictures
+  too slight next to the first; picked from six pictures per figure; desktop first, phones and tablets the same day;
+  `recordPictures.ts`):** the three pictures share one square. The hundred are split-flap tiles that flip from dark to
+  white corner to corner, the last one rust, and flip back as the figure leaves; the 45 turn outward from the
+  center into a packed bloom, 43 lit, the 43rd rust, the 2 rated Satisfactory solid #59606a (owner: outlined, they
+  read as nothing; ink faint was too close to the white); the five points rise as columns, the last to 80% under an
+  outline. Mixed type: the title in the headline face, 500, ink; its line in the text face, #c4c8ce, 42ch; the
+  meter's names and the note in the data face. The note is a short fact, never an explanation of the picture ("Fewer
+  than 1 in every 100 shifts", "Five evaluations, none below Satisfactory", "Public reviews on Indeed"). Titles and
+  notes are sized so the longest stays on one line:
+  desktop title `clamp(26px, 2.3vw, 36px)`, line 20, note 15 to 18, names 18, picture up to 420px;
+  tablets side by side (744 up) title `clamp(20px, 2.6vw, 36px)`, line 17 to 20, note 13 to 18, names 16, picture the
+  column's width; 600 to 743 title 26, line 18, note 16, names 16;
+  phones title `clamp(17px, 5.3vw, 26px)` (about 21 at 390), line 16, note `clamp(11.5px, 3.6vw, 14px)`; the picture
+  takes the height left under the words, up to the full width (Record.tsx measures it: 350px on a 390 by 844 phone,
+  224 with Safari's bars showing); under 600px tall the figure drops to 60px and the line to 15.
+  The words rise in turn and leave upward, the picture stays put and changes, and it all runs backwards.
   Desktop with motion: the section pins for about a screen per figure, with a meter across the top and the three names (Reliability, Client rating,
   Personnel; no numbers since 2026-10-25; under 334px wide "Client rating" reads "Rating", owner 2026-12-04) each set where its stretch of the meter starts, on a tick
   that drops to the line: as the rust fill reaches a tick, the tick lights with a small glowing point
@@ -633,15 +638,11 @@ and `nx-*.css` (class prefix `nx-`).
   moment arrives. Phones and tablets pin the same way since 2026-10-25 (owner; they had the three stacked), about 80% of a
   screen per figure, everything a step smaller so each figure, its lines, and its diagram fit one screen
   (checked at 390 by 664, Safari with its bars showing); 64px from the lead to the meter (owner, 2026-10-26; was about 136), and no bottom padding once pinned, since the frame ends on its own room (owner, 2026-10-26: about 245px from the last diagram to 02's headline, was 310). The resolved page: the three stacked, every
-  diagram built. Tablets pinned (2026-12-05): one column flush left under the headline and meter (the
-  figure and its lines had been centered), the lines at 17px in a 40rem column, the figure sized by the
-  height too (`min(21vw, 15svh)`, up to 176px), and the diagrams no wider than 36rem so the squares stay
-  near the desktop's size; on tall upright tablets (1000px and taller) the diagrams go deeper in a 24rem
-  column (the hundred 10 by 10, the criteria 9 by 5, thicker bars), so an iPad Pro held upright is filled.
+  diagram built. Tablets from 600 to 743 pinned (2026-12-05): one column flush left under the headline and meter, the figure
+  sized by the height too (`min(21vw, 15svh)`, up to 176px).
   From 768px (owner, 2026-12-05, decision E; the one column left the right half and the foot of the screen
-  black) the pinned moment is the desktop's: the figure and its lines on the left, the diagram on the right
-  (the hundred 10 by 10, the criteria 9 by 5, the bars), the figure `min(20vw, 16svh)` and the diagram up to
-  half the screen's height, the lead at 20px. On tall upright tablets (900px and taller) the held frame is
+  black) the pinned moment is the desktop's: the figure and its lines on the left, the picture on the right,
+  the figure `min(20vw, 16svh)`, the lead at 20px. On tall upright tablets (900px and taller) the held frame is
   shorter than the screen (`max(36rem, 56svh)`) and holds centered under the nav, so the black around it is
   shared with the sections before and after (it had added a screen of black before 02); no room under the
   section once pinned.

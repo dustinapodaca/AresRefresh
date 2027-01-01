@@ -6,6 +6,37 @@
   position: relative;
   padding-top: var(--ds-beat-open);
   padding-bottom: var(--ds-beat);
+  /* The words beside each figure and the one square its picture sits in (owner, 2026-12-31). Phones here;
+     larger screens below. The titles and notes are sized so the longest stays on one line. */
+  --rec-title: clamp(17px, 5.3vw, 26px);
+  --rec-line: 16px;
+  --rec-note: clamp(11.5px, 3.6vw, 14px);
+  --rec-pic: 420px; /* pinned phones: what the screen's height leaves (Record.tsx) */
+}
+/* Short phones (an iPhone SE, Safari with its bars showing): the words give way so the picture keeps a size. */
+@media (max-width: 599px) and (max-height: 600px) {
+  .nx-record { --rec-line: 15px; }
+  .nx-record[data-pin='on'] p.nx-rec-num { font-size: 60px; }
+}
+@media (min-width: 600px) {
+  .nx-record { --rec-title: 26px; --rec-line: 18px; --rec-note: 16px; }
+}
+/* Side by side from here: each half is under half the screen. */
+@media (min-width: 744px) {
+  .nx-record {
+    --rec-title: clamp(20px, 2.6vw, 36px);
+    --rec-line: clamp(17px, 2vw, 20px);
+    --rec-note: clamp(13px, 1.75vw, 18px);
+    --rec-pic: min(480px, 50svh);
+  }
+}
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
+  .nx-record {
+    --rec-title: clamp(26px, 2.3vw, 36px);
+    --rec-line: 20px;
+    --rec-note: clamp(15px, 1.4vw, 18px);
+    --rec-pic: clamp(260px, 100svh - 290px, 420px);
+  }
 }
 .nx-rec-head {
   display: grid;
@@ -102,64 +133,74 @@
 }
 
 .nx-rec-cap { margin-top: 14px; }
+/* Mixed type (owner, 2026-12-31): the title in the headline face, its line in the text face, the meter's
+   names, the figure, and the note in the data face. */
 .nx-rec-caption {
-  font-size: 15px;
-  color: #c4c8ce;
+  font-family: var(--ds-display);
+  font-weight: 500;
+  font-size: var(--rec-title);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ds-fg);
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
-a.nx-rec-caption { text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.2); text-underline-offset: 4px; }
+.nx-rec-caption svg { width: 0.6em; height: 0.6em; }
+a.nx-rec-caption { text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.2); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
 .nx-rec-line {
-  margin: 22px 0 0;
-  max-width: 46ch;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--ds-fg-muted);
+  margin: 12px 0 0;
+  max-width: 42ch;
+  font-size: var(--rec-line);
+  line-height: 1.5;
+  color: #c4c8ce;
 }
 .nx-rec-mono {
   margin: 18px 0 0;
   font-family: var(--ds-data);
   font-variant-numeric: tabular-nums slashed-zero;
-  font-size: 14px;
-  color: var(--ds-fg-faint);
+  font-size: var(--rec-note);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ds-fg-muted);
 }
 
-/* The diagrams: drawn only from each figure's own number. */
-.nx-rec-grid { display: grid; gap: clamp(4px, 0.5vw, 7px); }
-.nx-rec-grid[data-kind='hundred'] { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 420px; }
-.nx-rec-grid[data-kind='criteria'] { grid-template-columns: repeat(15, minmax(0, 1fr)); max-width: 600px; }
-.nx-sq {
-  display: block;
+/* The pictures (owner, 2026-12-31; at every width): drawn only from each figure's own number, all three
+   in one square. */
+.nx-rec-field, .nx-rec-grid[data-kind='criteria'], .nx-rec-bars {
+  position: relative;
+  width: min(100%, var(--rec-pic));
   aspect-ratio: 1;
-  border-radius: 1px;
-  background: var(--ds-fg);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+.nx-sq { display: block; aspect-ratio: 1; border-radius: 1px; background: var(--ds-fg); }
+/* The hundred: squares in the resolved page, split-flap tiles on a canvas where motion runs
+   (recordPictures.ts; the canvas is 40px larger all round for the last tile's glow). */
+.nx-rec-grid[data-kind='hundred'] { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(4px, 0.5vw, 7px); }
+.nx-rec-flip { display: none; }
+.nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { visibility: hidden; }
+.nx-record[data-pin='on'] .nx-rec-flip { display: block; position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); max-width: none; pointer-events: none; }
+/* The 45: dots packed round a center (positions from recordPictures.ts). */
+.nx-rec-grid[data-kind='criteria'] .nx-sq {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: 9.8%;
+  margin: -4.9% 0 0 -4.9%;
+  border-radius: 50%;
 }
 /* The two criteria rated Satisfactory: solid grey, not an empty outline that reads as a missing rating
    (owner, 2026-12-31); a step darker than ink faint, which was hard to tell from the white ones. */
-.nx-sq[data-off] { background: #59606a; box-shadow: none; }
-/* The last lit square carries the rust light: where the count lands. */
+.nx-sq[data-off] { background: #59606a; }
+/* The last lit one carries the rust light: where the count lands. */
 .nx-rec-grid[data-kind='hundred'] .nx-sq:last-child,
 .nx-rec-grid[data-kind='criteria'] .nx-sq:nth-child(43) { background: #f0c7a8; box-shadow: 0 0 14px rgb(188 111 64 / 0.75); }
-
-.nx-rec-bars { display: grid; gap: 12px; max-width: 520px; }
-.nx-bar {
-  display: block;
-  height: clamp(16px, 1.6vw, 22px);
-  border-radius: 1px;
-  box-shadow: inset 0 0 0 1px var(--ds-rule-strong);
-  overflow: hidden;
-}
-.nx-bar i {
-  display: block;
-  height: 100%;
-  width: calc(var(--f) * 100%);
-  background: var(--ds-fg);
-  transform-origin: left center;
-}
-.nx-bar:last-child i { background: linear-gradient(90deg, var(--ds-fg) 70%, #f0c7a8); box-shadow: 0 0 14px rgb(188 111 64 / 0.6); }
+/* The five points: columns, the last at 80%. */
+.nx-rec-bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 2%; }
+.nx-bar { display: flex; align-items: flex-end; height: 100%; border-radius: 1px; }
+.nx-bar:last-child { box-shadow: inset 0 0 0 1px #59606a; }
+.nx-bar i { display: block; width: 100%; height: calc(var(--f) * 100%); background: var(--ds-fg); transform-origin: center bottom; }
+.nx-bar:last-child i { background: linear-gradient(0deg, var(--ds-fg) 68%, #f0c7a8); box-shadow: 0 0 14px rgb(188 111 64 / 0.6); }
 
 /* ---- Pinned (desktop, motion) */
 .nx-record[data-pin='on'] .nx-rec-stage {
@@ -268,60 +309,33 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   .nx-record[data-pin='on'] .nx-rec-tabs { font-size: clamp(11px, calc(3.4vw - 1px), 12.5px); letter-spacing: -0.01em; }
   .nx-record[data-pin='on'] .nx-rec-tab { padding-left: 6px; }
   /* One layout for all three (owner, 2026-10-25): the figure at the same height at the top, the
-     diagram across the full width at the foot, every diagram about the same height. */
+     pictures one size under it. */
   .nx-record[data-pin='on'] .nx-rec-moment {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: clamp(24px, 4svh, 40px);
   }
-  /* Every slide's words take the tallest slide's height (measured in Record.tsx), so the figure and
-     the diagram sit at the same place on all three. */
+  /* Every slide's words take the tallest slide's height, and the pictures what is left (both measured in
+     Record.tsx), so the figure and the picture sit at the same place on all three. */
   .nx-record[data-pin='on'] .nx-rec-copy { min-height: var(--rec-copy-h, auto); }
-  .nx-record[data-pin='on'] .nx-rec-viz { width: 100%; min-height: var(--rec-viz-h, auto); }
-  .nx-record[data-pin='on'] :is(.nx-rec-grid, .nx-rec-bars) { width: 100%; max-width: none; min-height: 100px; align-content: end; }
-  /* The hundred as 20 by 5 here, so it spans the width like the others (still exactly 100). */
-  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { grid-template-columns: repeat(20, minmax(0, 1fr)); }
-  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='criteria'] { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+  .nx-record[data-pin='on'] .nx-rec-viz { width: 100%; }
   .nx-record[data-pin='on'] .nx-rec-num { font-size: clamp(72px, 21vw, 128px); margin-top: 0; }
   .nx-record[data-pin='on'] .nx-rec-cap { margin-top: 10px; }
-  .nx-record[data-pin='on'] .nx-rec-line { margin-top: 12px; font-size: 15px; line-height: 1.5; }
   .nx-record[data-pin='on'] .nx-rec-mono { margin-top: 12px; }
-  .nx-record[data-pin='on'] .nx-rec-grid { gap: 4px; }
-  .nx-record[data-pin='on'] .nx-rec-bars { gap: 8px; }
-  .nx-record[data-pin='on'] .nx-bar { height: 14px; }
 }
 
 /* Tablets, pinned (2026-12-05; 600px up to the desktop forms): one column flush left under the headline
    and the meter (the figure and its lines were centered while the diagram ran flush left), the lines in
-   a reading measure, the diagram no wider than 36rem so its squares stay near the desktop's size (at the
-   full width of an iPad they grew to about 48px), and the figure sized by the height as well. */
+   a reading measure, and the figure sized by the height as well. */
 @media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
   .nx-record[data-pin='on'] .nx-rec-moment { align-items: flex-start; }
   .nx-record[data-pin='on'] .nx-rec-copy { max-width: 40rem; }
   .nx-record[data-pin='on'] .nx-rec-viz { width: min(100%, 40rem); }
-  .nx-record[data-pin='on'] :is(.nx-rec-grid, .nx-rec-bars) { max-width: 36rem; }
   .nx-record[data-pin='on'] .nx-rec-num { font-size: clamp(72px, min(21vw, 15svh), 176px); }
-  .nx-record[data-pin='on'] .nx-rec-line { font-size: 17px; max-width: 46ch; }
-  .nx-record[data-pin='on'] .nx-rec-grid { gap: 5px; }
-  .nx-record[data-pin='on'] .nx-rec-bars { gap: 10px; }
-  .nx-record[data-pin='on'] .nx-bar { height: 18px; }
-  .nx-record[data-pin='on'] .nx-rec-tabs { font-size: 14px; letter-spacing: 0; }
+  .nx-record[data-pin='on'] .nx-rec-tabs { font-size: 16px; }
   .nx-record[data-pin='on'] .nx-rec-tab { padding-left: 10px; }
 }
-/* Tall upright tablets (iPad mini, Air, Pro): room for deeper diagrams in one 24rem column, the hundred
-   as the desktop's 10 by 10 field, the 45 criteria 9 by 5, the five bars a step thicker, so the three
-   come out near one height. */
-@media (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) and (min-height: 1000px) {
-  .nx-record[data-pin='on'] :is(.nx-rec-grid, .nx-rec-bars) { max-width: 24rem; }
-  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='criteria'] { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-  .nx-record[data-pin='on'] .nx-rec-grid { gap: 6px; }
-  .nx-record[data-pin='on'] .nx-rec-bars { gap: 16px; }
-  .nx-record[data-pin='on'] .nx-bar { height: 28px; }
-  .nx-record[data-pin='on'] .nx-rec-moment { gap: clamp(32px, 4svh, 56px); }
-}
-
 /* Tablets from 768px (owner, 2026-12-05, decision E): the desktop moment, fitted to the screen. The
    headline over a lead in a reading measure; pinned, the figure and its lines on the left and the diagram
    on the right, centered in the room under the meter, the figure sized by the height as well as the
@@ -339,15 +353,8 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   }
   .nx-record[data-pin='on'] .nx-rec-copy { grid-column: 1 / span 6; max-width: none; min-height: 0; }
   .nx-record[data-pin='on'] .nx-rec-viz { grid-column: 7 / span 6; width: auto; min-height: 0; }
-  .nx-record[data-pin='on'] :is(.nx-rec-grid, .nx-rec-bars) { width: 100%; max-width: min(100%, 50svh); min-height: 0; }
-  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='criteria'] { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-  .nx-record[data-pin='on'] .nx-rec-grid { gap: clamp(5px, 0.7vw, 8px); }
-  .nx-record[data-pin='on'] .nx-rec-bars { gap: clamp(12px, 2svh, 20px); }
-  .nx-record[data-pin='on'] .nx-bar { height: clamp(18px, 2.6svh, 30px); }
   .nx-record[data-pin='on'] .nx-rec-num { font-size: clamp(88px, min(20vw, 16svh), 200px); margin-top: 0; }
   .nx-record[data-pin='on'] .nx-rec-cap { margin-top: 14px; }
-  .nx-record[data-pin='on'] .nx-rec-line { margin-top: 18px; font-size: 17px; line-height: 1.55; max-width: 40ch; }
   .nx-record[data-pin='on'] .nx-rec-mono { margin-top: 16px; }
   /* The section ends with its frame (centered in a full screen), so it adds no room of its own under it. */
   .nx .nx-record[data-pin='on'] { padding-bottom: 0; }
@@ -361,65 +368,14 @@ a.nx-rec-caption:hover { text-decoration-color: var(--ds-fg); }
   .nx-record[data-pin='on'] .nx-rec-head { margin-bottom: clamp(40px, 5vw, 64px); }
 }
 
-/* The hundred's split-flap tiles (recordPictures.ts): desktop with motion only. */
-.nx-rec-field { position: relative; }
-.nx-rec-flip { display: none; }
-.nx-rec-note-wide { display: none; }
-
-/* Desktop (owner, 2026-12-31: everything beside the figures was too small to read, and the second and
-   third pictures too slight next to the first). Each figure's title in the headline face at the lead's
-   size, its line at the hero lead's, the meter's names and the note under the picture in the data face.
-   The three pictures share one square. */
+/* Desktop (owner, 2026-12-31: everything beside the figures was too small to read). */
 @media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
-  .nx-record { --rec-pic: clamp(260px, 100svh - 290px, 420px); }
   .nx-rec-cap { margin-top: 20px; }
-  .nx-rec-caption {
-    font-family: var(--ds-display);
-    font-weight: 500;
-    font-size: clamp(26px, 2.3vw, 36px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--ds-fg);
-  }
-  .nx-rec-caption svg { width: 20px; height: 20px; }
-  a.nx-rec-caption { text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .nx-rec-line { margin-top: 16px; max-width: 42ch; font-size: 20px; line-height: 1.5; color: #c4c8ce; }
-  .nx-rec-mono { margin-top: 24px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.4; letter-spacing: -0.01em; color: var(--ds-fg-muted); }
-  .nx-rec-note-wide { display: inline; }
-  .nx-rec-note-narrow { display: none; }
-
+  .nx-rec-line { margin-top: 16px; }
+  .nx-rec-mono { margin-top: 24px; }
   .nx-record[data-pin='on'] .nx-rec-tabs { height: 34px; font-size: 18px; letter-spacing: -0.01em; }
   .nx-rec-tab::before { height: 36px; }
   .nx-rec-tab::after { top: 30.5px; }
-
-  .nx-rec-grid[data-kind='hundred'] { max-width: var(--rec-pic); }
-  .nx-record[data-pin='on'] .nx-rec-grid[data-kind='hundred'] { visibility: hidden; }
-  .nx-record[data-pin='on'] .nx-rec-flip {
-    display: block;
-    position: absolute;
-    left: -40px;
-    top: -40px;
-    width: calc(min(100%, var(--rec-pic)) + 80px);
-    pointer-events: none;
-  }
-
-  /* 45 dots packed round a center (positions from recordPictures.ts). */
-  .nx-rec-grid[data-kind='criteria'] { display: block; position: relative; max-width: var(--rec-pic); aspect-ratio: 1; }
-  .nx-rec-grid[data-kind='criteria'] .nx-sq {
-    position: absolute;
-    left: var(--bx);
-    top: var(--by);
-    width: 9.8%;
-    margin: -4.9% 0 0 -4.9%;
-    border-radius: 50%;
-  }
-
-  /* Five columns, the last at 80%. */
-  .nx-rec-bars { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: var(--rec-pic); aspect-ratio: 1; }
-  .nx-bar { height: 100%; display: flex; align-items: flex-end; box-shadow: none; overflow: visible; }
-  .nx-bar:last-child { box-shadow: inset 0 0 0 1px #59606a; }
-  .nx-bar i { width: 100%; height: calc(var(--f) * 100%); transform-origin: center bottom; }
-  .nx-bar:last-child i { background: linear-gradient(0deg, var(--ds-fg) 68%, #f0c7a8); }
 }
 
 /* The meter's short label (owner, 2026-12-04): under 334px wide "Client rating" reads "Rating". */
