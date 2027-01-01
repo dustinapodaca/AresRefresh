@@ -55,6 +55,11 @@
   color: #fff;
 }
 .tb-half-line { margin: 10px 0 0; max-width: 36ch; text-wrap: balance; font-size: 15px; line-height: 1.5; color: rgb(238 240 242 / 0.82); }
+/* Desktop: this half's line breaks in two like the other's, so the two names sit level (owner, 2026-12-31). */
+.tb-half-break { display: none; }
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1200px) {
+  .tb-half-break { display: inline; }
+}
 .tb-half-b .tb-half-copy { text-align: right; }
 .tb-half-b .tb-half-line { margin-left: auto; }
 
